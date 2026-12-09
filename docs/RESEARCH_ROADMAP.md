@@ -50,7 +50,8 @@ Bài thuộc mảng NLP/IR, không phải y sinh lâm sàng. Câu hỏi nghiên 
 | Tuần | Phase | Việc | Gate |
 |---|---|---|---|
 | 1 | P0 | Dọn repo, sửa đường dẫn, test xanh, viết roadmap | ✅ 2026-12-09 |
-| 1 | P1 | Ổn định snapshot identity, sau đó import VHO vào `vietherb-test` | Người dùng duyệt trước khi ghi DB |
+| 1 | P1a | Ổn định snapshot identity | ✅ 2026-12-09 |
+| 1 | P1b | Import VHO vào `vietherb-test`, chạy integration suite | Người dùng duyệt trước khi ghi DB |
 | 2–3 | P2 | Dữ liệu pilot 50–100 loài: tên Việt ↔ taxon, compound ↔ taxon ↔ reference, có provenance | Kiểm tra license, round-trip provenance |
 | 3–4 | P3 | Benchmark pilot 200–300 câu, guideline gán nhãn, IAA | κ được báo cáo, không tự tạo gold |
 | 5–6 | P4 | Baseline và phương pháp đề xuất | Pipeline tái lập được, log đầy đủ |

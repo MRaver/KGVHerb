@@ -4,12 +4,12 @@ Cập nhật: **2026-12-09**. Lịch sử các phiên trước nằm trong git h
 
 ## 1. Trạng thái hiện tại
 
-**Phase: P0 xong, chờ quyết định trước P1.** Theo roadmap, P1 gồm hai việc: ổn định snapshot identity, sau đó import VHO vào `vietherb-test`.
+**Phase:** P0 và P1a (snapshot identity) đã xong. **Bước tiếp theo là P1b:** import VHO vào `vietherb-test`. Bước này cần người dùng kiểm tra DB thủ công và duyệt trước khi ghi.
 
 | Hạng mục | Trạng thái |
 |---|---|
 | Parser/codec RDF-faithful, ImportPlan, guarded writer, runner | Implemented. Chỉ kiểm chứng offline |
-| Test offline | **54 passed, 0 failures/errors, 24.857s, exit 0** (2026-12-09) |
+| Test offline | **65 passed, 0 failures/errors, 32.789s, exit 0** (2026-12-09, sau P1a) |
 | Dry-run offline | Pass: 2646 triple, 6 root, 1288 IRI term, 97 literal term, missing/extra/mismatch 0/0/0 |
 | Import Neo4j thật | **Chưa chạy.** Cypher, rollback và constraint chưa được kiểm chứng trên server |
 | Layer 2 (dữ liệu làm giàu), benchmark, GraphRAG | Chưa bắt đầu. Xem [HERBAL_DATA_FEASIBILITY.md](HERBAL_DATA_FEASIBILITY.md) |
@@ -37,13 +37,25 @@ Thiết kế và API importer: [KG_LAYER1_IMPORTER.md](KG_LAYER1_IMPORTER.md). B
 
 ## 4. Open issues
 
-1. **snapshotKey phụ thuộc đường dẫn file** — cần sửa trước P1.
-   - [pipeline.py:65-71](../src/vietherb_ontology/pipeline.py) dùng `path.as_uri()` làm `effectiveBaseIRI` và đưa giá trị này vào `snapshotKey`. Như vậy là lệch so với thiết kế, vốn yêu cầu identity không phụ thuộc đường dẫn.
-   - Đã đo: cùng SHA nhưng ra `e8dda94c…` khi file ở `D:\vietherb_rag` và `0fab8340…` khi ở `D:\KGVHerb`.
-   - Triple không bị ảnh hưởng vì nguồn có `xml:base`.
-   - Đề xuất: dùng base logic ổn định và thêm test kiểm tra key không đổi khi chuyển thư mục. **Chờ duyệt.**
-2. Integration suite trên server thật chưa chạy (ma trận test ở KG_LAYER1_IMPORTER §6).
-3. Chưa có nguồn công dụng tiếng Việt vừa có quyền sử dụng vừa có provenance (HERBAL_DATA_FEASIBILITY).
+1. Integration suite trên server thật chưa chạy (ma trận test ở KG_LAYER1_IMPORTER §6).
+2. Chưa có nguồn công dụng tiếng Việt vừa có quyền sử dụng vừa có provenance (HERBAL_DATA_FEASIBILITY).
+3. ~~snapshotKey phụ thuộc đường dẫn~~ → **đã sửa ở P1a**, xem §5.
+
+## 5a. P1a — snapshot identity không phụ thuộc vị trí file (2026-12-09)
+
+- **Lỗi:** `effectiveBaseIRI = path.as_uri()` nằm trong `snapshotKey`, trái với thiết kế. Cùng SHA nhưng ra key `e8dda94c…` khi file ở `D:\vietherb_rag` và `0fab8340…` khi ở `D:\KGVHerb`.
+- **Sửa** trong `pipeline.py`, `import_plan.py`, `inventory.py`:
+  - Base mặc định là `urn:vietherb:source:sha256:<sha>`; vẫn có thể truyền `base=` tường minh.
+  - Từ chối IRI không có scheme và IRI bị đúc dưới base tổng hợp.
+  - Lý do của kiểm tra thứ hai: thực nghiệm cho thấy RDFLib không resolve `#frag` hay `relative-thing` dựa trên base `urn:`.
+- **Test:** thêm `tests/test_snapshot_identity.py` (11 test).
+  - Cùng bytes đặt ở 2 thư mục (trong đó có đường dẫn tiếng Việt kèm dấu cách) cho cùng key.
+  - Nội dung VHO không đổi khi đổi base.
+  - IRI tương đối bị từ chối, nhưng được chấp nhận khi có base tường minh.
+  - Base tường minh là một phần của identity; base bị sửa (tamper) bị verify_plan từ chối.
+- **Kết quả:** **65 passed, 0 failures/errors, 32.789s, exit 0.**
+- **Dry-run từ `src/` và từ một bản copy ở `.tmp/moved/`:** cùng key **`ec3062c90d6aca47d935325eb93283d591b8e121236474ba886800ff7cbcb96b`**. Fingerprint `4b9cb2aa…` trùng với giá trị Phase 2B, xác nhận nội dung graph không đổi. Pass, 2646 triple, missing/extra/mismatch 0/0/0.
+- Key cũ (`e8dda94c…`, `0fab8340…`) chưa từng được ghi vào Neo4j, nên không cần migration.
 
 ## 5. Phiên 2026-12-09 (P0 + dọn tài liệu)
 

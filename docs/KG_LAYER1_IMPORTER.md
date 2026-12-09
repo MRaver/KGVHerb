@@ -31,7 +31,11 @@ Các label và relationship ở trên chỉ là **cấu trúc lưu trữ nội b
 
 Nếu một key đã tồn tại thì phải so toàn bộ payload; lệch bất kỳ chỗ nào là fail và rollback, không bao giờ ghi đè.
 
-**Snapshot key** = hash của `(sourceSha256, parserPolicy, mappingVersion, effectiveBaseIRI, graphScope)`. Thiết kế yêu cầu identity **không phụ thuộc đường dẫn file**. ⚠️ Code hiện tại vi phạm yêu cầu này: nó dùng `path.as_uri()` làm base. Chi tiết ở mục "Open issues" trong HANDOFF.
+**Snapshot key** = hash của `(sourceSha256, parserPolicy, mappingVersion, effectiveBaseIRI, graphScope)`. Key này không phụ thuộc vào đường dẫn file (đã sửa ngày 2026-12-09).
+- `effectiveBaseIRI` mặc định là `urn:vietherb:source:sha256:<sha>`, tức chỉ phụ thuộc vào bytes của nguồn. `path` chỉ được ghi làm metadata của lần chạy, không lưu vào manifest trong DB.
+- Có thể truyền `base=` tường minh. Khi đó base cũng trở thành một phần của identity.
+- **Fail closed:** IRI không có scheme bị từ chối. Lý do: với base `urn:`, RDFLib giữ nguyên `#frag` mà không resolve. IRI bị "đúc" dưới base tổng hợp cũng bị từ chối. Nguồn nào cần resolve IRI tương đối thì phải truyền `base=`.
+- VHO có `xml:base`, nên đổi base không làm thay đổi bất kỳ term hay triple nào. Điều này đã có test kiểm chứng (`tests/test_snapshot_identity.py`).
 
 **Projection (chưa implement):** chỉ được tạo sau validation. Gồm `SUBCLASS_OF` và `RDF_TYPE` lấy từ các triple asserted, cộng một label index (có language và triple key). Mỗi edge mang `snapshotKey`, `tripleKey`, `projectionVersion`. Kết quả suy luận phải để ở tầng riêng, có `ruleId` và premise keys. Không suy `has_herb` hay `meta:has_effect` thành quan hệ điều trị.
 

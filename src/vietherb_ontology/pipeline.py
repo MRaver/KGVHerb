@@ -56,14 +56,60 @@ def parse_bytes(raw, *, format='xml', base='urn:vietherb:source:'):
     return graph
 
 
-def parse_source(source, expected_sha256=None):
+CONTENT_BASE_PREFIX = 'urn:vietherb:source:sha256:'
+
+
+def content_base(sha):
+    """Location-independent parser base derived from source bytes only.
+
+    The base is part of snapshot identity, so it must not depend on where the
+    file sits on disk (a moved checkout would otherwise change identity).
+    """
+    require_key(sha)
+    return CONTENT_BASE_PREFIX + sha
+
+
+_ABSOLUTE_IRI = re.compile(r'[A-Za-z][A-Za-z0-9+.\-]*:')
+
+
+def reject_synthetic_base_iris(graph, base):
+    """Fail closed on IRIs the source did not state absolutely.
+
+    RDFLib leaves relative references unresolved against a ``urn:`` base
+    (e.g. ``#frag`` stays ``#frag``), so every IRI must carry a scheme, and
+    none may be minted under the synthetic content base. Sources relying on
+    a document location need an explicit base IRI instead.
+    """
+    synthetic = base.startswith(CONTENT_BASE_PREFIX)
+    for triple in graph:
+        for term in triple:
+            if not isinstance(term, URIRef):
+                continue
+            value = str(term)
+            if _ABSOLUTE_IRI.match(value) is None:
+                raise IntegrityError('Relative IRI in source; pass an explicit base IRI')
+            if synthetic and value.startswith(base):
+                raise IntegrityError('IRI resolved against synthetic base; '
+                                     'pass an explicit base IRI')
+
+
+def resolve_base(raw, base=None):
+    if base is None:
+        return content_base(hashlib.sha256(raw).hexdigest())
+    if type(base) is not str or not base:
+        raise IntegrityError('Explicit base IRI must be a non-empty string')
+    return base
+
+
+def parse_source(source, expected_sha256=None, *, base=None):
     path = Path(source).resolve()
     raw = path.read_bytes()
     sha = hashlib.sha256(raw).hexdigest()
     if expected_sha256 is not None and sha != expected_sha256:
         raise IntegrityError('Source SHA-256 mismatch')
-    base = path.as_uri()
+    base = resolve_base(raw, base)
     graph = parse_bytes(raw, base=base)
+    reject_synthetic_base_iris(graph, base)
     manifest = {'sourceSha256': sha, 'byteCount': len(raw), 'path': str(path),
                 'effectiveBaseIRI': base, 'format': 'xml', 'parserPolicy': POLICY,
                 'mappingVersion': 'term-v1/triple-v1', 'graphScope': 'default',

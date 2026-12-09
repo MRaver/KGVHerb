@@ -5,7 +5,8 @@ import json
 from pathlib import Path
 
 from .pipeline import (POLICY, IntegrityError, canonical, digest, parse_bytes,
-                       encode_graph, strict_signature, validate_records, plan_batches)
+                       encode_graph, strict_signature, validate_records, plan_batches,
+                       reject_synthetic_base_iris, resolve_base)
 
 
 @dataclass(frozen=True)
@@ -26,6 +27,7 @@ def plan_from_bytes(raw, *, base, source_path='', max_rows=500, max_bytes=419430
     if type(raw) is not bytes or type(base) is not str or not base:
         raise IntegrityError('Source bytes and explicit base required')
     graph = parse_bytes(raw, base=base)
+    reject_synthetic_base_iris(graph, base)
     terms, triples = encode_graph(graph)
     sha = hashlib.sha256(raw).hexdigest()
     manifest = {'sourceSha256':sha, 'byteCount':len(raw), 'path':source_path,
@@ -41,12 +43,13 @@ def plan_from_bytes(raw, *, base, source_path='', max_rows=500, max_bytes=419430
     return plan
 
 
-def build_plan(source, *, expected_sha256=None, **settings):
+def build_plan(source, *, expected_sha256=None, base=None, **settings):
     path = Path(source).resolve()
     raw = path.read_bytes()
     if expected_sha256 is not None and hashlib.sha256(raw).hexdigest() != expected_sha256:
         raise IntegrityError('Source SHA-256 mismatch')
-    return plan_from_bytes(raw,base=path.as_uri(),source_path=str(path),**settings)
+    # Path is run metadata only; identity uses a location-independent base.
+    return plan_from_bytes(raw,base=resolve_base(raw,base),source_path=str(path),**settings)
 
 
 def verify_plan(plan):
