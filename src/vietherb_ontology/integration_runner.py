@@ -101,7 +101,7 @@ def integration_suite(driver,plan,database):
 def run(argv=None,*,driver_factory=None):
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--database',required=True)
-    parser.add_argument('--source',type=Path,default=Path('VHO.owl'))
+    parser.add_argument('--source',type=Path,default=Path('src/VHO.owl'))
     mode=parser.add_mutually_exclusive_group()
     mode.add_argument('--read-only',action='store_true')
     mode.add_argument('--execute-writes',action='store_true')

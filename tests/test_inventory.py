@@ -10,7 +10,7 @@ from vietherb_ontology.inventory import build_inventory, load_graph
 
 
 ROOT = Path(__file__).parents[1]
-ONTOLOGY = ROOT / "VHO.owl"
+ONTOLOGY = ROOT / "src" / "VHO.owl"
 VHO = Namespace("http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#")
 
 

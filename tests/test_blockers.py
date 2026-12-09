@@ -14,6 +14,7 @@ from vietherb_ontology.pipeline import (IntegrityError,canonical,decode_term,enc
     export_rows,validate_records,validate_roundtrip,BASELINE_SHA256)
 
 ROOT=Path(__file__).parents[1]
+ONTOLOGY=ROOT/'src'/'VHO.owl'
 
 
 class FakeDriver:
@@ -107,7 +108,7 @@ class FakeSession:
 class BlockerTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.plan=build_plan(ROOT/'VHO.owl',expected_sha256=BASELINE_SHA256)
+        cls.plan=build_plan(ONTOLOGY,expected_sha256=BASELINE_SHA256)
         # Small source-backed fixture for fast lifecycle tests.
         cls.small=plan_from_bytes(b'''<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:Description rdf:about="urn:test:s"><p xmlns="urn:test:">x</p></rdf:Description></rdf:RDF>''',base='urn:test:base')
     def writer(self,driver): return io.Neo4jWriter(driver,database='vietherb-test',enabled=True)
@@ -281,7 +282,7 @@ class BlockerTests(unittest.TestCase):
         from vietherb_ontology.integration_runner import run
         factory=Mock(side_effect=AssertionError('Network forbidden'))
         with patch.dict('os.environ',{'NEO4J_USERNAME':'fake','NEO4J_PASSWORD':'fake'}):
-            result=run(['--database','vietherb-test','--source',str(ROOT/'VHO.owl')],driver_factory=factory)
+            result=run(['--database','vietherb-test','--source',str(ONTOLOGY)],driver_factory=factory)
         self.assertTrue(result['validation']['passed'])
         self.assertFalse(result['connectionOpened'])
         factory.assert_not_called()
@@ -302,7 +303,7 @@ class BlockerTests(unittest.TestCase):
             def __enter__(self): return d
             def __exit__(self,*args): pass
         with patch.dict('os.environ',{'NEO4J_USERNAME':'fake','NEO4J_PASSWORD':'fake'}):
-            result=run(['--database','vietherb-test','--read-only','--source',str(ROOT/'VHO.owl')],
+            result=run(['--database','vietherb-test','--read-only','--source',str(ONTOLOGY)],
                        driver_factory=lambda *a,**k:Context())
         self.assertEqual(result['mode'],'read-only')
         self.assertNotIn(writer.INIT,d.calls)

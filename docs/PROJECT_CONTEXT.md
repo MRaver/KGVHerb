@@ -19,23 +19,22 @@ Target: Q1/Q2 peer-reviewed publication.
 Windows 11, Python 3.15, RDFLib 7.6.0,
 Neo4j driver 6.4.1, Neo4j Desktop, Git, VS Code.
 
-Project root: D:\vietherb_rag
+Project root: D:\KGVHerb (formerly D:\vietherb_rag)
+Ontology source: src/VHO.owl
+Research roadmap: docs/RESEARCH_ROADMAP.md
 Neo4j data: D:\Neo4jData
 
 ## Current status
-- Python, Git, VS Code and virtual environment prepared.
-- RDFLib and Neo4j Python driver installed.
-- Neo4j DBMS initialization requires verification.
-- Real Vietherb OWL parsing requires verification.
-- OWL-to-Neo4j starter code is available for review,
-  but has not been validated against the real ontology.
+See docs/HANDOFF.md (single source of truth for status).
+- VHO.owl analysed: a taxonomy (1262 classes, 0 object
+  properties), not a full entity-relation KG.
+- RDF-faithful parser/importer implemented and validated
+  offline; real Neo4j import not yet executed.
 
 ## Next milestone
-1. Verify Neo4j DBMS and connectivity.
-2. Inspect the actual Vietherb OWL file.
-3. Analyze classes, properties, individuals and triples.
-4. Design and validate RDF-to-Neo4j mapping.
-5. Measure transformation integrity and performance.
+See docs/RESEARCH_ROADMAP.md: P1 (stable snapshot
+identity, then import into vietherb-test), P2 enrichment
+layer with provenance, P3 evidence-annotated benchmark.
 
 ## Research integrity
 No experimental result is accepted without evidence.

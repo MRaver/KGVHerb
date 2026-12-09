@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# Local temp (TEMP/TMP kept on drive D)
+.tmp/
+
+# Secrets — never commit
+.env
+*.env
+key.env
+
+# Editors / OS
+.vscode/
+.idea/
+Thumbs.db
