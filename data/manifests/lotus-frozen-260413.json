@@ -1,0 +1,42 @@
+{
+  "source": "lotus",
+  "version": "260413",
+  "record": "https://zenodo.org/records/19360665",
+  "doi": "10.5281/zenodo.19360665",
+  "title": "The LOTUS Initiative for Open Natural Products Research: frozen dataset union wikidata (with metadata)",
+  "publicationDate": "2026-04-13",
+  "license": "CC-BY-4.0",
+  "artifact": "lotus-frozen-260413",
+  "files": [
+    {
+      "name": "260413_frozen.csv.gz",
+      "url": "https://zenodo.org/records/19360665/files/260413_frozen.csv.gz?download=1",
+      "rawPath": "data/raw/lotus/260413/260413_frozen.csv.gz",
+      "publisherChecksum": "md5:cf0cf2afa2ca4d758b68f2e39d466f5d",
+      "retrievedUtc": "2026-12-10T12:01:23.720137+00:00",
+      "sha256": "c0744fb4d4395a638739078601836d9472612c1ed6db6c8e4f0b5e8a972ced70",
+      "md5": "cf0cf2afa2ca4d758b68f2e39d466f5d",
+      "bytes": 20594507
+    },
+    {
+      "name": "260413_changes_report.txt",
+      "url": "https://zenodo.org/records/19360665/files/260413_changes_report.txt?download=1",
+      "rawPath": "data/raw/lotus/260413/260413_changes_report.txt",
+      "publisherChecksum": "md5:a166d5e34250254389f67605511005a3",
+      "retrievedUtc": "2026-12-10T12:02:16.050695+00:00",
+      "sha256": "e115cac38b9f88769d081d55e37d0788a778da975f6025e543b04cde2366e6ea",
+      "md5": "a166d5e34250254389f67605511005a3",
+      "bytes": 374
+    },
+    {
+      "name": "lotus_exporter.py",
+      "url": "https://zenodo.org/records/19360665/files/lotus_exporter.py?download=1",
+      "rawPath": "data/raw/lotus/260413/lotus_exporter.py",
+      "publisherChecksum": "md5:af9209282f5e04586f22ed308cce66d7",
+      "retrievedUtc": "2026-12-10T12:02:23.524778+00:00",
+      "sha256": "01b774f6a26934cd8715d9270570494609bf23e485e48a5efa0d5906473b0071",
+      "md5": "af9209282f5e04586f22ed308cce66d7",
+      "bytes": 106800
+    }
+  ]
+}

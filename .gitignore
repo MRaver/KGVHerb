@@ -7,6 +7,10 @@ venv/
 # Local temp (TEMP/TMP kept on drive D)
 .tmp/
 
+# Downloaded third-party data (large; licences require attribution, not
+# redistribution from this repo). Manifests in data/manifests/ ARE committed.
+data/raw/
+
 # Secrets — never commit
 .env
 *.env
