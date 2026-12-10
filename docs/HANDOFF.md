@@ -11,7 +11,7 @@ Cập nhật: **2026-12-09**. Lịch sử các phiên trước nằm trong git h
 | Parser/codec RDF-faithful, ImportPlan, guarded writer, runner | Implemented. Chỉ kiểm chứng offline |
 | Test offline | **65 passed, 0 failures/errors, 32.789s, exit 0** (2026-12-09, sau P1a) |
 | Dry-run offline | Pass: 2646 triple, 6 root, 1288 IRI term, 97 literal term, missing/extra/mismatch 0/0/0 |
-| Import Neo4j thật | **Chưa chạy.** Cypher, rollback và constraint chưa được kiểm chứng trên server |
+| Import Neo4j thật | Read-only preflight trên server **pass** (§5b). Phần ghi (import, rollback probe, idempotency) **chưa chạy** |
 | Layer 2 (dữ liệu làm giàu), benchmark, GraphRAG | Chưa bắt đầu. Xem [HERBAL_DATA_FEASIBILITY.md](HERBAL_DATA_FEASIBILITY.md) |
 
 Thiết kế và API importer: [KG_LAYER1_IMPORTER.md](KG_LAYER1_IMPORTER.md). Báo cáo dry-run có manifest gần nhất: [phase2b_offline/](phase2b_offline/VALIDATION_REPORT.md). Manifest này được tạo ở đường dẫn cũ `D:\vietherb_rag`, giữ nguyên làm provenance.
@@ -40,6 +40,38 @@ Thiết kế và API importer: [KG_LAYER1_IMPORTER.md](KG_LAYER1_IMPORTER.md). B
 1. Integration suite trên server thật chưa chạy (ma trận test ở KG_LAYER1_IMPORTER §6).
 2. Chưa có nguồn công dụng tiếng Việt vừa có quyền sử dụng vừa có provenance (HERBAL_DATA_FEASIBILITY).
 3. ~~snapshotKey phụ thuộc đường dẫn~~ → **đã sửa ở P1a**, xem §5.
+
+## 5c. P1b — lần chạy ghi đầu tiên BỊ TREO (2026-12-09, ~22:16) — ĐANG DỞ
+
+- Người dùng chạy `--execute-writes` lúc 22:15:58. Bằng chứng lấy từ `query.log` và `debug.log` của DBMS (`D:\Neo4jData\...\dbms-366fa8db…\logs`):
+  - Rollback/constraint probe chạy qua. INIT (tx 55, 273 ms) commit; 3 batch term (tx 67/73/74, 50–300 ms) commit. debug.log 22:17:09 ghi NodesAllCardinality 10 → 1388, tức 1385 term + snapshot + source + run.
+  - **Treo ở batch triple đầu tiên**: query id 132, tx 75, `TRIPLES`, bắt đầu 22:16:07.551 với `waiting: 0` và không hoàn thành.
+  - Java của Neo4j ăn khoảng 1 core CPU liên tục, Python đứng yên. Giả thuyết: query plan xấu, lập khi thống kê vẫn coi DB gần như trống (cardinality 10), cộng thêm việc relationship type SUBJECT/PREDICATE/OBJECT/ASSERTS chưa tồn tại lúc lập plan. **Chưa xác minh.**
+- Người dùng tắt máy luôn, không Ctrl+C và không Stop DBMS. Tx 75 chưa commit, nên sẽ bị bỏ khi Neo4j recovery lúc khởi động lại.
+- **Sửa (2026-12-10):** thêm `USING INDEX x:RdfTerm(key)` cho 3 lookup trong `TRIPLES` (`neo4j_io.py`), để plan không còn phụ thuộc thống kê.
+  - Thêm `tests/test_cypher_contracts.py` (2 test tĩnh).
+  - Suite: **67 passed, 0 failures/errors, 35.176s, exit 0**.
+  - Chưa chứng minh trên server; lần chạy lại từ DB trống sẽ là phép thử.
+- **Trạng thái DB dự kiến:** snapshot `ec3062c9…` ở trạng thái **LOADING (orphan)**, 1 ImportRun LOADING, 1385 RdfTerm, 0 RdfTriple. Ctrl+C là KeyboardInterrupt nên không ghi failure audit. Cần đếm lại để xác nhận.
+- **Việc tiếp theo:**
+  1. Kiểm tra DB chỉ đọc: số node theo label, trạng thái snapshot/run.
+  2. `EXPLAIN` / `PROFILE` query TRIPLES với 1 batch nhỏ, chạy trong transaction rồi rollback.
+  3. Sửa query (ví dụ tách MERGE quan hệ, ép dùng index, hoặc lập plan lại sau khi có thống kê) và thêm test.
+  4. Quy trình phục hồi snapshot orphan **cần người dùng duyệt** (thiết kế không tự dọn; rerun sẽ bị chặn bởi "Orphan LOADING snapshot requires explicit recovery review").
+
+## 5b. P1b — read-only preflight trên server thật (2026-12-09)
+
+- Người dùng tự chạy `integration_runner --database vietherb-test --read-only` trong PowerShell của mình, credential truyền qua biến môi trường. Agent xem lại toàn bộ output JSON.
+  - Lần chạy đầu bị `AuthError` (sai mật khẩu).
+  - Lần thứ hai **thành công**: mọi gate trong `inspect_target` đều pass, và các gate này raise lỗi nếu có bất kỳ sai lệch nào.
+- **Kết quả đo được:**
+  - Server: Neo4j Kernel **2026.10.2 enterprise**, Cypher 5/25.
+  - `vietherb-test`: databaseID `5203C910…871B3A`, standard, online, writable.
+  - 5 constraint `NODE_PROPERTY_UNIQUENESS`, đúng tên, label và property: `rdf_term_key`, `rdf_triple_key`, `rdf_source_hash`, `rdf_snapshot_key`, `rdf_run_id`.
+  - 5 backing RANGE index ONLINE 100%; ngoài ra có 2 index LOOKUP mặc định.
+  - Offline validation trong cùng lần chạy: pass, 2646/2646 triple, fingerprint `4b9cb2aa…`.
+- Thông tin bổ sung từ người dùng (ảnh Neo4j Browser): `vietherb-test` có Nodes 0, Relationships 0.
+- Không có thao tác ghi nào. **Bước tiếp theo:** `--execute-writes` (integration suite), cần người dùng duyệt.
 
 ## 5a. P1a — snapshot identity không phụ thuộc vị trí file (2026-12-09)
 

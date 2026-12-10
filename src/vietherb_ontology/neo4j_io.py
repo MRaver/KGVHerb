@@ -14,12 +14,16 @@ WHERE s.state='LOADING' AND s.owner=$owner AND r.status='LOADING'
 TERMS = '''UNWIND $rows AS row
 MERGE (n:RdfTerm {key:row.key}) ON CREATE SET n += row
 RETURN properties(n) AS payload'''
+# Index hints are mandatory: on a freshly loaded database the planner's stale
+# statistics (RdfTerm ~0 nodes) produced a label-scan cartesian plan that ran
+# CPU-bound for >5 min on the first batch (2026-12-09, query.log id 132).
+# rdf_term_key is a verified constraint-backed RANGE index (target preflight).
 TRIPLES = '''MATCH (snap:ImportSnapshot {key:$key})
 WHERE snap.state='LOADING' AND snap.owner=$owner
 UNWIND $rows AS row
-MATCH (s:RdfTerm {key:row.subjectKey})
-MATCH (p:RdfTerm {key:row.predicateKey})
-MATCH (o:RdfTerm {key:row.objectKey})
+MATCH (s:RdfTerm {key:row.subjectKey}) USING INDEX s:RdfTerm(key)
+MATCH (p:RdfTerm {key:row.predicateKey}) USING INDEX p:RdfTerm(key)
+MATCH (o:RdfTerm {key:row.objectKey}) USING INDEX o:RdfTerm(key)
 MERGE (t:RdfTriple {key:row.key}) ON CREATE SET t += row
 MERGE (t)-[:SUBJECT]->(s)
 MERGE (t)-[:PREDICATE]->(p)
