@@ -3,8 +3,17 @@
 Caller must provision constraints and exclusive single-writer ownership before
 integration. Phase 1 uses transaction doubles only.
 """
+from neo4j import unit_of_work
+
 from .pipeline import (IntegrityError, decode_term, triple_record, plan_batches,
                        validate_roundtrip, canonical)
+
+# Server-side transaction timeout for every managed write callback. A runaway
+# plan is then terminated and rolled back by Neo4j instead of running forever
+# (the 2026-12-09 hang). Batches took <0.3 s when healthy; 120 s is a guard,
+# not a performance expectation.
+TX_TIMEOUT_SECONDS = 120.0
+bounded = unit_of_work(timeout=TX_TIMEOUT_SECONDS)
 
 STATE = 'MATCH (s:ImportSnapshot {key:$key}) RETURN properties(s) AS snapshot'
 GUARD = '''MATCH (s:ImportSnapshot {key:$key})
@@ -57,6 +66,7 @@ def check_payloads(expected, returned):
         raise IntegrityError('Payload mismatch or missing MATCH rows')
 
 
+@bounded
 def write_terms(tx, key, owner, batch):
     require_guard(tx, key, owner)
     for term in batch:
@@ -64,6 +74,7 @@ def write_terms(tx, key, owner, batch):
     check_payloads(batch, rows(tx, TERMS, rows=batch))
 
 
+@bounded
 def write_triples(tx, key, owner, batch):
     require_guard(tx, key, owner)
     for rec in batch:

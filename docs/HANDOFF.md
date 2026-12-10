@@ -52,6 +52,10 @@ Thiết kế và API importer: [KG_LAYER1_IMPORTER.md](KG_LAYER1_IMPORTER.md). B
   - Thêm `tests/test_cypher_contracts.py` (2 test tĩnh).
   - Suite: **67 passed, 0 failures/errors, 35.176s, exit 0**.
   - Chưa chứng minh trên server; lần chạy lại từ DB trống sẽ là phép thử.
+- **Bằng chứng trên server (2026-12-10, người dùng chạy EXPLAIN trong Desktop):** plan Cypher 25 / PIPELINED cho TRIPLES có hint dùng `MultiNodeIndexSeek` trên `UNIQUE RdfTerm(key)` cho cả s, p, o, `MergeUniqueNode` cho RdfTriple và `MergeInto` cho 4 quan hệ. Không có CartesianProduct.
+- **Timeout phía server:** `TX_TIMEOUT_SECONDS = 120` (`neo4j_io.bounded` = `unit_of_work(timeout=…)`), áp cho write_terms/write_triples, các closure initialize/finish/fail của writer, snapshot_counts/revalidate và 3 `begin_transaction` của runner. Treo thì Neo4j tự hủy và rollback.
+  - Suite: **69 passed, 0 failures/errors, 40.548s, exit 0**.
+- **Phục hồi đã chọn (người dùng duyệt 2026-12-10):** `MATCH (n) DETACH DELETE n` chỉ trên `vietherb-test`, giữ 5 constraint, sau đó chạy lại suite từ DB trống.
 - **Trạng thái DB dự kiến:** snapshot `ec3062c9…` ở trạng thái **LOADING (orphan)**, 1 ImportRun LOADING, 1385 RdfTerm, 0 RdfTriple. Ctrl+C là KeyboardInterrupt nên không ghi failure audit. Cần đếm lại để xác nhận.
 - **Việc tiếp theo:**
   1. Kiểm tra DB chỉ đọc: số node theo label, trạng thái snapshot/run.

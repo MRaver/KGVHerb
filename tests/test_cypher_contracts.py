@@ -20,5 +20,25 @@ class TriplesQueryContract(unittest.TestCase):
         self.assertEqual(REQUIRED['rdf_term_key'], ('RdfTerm', 'key'))
 
 
+class TransactionTimeoutContract(unittest.TestCase):
+    def test_write_callbacks_carry_server_side_timeout(self):
+        from vietherb_ontology.neo4j_io import TX_TIMEOUT_SECONDS, write_terms, write_triples
+        from vietherb_ontology.integration_runner import snapshot_counts
+        for callback in (write_terms, write_triples, snapshot_counts):
+            self.assertEqual(getattr(callback, 'timeout', None), TX_TIMEOUT_SECONDS,
+                             callback.__name__)
+
+    def test_writer_and_runner_bound_every_transaction(self):
+        # Managed closures are defined inline, so check the source contract.
+        import inspect
+        from vietherb_ontology import integration_runner, writer
+        src = inspect.getsource(writer)
+        for name in ('initialize', 'finish', 'fail'):
+            self.assertRegex(src, rf'@bounded\s+def {name}\(tx\)')
+        runner = inspect.getsource(integration_runner)
+        self.assertNotIn('begin_transaction()', runner)
+        self.assertEqual(runner.count('begin_transaction(timeout=TX_TIMEOUT_SECONDS)'), 3)
+
+
 if __name__ == '__main__':
     unittest.main()
