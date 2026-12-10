@@ -1,17 +1,17 @@
 # KGVHerb — Handoff
 
-Cập nhật: **2026-12-09**. Lịch sử các phiên trước nằm trong git history. Lộ trình xem ở [RESEARCH_ROADMAP.md](RESEARCH_ROADMAP.md).
+Cập nhật: **2026-12-10**. Lịch sử các phiên trước nằm trong git history. Lộ trình xem ở [RESEARCH_ROADMAP.md](RESEARCH_ROADMAP.md).
 
 ## 1. Trạng thái hiện tại
 
-**Phase:** P0 và P1a (snapshot identity) đã xong. **Bước tiếp theo là P1b:** import VHO vào `vietherb-test`. Bước này cần người dùng kiểm tra DB thủ công và duyệt trước khi ghi.
+**Phase:** P0, P1a và **P1b đã xong** (2026-12-10). Tầng 1 (VHO) đã nằm trong `vietherb-test` và qua validation trên server thật. **Bước tiếp theo:** P2, dữ liệu pilot tầng 2. Song song: track L (literature review, người dùng tự đọc).
 
 | Hạng mục | Trạng thái |
 |---|---|
-| Parser/codec RDF-faithful, ImportPlan, guarded writer, runner | Implemented. Chỉ kiểm chứng offline |
-| Test offline | **65 passed, 0 failures/errors, 32.789s, exit 0** (2026-12-09, sau P1a) |
+| Parser/codec RDF-faithful, ImportPlan, guarded writer, runner | Implemented, kiểm chứng offline và trên Neo4j thật |
+| Test offline | **80 passed, 57.740s** (2026-12-10, sau khi pin slotted) |
 | Dry-run offline | Pass: 2646 triple, 6 root, 1288 IRI term, 97 literal term, missing/extra/mismatch 0/0/0 |
-| Import Neo4j thật | Read-only preflight trên server **pass** (§5b). Phần ghi (import, rollback probe, idempotency) **chưa chạy** |
+| Import Neo4j thật | **Pass** (§5d): import, 5 rollback probe, round-trip strict, idempotency, duplicate-role rejection, validation sau rollback |
 | Layer 2 (dữ liệu làm giàu), benchmark, GraphRAG | Chưa bắt đầu. Xem [HERBAL_DATA_FEASIBILITY.md](HERBAL_DATA_FEASIBILITY.md) |
 
 Thiết kế và API importer: [KG_LAYER1_IMPORTER.md](KG_LAYER1_IMPORTER.md). Báo cáo dry-run có manifest gần nhất: [phase2b_offline/](phase2b_offline/VALIDATION_REPORT.md). Manifest này được tạo ở đường dẫn cũ `D:\vietherb_rag`, giữ nguyên làm provenance.
@@ -51,11 +51,21 @@ Thiết kế và API importer: [KG_LAYER1_IMPORTER.md](KG_LAYER1_IMPORTER.md). B
 
 ## 4. Open issues
 
-1. Integration suite trên server thật chưa chạy (ma trận test ở KG_LAYER1_IMPORTER §6).
+1. ~~Integration suite trên server thật chưa chạy~~ → **pass 2026-12-10**, xem §5d.
 2. Chưa có nguồn công dụng tiếng Việt vừa có quyền sử dụng vừa có provenance (HERBAL_DATA_FEASIBILITY).
 3. ~~snapshotKey phụ thuộc đường dẫn~~ → **đã sửa ở P1a**, xem §5.
 
-## 5c. P1b — lần chạy ghi đầu tiên BỊ TREO (2026-12-09, ~22:16) — ĐANG DỞ
+## 5d. P1b — integration suite PASS (2026-12-10 18:4x local, ~11:42Z)
+
+- Lệnh: `integration_runner --database vietherb-test --execute-writes --confirm-database vietherb-test --exclusive-writer`, người dùng tự chạy; output ở `.tmp/integration_run3.jsonl`.
+- Target: `vietherb-test` (store `record-aligned-1.1`), databaseID `889AB7B5…D4E`, Neo4j Kernel 2026.10.2 enterprise, Cypher 5/25. 5 constraint và RANGE index ONLINE.
+- Rollback probe: cả 5 constraint đều từ chối duplicate; explicitRollback pass.
+- Validation, idempotency (reimport) và postRollbackValidation đều pass. expected/export/decoded = 2646/2646/2646; missing/extra/mismatch = 0/0/0; fingerprint `4b9cb2aa…75f4` khớp offline.
+- Counts: assertions 2646, triples 2646, roleLinks 7938, terms 1385. Duplicate role link bị phát hiện (`duplicateRoleRejected: true`).
+- Kiểm tra lại qua MCP: RdfTerm 1385, RdfTriple 2646, ImportSnapshot 1 (`ec3062c9…`, **VALIDATED**), ImportRun 2 (import và reimport, đều VALIDATED), SourceArtifact 1 (sha `2f7083f9…`). Quan hệ: ASSERTS/SUBJECT/PREDICATE/OBJECT mỗi loại 2646, FROM_SOURCE 1, TARGETS 2.
+- Nguyên nhân các lần treo trước và cách sửa: §5c (H4, runtime pipelined > 128 dòng; nay pin slotted).
+
+## 5c. P1b — các lần chạy ghi BỊ TREO và chẩn đoán (2026-12-09 → 12-10) — ĐÃ GIẢI QUYẾT
 
 - Người dùng chạy `--execute-writes` lúc 22:15:58. Bằng chứng lấy từ `query.log` và `debug.log` của DBMS (`D:\Neo4jData\...\dbms-366fa8db…\logs`):
   - Rollback/constraint probe chạy qua. INIT (tx 55, 273 ms) commit; 3 batch term (tx 67/73/74, 50–300 ms) commit. debug.log 22:17:09 ghi NodesAllCardinality 10 → 1388, tức 1385 term + snapshot + source + run.
