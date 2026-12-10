@@ -15,7 +15,7 @@ import time
 from uuid import uuid4
 
 from .import_plan import build_plan, verify_plan
-from .neo4j_io import TERMS, TRIPLES
+from .neo4j_io import TERMS, TRIPLES_BODY
 from .pipeline import BASELINE_SHA256, IntegrityError, plan_batches
 from .target import TEST_DATABASE, require_target
 
@@ -61,7 +61,7 @@ def experiment(driver, terms_by_key, triples, size, runtime, timeout):
                    key=key, owner=owner).consume()
             start = time.perf_counter()
             try:
-                summary = tx.run(f'CYPHER runtime={runtime} PROFILE ' + TRIPLES,
+                summary = tx.run(f'CYPHER runtime={runtime} PROFILE ' + TRIPLES_BODY,
                                  rows=batch, key=key, owner=owner).consume()
                 result.update(status='ok', seconds=round(time.perf_counter() - start, 4),
                               profile=flatten(summary.profile))
@@ -81,7 +81,7 @@ def explain_full_batch(driver, triples, runtime):
     with driver.session(database=TEST_DATABASE) as session:
         tx = session.begin_transaction(timeout=30)
         try:
-            summary = tx.run(f'CYPHER runtime={runtime} EXPLAIN ' + TRIPLES,
+            summary = tx.run(f'CYPHER runtime={runtime} EXPLAIN ' + TRIPLES_BODY,
                              rows=triples[:500], key='diag-explain', owner='diag-owner').consume()
             return {'explain': runtime, 'plan': flatten(summary.plan)}
         except Exception as exc:

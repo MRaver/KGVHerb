@@ -2,7 +2,7 @@
 import re
 import unittest
 
-from vietherb_ontology.neo4j_io import TRIPLES
+from vietherb_ontology.neo4j_io import TRIPLES, TRIPLES_BODY
 from vietherb_ontology.target import REQUIRED
 
 
@@ -18,6 +18,20 @@ class TriplesQueryContract(unittest.TestCase):
 
     def test_hinted_index_is_a_preflight_verified_constraint(self):
         self.assertEqual(REQUIRED['rdf_term_key'], ('RdfTerm', 'key'))
+
+    def test_triples_runtime_is_pinned_to_slotted(self):
+        # Pipelined hung above 128 rows on 2026.10.2 (HANDOFF 5c, H4).
+        self.assertTrue(TRIPLES.startswith('CYPHER runtime=slotted\n'))
+        self.assertEqual(TRIPLES.count('CYPHER'), 1)
+        self.assertTrue(TRIPLES.endswith(TRIPLES_BODY))
+        self.assertNotIn('CYPHER', TRIPLES_BODY)
+
+    def test_diagnostics_prefix_the_body_not_the_pinned_query(self):
+        import inspect
+        from vietherb_ontology import diagnose_triples
+        src = inspect.getsource(diagnose_triples)
+        self.assertNotRegex(src, r'\+ TRIPLES\b(?!_BODY)')
+        self.assertEqual(src.count("' + TRIPLES_BODY"), 2)
 
 
 class TransactionTimeoutContract(unittest.TestCase):

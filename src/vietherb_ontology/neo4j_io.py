@@ -23,11 +23,9 @@ WHERE s.state='LOADING' AND s.owner=$owner AND r.status='LOADING'
 TERMS = '''UNWIND $rows AS row
 MERGE (n:RdfTerm {key:row.key}) ON CREATE SET n += row
 RETURN properties(n) AS payload'''
-# Index hints are mandatory: on a freshly loaded database the planner's stale
-# statistics (RdfTerm ~0 nodes) produced a label-scan cartesian plan that ran
-# CPU-bound for >5 min on the first batch (2026-12-09, query.log id 132).
-# rdf_term_key is a verified constraint-backed RANGE index (target preflight).
-TRIPLES = '''MATCH (snap:ImportSnapshot {key:$key})
+# Index hints keep every term lookup on rdf_term_key, a preflight-verified
+# constraint-backed RANGE index, independent of planner statistics.
+TRIPLES_BODY = '''MATCH (snap:ImportSnapshot {key:$key})
 WHERE snap.state='LOADING' AND snap.owner=$owner
 UNWIND $rows AS row
 MATCH (s:RdfTerm {key:row.subjectKey}) USING INDEX s:RdfTerm(key)
@@ -39,6 +37,13 @@ MERGE (t)-[:PREDICATE]->(p)
 MERGE (t)-[:OBJECT]->(o)
 MERGE (snap)-[:ASSERTS]->(t)
 RETURN properties(t) AS payload'''
+# Runtime is pinned to slotted. On Neo4j 2026.10.2 Enterprise the pipelined
+# runtime ran this Eager+MERGE plan in a CPU loop that ignored the transaction
+# timeout once a batch exceeded 128 rows (pipelined 128 OK, 129 hung; slotted
+# 150 and 500 OK; same result on block and aligned store formats). Evidence:
+# docs/HANDOFF.md section 5c, .tmp/diag_*.jsonl, 2026-12-10.
+TRIPLES_RUNTIME = 'slotted'
+TRIPLES = f'CYPHER runtime={TRIPLES_RUNTIME}\n' + TRIPLES_BODY
 EXPORT = '''MATCH (snap:ImportSnapshot {key:$key})-[a:ASSERTS]->(t:RdfTriple)
 WITH t, count(a) AS assertionCount
 CALL (t) { OPTIONAL MATCH (t)-[r:SUBJECT]->(n)

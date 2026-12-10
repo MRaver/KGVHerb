@@ -1,6 +1,6 @@
 # KGVHerb — Research Roadmap
 
-Cập nhật: 2026-12-09. Đây là **kế hoạch**, không phải kết quả. Không số liệu nào ở đây là kết quả thực nghiệm.
+Cập nhật: 2026-12-10 (thêm track L). Đây là **kế hoạch**, không phải kết quả. Không số liệu nào ở đây là kết quả thực nghiệm.
 
 ## 1. Định vị bài báo
 
@@ -57,6 +57,21 @@ Bài thuộc mảng NLP/IR, không phải y sinh lâm sàng. Câu hỏi nghiên 
 | 5–6 | P4 | Baseline và phương pháp đề xuất | Pipeline tái lập được, log đầy đủ |
 | 7 | P5 | Thực nghiệm và ablation | Chỉ báo cáo kết quả thật |
 | 8 | P6 | Viết báo cáo NCKH | — |
+
+### Track song song L — Literature review
+
+Người dùng làm trong lúc chờ các bước kỹ thuật, ví dụ khi đang chạy import hay thực nghiệm. Mỗi đợt review phải xong trước phase dùng đến nó.
+
+| Tuần | Đợt | Phạm vi | Phục vụ | Gate |
+|---|---|---|---|---|
+| 1–2 | L1 — Scoping | Quét rộng 4 cụm: (a) KG cây thuốc/dược liệu và YHCT (ví dụ TCMSP, HERB, SymMap, LOTUS, VietMedKG); (b) KGQA, GraphRAG, text-to-Cypher; (c) attribution/citation và abstention/selective QA; (d) tài nguyên NLP y sinh tiếng Việt | Định vị C1–C3, chọn nguồn cho P2 | Ma trận 30–50 paper; mỗi dòng có DOI/arXiv ID kiểm chứng được |
+| 3–4 | L2 — Focused | Cách xây benchmark (guideline gán nhãn, IAA, chống leakage, câu không trả lời được) và chọn baseline/metric | Thiết kế P3, P4 | ~10 paper cốt lõi đọc toàn văn, có ghi chú phương pháp |
+| 6–8 | L3 — Related work | Cập nhật paper mới nhất, viết mục Related Work và bảng so sánh với các công trình gần nhất | P6 | Mọi trích dẫn đều đã đọc nguồn gốc |
+
+**Quy ước:**
+- Lưu ở `docs/literature/`: `matrix.csv` gồm các cột paper, năm, venue, DOI/arXiv, task, dữ liệu, metric, liên quan C1/C2/C3, gap, đã đọc toàn văn (y/n); ghi chú dài để trong `notes/<id>.md`.
+- **Không trích dẫn paper chưa mở nguồn gốc.** Không dùng tóm tắt do LLM sinh ra làm nguồn, kể cả tóm tắt từ công cụ đọc paper. LLM có thể bịa paper hoặc bịa con số, nên số liệu baseline phải lấy trực tiếp từ bảng trong bài.
+- Ưu tiên paper từ 2023 trở đi cho cụm (b) và (c), vì lĩnh vực thay đổi nhanh. Cụm (a) cần cả các resource kinh điển.
 
 ## 5. Giai đoạn B — bài báo journal (sau Tết, ~3–4 tháng)
 Mở rộng KG và benchmark, chạy model lớn hơn (DGX), kiểm định với chuyên gia trên một tập con, viết bài. Venue ứng viên (kiểm tra quartile trên SCImago khi chốt): J. Biomedical Informatics, BMC Med. Inform. Decis. Mak., Database (Oxford), J. Biomedical Semantics, ACM TALLIP, Scientific Data.
