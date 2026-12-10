@@ -35,6 +35,20 @@ Thiết kế và API importer: [KG_LAYER1_IMPORTER.md](KG_LAYER1_IMPORTER.md). B
 - Thông tin Neo4j do người dùng báo, agent chưa tự đo: Desktop 2.3.1, server Enterprise 2026.10.2, DBMS `VietherbDB`, Bolt `bolt://127.0.0.1:7687`, data `D:\Neo4jData` (`NEO4J_DESKTOP_DATA_PATH`). Các database `neo4j`, `system`, `vietherb-test` ONLINE; `vietherb-test` có 0 node và 5 unique constraint (2026-11-15).
 - Credential chỉ truyền qua biến môi trường `NEO4J_USERNAME` / `NEO4J_PASSWORD`. Không bao giờ dán vào chat hay log.
 
+### Thay đổi môi trường 2026-12-10
+
+- **APOC:** `apoc-2026.10.2-core.jar` (SHA-256 `B552E93C…BCEFBF0`) được copy từ `labs/` sang `plugins/` của DBMS, có hiệu lực sau khi restart. Mục đích: `apoc.meta.schema` cho MCP. Import/validation **không** dùng APOC.
+- **MCP chỉ đọc:**
+  - Gói `mcp-neo4j-cypher` 0.6.0, cài trong venv riêng `D:\Tools\neo4j-mcp-py\venv` từ wheel PyPI, `--no-index`.
+  - Launcher `tools/neo4j_mcp_launch.py`: ép `--read-only`, và stub pywin32 vì Windows **Smart App Control** chặn DLL chưa ký. pywin32 chỉ được dùng cho stdio *client* của MCP.
+  - Cấu hình `.mcp.json`: user `kgv_reader` (role `kgv_read`: ACCESS và MATCH chỉ trên `vietherb-test`, cùng SHOW CONSTRAINT/INDEX). Mật khẩu lấy từ biến môi trường User `KGV_NEO4J_READER_PASSWORD`, không nằm trong repo.
+- **Kiểm tra (2026-12-10):**
+  - `apoc.version()` = 2026.10.2. Người dùng đã tạo user `kgv_reader` trên `system`.
+  - MCP `neo4j-vietherb` kết nối được và chỉ hiện 2 tool đọc: `read_neo4j_cypher`, `get_neo4j_schema`.
+  - Đọc qua MCP: RdfTerm 1385, ImportSnapshot 1, ImportRun 1, SourceArtifact 1, RdfTriple 0. Snapshot `ec3062c9…` LOADING, owner `integration-b38b3f43ac25404787df9f3a2a4923be` (run 2, startedUtc 09:28:51Z).
+  - Gửi query ghi thử (SET trên label không tồn tại) bị từ chối: "Only MATCH queries are allowed for read-query".
+- Binary Go `neo4j-mcp.exe` v2.2.0 (`D:\Tools\neo4j-mcp`, SHA-256 khớp) bị Smart App Control chặn vì chưa ký. Không dùng.
+
 ## 4. Open issues
 
 1. Integration suite trên server thật chưa chạy (ma trận test ở KG_LAYER1_IMPORTER §6).
