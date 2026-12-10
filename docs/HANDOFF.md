@@ -55,7 +55,23 @@ Thiết kế và API importer: [KG_LAYER1_IMPORTER.md](KG_LAYER1_IMPORTER.md). B
 - **Bằng chứng trên server (2026-12-10, người dùng chạy EXPLAIN trong Desktop):** plan Cypher 25 / PIPELINED cho TRIPLES có hint dùng `MultiNodeIndexSeek` trên `UNIQUE RdfTerm(key)` cho cả s, p, o, `MergeUniqueNode` cho RdfTriple và `MergeInto` cho 4 quan hệ. Không có CartesianProduct.
 - **Timeout phía server:** `TX_TIMEOUT_SECONDS = 120` (`neo4j_io.bounded` = `unit_of_work(timeout=…)`), áp cho write_terms/write_triples, các closure initialize/finish/fail của writer, snapshot_counts/revalidate và 3 `begin_transaction` của runner. Treo thì Neo4j tự hủy và rollback.
   - Suite: **69 passed, 0 failures/errors, 40.548s, exit 0**.
+- **Trạng thái trước khi phục hồi** (người dùng truy vấn chỉ đọc ngày 2026-12-10, sau khi Neo4j recovery):
+  - Node: ImportRun 1, ImportSnapshot 1, RdfTerm 1385, SourceArtifact 1, RdfTriple 0.
+  - Snapshot `ec3062c9…`: LOADING, owner `integration-183b0723cc5a45568e92ff6c3d7f3dbf`.
+  - Run cùng ID: LOADING, startedUtc 2026-12-09T15:16:05.785702Z.
+  - Kết luận: khớp dự đoán. Tx 75 chưa commit nên không để lại triple nào.
 - **Phục hồi đã chọn (người dùng duyệt 2026-12-10):** `MATCH (n) DETACH DELETE n` chỉ trên `vietherb-test`, giữ 5 constraint, sau đó chạy lại suite từ DB trống.
+  - **Đã thực hiện** (người dùng, 2026-12-10): `count(n) = 0`. 5 constraint NODE_PROPERTY_UNIQUENESS vẫn còn nguyên (id 3/5/7/9/11, đúng label, property và ownedIndex).
+- **Lần chạy ghi thứ 2 (2026-12-10 16:28:47 local): VẪN TREO ở batch triple 1, dù đã có index hint.**
+  - INIT và 3 batch term (tx 110–112) OK. TRIPLES là query id 188, tx 113, bắt đầu 09:28:53.116Z.
+  - debug.log 09:30:53Z: `TransactionMonitor ... timeout`, tức guard 120 s đã kích hoạt.
+  - Python vẫn chưa nhận phản hồi sau ~30 s. Người dùng Ctrl+C, kết nối bị reset 09:31:23Z. Không có output JSON, không có file Tee, Event Log không ghi nhận crash.
+  - ⇒ **Giả thuyết "plan cartesian do thống kê cũ" bị bác bỏ, hoặc không đủ giải thích.** Plan đã dùng index seek mà vẫn treo; ngoài ra lệnh hủy từ server không dừng query ngay.
+  - Trạng thái DB sau lần chạy (chưa kiểm tra): có thể còn 1385 term và snapshot/run ở LOADING. Ctrl+C không ghi failure audit.
+- **Bước chẩn đoán:** thêm `vietherb_ontology.diagnose_triples`.
+  - **Mọi thử nghiệm đều rollback, không bao giờ commit.**
+  - Chạy EXPLAIN batch 500 dòng cho cả 2 runtime, rồi PROFILE batch đầu production với N = 1, 2, 5, 20, 100, 500 trên runtime pipelined và slotted. Timeout 20 s mỗi lần. In một dòng JSON sau mỗi thử nghiệm.
+  - Test: `tests/test_diagnose_triples.py` (6). Suite **75 passed, 73.281s, exit 0**.
 - **Trạng thái DB dự kiến:** snapshot `ec3062c9…` ở trạng thái **LOADING (orphan)**, 1 ImportRun LOADING, 1385 RdfTerm, 0 RdfTriple. Ctrl+C là KeyboardInterrupt nên không ghi failure audit. Cần đếm lại để xác nhận.
 - **Việc tiếp theo:**
   1. Kiểm tra DB chỉ đọc: số node theo label, trạng thái snapshot/run.
