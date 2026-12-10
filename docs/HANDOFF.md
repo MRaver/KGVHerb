@@ -72,6 +72,27 @@ Thiết kế và API importer: [KG_LAYER1_IMPORTER.md](KG_LAYER1_IMPORTER.md). B
   - **Mọi thử nghiệm đều rollback, không bao giờ commit.**
   - Chạy EXPLAIN batch 500 dòng cho cả 2 runtime, rồi PROFILE batch đầu production với N = 1, 2, 5, 20, 100, 500 trên runtime pipelined và slotted. Timeout 20 s mỗi lần. In một dòng JSON sau mỗi thử nghiệm.
   - Test: `tests/test_diagnose_triples.py` (6). Suite **75 passed, 73.281s, exit 0**.
+- **Kết quả chẩn đoán (người dùng chạy, ~17:00 ngày 2026-12-10, file `.tmp/diag_triples.jsonl`):**
+  - EXPLAIN 500 dòng:
+    - pipelined: MultiNodeIndexSeek + 2 Eager ("read/set conflict"), Merge, 4 MergeInto.
+    - slotted: thay MultiNodeIndexSeek bằng CartesianProduct của 3 NodeUniqueIndexSeek. Mỗi seek là unique nên không bùng nổ.
+  - PROFILE pipelined: N = 1/2/5/20/100 đều OK (0.37/0.22/0.02/0.20/0.07 s). dbHits tuyến tính, ví dụ N=100: MultiNodeIndexSeek 600, mỗi MergeInto 100.
+  - **N = 500 treo, không có dòng kết quả.** Timeout 20 s ghi ở debug.log 10:01:41Z, kết nối reset 10:03:08Z. Slotted không chạy được.
+  - **Transaction zombie:** Java tiếp tục dùng khoảng 2 core sau đó. debug.log 09:35:53Z ghi tx của lần import 16:28 *"marked for termination for 300 seconds; it may have been leaked"*. Hai transaction không phản hồi lệnh hủy, nên cần restart DBMS.
+- **Phân tích offline batch 1:** không có triple tự tham chiếu (S==O, S==P, P==O đều bằng 0 trên toàn graph). Ngưỡng vượt 50 quan hệ trong batch:
+
+  | Node | Vượt 50 quan hệ tại dòng | Tổng trong batch |
+  |---|---|---|
+  | `rdfs:subClassOf` | 103 | 239 PREDICATE |
+  | `rdf:type` | 104 | 244 PREDICATE |
+  | `owl:Class` | 110 | 236 OBJECT |
+  | `plantae_family` | 398 | — |
+  | `euphorbiaceae` | 455 | — |
+
+  - N=100 là kích thước lớn nhất mà chưa term nào vượt 50 quan hệ. Snapshot (outgoing ASSERTS) vượt 50 tại dòng 51 và N=100 vẫn OK.
+  - **Giả thuyết H2 (chưa xác minh):** query treo khi một RdfTerm trở thành dense node (≥ 50 quan hệ incoming) ngay trong transaction có MergeInto đang chạy.
+  - Đã tìm web nhưng không thấy bug đã biết cho 2026.10; chỉ có các issue cũ về MERGE trên dense node.
+- **Thử nghiệm phân ranh giới đề xuất:** `--sizes 102 103 --runtimes pipelined --skip-explain` sau khi restart DBMS. H2 dự đoán 102 OK và 103 treo. Thêm tùy chọn `--sizes/--runtimes/--skip-explain` cùng 2 test. Suite **77 passed, 80.908s, exit 0**.
 - **Trạng thái DB dự kiến:** snapshot `ec3062c9…` ở trạng thái **LOADING (orphan)**, 1 ImportRun LOADING, 1385 RdfTerm, 0 RdfTriple. Ctrl+C là KeyboardInterrupt nên không ghi failure audit. Cần đếm lại để xác nhận.
 - **Việc tiếp theo:**
   1. Kiểm tra DB chỉ đọc: số node theo label, trạng thái snapshot/run.

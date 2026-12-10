@@ -95,7 +95,13 @@ def run(argv=None, *, driver_factory=None, stream=sys.stdout):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--database', required=True)
     parser.add_argument('--timeout', type=float, default=20.0)
+    parser.add_argument('--sizes', type=int, nargs='+', default=list(SIZES),
+                        help='batch prefix sizes, ascending (default: %(default)s)')
+    parser.add_argument('--runtimes', nargs='+', choices=RUNTIMES, default=list(RUNTIMES))
+    parser.add_argument('--skip-explain', action='store_true')
     args = parser.parse_args(argv)
+    if any(s <= 0 or s > 500 for s in args.sizes) or args.sizes != sorted(args.sizes):
+        raise IntegrityError('Sizes must be ascending integers in 1..500')
     require_target(args.database)
     plan = build_plan('src/VHO.owl', expected_sha256=BASELINE_SHA256)
     _, _, terms, triples = verify_plan(plan)
@@ -110,10 +116,11 @@ def run(argv=None, *, driver_factory=None, stream=sys.stdout):
         driver_factory = GraphDatabase.driver
     with driver_factory('bolt://127.0.0.1:7687', auth=(username, password),
                         connection_timeout=5) as driver:
-        for runtime in RUNTIMES:
-            emit(explain_full_batch(driver, triples, runtime), stream)
-        for runtime in RUNTIMES:
-            for size in SIZES:
+        if not args.skip_explain:
+            for runtime in args.runtimes:
+                emit(explain_full_batch(driver, triples, runtime), stream)
+        for runtime in args.runtimes:
+            for size in args.sizes:
                 result = experiment(driver, terms_by_key, triples, size, runtime, args.timeout)
                 emit(result, stream)
                 if result.get('status') != 'ok':

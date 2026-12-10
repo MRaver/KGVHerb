@@ -131,6 +131,26 @@ class DiagnoseTriplesTests(unittest.TestCase):
             with self.assertRaises(IntegrityError):
                 diag.run(['--database', 'vietherb-test'], driver_factory=lambda *a, **k: None)
 
+    def test_custom_sizes_and_runtime_selection(self):
+        log, out = [], io.StringIO()
+        factory = lambda uri, auth, connection_timeout: FakeDriver(log, lambda q, p: False)
+        with patch.dict(os.environ, {'NEO4J_USERNAME': 'u', 'NEO4J_PASSWORD': 'p'}):
+            diag.run(['--database', 'vietherb-test', '--sizes', '102', '103',
+                      '--runtimes', 'pipelined', '--skip-explain'],
+                     driver_factory=factory, stream=out)
+        records = [json.loads(line) for line in out.getvalue().splitlines()]
+        self.assertEqual([(r['runtime'], r['size']) for r in records if 'size' in r],
+                         [('pipelined', 102), ('pipelined', 103)])
+        self.assertFalse(any('explain' in r for r in records))
+        self.assertNotIn(('COMMIT',), log)
+
+    def test_rejects_invalid_sizes(self):
+        with patch.dict(os.environ, {'NEO4J_USERNAME': 'u', 'NEO4J_PASSWORD': 'p'}):
+            for sizes in (['103', '102'], ['0'], ['501']):
+                with self.assertRaises(IntegrityError):
+                    diag.run(['--database', 'vietherb-test', '--sizes', *sizes],
+                             driver_factory=lambda *a, **k: None)
+
     def test_flatten_profile_tree(self):
         ops = diag.flatten(FakeSummary().profile)
         self.assertEqual([o['operator'] for o in ops], ['ProduceResults', 'MultiNodeIndexSeek'])
