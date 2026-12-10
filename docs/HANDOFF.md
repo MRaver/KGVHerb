@@ -4,12 +4,12 @@ Cập nhật: **2026-12-10**. Lịch sử các phiên trước nằm trong git h
 
 ## 1. Trạng thái hiện tại
 
-**Phase:** P0, P1a và **P1b đã xong** (2026-12-10). Tầng 1 (VHO) đã nằm trong `vietherb-test` và qua validation trên server thật. **Bước tiếp theo:** P2, dữ liệu pilot tầng 2. Song song: track L (literature review, người dùng tự đọc).
+**Phase:** P0, P1a và **P1b đã xong** (2026-12-10). Tầng 1 (VHO) đã nằm trong `vietherb-test` và qua validation trên server thật. **P2 đang làm:** P2a (thu thập LOTUS frozen 260413 có checksum) và P2b (profile) đã xong; tiếp theo là P2c, lấy tên Việt từ Wikidata. Chi tiết và số liệu ở [KG_LAYER2_PILOT.md](KG_LAYER2_PILOT.md). Song song: track L (literature review, người dùng tự đọc).
 
 | Hạng mục | Trạng thái |
 |---|---|
 | Parser/codec RDF-faithful, ImportPlan, guarded writer, runner | Implemented, kiểm chứng offline và trên Neo4j thật |
-| Test offline | **80 passed, 57.740s** (2026-12-10, sau khi pin slotted) |
+| Test offline | **94 passed, 94.257s** (2026-12-10, sau P2b) |
 | Dry-run offline | Pass: 2646 triple, 6 root, 1288 IRI term, 97 literal term, missing/extra/mismatch 0/0/0 |
 | Import Neo4j thật | **Pass** (§5d): import, 5 rollback probe, round-trip strict, idempotency, duplicate-role rejection, validation sau rollback |
 | Layer 2 (dữ liệu làm giàu), benchmark, GraphRAG | Chưa bắt đầu. Xem [HERBAL_DATA_FEASIBILITY.md](HERBAL_DATA_FEASIBILITY.md) |

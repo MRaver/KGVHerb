@@ -1,0 +1,393 @@
+{
+  "input": {
+    "artifact": "lotus-frozen-260413",
+    "doi": "10.5281/zenodo.19360665",
+    "license": "CC-BY-4.0",
+    "file": "260413_frozen_metadata.csv.gz",
+    "sha256": "09885dcfb3bc0e6d700fefcd5778e91446a1f9d5d2fbbcbf00eb5d2e83b68844"
+  },
+  "vhoPlantTaxa": {
+    "genus": 287,
+    "family": 410,
+    "species": 2
+  },
+  "rows": 709740,
+  "uniqueTriplets": 673972,
+  "rowsBeyondUniqueTriplets": 35768,
+  "uniqueOrganisms": 37476,
+  "uniqueStructures": 227298,
+  "uniqueReferences": 91421,
+  "fillCounts": {
+    "reference_doi": 709549,
+    "structure_nameTraditional": 695916,
+    "organism_taxonomy_gbifid": 700779,
+    "organism_taxonomy_ncbiid": 614393,
+    "organism_taxonomy_06family": 680001,
+    "organism_taxonomy_08genus": 689464,
+    "organism_taxonomy_09species": 656809
+  },
+  "manualValidation": {
+    "NA": 709553,
+    "Y": 187
+  },
+  "kingdoms": {
+    "Archaeplastida": 558566,
+    "EMPTY": 59594,
+    "Fungi": 57029,
+    "Metazoa": 34551
+  },
+  "focusFamily": {
+    "name": "Euphorbiaceae",
+    "rows": 9634,
+    "organisms": 486,
+    "structures": 4791,
+    "references": 1264,
+    "species": 445
+  },
+  "focusTopSpeciesByReferences": [
+    {
+      "species": "Euphorbia hirta",
+      "genus": "Euphorbia",
+      "gbifid": "3068937",
+      "organismWikidata": [
+        "http://www.wikidata.org/entity/Q36177"
+      ],
+      "rows": 134,
+      "structures": 87,
+      "references": 38
+    },
+    {
+      "species": "Euphorbia lathyris",
+      "genus": "Euphorbia",
+      "gbifid": "3917809",
+      "organismWikidata": [
+        "http://www.wikidata.org/entity/Q164223"
+      ],
+      "rows": 224,
+      "structures": 80,
+      "references": 37
+    },
+    {
+      "species": "Excoecaria agallocha",
+      "genus": "Excoecaria",
+      "gbifid": "3071702",
+      "organismWikidata": [
+        "http://www.wikidata.org/entity/Q5419710"
+      ],
+      "rows": 192,
+      "structures": 174,
+      "references": 32
+    },
+    {
+      "species": "Euphorbia helioscopia",
+      "genus": "Euphorbia",
+      "gbifid": "3066367",
+      "organismWikidata": [
+        "http://www.wikidata.org/entity/Q148889"
+      ],
+      "rows": 228,
+      "structures": 165,
+      "references": 32
+    },
+    {
+      "species": "Mallotus japonicus",
+      "genus": "Mallotus",
+      "gbifid": "5378769",
+      "organismWikidata": [
+        "http://www.wikidata.org/entity/Q15236078"
+      ],
+      "rows": 178,
+      "structures": 123,
+      "references": 32
+    },
+    {
+      "species": "Euphorbia esula",
+      "genus": "Euphorbia",
+      "gbifid": "3064282",
+      "organismWikidata": [
+        "http://www.wikidata.org/entity/Q148882",
+        "http://www.wikidata.org/entity/Q38920306"
+      ],
+      "rows": 110,
+      "structures": 94,
+      "references": 29
+    },
+    {
+      "species": "Euphorbia fischeriana",
+      "genus": "Euphorbia",
+      "gbifid": "3066964",
+      "organismWikidata": [
+        "http://www.wikidata.org/entity/Q4300964"
+      ],
+      "rows": 98,
+      "structures": 73,
+      "references": 29
+    },
+    {
+      "species": "Ricinus communis",
+      "genus": "Ricinus",
+      "gbifid": "5380041",
+      "organismWikidata": [
+        "http://www.wikidata.org/entity/Q155867"
+      ],
+      "rows": 52,
+      "structures": 35,
+      "references": 29
+    },
+    {
+      "species": "Euphorbia tirucalli",
+      "genus": "Euphorbia",
+      "gbifid": "3069353",
+      "organismWikidata": [
+        "http://www.wikidata.org/entity/Q883685"
+      ],
+      "rows": 72,
+      "structures": 41,
+      "references": 26
+    },
+    {
+      "species": "Euphorbia kansui",
+      "genus": "Euphorbia",
+      "gbifid": "3065761",
+      "organismWikidata": [
+        "http://www.wikidata.org/entity/Q15232469"
+      ],
+      "rows": 140,
+      "structures": 106,
+      "references": 25
+    },
+    {
+      "species": "Euphorbia peplus",
+      "genus": "Euphorbia",
+      "gbifid": "3066386",
+      "organismWikidata": [
+        "http://www.wikidata.org/entity/Q148924"
+      ],
+      "rows": 81,
+      "structures": 62,
+      "references": 24
+    },
+    {
+      "species": "Euphorbia ebracteolata",
+      "genus": "Euphorbia",
+      "gbifid": "3068544",
+      "organismWikidata": [
+        "http://www.wikidata.org/entity/Q15383457"
+      ],
+      "rows": 69,
+      "structures": 55,
+      "references": 24
+    },
+    {
+      "species": "Euphorbia maculata",
+      "genus": "Euphorbia",
+      "gbifid": "3067119",
+      "organismWikidata": [
+        "http://www.wikidata.org/entity/Q15387304",
+        "http://www.wikidata.org/entity/Q177322"
+      ],
+      "rows": 175,
+      "structures": 141,
+      "references": 22
+    },
+    {
+      "species": "Euphorbia antiquorum",
+      "genus": "Euphorbia",
+      "gbifid": "3069535",
+      "organismWikidata": [
+        "http://www.wikidata.org/entity/Q419654"
+      ],
+      "rows": 61,
+      "structures": 43,
+      "references": 21
+    },
+    {
+      "species": "Euphorbia humifusa",
+      "genus": "Euphorbia",
+      "gbifid": "3067054",
+      "organismWikidata": [
+        "http://www.wikidata.org/entity/Q12847854"
+      ],
+      "rows": 70,
+      "structures": 55,
+      "references": 20
+    },
+    {
+      "species": "Euphorbia micractina",
+      "genus": "Euphorbia",
+      "gbifid": "3067814",
+      "organismWikidata": [
+        "http://www.wikidata.org/entity/Q15232450"
+      ],
+      "rows": 102,
+      "structures": 91,
+      "references": 19
+    },
+    {
+      "species": "Jatropha curcas",
+      "genus": "Jatropha",
+      "gbifid": "3072953",
+      "organismWikidata": [
+        "http://www.wikidata.org/entity/Q74644"
+      ],
+      "rows": 87,
+      "structures": 75,
+      "references": 19
+    },
+    {
+      "species": "Triadica sebifera",
+      "genus": "Triadica",
+      "gbifid": "3054399",
+      "organismWikidata": [
+        "http://www.wikidata.org/entity/Q702175"
+      ],
+      "rows": 67,
+      "structures": 52,
+      "references": 19
+    },
+    {
+      "species": "Croton tiglium",
+      "genus": "Croton",
+      "gbifid": "3057656",
+      "organismWikidata": [
+        "http://www.wikidata.org/entity/Q2089847"
+      ],
+      "rows": 58,
+      "structures": 45,
+      "references": 19
+    },
+    {
+      "species": "Euphorbia guyoniana",
+      "genus": "Euphorbia",
+      "gbifid": "3068310",
+      "organismWikidata": [
+        "http://www.wikidata.org/entity/Q5851669"
+      ],
+      "rows": 60,
+      "structures": 44,
+      "references": 19
+    },
+    {
+      "species": "Croton cajucara",
+      "genus": "Croton",
+      "gbifid": "3060105",
+      "organismWikidata": [
+        "http://www.wikidata.org/entity/Q3004060"
+      ],
+      "rows": 41,
+      "structures": 26,
+      "references": 19
+    },
+    {
+      "species": "Chrozophora tinctoria",
+      "genus": "Chrozophora",
+      "gbifid": "7425873",
+      "organismWikidata": [
+        "http://www.wikidata.org/entity/Q104396934",
+        "http://www.wikidata.org/entity/Q1984236",
+        "http://www.wikidata.org/entity/Q25695926",
+        "http://www.wikidata.org/entity/Q28934900"
+      ],
+      "rows": 218,
+      "structures": 140,
+      "references": 18
+    },
+    {
+      "species": "Jatropha gossypiifolia",
+      "genus": "Jatropha",
+      "gbifid": "3072900",
+      "organismWikidata": [
+        "http://www.wikidata.org/entity/Q3163048"
+      ],
+      "rows": 77,
+      "structures": 45,
+      "references": 18
+    },
+    {
+      "species": "Euphorbia segetalis",
+      "genus": "Euphorbia",
+      "gbifid": "3066495",
+      "organismWikidata": [
+        "http://www.wikidata.org/entity/Q4888123"
+      ],
+      "rows": 62,
+      "structures": 43,
+      "references": 18
+    },
+    {
+      "species": "Euphorbia jolkinii",
+      "genus": "Euphorbia",
+      "gbifid": "3066890",
+      "organismWikidata": [
+        "http://www.wikidata.org/entity/Q10936724"
+      ],
+      "rows": 54,
+      "structures": 38,
+      "references": 18
+    }
+  ],
+  "vhoOverlap": {
+    "family": {
+      "vhoNames": 410,
+      "matchedInLotus": 310,
+      "lotusOrganismsUnderMatched": 18361,
+      "unmatchedSample": [
+        "achatocarpaceae",
+        "aextoxicaceae",
+        "alseuosmiaceae",
+        "anarthriaceae",
+        "aphanopetalaceae",
+        "apodanthaceae",
+        "aponogetonaceae",
+        "argophyllaceae",
+        "asteliaceae",
+        "asteropeiaceae",
+        "barbeuiaceae",
+        "barbeyaceae",
+        "bataceae",
+        "boryaceae",
+        "brunelliaceae",
+        "bruniaceae",
+        "burmanniaceae",
+        "butomaceae",
+        "carlemanniaceae",
+        "centrolepidaceae"
+      ]
+    },
+    "genus": {
+      "vhoNames": 287,
+      "matchedInLotus": 68,
+      "lotusOrganismsUnderMatched": 493,
+      "unmatchedSample": [
+        "acidocroton",
+        "acidoton",
+        "actephilopsis",
+        "actinostemon",
+        "adelia",
+        "adenochlaena",
+        "adenocline",
+        "adenophaedra",
+        "adriana",
+        "afrotrewia",
+        "agaloma",
+        "alchorneopsis",
+        "algernonia",
+        "alphandia",
+        "amperea",
+        "amyrea",
+        "angostylis",
+        "anisepta",
+        "anisophyllum",
+        "annesijoa"
+      ]
+    },
+    "species": {
+      "vhoNames": 2,
+      "matchedInLotus": 1,
+      "lotusOrganismsUnderMatched": 6,
+      "unmatchedSample": [
+        "euphorbia hira"
+      ]
+    }
+  }
+}

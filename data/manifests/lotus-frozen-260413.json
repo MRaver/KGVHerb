@@ -19,6 +19,16 @@
       "bytes": 20594507
     },
     {
+      "name": "260413_frozen_metadata.csv.gz",
+      "url": "https://zenodo.org/records/19360665/files/260413_frozen_metadata.csv.gz?download=1",
+      "rawPath": "data/raw/lotus/260413/260413_frozen_metadata.csv.gz",
+      "publisherChecksum": "md5:b17048b3b77daae9ab1e480b6591aabd",
+      "retrievedUtc": "2026-12-10T12:09:01.457898+00:00",
+      "sha256": "09885dcfb3bc0e6d700fefcd5778e91446a1f9d5d2fbbcbf00eb5d2e83b68844",
+      "md5": "b17048b3b77daae9ab1e480b6591aabd",
+      "bytes": 90298678
+    },
+    {
       "name": "260413_changes_report.txt",
       "url": "https://zenodo.org/records/19360665/files/260413_changes_report.txt?download=1",
       "rawPath": "data/raw/lotus/260413/260413_changes_report.txt",

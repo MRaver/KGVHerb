@@ -34,6 +34,7 @@ ARTIFACTS = {
         'publicationDate': '2026-04-13', 'license': 'CC-BY-4.0',
         'files': {
             '260413_frozen.csv.gz': ('md5', 'cf0cf2afa2ca4d758b68f2e39d466f5d', 20594507),
+            '260413_frozen_metadata.csv.gz': ('md5', 'b17048b3b77daae9ab1e480b6591aabd', 90298678),
             '260413_changes_report.txt': ('md5', 'a166d5e34250254389f67605511005a3', 374),
             'lotus_exporter.py': ('md5', 'af9209282f5e04586f22ed308cce66d7', 106800),
         },
