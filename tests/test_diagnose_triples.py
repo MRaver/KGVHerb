@@ -151,6 +151,13 @@ class DiagnoseTriplesTests(unittest.TestCase):
                     diag.run(['--database', 'vietherb-test', '--sizes', *sizes],
                              driver_factory=lambda *a, **k: None)
 
+    def test_error_info_reports_own_messages_only(self):
+        own = diag.error_info(IntegrityError('Neo4j environment credentials required'))
+        self.assertEqual(own['message'], 'Neo4j environment credentials required')
+        foreign = diag.error_info(RuntimeError('secret-param-echo'))
+        self.assertNotIn('message', foreign)
+        self.assertNotIn('secret-param-echo', json.dumps(foreign))
+
     def test_flatten_profile_tree(self):
         ops = diag.flatten(FakeSummary().profile)
         self.assertEqual([o['operator'] for o in ops], ['ProduceResults', 'MultiNodeIndexSeek'])

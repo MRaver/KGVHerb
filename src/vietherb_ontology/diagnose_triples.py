@@ -39,8 +39,12 @@ def flatten(plan, depth=0, out=None):
 
 
 def error_info(exc):
-    # Type and server status code only: never raw messages (may echo params).
-    return {'errorType': type(exc).__name__, 'code': getattr(exc, 'code', None)}
+    # Type and server status code only: never raw driver/server messages (may
+    # echo params). IntegrityError messages are our own fixed strings.
+    info = {'errorType': type(exc).__name__, 'code': getattr(exc, 'code', None)}
+    if isinstance(exc, IntegrityError):
+        info['message'] = str(exc)
+    return info
 
 
 def experiment(driver, terms_by_key, triples, size, runtime, timeout):
