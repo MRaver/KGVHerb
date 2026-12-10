@@ -12,6 +12,9 @@ venv/
 *.env
 key.env
 
+# Claude Code personal approvals (project .claude/settings.json is shared)
+.claude/settings.local.json
+
 # Editors / OS
 .vscode/
 .idea/

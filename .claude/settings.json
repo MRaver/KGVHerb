@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Select-Object *)",
+      "PowerShell(Get-Content *)",
+      "PowerShell(Out-String *)",
+      "PowerShell(Out-String)",
+      "PowerShell(Get-ChildItem *)",
+      "PowerShell(Format-Table *)",
+      "PowerShell(Format-Table)",
+      "PowerShell(Format-List *)",
+      "PowerShell(Format-List)",
+      "PowerShell(Get-Process *)",
+      "PowerShell(Select-String *)",
+      "PowerShell(ConvertFrom-Json *)",
+      "PowerShell(ConvertFrom-Json)",
+      "PowerShell(Test-Path *)",
+      "PowerShell(Measure-Object *)",
+      "PowerShell(Measure-Object)",
+      "PowerShell(Get-Date *)",
+      "PowerShell(Get-Date)",
+      "PowerShell(.\\venv\\Scripts\\python.exe -B -m unittest discover -s tests)",
+      "PowerShell(.\\venv\\Scripts\\python.exe -B -m unittest discover -s tests *)"
+    ]
+  }
+}
