@@ -130,7 +130,12 @@ Người dùng chốt làm **cả hai** hướng.
 **(1) ScienceDB "Viet Medi Species 2026".** Metadata đã đọc từ JSON-LD Croissant của trang:
 - DOI `10.57760/sciencedb.013q9`, CC BY 4.0, phiên bản V1, công bố 2026-09-24. Tác giả Tran, Ud Din, Brankovic, Sanin, Hester (University of New England).
 - 4.799 loài gắn speciesKey của GBIF. 4.031 loài (~84%) có tên Việt (`vietnameseName`, phân tách bằng `;`). 310.647 ảnh.
-- JSON-LD **không liệt kê file**. Link tải của site có tham số `username` ⇒ **cần đăng nhập**. Agent không đăng nhập thay người dùng ⇒ người dùng tự tải file CSV metadata (không cần ảnh) vào `data/raw/sciencedb/013q9/`. Sau đó agent ghi manifest (sha256) và đối chiếu.
+- JSON-LD **không liệt kê file**. Link tải của site có tham số `username` ⇒ **cần đăng nhập**. Agent không đăng nhập thay người dùng.
+- Người dùng xác nhận (2026-12-14): **CSV nằm trong `Archive.zip` (21,67 GB), không có mục tải riêng.**
+- Cách lấy: `vietherb_enrichment.remote_zip` đọc zip qua HTTP Range, nên chỉ tải central directory và đúng file CSV, không tải ảnh.
+  - Link tải được lấy từ biến môi trường `SCIDB_ARCHIVE_URL`, **không ghi ra đĩa, không in ra**, vì link có chứa tên tài khoản.
+  - Manifest ghi `bytesFetched`, CRC-32 (zipfile tự kiểm khi đọc) và SHA-256.
+  - Nếu server không hỗ trợ Range: tải nguyên archive (ổ D còn trống 132 GB) rồi chạy với `--local`.
 - Mô tả của bộ dữ liệu nói tên Việt là "curated", nhưng nguồn của từng tên chưa rõ. Đối chiếu với bộ ghi từ sách sẽ cho biết ScienceDB đúng đến đâu.
 
 **(2) Bảng ghi mù từ sách** (`vietherb_enrichment.pilot_pool`):

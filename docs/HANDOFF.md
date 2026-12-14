@@ -9,7 +9,7 @@ Cập nhật: **2026-12-14**. Lịch sử các phiên trước nằm trong git h
 | Hạng mục | Trạng thái |
 |---|---|
 | Parser/codec RDF-faithful, ImportPlan, guarded writer, runner | Implemented, kiểm chứng offline và trên Neo4j thật |
-| Test offline | **115 passed, 81.294s** (2026-12-14, sau P2c-2 sheet) |
+| Test offline | **119 passed, 86.730s** (2026-12-14, sau remote_zip) |
 | Dry-run offline | Pass: 2646 triple, 6 root, 1288 IRI term, 97 literal term, missing/extra/mismatch 0/0/0 |
 | Import Neo4j thật | **Pass** (§5d): import, 5 rollback probe, round-trip strict, idempotency, duplicate-role rejection, validation sau rollback |
 | Layer 2 (dữ liệu làm giàu), benchmark, GraphRAG | Chưa bắt đầu. Xem [HERBAL_DATA_FEASIBILITY.md](HERBAL_DATA_FEASIBILITY.md) |
