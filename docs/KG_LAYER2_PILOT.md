@@ -177,13 +177,18 @@ So tên ở chế độ strict, giới Plantae: EXACT 290, HIGHERRANK 8, FUZZY 1
 | `lotusOnly` | 8 | Có mã LOTUS nhưng tên không khớp chính xác | Review |
 | `unresolved` | 2 | Không bên nào phân giải được | Review |
 
-**Phát hiện cho bài báo:** mã GBIF của LOTUS đôi khi trỏ vào **bản ghi đồng âm (homonym) của tác giả khác**. Ví dụ:
-- *Cinnamomum cassia* bị trỏ sang synonym của *Neolitsea cassia*;
-- *Piper methysticum* bị trỏ sang *Macropiper methysticum*;
-- *Euphorbia esula* bị trỏ sang bản "Kotschy ex Boiss.";
-- một số loài phổ biến như *Brassica rapa* và *Prunus armeniaca* bị trỏ vào bản ghi DOUBTFUL.
+**Phát hiện (đã kiểm lại từ response gốc ngày 2026-12-14; bản trước của đoạn này diễn giải quá mức):**
 
-⇒ Nối thực thể chỉ bằng tên khoa học không có tác giả, hay chỉ dựa vào ID của một nguồn, đều có thể sai lặng lẽ. Lỗi này cùng họ với vấn đề tên Việt mơ hồ ở P2c.
+Tên khoa học không kèm tác giả là mơ hồ, và các hệ phân loại xử lý cùng một tên theo cách khác nhau. Vì thế ID do một nguồn gán có thể dẫn tới accepted taxon khác dưới một backbone khác. Ba trường hợp cụ thể đều đã bị chính sách bảo thủ chuyển sang review:
+
+| Loài | Mã LOTUS trỏ tới | Phân tích |
+|---|---|---|
+| *Euphorbia esula* | *E. esula* **Kotschy**, accepted là *E. esula* Kotschy ex Boiss. | Tra tên EXACT ra *E. esula* **L.** (ACCEPTED). Mã LOTUS trỏ vào **bản ghi đồng âm của tác giả khác**. Chưa kiểm tra tài liệu LOTUS trích dẫn nói về taxon nào |
+| *Cinnamomum cassia* | *C. cassia* **(L.) J.Presl** (tên gốc *Laurus cassia* L.); backbone coi là synonym của *Neolitsea cassia* | Backbone có **5** bản ghi cùng tên và accepted *C. aromaticum* Nees. Đây là **tranh chấp danh pháp giữa các nguồn**, chưa kết luận được LOTUS sai. Cần đối chiếu một nguồn thứ hai (POWO/WFO); tra POWO tự động không thành công |
+| *Piper methysticum* (kava) | *P. methysticum* **G.Forst.**: đúng tên của kava | Backbone 2023 chấp nhận *Macropiper methysticum* (G.Forst.) Hook. & Arn., có tên gốc chính là *P. methysticum* G.Forst. ⇒ **cùng một loài, khác cách xếp chi**. **Không phải lỗi của LOTUS** |
+
+- 6 mã LOTUS ở trạng thái DOUBTFUL (*Brassica rapa*, *Triticum aestivum*, *Prunus armeniaca*…) trỏ vào **bản ghi trùng tên không có (hoặc khác cách ghi) tác giả**, vẫn là cùng loài. Tra tên chính xác ra bản ghi ACCEPTED có tác giả; chính sách `matchOnly` chấp nhận các ca này.
+- ⇒ Dùng cho bài: lỗi nối thực thể ở mức tên khoa học có nhiều nguồn khác nhau (homonym, tranh chấp danh pháp, bản ghi trùng). Không được quy hết thành "lỗi của LOTUS".
 
 **Trùng lặp synonym trong LOTUS:**
 - Theo mã GBIF thô có 9 accepted key bị 2 organism QID cùng trỏ tới, ví dụ *Citrus grandis* / *C. maxima*, *Malus pumila* / *M. domestica*, *Trewia nudiflora* / *Mallotus nudiflorus*.
@@ -193,8 +198,9 @@ So tên ở chế độ strict, giới Plantae: EXACT 290, HIGHERRANK 8, FUZZY 1
 
 **Danh sách review (16 loài)** nằm trong `needsReview` của profile. Gồm:
 - biến thể chính tả: *Datura inoxia* / *innoxia* (FUZZY);
-- homonym: *Cinnamomum cassia*, *Piper methysticum*, *Euphorbia esula*;
-- synonym theo các quan điểm phân loại khác nhau: *Citrus deliciosa*, *Citrus unshiu*, *Malus pumila*, *Prunus domestica*…
+- mã LOTUS trỏ vào bản ghi đồng âm khác tác giả: *Euphorbia esula*;
+- tranh chấp danh pháp hoặc khác cách xếp giữa các hệ phân loại: *Cinnamomum cassia*, *Piper methysticum*, *Citrus deliciosa*, *Citrus unshiu*, *Malus pumila*, *Prunus domestica*…
+- Phân loại này là quan sát trên từng ca, cần review lại khi có nguồn phân loại thứ hai.
 
 **Map sang VHO** (chỉ tính 284 loài đã phân giải; theo tên chi/họ của backbone, khớp chính xác chữ thường):
 - 144 loài map ở bậc chi, 138 ở bậc họ, 2 không map được.
