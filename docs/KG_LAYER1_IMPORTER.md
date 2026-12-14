@@ -95,6 +95,8 @@ CREATE CONSTRAINT rdf_run_id       FOR (n:ImportRun)      REQUIRE n.id IS UNIQUE
 
 Agent chưa tự xác minh trạng thái này.
 
+*Cập nhật 2026-12-14:* preflight chỉ đọc ngày 2026-12-09 đã xác minh 5 constraint (HANDOFF §5b). Ngày 2026-12-10 database được tạo lại với store aligned và cùng 5 constraint (HANDOFF §5c).
+
 ## 5. Acceptance sau import (kỳ vọng tính từ graph nguồn, chưa phải số đo)
 
 Đếm trong phạm vi snapshot, không đếm toàn database:
@@ -103,7 +105,11 @@ Agent chưa tự xác minh trạng thái này.
 - missing/extra/mismatch = 0/0/0; SHA khớp;
 - reimport không làm tăng canonical count.
 
-## 6. Ma trận integration test (chưa chạy trên server)
+*Cập nhật 2026-12-14:* đã đo trên server ngày 2026-12-10, khớp toàn bộ (HANDOFF §5d).
+
+## 6. Ma trận integration test
+
+*Cập nhật 2026-12-14:* lần chạy trên server ngày 2026-12-10 (HANDOFF §5d) đã phủ các dòng Constraints (5 probe), Transaction (explicit rollback), Corruption (role link trùng), Full import/export và Idempotency. Các dòng Routing, Payload/MATCH, Lifecycle, Run identity và Recovery **chưa chạy như test riêng trên server**; hiện chỉ có test offline dùng test double.
 
 | Nhóm | Thao tác (chỉ trên `vietherb-test`) | Kỳ vọng |
 |---|---|---|

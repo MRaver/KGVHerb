@@ -4,15 +4,18 @@ Cập nhật: **2026-12-14**. Lịch sử các phiên trước nằm trong git h
 
 ## 1. Trạng thái hiện tại
 
-**Phase:** P0, P1a và **P1b đã xong** (2026-12-10). Tầng 1 (VHO) đã nằm trong `vietherb-test` và qua validation trên server thật. **P2 đang làm:** P2a (thu thập LOTUS frozen 260413 có checksum), P2b (profile) và P2c (snapshot tên Việt từ Wikidata, 2026-12-14) đã xong. Chỉ 6,1% organism thực vật của LOTUS có tên Việt ứng viên, và *Euphorbia hirta* không có tên Việt ⇒ P2c-2 (người dùng chốt 2026-12-14 làm cả hai): (1) người dùng tự tải metadata ScienceDB (cần đăng nhập); (2) người dùng ghi tên Việt từ sách vào bảng ghi mù `data/annotation/book-names-sheet-v1.csv` theo [hướng dẫn](annotation/BOOK_NAMES_GUIDE.md). Sau đó là P2d. Đã làm trước những phần không cần dữ liệu ghi sách: snapshot GBIF và mapping VHO cho 300 loài (284 loài phân giải được, 16 loài cần review); schema tầng 2 cùng builder offline ([KG_LAYER2_SCHEMA.md](KG_LAYER2_SCHEMA.md)). Writer Neo4j cho tầng 2 chưa làm. Chi tiết và số liệu ở [KG_LAYER2_PILOT.md](KG_LAYER2_PILOT.md). Song song: track L (literature review, người dùng tự đọc). Danh sách đọc L1 gồm 50 paper đã kiểm chứng identifier, ở [docs/literature/](literature/README.md).
+**Phase:** P0, P1a và **P1b đã xong** (2026-12-10). Tầng 1 (VHO) đã nằm trong `vietherb-test` và qua validation trên server thật. **P2 đang làm:** P2a (thu thập LOTUS frozen 260413 có checksum), P2b (profile) và P2c (snapshot tên Việt từ Wikidata, 2026-12-14) đã xong. Chỉ 6,1% organism thực vật của LOTUS có tên Việt ứng viên, và Wikidata không có tên Việt cho *Euphorbia hirta* (VHO thì có nhãn "cỏ sữa lá lớn") ⇒ P2c-2 (người dùng chốt 2026-12-14 làm cả hai): (1) người dùng tự tải metadata ScienceDB (có thể cần đăng nhập: suy ra từ mã của trang, chưa kiểm); (2) người dùng ghi tên Việt từ sách vào bảng ghi mù `data/annotation/book-names-sheet-v1.csv` theo [hướng dẫn](annotation/BOOK_NAMES_GUIDE.md). Sau đó là P2d. Đã làm trước những phần không cần dữ liệu ghi sách: snapshot GBIF và mapping VHO cho 300 loài (284 loài phân giải được, 16 loài cần review); schema tầng 2 cùng builder offline ([KG_LAYER2_SCHEMA.md](KG_LAYER2_SCHEMA.md)). Writer Neo4j cho tầng 2 chưa làm. Chi tiết và số liệu ở [KG_LAYER2_PILOT.md](KG_LAYER2_PILOT.md). Song song: track L (literature review, người dùng tự đọc). Danh sách đọc L1 gồm 50 paper đã kiểm chứng identifier, ở [docs/literature/](literature/README.md).
+
+**Audit 2026-12-14:** đã kiểm lại mọi kết luận từ đầu dự án bằng script độc lập. Kết quả: 22 đúng, 17 vội, 8 sai hoặc lỗi thời, 2 chưa kiểm được. Tài liệu đã sửa; còn 7 đề xuất chờ người dùng quyết. Xem [AUDIT_2026-12-14.md](AUDIT_2026-12-14.md) và §5e.
 
 | Hạng mục | Trạng thái |
 |---|---|
 | Parser/codec RDF-faithful, ImportPlan, guarded writer, runner | Implemented, kiểm chứng offline và trên Neo4j thật |
-| Test offline | **136 passed, 62.234s** (2026-12-14, sau P2e builder + GBIF) |
+| Test offline | **136 passed, 99.818s** (2026-12-14, sau audit; đợt audit không sửa code) |
 | Dry-run offline | Pass: 2646 triple, 6 root, 1288 IRI term, 97 literal term, missing/extra/mismatch 0/0/0 |
 | Import Neo4j thật | **Pass** (§5d): import, 5 rollback probe, round-trip strict, idempotency, duplicate-role rejection, validation sau rollback |
-| Layer 2 (dữ liệu làm giàu), benchmark, GraphRAG | Chưa bắt đầu. Xem [HERBAL_DATA_FEASIBILITY.md](HERBAL_DATA_FEASIBILITY.md) |
+| Layer 2 (dữ liệu làm giàu) | Đang làm (P2): snapshot LOTUS, Wikidata và GBIF; schema và builder offline. Writer Neo4j chưa làm. Xem [KG_LAYER2_PILOT.md](KG_LAYER2_PILOT.md) |
+| Benchmark, GraphRAG | Chưa bắt đầu |
 
 Thiết kế và API importer: [KG_LAYER1_IMPORTER.md](KG_LAYER1_IMPORTER.md). Báo cáo dry-run có manifest gần nhất: [phase2b_offline/](phase2b_offline/VALIDATION_REPORT.md). Manifest này được tạo ở đường dẫn cũ `D:\vietherb_rag`, giữ nguyên làm provenance.
 
@@ -30,9 +33,9 @@ Thiết kế và API importer: [KG_LAYER1_IMPORTER.md](KG_LAYER1_IMPORTER.md). B
 
 ## 3. Môi trường
 
-- Repo `D:\KGVHerb`. Branch `Phase2-Preflight`, remote `origin` = `MRaver/vietherb_rag`. Global git config đã có `safe.directory D:/KGVHerb`.
+- Repo `D:\KGVHerb`. Branch `Phase2-Preflight`, remote `origin` = `MRaver/vietherb_rag`. Khi push, GitHub báo repo đã chuyển sang `MRaver/KGVHerb` (vẫn redirect được); người dùng nên chạy `git remote set-url origin https://github.com/MRaver/KGVHerb.git`. Global git config đã có `safe.directory D:/KGVHerb`.
 - `venv`: Python 3.15.2, RDFLib 7.6.0, neo4j driver 6.4.1. venv được tạo ở `D:\vietherb_rag` nhưng vẫn chạy được tại vị trí mới.
-- Thông tin Neo4j do người dùng báo, agent chưa tự đo: Desktop 2.3.1, server Enterprise 2026.10.2, DBMS `VietherbDB`, Bolt `bolt://127.0.0.1:7687`, data `D:\Neo4jData` (`NEO4J_DESKTOP_DATA_PATH`). Các database `neo4j`, `system`, `vietherb-test` ONLINE; `vietherb-test` có 0 node và 5 unique constraint (2026-11-15).
+- Thông tin Neo4j do người dùng báo, agent chưa tự đo: Desktop 2.3.1, server Enterprise 2026.10.2, DBMS `VietherbDB`, Bolt `bolt://127.0.0.1:7687`, data `D:\Neo4jData` (`NEO4J_DESKTOP_DATA_PATH`). Các database `neo4j`, `system`, `vietherb-test` ONLINE. `vietherb-test` được tạo lại với store `record-aligned-1.1` ngày 2026-12-10 (§5c), có 5 unique constraint và hiện chứa tầng 1 đã VALIDATED (§5d).
 - Credential chỉ truyền qua biến môi trường `NEO4J_USERNAME` / `NEO4J_PASSWORD`. Không bao giờ dán vào chat hay log.
 
 ### Thay đổi môi trường 2026-12-10
@@ -54,6 +57,25 @@ Thiết kế và API importer: [KG_LAYER1_IMPORTER.md](KG_LAYER1_IMPORTER.md). B
 1. ~~Integration suite trên server thật chưa chạy~~ → **pass 2026-12-10**, xem §5d.
 2. Chưa có nguồn công dụng tiếng Việt vừa có quyền sử dụng vừa có provenance (HERBAL_DATA_FEASIBILITY).
 3. ~~snapshotKey phụ thuộc đường dẫn~~ → **đã sửa ở P1a**, xem §5.
+
+## 5e. Audit kết luận (2026-12-14)
+
+- Người dùng yêu cầu kiểm lại mọi kết luận từ đầu dự án. Báo cáo đầy đủ: [AUDIT_2026-12-14.md](AUDIT_2026-12-14.md). Script độc lập: `tools/audit_20261214/`.
+- Mọi số đếm tái lập được, trừ một lỗi: "68/287 chi VHO khớp LOTUS (493 organism)" đúng ra là **67/287 (483)**. Chi thực vật `anabaena` của VHO khớp nhầm với 10 organism vi khuẩn lam *Anabaena* trong LOTUS.
+- Các lỗi còn lại nằm ở diễn giải, đã sửa trong tài liệu:
+  - nghĩa của `manual_validation = NA`;
+  - "H4 được xác nhận";
+  - phân loại các tên Việt mơ hồ;
+  - các câu về *C. cassia*, DOUBTFUL, *Peganum*/*Rehmannia*;
+  - số của ScienceDB vốn là mô tả của nhà phát hành;
+  - câu "người dùng xác nhận" vốn là "hình như";
+  - nhận xét về đánh giá của VietMedKG, vốn chỉ dựa trên code chứ chưa đối chiếu bài báo.
+- Phát hiện thêm:
+  - VHO có `rdfs:label` "euphorbia hirta" và "cỏ sữa lá lớn" cho `euphorbia_hira`;
+  - cả 287 chi VHO đều thuộc `euphorbiaceae`;
+  - 32 dòng đầu của pool B có những loài được nghiên cứu nhiều nhưng chưa chắc là cây thuốc, như *Arabidopsis*, ngô, lúa;
+  - ma trận paper lấy sai họ của 2 tác giả Việt.
+- Không sửa code và file sinh tự động. 7 đề xuất chờ người dùng quyết (mục "Đề xuất" của báo cáo).
 
 ## 5d. P1b — integration suite PASS (2026-12-10 18:4x local, ~11:42Z)
 
@@ -118,16 +140,19 @@ Thiết kế và API importer: [KG_LAYER1_IMPORTER.md](KG_LAYER1_IMPORTER.md). B
   - Đã tìm web nhưng không thấy bug đã biết cho 2026.10; chỉ có các issue cũ về MERGE trên dense node.
 - **Thử nghiệm phân ranh giới đề xuất:** `--sizes 102 103 --runtimes pipelined --skip-explain` sau khi restart DBMS. H2 dự đoán 102 OK và 103 treo. Thêm tùy chọn `--sizes/--runtimes/--skip-explain` cùng 2 test. Suite **77 passed, 80.908s, exit 0**.
 - **Kết quả phân ranh giới (2026-12-10, `.tmp/diag_boundary.jsonl`):** N=102 OK 0.418 s, **N=103 OK 0.100 s** (`rdfs:subClassOf` đã vượt 50 PREDICATE). Plan giống hệt N=100, dbHits tuyến tính (MultiNodeIndexSeek 618, mỗi MergeInto 103). Rollback sạch: MCP đếm lại vẫn 1385 RdfTerm, 0 RdfTriple. ⇒ **H2 bị bác bỏ ở dạng đơn giản**: chỉ vượt ngưỡng dense 50 trong transaction thì không gây treo. Điểm treo nằm trong khoảng (103, 500].
-- **Chia đôi (2026-12-10 18:17 local):** `--sizes 150 … 500`. **N=150 treo ngay lần đầu**: query id 249, tx 77, bắt đầu 11:17:25Z. TransactionMonitor báo timeout ở 11:17:46Z (20 s) nhưng query vẫn chạy tiếp cho tới khi người dùng Stop DBMS (11:19:33Z). Query kết thúc ở 11:19:43Z với `FileIsNotMappedException: File has been unmapped ... vietherb-test\block.x1.db`. Cả query chỉ có 770 page hits, 0 page faults ⇒ đây là vòng lặp CPU không kiểm tra cờ terminate, không phải I/O hay chờ lock (single writer). (Lần chạy 18:14 trước đó lỗi `IntegrityError` do thiếu `NEO4J_PASSWORD` trong env; `error_info` nay in kèm message của IntegrityError, test mới, suite **78 passed, 52.945s**.)
+- **Chia đôi (2026-12-10 18:17 local):** `--sizes 150 … 500`. **N=150 treo ngay lần đầu**: query id 249, tx 77, bắt đầu 11:17:25Z. TransactionMonitor báo timeout ở 11:17:46Z (20 s) nhưng query vẫn chạy tiếp cho tới khi người dùng Stop DBMS (11:19:33Z). Query kết thúc ở 11:19:43Z với `FileIsNotMappedException: File has been unmapped ... vietherb-test\block.x1.db`. Cả query chỉ có 770 page hits, 0 page faults ⇒ phù hợp với một vòng lặp CPU không kiểm tra cờ terminate, khó là I/O hay chờ lock (single writer). Đây là diễn giải, chưa có thread dump để kiểm. (Lần chạy 18:14 trước đó lỗi `IntegrityError` do thiếu `NEO4J_PASSWORD` trong env; `error_info` nay in kèm message của IntegrityError, test mới, suite **78 passed, 52.945s**.)
 - **Phát hiện mới:** `SHOW DATABASES` cho thấy cả `neo4j` và `vietherb-test` đều có store `block-block-1.1` (block format, mặc định của Enterprise). Ngưỡng dense 50 là khái niệm của record format nên H2 không áp dụng. Block format lưu quan hệ inline trong block nhỏ (`x1`) rồi chuyển sang block lớn hơn khi node phình ra.
 - **Giả thuyết H3 (chưa xác minh):** treo do một lỗi của block format khi node chuyển block/overflow trong một transaction ghi nhiều quan hệ vào cùng term (subClassOf, rdf:type, owl:Class). Web search không thấy issue công khai cho 2026.10.
 - **Thử nghiệm A/B đề xuất:** tạo lại `vietherb-test` với `storeFormat:'aligned'` (record format), giữ nguyên 5 constraint, rồi chạy `--sizes 150 200 500`. Nếu không treo ⇒ H3 được xác nhận; chọn aligned làm môi trường chuẩn của dự án và ghi lại phiên bản. Cần người dùng duyệt vì phải DROP database (hiện chỉ chứa dữ liệu import dở: 1385 term + snapshot orphan).
 - **Đã thực hiện A/B (người dùng duyệt):** DROP và CREATE `vietherb-test` với `storeFormat:'aligned'` → store `record-aligned-1.1`, databaseID mới `889AB7B5…D4E`, 5 constraint và 5 RANGE index ONLINE, 0 node. Snapshot orphan đã mất cùng database. Lưu ý: DROP database cũng xóa các GRANT của role `kgv_read`. Người dùng đã grant lại ACCESS, MATCH {*}, SHOW CONSTRAINT, SHOW INDEX trên `vietherb-test`.
 - **Kết quả A/B (`.tmp/diag_aligned.jsonl`, 11:25Z):** N=100 OK 0.434 s; **N=150 treo**. TransactionMonitor báo timeout 11:26:08Z nhưng query không dừng; Ctrl+C 11:30:20Z. ⇒ **H3 bị bác bỏ**: hiện tượng không phụ thuộc store format.
 - **Giả thuyết H4 (chưa xác minh):** mỗi dòng triple chỉ có 4 hash hex, nên khó có một dòng dữ liệu "độc". Ranh giới 103 < N ≤ 150 chứa 128, có thể trùng kích thước lô nội bộ của runtime pipelined (con số này chưa kiểm chứng cho bản 2026.10). Khi qua 128 dòng, Eager phải gom dữ liệu từ nhiều lô cùng với MERGE. Thử nghiệm: slotted `--sizes 150 500` (dự đoán OK), rồi pipelined `--sizes 128 129` (dự đoán 128 OK, 129 treo).
-- **H4 được xác nhận (11:34–11:37Z, `.tmp/diag_slotted.jsonl` và `.tmp/diag_morsel.jsonl`):** slotted N=150 OK 1.011 s, N=500 OK 0.272 s, ProduceResults và Merge đúng N dòng. Pipelined N=128 OK 0.417 s; **N=129 treo**: timeout 11:35:11Z không có tác dụng, Ctrl+C 11:37:11Z. Sau đó MCP đếm 0 node, tức mọi thử nghiệm đều đã rollback sạch.
+- **Dự đoán của H4 đúng ở cả 4 lần thử, mỗi kích thước chạy 1 lần (11:34–11:37Z, `.tmp/diag_slotted.jsonl` và `.tmp/diag_morsel.jsonl`):** slotted N=150 OK 1.011 s, N=500 OK 0.272 s, ProduceResults và Merge đúng N dòng. Pipelined N=128 OK 0.417 s; **N=129 treo**: timeout 11:35:11Z không có tác dụng, Ctrl+C 11:37:11Z. Sau đó MCP đếm 0 node, tức mọi thử nghiệm đều đã rollback sạch.
+  - Đã quan sát: pipelined treo ở N = 129, 150 (cả store block lẫn aligned) và 500; chạy được ở mọi N đã thử từ 1 đến 128. Slotted chạy được ở 150 và 500, và cách sửa bằng slotted đã qua integration suite (§5d).
+  - Chưa kiểm: cơ chế (128 có đúng là kích thước lô nội bộ của bản 2026.10 không, và vì sao Eager + MERGE quay vòng). Ranh giới 128/129 mới đo một lần. Bản trước của dòng này ghi "H4 được xác nhận" là quá mức (audit 2026-12-14).
 - **Sửa:** `neo4j_io.TRIPLES = 'CYPHER runtime=slotted\n' + TRIPLES_BODY`. `diagnose_triples` dùng `TRIPLES_BODY` để tự gắn prefix runtime. TERMS không đổi vì không có Eager và chưa từng treo. Không hạ `max_rows`: 128 là chi tiết nội bộ, và `max_rows` nằm trong identity. Thêm 2 contract test. Suite **80 passed, 57.740s**.
 - **Ghi chú môi trường:** `vietherb-test` hiện dùng store aligned. Format không phải nguyên nhân, nên giữ aligned hay quay về block đều được. Lỗi pipelined (vòng lặp bỏ qua timeout ở >128 dòng với Eager + MERGE) có thể báo cho Neo4j sau, kèm bộ tái hiện từ `diagnose_triples`.
+- *Ba mục dưới đây được ghi trước khi chạy §5d và nay đã lỗi thời; giữ lại làm lịch sử. Trạng thái thật xem §5d.*
 - **Bước tiếp:** người dùng restart DBMS (transaction N=129 còn treo), rồi chạy integration suite `--execute-writes` trên DB sạch.
 - **Trạng thái DB dự kiến:** snapshot `ec3062c9…` ở trạng thái **LOADING (orphan)**, 1 ImportRun LOADING, 1385 RdfTerm, 0 RdfTriple. Ctrl+C là KeyboardInterrupt nên không ghi failure audit. Cần đếm lại để xác nhận.
 - **Việc tiếp theo:**

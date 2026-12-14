@@ -28,13 +28,16 @@ Neo4j data: D:\Neo4jData
 See docs/HANDOFF.md (single source of truth for status).
 - VHO.owl analysed: a taxonomy (1262 classes, 0 object
   properties), not a full entity-relation KG.
-- RDF-faithful parser/importer implemented and validated
-  offline; real Neo4j import not yet executed.
+- RDF-faithful parser/importer implemented; VHO imported
+  into vietherb-test and validated on the real server
+  (2026-12-10).
+- Layer 2 (enrichment with provenance) in progress (P2):
+  see docs/KG_LAYER2_PILOT.md.
+- Audit of all conclusions so far: docs/AUDIT_2026-12-14.md.
 
 ## Next milestone
-See docs/RESEARCH_ROADMAP.md: P1 (stable snapshot
-identity, then import into vietherb-test), P2 enrichment
-layer with provenance, P3 evidence-annotated benchmark.
+See docs/RESEARCH_ROADMAP.md: finish P2 (pilot species,
+layer-2 writer), then P3 evidence-annotated benchmark.
 
 ## Research integrity
 No experimental result is accepted without evidence.

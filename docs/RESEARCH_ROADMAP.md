@@ -1,6 +1,6 @@
 # KGVHerb — Research Roadmap
 
-Cập nhật: 2026-12-10 (thêm track L). Đây là **kế hoạch**, không phải kết quả. Không số liệu nào ở đây là kết quả thực nghiệm.
+Cập nhật: 2026-12-14 (sửa hai nhận xét về VietMedKG theo [audit](AUDIT_2026-12-14.md)). Đây là **kế hoạch**, không phải kết quả. Không số liệu nào ở đây là kết quả thực nghiệm.
 
 ## 1. Định vị bài báo
 
@@ -11,10 +11,10 @@ Bài thuộc mảng NLP/IR, không phải y sinh lâm sàng. Câu hỏi nghiên 
 ### Lý do
 - **VHO.owl không đủ làm đóng góp chính.** Ontology chủ yếu là taxonomy: 1262 class, 0 object property, 6 individual, 1 phát biểu `has_herb`. Xem [HANDOFF](HANDOFF.md).
 - **Baseline VietMedKG (ACM TALLIP 2025) có các điểm yếu đã được audit** trong `D:\VietMedKG\docs\`:
-  - dữ liệu bệnh học Trung Quốc dịch máy, gần như không có cây thuốc;
+  - dữ liệu bệnh học Trung Quốc, dịch tự động theo code trong repo; schema 18 cột xoay quanh bệnh, không có cột hay kiểu thực thể cây thuốc (tỷ lệ nội dung nói về cây thuốc chưa đo);
   - không có provenance;
   - benchmark sinh theo template (2-hop thực chất là hai cột trong cùng một dòng; ~92% câu 2-hop là về chế độ ăn; 63% đáp án là chuỗi gộp);
-  - đánh giá bằng BLEU/ROUGE trên 10–20 mẫu, không lưu kết quả.
+  - code đánh giá công khai chỉ chấm BLEU/ROUGE/METEOR trên 10–20 câu đầu của file đầu vào không có trong repo, và repo không lưu kết quả. **Phần đánh giá trong bài báo chưa được đối chiếu**; phải đọc bài trước khi đưa nhận xét này vào paper.
 
 ## 2. Ba đóng góp
 

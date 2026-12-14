@@ -87,7 +87,7 @@ entity ∈ Taxon | Compound | Reference | VernacularName | ExternalId | VhoClass
 
 **Chạy thử 2026-12-14** trên 300 loài của bảng ghi sách. Đây **chưa phải pilot**: pilot chọn sau khi ghi xong sách, khoảng 80 loài.
 - Không record nào vi phạm ràng buộc.
-- 300 taxon, 24.539 hợp chất, 10.614 tài liệu.
+- 579 entity `Taxon` (300 taxon LOTUS và 279 taxon GBIF), 24.539 hợp chất, 10.614 tài liệu.
 - Assertion:
 
   | Loại | Số lượng |
