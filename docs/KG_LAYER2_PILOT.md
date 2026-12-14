@@ -123,6 +123,23 @@ Tạo bởi `python -m vietherb_enrichment.wikidata_names fetch|analyze --snapsh
   - Các cặp tên trông như synonym, khiến một loài xuất hiện dưới 2 QID trong LOTUS: *Eichhornia* / *Pontederia crassipes*, *Thevetia peruviana* / *Cascabela thevetia*, *Mahonia* / *Berberis bealei*.
 - ⇒ Đây là dữ kiện đo được cho vấn đề nối thực thể tên Việt (rủi ro 2 trong roadmap). LOTUS cũng có trùng lặp organism ở mức QID, nên P2d phải gộp synonym theo một backbone (GBIF) có ghi method.
 
+### P2c-2 — nguồn tên Việt thứ hai (2026-12-14, đang làm)
+
+Người dùng chốt làm **cả hai** hướng.
+
+**(1) ScienceDB "Viet Medi Species 2026".** Metadata đã đọc từ JSON-LD Croissant của trang:
+- DOI `10.57760/sciencedb.013q9`, CC BY 4.0, phiên bản V1, công bố 2026-09-24. Tác giả Tran, Ud Din, Brankovic, Sanin, Hester (University of New England).
+- 4.799 loài gắn speciesKey của GBIF. 4.031 loài (~84%) có tên Việt (`vietnameseName`, phân tách bằng `;`). 310.647 ảnh.
+- JSON-LD **không liệt kê file**. Link tải của site có tham số `username` ⇒ **cần đăng nhập**. Agent không đăng nhập thay người dùng ⇒ người dùng tự tải file CSV metadata (không cần ảnh) vào `data/raw/sciencedb/013q9/`. Sau đó agent ghi manifest (sha256) và đối chiếu.
+- Mô tả của bộ dữ liệu nói tên Việt là "curated", nhưng nguồn của từng tên chưa rõ. Đối chiếu với bộ ghi từ sách sẽ cho biết ScienceDB đúng đến đâu.
+
+**(2) Bảng ghi mù từ sách** (`vietherb_enrichment.pilot_pool`):
+- File `data/annotation/book-names-sheet-v1.csv` (UTF-8 có BOM để Excel hiển thị đúng dấu), kèm `.meta.json`.
+- Pool A: loài (chỉ tên hai từ) thuộc Euphorbiaceae. Pool B: loài thuộc các họ khác có trong VHO. Mỗi pool 150 dòng, xếp theo số reference trong LOTUS, sau đó theo số cấu trúc, sau đó theo QID.
+- **Không hiện tên Wikidata**, để bộ ghi từ sách dùng được làm chuẩn đánh giá không thiên lệch.
+- Quy tắc chọn pilot: 48 dòng `in_book = y` đầu tiên của pool A và 32 dòng đầu tiên của pool B, tính theo rank, tổng khoảng 80 loài.
+- Hướng dẫn ở [annotation/BOOK_NAMES_GUIDE.md](annotation/BOOK_NAMES_GUIDE.md). Giới hạn: chỉ một người ghi.
+
 ## 3. Các bước P2
 
 | Bước | Việc | Trạng thái |
@@ -130,6 +147,6 @@ Tạo bởi `python -m vietherb_enrichment.wikidata_names fetch|analyze --snapsh
 | P2a | Thu thập có checksum và manifest (`vietherb_enrichment.acquire`) | LOTUS frozen + metadata ✅ |
 | P2b | Profile LOTUS: tải metadata phân loại, đếm Euphorbiaceae, ngữ nghĩa cột `manual_validation` | ✅ 2026-12-10 |
 | P2c | Tên Việt từ Wikidata: SPARQL có phiên bản (query, response hash, UTC) | ✅ 2026-12-14 (Wikidata) |
-| P2c-2 | Nguồn tên Việt thứ hai để đối chiếu và lấp chỗ thiếu (ScienceDB: gói 21,67 GB, chưa rõ cách tải bản chỉ có metadata) | — cần quyết định |
+| P2c-2 | Nguồn tên Việt thứ hai: (1) ScienceDB, (2) bảng ghi mù từ sách. Người dùng chốt làm cả hai (2026-12-14) | Đang làm: chờ người dùng tải ScienceDB và ghi sách |
 | P2d | Chọn loài pilot và map sang chi/họ VHO (exact match tên khoa học cùng backbone GBIF; ghi method/confidence) | — |
 | P2e | Schema assertion-level provenance cho tầng 2, importer có test, tách khỏi tầng 1 | — |

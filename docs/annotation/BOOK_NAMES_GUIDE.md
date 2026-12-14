@@ -1,0 +1,58 @@
+# Hướng dẫn ghi tên Việt từ sách (P2c-2) — v1
+
+**Mục đích:** tạo một bộ tên Việt cho các loài pilot mà chính mình kiểm chứng được, có nguồn và số trang. Bộ này dùng để:
+1. đo xem tên Việt trên Wikidata (và ScienceDB) đúng bao nhiêu, thiếu bao nhiêu;
+2. làm dữ liệu chuẩn cho bước nối tên Việt với taxon (entity linking).
+
+**File cần điền:** `data/annotation/book-names-sheet-v1.csv` (Excel mở được, giữ nguyên dấu tiếng Việt). Sách khai báo trong `data/annotation/books.csv`.
+
+## 1. Khai báo sách trước khi bắt đầu
+
+Mỗi cuốn sách là một dòng trong `books.csv`:
+- `book_id` là mã ngắn tự đặt, ví dụ `dtl2004`;
+- `title`, `authors`, `edition`, `year`, `publisher` chép **đúng như trên cuốn bạn đang cầm**, kèm `isbn` nếu có.
+
+Gợi ý sách, ưu tiên cuốn bạn có sẵn hoặc mượn được ở thư viện:
+- Đỗ Tất Lợi, *Những cây thuốc và vị thuốc Việt Nam*;
+- Võ Văn Chi, *Từ điển cây thuốc Việt Nam*;
+- *Danh lục các loài thực vật Việt Nam* (Nguyễn Tiến Bân chủ biên). Đây là danh lục thực vật, cho biết tên Việt và việc loài có ở Việt Nam, nhưng không phải sách cây thuốc.
+
+Một cuốn là đủ. Dùng hai cuốn thì mỗi tên ghi kèm `book_id` của cuốn đó.
+
+## 2. Cách ghi từng dòng
+
+Có 2 pool:
+- **A**: họ Thầu dầu;
+- **B**: các họ khác mà VHO có.
+
+Mỗi pool đã được xếp hạng sẵn theo số tài liệu trong LOTUS. **Đi đúng thứ tự `rank`, không nhảy cóc.**
+
+| Cột | Ghi gì |
+|---|---|
+| `in_book` | `y` nếu sách có loài này; `n` nếu không có; `?` nếu không chắc, ví dụ sách dùng một tên khoa học khác mà bạn nghi là synonym |
+| `vietnamese_names` | **Mọi** tên Việt sách ghi cho loài đó, chép nguyên văn có dấu, phân tách bằng `;`. Ví dụ: `Thầu dầu; Đu đủ tía` |
+| `book_id` | Mã sách trong `books.csv` |
+| `page` | Số trang có mục của loài |
+| `annotator_note` | Ví dụ: "sách ghi tên khoa học *Euphorbia pilulifera*", "tên này sách ghi cho cả loài khác", "chỉ thấy trong bảng tra" |
+
+Quy tắc:
+- **Ghi mù:** trong lúc ghi, **không tra Wikidata, Wikipedia hay Google** để tìm tên Việt. Chỉ ghi những gì sách in. Nếu xem tên trên mạng trước, bộ dữ liệu sẽ không còn dùng để đánh giá được.
+- Tra theo **tên khoa học**: dùng bảng tra tên Latin cuối sách. Thấy sách dùng tên khoa học khác thì ghi vào `annotator_note`.
+- **Chỉ ghi tên và số trang.** Không chép đoạn mô tả hay công dụng (bản quyền của sách, và công dụng không thuộc phạm vi pilot).
+- Không sửa các cột từ `pool` đến `lotus_structures`. Đó là dữ liệu sinh tự động.
+
+## 3. Khi nào dừng
+
+- Pool A: dừng khi đã có **48 dòng `in_book = y`**.
+- Pool B: dừng khi đã có **32 dòng `in_book = y`**.
+- Tổng pilot khoảng 80 loài (khoảng 60% Thầu dầu, 40% họ khác), đúng phạm vi đã chốt.
+- Hết pool mà chưa đủ số thì cứ dừng và báo lại. Đó cũng là một kết quả cần ghi nhận.
+- Các dòng phía sau điểm dừng để trống. Quy tắc chọn pilot là "k dòng `y` đầu tiên theo rank", nên tái lập được.
+
+## 4. Giới hạn cần ghi trong bài
+
+- Chỉ có một người ghi, chưa có độ đồng thuận giữa nhiều người (IAA).
+  - Nếu được, nhờ một bạn thứ hai ghi độc lập khoảng 20% số dòng, chọn ngẫu nhiên có seed. Khi đó có thể tính độ đồng thuận.
+- Sách là nguồn thứ cấp, có năm xuất bản. Tên khoa học trong sách có thể đã cũ so với GBIF.
+
+Mọi thay đổi hướng dẫn thì tăng số phiên bản (v2…) và ghi ngày.

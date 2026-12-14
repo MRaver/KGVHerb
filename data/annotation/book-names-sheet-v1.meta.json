@@ -1,0 +1,24 @@
+{
+  "sheet": "book-names-sheet-v1.csv",
+  "lotusInput": {
+    "artifact": "lotus-frozen-260413",
+    "doi": "10.5281/zenodo.19360665",
+    "license": "CC-BY-4.0",
+    "files": {
+      "260413_frozen.csv.gz": "c0744fb4d4395a638739078601836d9472612c1ed6db6c8e4f0b5e8a972ced70",
+      "260413_frozen_metadata.csv.gz": "09885dcfb3bc0e6d700fefcd5778e91446a1f9d5d2fbbcbf00eb5d2e83b68844"
+    }
+  },
+  "poolSizes": {
+    "A": 150,
+    "B": 150
+  },
+  "poolTotalsBeforeCut": {
+    "A": 470,
+    "B": 17054
+  },
+  "focusFamily": "Euphorbiaceae",
+  "ranking": "LOTUS frozen references desc, structures desc, QID asc",
+  "speciesRank": "binomial names only",
+  "wikidataNamesShown": false
+}
