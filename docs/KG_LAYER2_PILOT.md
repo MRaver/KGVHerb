@@ -1,6 +1,6 @@
 # KGVHerb — Tầng 2 (enrichment) pilot — P2
 
-Cập nhật: 2026-12-10. Tài liệu thiết kế, kèm dữ kiện đã đo. Chưa có kết quả thực nghiệm.
+Cập nhật: 2026-12-14. Tài liệu thiết kế, kèm dữ kiện đã đo. Chưa có kết quả thực nghiệm.
 
 ## 1. Quyết định (người dùng chốt 2026-12-10)
 
@@ -61,12 +61,75 @@ Tạo bởi `python -m vietherb_enrichment.lotus_profile`. Kết quả ở `data
 - **Chi: chỉ 68/287** (493 organism). Phần lớn chi thuộc họ Thầu dầu trong VHO không có dữ liệu hóa học trong LOTUS.
 - Loài: 1/2. `euphorbia_hira` của VHO **không khớp**. Nhiều khả năng đây là lỗi chính tả của *Euphorbia hirta*, nhưng **chưa sửa và không sửa IRI gốc**. P2d sẽ ghi nhận đây là một candidate mapping, có method và cần review.
 
+### P2c — tên tiếng Việt từ Wikidata (2026-12-14)
+
+Tạo bởi `python -m vietherb_enrichment.wikidata_names fetch|analyze --snapshot wikidata-vi-names-20261214`.
+
+**Snapshot:**
+- Manifest `data/manifests/wikidata-vi-names-20261214.json` ghi các thông tin sau:
+  - query template (SHA-256 `1249445a…`);
+  - SHA-256 của danh sách QID (`b4563820…`);
+  - SHA-256 và `retrievedUtc` của từng lô trong 140 lô × 200 QID;
+  - endpoint WDQS, User-Agent chung chung, CC0.
+- Response thô nằm ở `data/raw/wikidata/` (gitignored, 34 MB). Response header **không lưu**, vì header có chứa IP của máy.
+- Quá trình tải: lô 1–21 tải khoảng 06:40–06:43Z. Lô 22 bị cắt giữa chừng (`IncompleteRead`); sau khi thêm retry, chạy tiếp lô 22–140 lúc 06:45–06:50Z.
+  - `startedUtc` trong manifest là thời điểm của lần chạy tiếp; mốc thời gian chuẩn là `retrievedUtc` của từng lô.
+  - `analyze` kiểm tra lại hash của mọi lô và chỉ đọc local.
+- Kết quả: `data/profiles/wikidata-vi-names-20261214.json`. Bảng tên không phải bản chép Latin: `data/derived/wikidata-vi-names-20261214.tsv`.
+
+**Ứng viên:** 27.946 organism của LOTUS frozen có kingdom = Archaeplastida trong metadata.
+- Bị loại: 3.905 Fungi, 2.566 Metazoa và **3.069 organism không có kingdom**. Nhóm cuối có thể chứa cây; đây là một giới hạn cần ghi nhận.
+- Số QID có P225: 27.941. Số QID đã thành redirect: 5.
+- Có 958 organism mang tên bậc chi hoặc họ (tên không có dấu cách).
+
+**Phân loại mỗi giá trị có nhãn `vi`.** Có 51.144 giá trị lấy từ nhãn `vi`, alias `vi`, P1843@vi và tiêu đề vi.wikipedia. Phân loại là heuristic, **chưa review**:
+
+| Nhóm | Số giá trị | Khác nhau | Ý nghĩa |
+|---|---|---|---|
+| `latinCopy` | 45.876 | 27.083 | Trùng tên P225 hoặc tên LOTUS (đã bỏ phần "(…)" ở cuối tiêu đề wiki) |
+| `rankPrefixed` | 842 | 469 | Bắt đầu bằng "chi/họ/bộ/tông…": tên của bậc cao hơn |
+| `asciiReview` | 986 | 789 | Toàn ASCII: synonym hoặc lỗi chính tả Latin, tên tiếng Anh, hoặc tên Việt không dấu |
+| `vietnameseCandidate` | 3.440 | 2.323 | Ứng viên tên Việt |
+
+**Độ phủ** (số organism có ít nhất một `vietnameseCandidate`):
+
+| Tập | Organism | Có tên Việt ứng viên | Chỉ có bản chép Latin |
+|---|---|---|---|
+| Toàn bộ thực vật LOTUS | 27.946 | **1.709 (6,1%)** | 25.382 (90,8%) |
+| Euphorbiaceae | 486 | **36 (7,4%)** | 435 |
+| Thuộc họ có trong VHO | 18.361 | 1.301 (7,1%) | 16.439 |
+| Thuộc chi có trong VHO | 483 | 36 | 433 |
+
+- **Gần như mọi taxon đều "có nhãn tiếng Việt" (27.930), nhưng 90,8% chỉ là tên Latin chép lại**, phần lớn đến từ bài vi.wikipedia do bot tạo. Nếu đếm thô, độ phủ sẽ bị thổi phồng khoảng 16 lần.
+- Nguồn của tên ứng viên, tính theo số organism: tiêu đề vi.wikipedia 1.570, nhãn 1.042, alias 355, P1843 164.
+- **Thiếu những loài quan trọng:** *Euphorbia hirta* (Q36177, 38 reference, nhiều nhất họ) chỉ có bản chép Latin. Tương tự với *E. helioscopia*, *Mallotus japonicus*, *E. fischeriana*… ⇒ Wikidata một mình không đủ làm nguồn tên Việt, nên P2c-2 (ScienceDB hoặc nguồn khác) là cần thiết.
+- Euphorbiaceae có tên ứng viên, xếp theo số reference:
+
+  | Loài | Tên ứng viên |
+  |---|---|
+  | *E. lathyris* | tục tùy |
+  | *Excoecaria agallocha* | trà mủ |
+  | *Ricinus communis* | thầu dầu |
+  | *E. kansui* | cam toại |
+  | *Croton tiglium* | ba đậu |
+  | *Jatropha curcas* | cọc giậu, dầu mè |
+  | *Manihot esculenta* | sắn, khoai mì |
+  | … | danh sách đủ trong profile |
+
+**Độ mơ hồ:** 38 tên ứng viên gắn với 72 organism.
+- 15 trường hợp là `rankCollision`: chi và loài, hoặc họ và chi, dùng chung tên. Ví dụ "vạn thọ" gắn cho *Tagetes* lẫn *T. patula*; "cà phê" gắn cho *Coffea* lẫn Rubiaceae.
+- 23 trường hợp là `distinctTaxa`. Theo quan sát danh sách (chưa review), nhóm này gồm hai loại:
+  - Đồng âm thật: "dâu" (*Fragaria* / *Morus*), "vừng" (*Careya arborea* / *Sesamum indicum*), "tiểu hồi hương" (*Pimpinella anisum* / *Foeniculum vulgare*), "hoàng lan" (*Cananga odorata* / *Cymbidium iridioides*).
+  - Các cặp tên trông như synonym, khiến một loài xuất hiện dưới 2 QID trong LOTUS: *Eichhornia* / *Pontederia crassipes*, *Thevetia peruviana* / *Cascabela thevetia*, *Mahonia* / *Berberis bealei*.
+- ⇒ Đây là dữ kiện đo được cho vấn đề nối thực thể tên Việt (rủi ro 2 trong roadmap). LOTUS cũng có trùng lặp organism ở mức QID, nên P2d phải gộp synonym theo một backbone (GBIF) có ghi method.
+
 ## 3. Các bước P2
 
 | Bước | Việc | Trạng thái |
 |---|---|---|
 | P2a | Thu thập có checksum và manifest (`vietherb_enrichment.acquire`) | LOTUS frozen + metadata ✅ |
 | P2b | Profile LOTUS: tải metadata phân loại, đếm Euphorbiaceae, ngữ nghĩa cột `manual_validation` | ✅ 2026-12-10 |
-| P2c | Tên Việt từ Wikidata: SPARQL có phiên bản (query, response hash, UTC); đối chiếu ScienceDB | — |
+| P2c | Tên Việt từ Wikidata: SPARQL có phiên bản (query, response hash, UTC) | ✅ 2026-12-14 (Wikidata) |
+| P2c-2 | Nguồn tên Việt thứ hai để đối chiếu và lấp chỗ thiếu (ScienceDB: gói 21,67 GB, chưa rõ cách tải bản chỉ có metadata) | — cần quyết định |
 | P2d | Chọn loài pilot và map sang chi/họ VHO (exact match tên khoa học cùng backbone GBIF; ghi method/confidence) | — |
 | P2e | Schema assertion-level provenance cho tầng 2, importer có test, tách khỏi tầng 1 | — |
