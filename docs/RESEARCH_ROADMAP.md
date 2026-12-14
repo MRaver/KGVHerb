@@ -68,6 +68,8 @@ Người dùng làm trong lúc chờ các bước kỹ thuật, ví dụ khi đa
 | 3–4 | L2 — Focused | Cách xây benchmark (guideline gán nhãn, IAA, chống leakage, câu không trả lời được) và chọn baseline/metric | Thiết kế P3, P4 | ~10 paper cốt lõi đọc toàn văn, có ghi chú phương pháp |
 | 6–8 | L3 — Related work | Cập nhật paper mới nhất, viết mục Related Work và bảng so sánh với các công trình gần nhất | P6 | Mọi trích dẫn đều đã đọc nguồn gốc |
 
+**Trạng thái:** L1 đã có danh sách đọc (2026-12-14): [docs/literature/](literature/README.md), 50 paper với identifier đã tra Crossref/arXiv/ACL Anthology, 12 bài tier A đọc toàn văn trước. Người dùng đang đọc.
+
 **Quy ước:**
 - Lưu ở `docs/literature/`: `matrix.csv` gồm các cột paper, năm, venue, DOI/arXiv, task, dữ liệu, metric, liên quan C1/C2/C3, gap, đã đọc toàn văn (y/n); ghi chú dài để trong `notes/<id>.md`.
 - **Không trích dẫn paper chưa mở nguồn gốc.** Không dùng tóm tắt do LLM sinh ra làm nguồn, kể cả tóm tắt từ công cụ đọc paper. LLM có thể bịa paper hoặc bịa con số, nên số liệu baseline phải lấy trực tiếp từ bảng trong bài.
