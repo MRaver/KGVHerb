@@ -1,0 +1,150 @@
+"""Turn verified source artifacts into layer-2 assertions with evidence.
+
+Each adapter is a pure function over rows that the caller has already read from
+a manifest-verified file; it adds records to a Builder for a given set of
+taxa (the pilot) and returns counts of what it kept and skipped.
+"""
+import collections
+import json
+import re
+from pathlib import Path
+
+from vietherb_ontology.pipeline import IntegrityError
+
+from vietherb_enrichment.acquire import _hashes
+
+ENTITY_PREFIX = 'http://www.wikidata.org/entity/'
+LOTUS_FILE = '260413_frozen.csv.gz'
+WIKIDATA_NAME_METHOD = 'wikidata_names.categorize v1: vietnameseCandidate'
+_QID = re.compile(r'^Q[1-9][0-9]*$')
+
+
+def _qid(uri):
+    q = uri[len(ENTITY_PREFIX):] if uri.startswith(ENTITY_PREFIX) else uri
+    if not _QID.match(q):
+        raise IntegrityError('Not a Wikidata item identifier')
+    return q
+
+
+def source_from_manifest(builder, manifest_path, *, artifact=None):
+    """Register an L2Source pinned to the exact bytes of a committed manifest."""
+    path = Path(manifest_path)
+    manifest = json.loads(path.read_text(encoding='utf-8'))
+    artifact = artifact or manifest.get('artifact') or manifest['snapshot']
+    version = str(manifest.get('version') or manifest.get('snapshot') or '')
+    citation = f"doi:{manifest['doi']}" if manifest.get('doi') else manifest.get('endpoint', '')
+    return builder.source(artifact, version, manifest['license'], _hashes(path)['sha256'],
+                          citation)
+
+
+def lotus_occurrences(builder, frozen_rows, organism_qids, source_key):
+    """FOUND_IN (compound -> taxon) per frozen triplet; one Evidence per reference.
+
+    Multiple DOI rows of one triplet collapse into one Evidence; the DOIs are
+    kept on the Reference entity. manual_validation == 'Y' -> source-validated.
+    """
+    wanted = set(organism_qids)
+    triplets = collections.OrderedDict()
+    dois = collections.defaultdict(set)
+    names = {}
+    skipped = 0
+    for row in frozen_rows:
+        org = _qid(row['organism_wikidata'])
+        if org not in wanted:
+            skipped += 1
+            continue
+        ref = _qid(row['reference_wikidata'])
+        key = (row['structure_inchikey'], org, ref)
+        t = triplets.setdefault(key, {'validated': False})
+        t['validated'] |= row.get('manual_validation') == 'Y'
+        doi = (row.get('reference_doi') or '').strip()
+        if doi and doi != 'NA':
+            dois[ref].add(doi.lower())
+        names.setdefault(org, row['organism_name'])
+    for (inchikey, org, ref), t in triplets.items():
+        compound = builder.entity('Compound', inchikey)
+        taxon = builder.taxon('wikidata', org, scientificName=names[org])
+        reference = builder.entity('Reference', f'wikidata:{ref}', doi=sorted(dois[ref]))
+        assertion = builder.assertion('FOUND_IN', compound, taxon)
+        builder.evidence(assertion, source_key,
+                         {'file': LOTUS_FILE, 'structure_inchikey': inchikey,
+                          'organism_wikidata': org, 'reference_wikidata': ref},
+                         'database-aggregation',
+                         'source-validated' if t['validated'] else 'source-asserted',
+                         cites_key=reference)
+    found = {org for _, org, _ in triplets}
+    return {'triplets': len(triplets), 'rowsOutsidePilot': skipped,
+            'validatedTriplets': sum(t['validated'] for t in triplets.values()),
+            'pilotTaxaWithOccurrences': len(found),
+            'pilotTaxaWithoutOccurrences': len(wanted - found)}
+
+
+def wikidata_names(builder, tsv_rows, organism_qids, source_key, snapshot_id):
+    """HAS_VERNACULAR_NAME from the derived name table; vietnameseCandidate only."""
+    wanted = set(organism_qids)
+    kept, skipped = 0, collections.Counter()
+    for row in tsv_rows:
+        if row['qid'] not in wanted:
+            continue
+        if row['category'] != 'vietnameseCandidate':
+            skipped[row['category']] += 1
+            continue
+        taxon = builder.taxon('wikidata', row['qid'], scientificName=row['organism_name'])
+        name = builder.vernacular_name(row['value'], 'vi')
+        assertion = builder.assertion('HAS_VERNACULAR_NAME', taxon, name)
+        builder.evidence(assertion, source_key,
+                         {'snapshot': snapshot_id, 'qid': row['qid'], 'kind': row['kind'],
+                          'value': row['value']},
+                         'knowledge-base', 'heuristic-candidate', method=WIKIDATA_NAME_METHOD)
+        kept += 1
+    return {'kept': kept, 'skippedByCategory': dict(sorted(skipped.items()))}
+
+
+def gbif_taxa(builder, tsv_rows, organism_qids, gbif_source, lotus_source, snapshot_id,
+              backbone_version):
+    """HAS_IDENTIFIER (LOTUS gbifid), SAME_TAXON_AS (-> backbone accepted usage) and
+    MAPPED_TO (-> VHO genus/family class) from the derived GBIF table.
+
+    gbif:<key> taxa carry no name: the API mixes canonical and authored names
+    across synonym/accepted records, which would make one key's payload differ.
+    """
+    wanted = set(organism_qids)
+    c = collections.Counter()
+    for row in tsv_rows:
+        if row['qid'] not in wanted:
+            continue
+        taxon = builder.taxon('wikidata', row['qid'], scientificName=row['organism_name'])
+        gbif_id = row['lotus_gbif_id']
+        if gbif_id:
+            ext = builder.entity('ExternalId', f'gbif:{gbif_id}', scheme='gbif', value=gbif_id)
+            a = builder.assertion('HAS_IDENTIFIER', taxon, ext)
+            builder.evidence(a, lotus_source,
+                             {'file': '260413_frozen_metadata.csv.gz',
+                              'organism_wikidata': row['qid'],
+                              'field': 'organism_taxonomy_gbifid'},
+                             'database-aggregation', 'source-asserted')
+            c['hasIdentifier'] += 1
+        if row['resolution'] in ('agree', 'matchOnly'):
+            accepted = builder.taxon('gbif', row['resolved_key'])
+            a = builder.assertion('SAME_TAXON_AS', taxon, accepted,
+                                  {'backboneVersion': backbone_version})
+            builder.evidence(a, gbif_source,
+                             {'snapshot': snapshot_id, 'qid': row['qid'],
+                              'lotusGbifId': gbif_id, 'lotusKeyStatus': row['lotus_key_status'],
+                              'matchType': row['match_type']},
+                             'taxonomic-backbone', 'source-asserted',
+                             method=f"gbif_taxa.resolve v1: {row['resolution']}")
+            c[f"sameTaxonAs:{row['resolution']}"] += 1
+        else:
+            c[f"needsReview:{row['resolution']}"] += 1
+        if row['vho_iri']:
+            vho = builder.vho_class(row['vho_iri'])
+            a = builder.assertion('MAPPED_TO', taxon, vho, {'matchRank': row['vho_match_rank']})
+            builder.evidence(a, gbif_source,
+                             {'snapshot': snapshot_id, 'qid': row['qid'],
+                              'gbifGenus': row['gbif_genus'], 'gbifFamily': row['gbif_family']},
+                             'derived-mapping', 'heuristic-candidate', method=row['vho_method'])
+            c[f"mappedTo:{row['vho_match_rank']}"] += 1
+        else:
+            c['mappedTo:none'] += 1
+    return dict(sorted(c.items()))

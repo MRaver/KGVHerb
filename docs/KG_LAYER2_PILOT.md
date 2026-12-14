@@ -145,6 +145,66 @@ Người dùng chốt làm **cả hai** hướng.
 - Quy tắc chọn pilot: 48 dòng `in_book = y` đầu tiên của pool A và 32 dòng đầu tiên của pool B, tính theo rank, tổng khoảng 80 loài.
 - Hướng dẫn ở [annotation/BOOK_NAMES_GUIDE.md](annotation/BOOK_NAMES_GUIDE.md). Giới hạn: chỉ một người ghi.
 
+### P2d (phần không phụ thuộc vào việc ghi sách) — GBIF backbone (2026-12-14)
+
+Tạo bởi `python -m vietherb_enrichment.gbif_taxa fetch|analyze --snapshot gbif-pilot-20261214`.
+- Đầu vào: 300 loài của bảng ghi sách (pool A + B).
+- 600 response GBIF API v1. Backbone là **GBIF Backbone Taxonomy, bản 2023-08-28**, DOI 10.15468/39omei, CC BY 4.0.
+- Manifest ghi đường dẫn của từng request (chỉ chứa tên khoa học và key) cùng SHA-256 và thời điểm UTC của từng response. Response thô nằm ở `data/raw/gbif/`.
+- Kết quả: `data/profiles/gbif-pilot-20261214.json` và `data/derived/gbif-pilot-20261214.tsv`.
+
+**Trạng thái mã GBIF mà LOTUS ghi** (300 loài):
+
+| Trạng thái | Số loài |
+|---|---|
+| ACCEPTED | 261 |
+| SYNONYM | 19 |
+| HETEROTYPIC_SYNONYM | 7 |
+| DOUBTFUL | 6 |
+| HOMOTYPIC_SYNONYM | 2 |
+| PROPARTE_SYNONYM | 2 |
+| Không có mã | 3 |
+
+So tên ở chế độ strict, giới Plantae: EXACT 290, HIGHERRANK 8, FUZZY 1, NONE 1.
+
+**Chính sách phân giải bảo thủ** (`gbif_taxa.resolve`; kiểu FUZZY và HIGHERRANK không bao giờ được tự chấp nhận):
+
+| Kết quả | Số loài | Điều kiện | Xử lý |
+|---|---|---|---|
+| `agree` | **277** | Mã LOTUS và kết quả so tên chính xác cùng chỉ về một accepted usage | Chấp nhận |
+| `matchOnly` | **7** | Mã LOTUS thiếu hoặc DOUBTFUL; kết quả so tên là EXACT + ACCEPTED | Chấp nhận |
+| `conflict` | 6 | Hai bên chỉ về hai usage khác nhau | Review |
+| `lotusOnly` | 8 | Có mã LOTUS nhưng tên không khớp chính xác | Review |
+| `unresolved` | 2 | Không bên nào phân giải được | Review |
+
+**Phát hiện cho bài báo:** mã GBIF của LOTUS đôi khi trỏ vào **bản ghi đồng âm (homonym) của tác giả khác**. Ví dụ:
+- *Cinnamomum cassia* bị trỏ sang synonym của *Neolitsea cassia*;
+- *Piper methysticum* bị trỏ sang *Macropiper methysticum*;
+- *Euphorbia esula* bị trỏ sang bản "Kotschy ex Boiss.";
+- một số loài phổ biến như *Brassica rapa* và *Prunus armeniaca* bị trỏ vào bản ghi DOUBTFUL.
+
+⇒ Nối thực thể chỉ bằng tên khoa học không có tác giả, hay chỉ dựa vào ID của một nguồn, đều có thể sai lặng lẽ. Lỗi này cùng họ với vấn đề tên Việt mơ hồ ở P2c.
+
+**Trùng lặp synonym trong LOTUS:**
+- Theo mã GBIF thô có 9 accepted key bị 2 organism QID cùng trỏ tới, ví dụ *Citrus grandis* / *C. maxima*, *Malus pumila* / *M. domestica*, *Trewia nudiflora* / *Mallotus nudiflorus*.
+- Sau khi áp chính sách bảo thủ còn **5 cặp đã phân giải** (đều là `agree`): 3 cặp *Croton* (*pulegiodorus*/*regelianus*, *cascarilloides*/*cumingii*, *grewioides*/*zehntneri*) và 2 cặp *Euphorbia* (*jolkinii*/*formosana*, *decipiens*/*polycaulis*).
+- Các cặp *Citrus*, *Malus* và *Trewia* chuyển sang review, vì một bên là `conflict` hoặc `lotusOnly`.
+- Ở tầng 2, hai QID được nối bằng `SAME_TAXON_AS` tới cùng một `gbif:<key>`, **không merge**.
+
+**Danh sách review (16 loài)** nằm trong `needsReview` của profile. Gồm:
+- biến thể chính tả: *Datura inoxia* / *innoxia* (FUZZY);
+- homonym: *Cinnamomum cassia*, *Piper methysticum*, *Euphorbia esula*;
+- synonym theo các quan điểm phân loại khác nhau: *Citrus deliciosa*, *Citrus unshiu*, *Malus pumila*, *Prunus domestica*…
+
+**Map sang VHO** (chỉ tính 284 loài đã phân giải; theo tên chi/họ của backbone, khớp chính xác chữ thường):
+- 144 loài map ở bậc chi, 138 ở bậc họ, 2 không map được.
+- *Peganum harmala* không map được vì GBIF xếp vào Tetradiclidaceae; *Rehmannia glutinosa* vì GBIF xếp vào Rehmanniaceae. VHO không có hai họ này. Đây là khác biệt về cách giới hạn họ giữa các hệ phân loại.
+- Mọi mapping là `heuristic-candidate`.
+
+**`euphorbia_hira` (VHO):** GBIF (strict=false) chỉ khớp tới chi *Euphorbia* (HIGHERRANK, DOUBTFUL). Các phương án khác có confidence 16, và *E. hirta* không nằm trong 5 phương án đầu.
+- ⇒ "lỗi chính tả của *E. hirta*" **vẫn chỉ là giả thuyết của mình**; GBIF không xác nhận.
+- Cần bằng chứng khác, ví dụ ngữ cảnh trong VHO, hoặc tên Việt từ sách cho *E. hirta* (pool A rank 1). Không tạo mapping tự động.
+
 ## 3. Các bước P2
 
 | Bước | Việc | Trạng thái |
@@ -153,5 +213,5 @@ Người dùng chốt làm **cả hai** hướng.
 | P2b | Profile LOTUS: tải metadata phân loại, đếm Euphorbiaceae, ngữ nghĩa cột `manual_validation` | ✅ 2026-12-10 |
 | P2c | Tên Việt từ Wikidata: SPARQL có phiên bản (query, response hash, UTC) | ✅ 2026-12-14 (Wikidata) |
 | P2c-2 | Nguồn tên Việt thứ hai: (1) ScienceDB, (2) bảng ghi mù từ sách. Người dùng chốt làm cả hai (2026-12-14) | Đang làm: chờ người dùng tải ScienceDB và ghi sách |
-| P2d | Chọn loài pilot và map sang chi/họ VHO (exact match tên khoa học cùng backbone GBIF; ghi method/confidence) | — |
-| P2e | Schema assertion-level provenance cho tầng 2, importer có test, tách khỏi tầng 1 | — |
+| P2d | Chọn loài pilot và map sang chi/họ VHO (exact match tên khoa học cùng backbone GBIF; ghi method/confidence) | GBIF + mapping cho 300 loài ✅; chọn pilot chờ ghi sách |
+| P2e | Schema assertion-level provenance cho tầng 2, importer có test, tách khỏi tầng 1 | Schema + builder offline ✅ ([KG_LAYER2_SCHEMA.md](KG_LAYER2_SCHEMA.md)); writer Neo4j chưa làm |

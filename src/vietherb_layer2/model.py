@@ -1,0 +1,175 @@
+"""Offline, content-addressed builder for layer-2 assertions with provenance.
+
+See docs/KG_LAYER2_SCHEMA.md. An Assertion is source-independent; every source
+that supports it contributes its own Evidence. Keys are SHA-256 of canonical
+JSON with a version tag; a repeated key with a different payload is an error.
+Nothing here touches layer 1: VHO classes are referenced by IRI and term key.
+"""
+import math
+import re
+import unicodedata
+from dataclasses import dataclass
+
+from rdflib import URIRef
+
+from vietherb_ontology.pipeline import IntegrityError, canonical, digest, encode_term
+
+ENTITY_KINDS = ('Taxon', 'Compound', 'Reference', 'VernacularName', 'ExternalId', 'VhoClass')
+# type -> (subject kind, object kind, predicate)
+ASSERTION_TYPES = {
+    'FOUND_IN': ('Compound', 'Taxon', 'found_in'),
+    'HAS_VERNACULAR_NAME': ('Taxon', 'VernacularName', 'has_vernacular_name'),
+    'HAS_IDENTIFIER': ('Taxon', 'ExternalId', 'has_identifier'),
+    'MAPPED_TO': ('Taxon', 'VhoClass', 'mapped_to'),
+    'SAME_TAXON_AS': ('Taxon', 'Taxon', 'same_taxon_as'),
+}
+EVIDENCE_TYPES = ('database-aggregation', 'knowledge-base', 'curated-dataset', 'reference-book',
+                  'taxonomic-backbone', 'derived-mapping')
+STATUSES = ('source-asserted', 'source-validated', 'heuristic-candidate', 'annotator-attested',
+            'reviewed-accepted', 'reviewed-rejected')
+TAXON_SCHEMES = ('wikidata', 'gbif', 'sciencedb', 'book')
+INCHIKEY = re.compile(r'^[A-Z]{14}-[A-Z]{10}-[A-Z]$')
+QID = re.compile(r'^Q[1-9][0-9]*$')
+SHA256 = re.compile(r'^[0-9a-f]{64}$')
+
+
+def _scalar_props(props):
+    for k, v in props.items():
+        if v is None or isinstance(v, (dict, set)) or (isinstance(v, float) and math.isnan(v)):
+            raise IntegrityError(f'Property {k} must be a non-null scalar or list')
+        if isinstance(v, list) and not all(isinstance(x, str) for x in v):
+            raise IntegrityError(f'List property {k} must hold strings')
+
+
+def _entity_id(kind, ident, props):
+    if kind == 'Taxon':
+        scheme, _, value = ident.partition(':')
+        if scheme not in TAXON_SCHEMES or not value:
+            raise IntegrityError('Taxon id must be <scheme>:<value> with a known scheme')
+        if scheme == 'wikidata' and not QID.match(value):
+            raise IntegrityError('Wikidata taxon id must be a QID')
+    elif kind == 'Compound':
+        if not INCHIKEY.match(ident):
+            raise IntegrityError('Compound id must be a full InChIKey')
+    elif kind == 'Reference':
+        if not (ident.startswith('wikidata:') and QID.match(ident[9:])):
+            raise IntegrityError('Reference id must be wikidata:<QID>')
+    elif kind == 'VernacularName':
+        text, lang = props.get('text'), props.get('lang')
+        if not text or not lang or text != unicodedata.normalize('NFC', text).strip():
+            raise IntegrityError('VernacularName needs NFC, trimmed text and a language')
+        if ident != f'{lang}:{text}':
+            raise IntegrityError('VernacularName id must be <lang>:<text>')
+    elif kind == 'ExternalId':
+        if ident != f"{props.get('scheme')}:{props.get('value')}" or not props.get('value'):
+            raise IntegrityError('ExternalId id must be <scheme>:<value>')
+    elif kind == 'VhoClass':
+        if props.get('termKey') != encode_term(URIRef(ident))['key']:
+            raise IntegrityError('VhoClass termKey must be the layer-1 key of its IRI')
+    else:
+        raise IntegrityError('Unknown entity kind')
+
+
+@dataclass(frozen=True)
+class Plan:
+    entities: tuple
+    sources: tuple
+    assertions: tuple
+    evidences: tuple
+    fingerprint: str
+
+    def counts(self):
+        out = {'entities': len(self.entities), 'sources': len(self.sources),
+               'assertions': len(self.assertions), 'evidences': len(self.evidences)}
+        for kind in ENTITY_KINDS:
+            out[f'entity:{kind}'] = sum(e['kind'] == kind for e in self.entities)
+        for t in ASSERTION_TYPES:
+            out[f'assertion:{t}'] = sum(a['type'] == t for a in self.assertions)
+        for s in STATUSES:
+            out[f'status:{s}'] = sum(e['status'] == s for e in self.evidences)
+        return out
+
+
+class Builder:
+    def __init__(self):
+        self._entities, self._sources, self._assertions, self._evidences = {}, {}, {}, {}
+
+    @staticmethod
+    def _put(table, record):
+        old = table.get(record['key'])
+        if old is not None and canonical(old) != canonical(record):
+            raise IntegrityError('Same key with a different payload')
+        table[record['key']] = record
+        return record['key']
+
+    def entity(self, kind, ident, **props):
+        _scalar_props(props)
+        _entity_id(kind, ident, props)
+        return self._put(self._entities, {'key': digest(['l2-entity-v1', kind, ident]),
+                                          'kind': kind, 'id': ident, **props})
+
+    def taxon(self, scheme, value, **props):
+        return self.entity('Taxon', f'{scheme}:{value}', **props)
+
+    def vernacular_name(self, text, lang):
+        text = unicodedata.normalize('NFC', text).strip()
+        return self.entity('VernacularName', f'{lang}:{text}', text=text, lang=lang)
+
+    def vho_class(self, iri):
+        return self.entity('VhoClass', iri, termKey=encode_term(URIRef(iri))['key'])
+
+    def source(self, artifact, version, license, manifest_sha256, citation=''):
+        if not SHA256.match(manifest_sha256 or ''):
+            raise IntegrityError('Source needs the SHA-256 of its manifest')
+        record = {'key': digest(['l2-source-v1', artifact, manifest_sha256]),
+                  'artifact': artifact, 'version': version, 'license': license,
+                  'manifestSha256': manifest_sha256, 'citation': citation}
+        return self._put(self._sources, record)
+
+    def assertion(self, type_, subject_key, object_key, qualifiers=None):
+        if type_ not in ASSERTION_TYPES:
+            raise IntegrityError('Unknown assertion type')
+        s_kind, o_kind, predicate = ASSERTION_TYPES[type_]
+        s, o = self._entities.get(subject_key), self._entities.get(object_key)
+        if s is None or o is None:
+            raise IntegrityError('Assertion refers to an unknown entity')
+        if s['kind'] != s_kind or o['kind'] != o_kind:
+            raise IntegrityError('Assertion endpoints have the wrong kinds')
+        if subject_key == object_key:
+            raise IntegrityError('Assertion subject and object must differ')
+        qualifiers = dict(qualifiers or {})
+        _scalar_props(qualifiers)
+        key = digest(['l2-assertion-v1', type_, subject_key, predicate, object_key, qualifiers])
+        return self._put(self._assertions, {'key': key, 'type': type_, 'predicate': predicate,
+                                            'subjectKey': subject_key, 'objectKey': object_key,
+                                            'qualifiers': qualifiers})
+
+    def evidence(self, assertion_key, source_key, locator, evidence_type, status, *,
+                 method='', confidence=None, cites_key=None):
+        if assertion_key not in self._assertions or source_key not in self._sources:
+            raise IntegrityError('Evidence refers to an unknown assertion or source')
+        if evidence_type not in EVIDENCE_TYPES or status not in STATUSES:
+            raise IntegrityError('Evidence type or status outside the controlled vocabulary')
+        if not locator:
+            raise IntegrityError('Evidence needs a locator into its source')
+        _scalar_props(locator)
+        if confidence is not None and not (isinstance(confidence, float) and 0 <= confidence <= 1):
+            raise IntegrityError('Confidence must be a float in [0, 1] or absent')
+        if cites_key is not None and self._entities.get(cites_key, {}).get('kind') != 'Reference':
+            raise IntegrityError('Evidence can only cite a Reference entity')
+        key = digest(['l2-evidence-v1', assertion_key, source_key, locator])
+        record = {'key': key, 'assertionKey': assertion_key, 'sourceKey': source_key,
+                  'locator': dict(locator), 'evidenceType': evidence_type, 'status': status,
+                  'method': method, 'confidence': confidence, 'citesKey': cites_key}
+        return self._put(self._evidences, record)
+
+    def build(self):
+        supported = {e['assertionKey'] for e in self._evidences.values()}
+        if set(self._assertions) - supported:
+            raise IntegrityError('Every assertion needs at least one evidence')
+        order = lambda table: tuple(table[k] for k in sorted(table))  # noqa: E731
+        entities, sources = order(self._entities), order(self._sources)
+        assertions, evidences = order(self._assertions), order(self._evidences)
+        fingerprint = digest(['l2-plan-v1', [canonical(r) for r in
+                                             (*entities, *sources, *assertions, *evidences)]])
+        return Plan(entities, sources, assertions, evidences, fingerprint)
