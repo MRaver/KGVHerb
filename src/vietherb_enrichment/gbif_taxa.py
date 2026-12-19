@@ -6,6 +6,8 @@ fetch   : for every sheet taxon, GET /v1/species/{LOTUS gbifid} and
           (git-ignored); the committed manifest records each request path,
           response SHA-256 and UTC time, plus the backbone dataset record.
           Finished snapshots are immutable; interrupted fetches resume.
+          --reuse-from copies identical requests' responses from an earlier
+          finished snapshot instead of asking the API again (see fetch).
 analyze : offline. Resolve synonyms to accepted keys, compare the LOTUS key
           with the name match, group taxa sharing an accepted key, and propose
           VHO species/genus/family mappings by exact lower-case name (see
@@ -79,10 +81,28 @@ def _get(path, opener, sleep):
 
 def fetch(snapshot_id, reqs, *, raw_root=RAW_ROOT, manifest_dir=ROOT / 'data/manifests',
           input_info=None, opener=urllib.request.urlopen,
-          now=lambda: datetime.now(timezone.utc), sleep=time.sleep, pause=PAUSE_SECONDS):
+          now=lambda: datetime.now(timezone.utc), sleep=time.sleep, pause=PAUSE_SECONDS,
+          reuse_from=None):
+    """Fetch every request into a new immutable snapshot and write its manifest.
+
+    reuse_from: id of a finished snapshot. A request with the same file name and
+    API path is copied from it (bytes checked against its manifest) instead of
+    being sent again; its entry keeps the original retrievedUtc and gains
+    reusedFrom. The backbone dataset record is always requested afresh, and
+    reuse is refused if it differs (doi, pubDate, modified) from the one in the
+    earlier manifest, so all responses come from one backbone version."""
     manifest_path = Path(manifest_dir) / f'{snapshot_id}.json'
     if manifest_path.exists():
         raise IntegrityError('Snapshot already exists and is immutable; use a new id')
+    old, old_backbone = {}, None
+    if reuse_from:
+        old_manifest = json.loads((Path(manifest_dir) / f'{reuse_from}.json')
+                                  .read_text(encoding='utf-8'))
+        old_backbone = old_manifest['backbone']
+        old = {e['file']: e for e in old_manifest['responses']
+               if e['file'] != 'backbone-dataset.json'}
+        if not reqs or reqs[0][0] != 'backbone-dataset.json':
+            raise IntegrityError('Reuse needs the backbone dataset record as the first request')
     raw = Path(raw_root) / snapshot_id
     raw.mkdir(parents=True, exist_ok=True)
     plan_text = json.dumps(reqs, ensure_ascii=False)
@@ -97,6 +117,14 @@ def fetch(snapshot_id, reqs, *, raw_root=RAW_ROOT, manifest_dir=ROOT / 'data/man
             info = json.loads(meta.read_text(encoding='utf-8'))
             if info['path'] != path or _hashes(dest)['sha256'] != info['sha256']:
                 raise IntegrityError('Partial response does not match its sidecar')
+        elif name in old and old[name]['path'] == path:
+            src = Path(raw_root) / reuse_from / name
+            if _hashes(src)['sha256'] != old[name]['sha256']:
+                raise IntegrityError('Reused response does not match its manifest')
+            dest.write_bytes(src.read_bytes())
+            info = {**old[name], 'reusedFrom': reuse_from}
+            meta.write_text(json.dumps(info, ensure_ascii=False, indent=2) + '\n',
+                            encoding='utf-8')
         else:
             payload = _get(path, opener, sleep)
             json.loads(payload)  # refuse to keep a non-JSON response
@@ -106,6 +134,11 @@ def fetch(snapshot_id, reqs, *, raw_root=RAW_ROOT, manifest_dir=ROOT / 'data/man
             meta.write_text(json.dumps(info, ensure_ascii=False, indent=2) + '\n',
                             encoding='utf-8')
             sleep(pause)
+        if old_backbone is not None and name == 'backbone-dataset.json':
+            fresh = json.loads(dest.read_bytes())
+            if any(fresh.get(k) != old_backbone.get(k) for k in ('doi', 'pubDate', 'modified')):
+                raise IntegrityError('Backbone dataset changed since the reused snapshot; '
+                                     'fetch without reuse')
         entries.append(info)
     backbone = json.loads((raw / 'backbone-dataset.json').read_bytes())
     manifest = {'snapshot': snapshot_id, 'source': 'gbif', 'api': API, 'userAgent': USER_AGENT,
@@ -115,6 +148,8 @@ def fetch(snapshot_id, reqs, *, raw_root=RAW_ROOT, manifest_dir=ROOT / 'data/man
                 'license': backbone.get('license'), 'input': input_info or {},
                 'requestListSha256': hashlib.sha256(plan_text.encode('utf-8')).hexdigest(),
                 'rawDir': f'data/raw/gbif/{snapshot_id}', 'responses': entries}
+    if reuse_from:
+        manifest['reusedFrom'] = reuse_from
     manifest_path.parent.mkdir(parents=True, exist_ok=True)
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n',
                              encoding='utf-8')
@@ -312,7 +347,9 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('command', choices=('fetch', 'analyze'))
     parser.add_argument('--snapshot', required=True, help='e.g. gbif-pilot-20261214')
-    parser.add_argument('--sheet', type=Path, default=ROOT / 'data/annotation/book-names-sheet-v1.csv')
+    parser.add_argument('--sheet', type=Path, default=ROOT / 'data/annotation/book-names-sheet-v2.csv')
+    parser.add_argument('--reuse-from', help='fetch only: earlier finished snapshot id to copy '
+                                             'identical responses from')
     args = parser.parse_args(argv)
     if not re.fullmatch(r'[a-z0-9-]+', args.snapshot):
         raise IntegrityError('Snapshot id must be lowercase letters, digits and dashes')
@@ -321,9 +358,13 @@ def main(argv=None):
     taxa = load_plant_taxa()
     vho_species = [t for t in taxa if t['rankHeuristic'] == 'species']
     if args.command == 'fetch':
+        if args.reuse_from and not re.fullmatch(r'[a-z0-9-]+', args.reuse_from):
+            raise IntegrityError('Snapshot id must be lowercase letters, digits and dashes')
         m = fetch(args.snapshot, request_plan(sheet, vho_species),
-                  input_info={'sheet': args.sheet.name, 'sheetSha256': _hashes(args.sheet)['sha256']})
+                  input_info={'sheet': args.sheet.name, 'sheetSha256': _hashes(args.sheet)['sha256']},
+                  reuse_from=args.reuse_from)
         print(json.dumps({'snapshot': m['snapshot'], 'responses': len(m['responses']),
+                          'reused': sum('reusedFrom' in e for e in m['responses']),
                           'backbone': m['backbone']}, ensure_ascii=False))
         return
     manifest_path = ROOT / 'data/manifests' / f'{args.snapshot}.json'

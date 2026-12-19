@@ -13,7 +13,7 @@ def cand(name, family, genus, refs, structs=1, gbif='1'):
 
 
 VHO = [{'matchName': 'euphorbiaceae', 'rankHeuristic': 'family'},
-       {'matchName': 'euphorbia', 'rankHeuristic': 'genus'},
+       {'matchName': 'euphorbia', 'rankHeuristic': 'genus', 'family': 'euphorbiaceae'},
        {'matchName': 'annonaceae', 'rankHeuristic': 'family'}]
 
 
@@ -44,6 +44,20 @@ class PoolTests(unittest.TestCase):
         self.assertEqual([r['qid'] for r in b], ['Q7', 'Q5'])  # tie broken by structures
         self.assertEqual([r['rank'] for r in b], [1, 2])
         self.assertTrue(all(r['in_book'] == '' and r['vietnamese_names'] == '' for r in rows))
+
+    def test_family_names_fold_and_genus_link_needs_the_same_family(self):
+        vho = VHO + [{'matchName': 'compositae', 'rankHeuristic': 'family'},
+                     {'matchName': 'anabaena', 'rankHeuristic': 'genus', 'family': 'euphorbiaceae'}]
+        c = dict(self.c,
+                 Q8=cand('Artemisia annua', 'Asteraceae', 'Artemisia', 155),  # VHO: compositae
+                 # same genus spelling as a VHO genus, but another family: no genus link
+                 Q9=cand('Euphorbia fakeana', 'Annonaceae', 'Euphorbia', 1))
+        rows, totals = pp.build_pools(c, vho, sizes={'A': 5, 'B': 5})
+        b = {r['qid']: r['vho_link'] for r in rows if r['pool'] == 'B'}
+        self.assertEqual(totals, {'A': 2, 'B': 4})
+        self.assertEqual(b, {'Q8': 'family', 'Q7': 'family', 'Q5': 'family', 'Q9': 'family'})
+        self.assertEqual(pp.vho_link(cand('Anabaena x', 'Nostocaceae', 'Anabaena', 1),
+                                     {'anabaena': 'euphorbiaceae'}, {'euphorbiaceae'}), 'none')
 
     def test_pool_cut(self):
         rows, _ = pp.build_pools(self.c, VHO, sizes={'A': 1, 'B': 1})

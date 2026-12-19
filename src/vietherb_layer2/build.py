@@ -20,7 +20,7 @@ from .model import Builder
 ROOT = Path(__file__).resolve().parents[2]
 LOTUS_MANIFEST = ROOT / 'data/manifests/lotus-frozen-260413.json'
 WD_SNAPSHOT = 'wikidata-vi-names-20261214'
-GBIF_SNAPSHOT = 'gbif-pilot-20261214'
+GBIF_SNAPSHOT = 'gbif-pilot-20261220'  # for sheet v2; gbif-pilot-20261214 was for sheet v1
 
 
 def pilot_qids_from_sheet(path, pools=('A', 'B')):
@@ -62,14 +62,17 @@ def build_plan(qids, *, wd_snapshot=WD_SNAPSHOT, gbif_snapshot=GBIF_SNAPSHOT,
 def main(argv=None):
     csv.field_size_limit(1 << 30)
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument('--sheet', type=Path, default=ROOT / 'data/annotation/book-names-sheet-v1.csv',
+    parser.add_argument('--sheet', type=Path, default=ROOT / 'data/annotation/book-names-sheet-v2.csv',
                         help='take pilot QIDs from this sheet (provisional until annotated)')
+    parser.add_argument('--gbif-snapshot', default=GBIF_SNAPSHOT,
+                        help='GBIF snapshot made for that sheet')
     parser.add_argument('--out', type=Path, default=ROOT / '.tmp/layer2-plan-summary.json')
     parser.add_argument('--jsonl', type=Path, help='also write every record as JSON Lines')
     args = parser.parse_args(argv)
     qids = pilot_qids_from_sheet(args.sheet)
-    plan, stats = build_plan(qids)
+    plan, stats = build_plan(qids, gbif_snapshot=args.gbif_snapshot)
     summary = {'pilotTaxa': len(qids), 'pilotSource': args.sheet.name,
+               'gbifSnapshot': args.gbif_snapshot,
                'fingerprint': plan.fingerprint, 'counts': plan.counts(), 'adapters': stats}
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(summary, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')

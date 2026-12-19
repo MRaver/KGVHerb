@@ -138,6 +138,39 @@ class GbifTests(unittest.TestCase):
         self.assertEqual((hira['vhoLocal'], hira['matchType'], hira['usageKey']),
                          ('euphorbia_hira', 'FUZZY', 3068937))
 
+    def test_fetch_reuses_identical_requests_of_a_finished_snapshot(self):
+        first = self.run_fetch([])
+        sheet2 = SHEET + [{'pool': 'B', 'rank': '4', 'qid': 'Q5',
+                           'organism_name': 'Annona muricata', 'gbif_id': ''}]
+        calls = []
+        m = gt.fetch('gbif-test2', gt.request_plan(sheet2, [VHO[2]]), raw_root=self.raw,
+                     manifest_dir=self.man, opener=api(calls), now=NOW, sleep=lambda s: None,
+                     pause=0, reuse_from='gbif-test')
+        # only the backbone record (always fresh) and the new taxon reach the API
+        self.assertEqual(len(calls), 2)
+        self.assertTrue(calls[0].startswith('/dataset/'))
+        self.assertIn('Annona+muricata', calls[1])
+        old = {e['file']: e for e in first['responses']}
+        reused = [e for e in m['responses'] if 'reusedFrom' in e]
+        self.assertEqual(len(reused), len(m['responses']) - 2)
+        self.assertTrue(all(e['reusedFrom'] == 'gbif-test' and e['sha256'] == old[e['file']]['sha256']
+                            and e['retrievedUtc'] == old[e['file']]['retrievedUtc'] for e in reused))
+        self.assertEqual(m['reusedFrom'], 'gbif-test')
+        self.assertEqual(len(gt.load_responses(m, raw_root=self.raw)), len(m['responses']))
+
+    def test_reuse_is_refused_when_the_backbone_changed(self):
+        self.run_fetch([])
+
+        def newer_backbone(req, timeout):
+            if '/dataset/' in req.full_url:
+                return Resp(json.dumps({'title': 'GBIF Backbone Taxonomy', 'doi': '10.15468/39omei',
+                                        'pubDate': '2026-12-01'}).encode('utf-8'))
+            return api([])(req, timeout)
+        with self.assertRaises(IntegrityError):
+            gt.fetch('gbif-test3', gt.request_plan(SHEET, [VHO[2]]), raw_root=self.raw,
+                     manifest_dir=self.man, opener=newer_backbone, now=NOW,
+                     sleep=lambda s: None, pause=0, reuse_from='gbif-test')
+
     def test_tampered_response_is_detected(self):
         m = self.run_fetch([])
         (self.raw / 'gbif-test' / 'match-Q1.json').write_text('{}', encoding='utf-8')

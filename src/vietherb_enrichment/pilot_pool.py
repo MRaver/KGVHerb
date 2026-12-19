@@ -5,6 +5,11 @@ Pools (deterministic, from the canonical LOTUS frozen list + metadata taxonomy):
   B: species-rank organisms of other families that VHO also names
 Both ranked by LOTUS reference count, then structure count, then QID.
 
+Family names are compared through vho_taxa.family_key, so VHO compositae and
+leguminosae cover LOTUS Asteraceae and Fabaceae (ICN Art. 18.5 names and their
+nom. alt.). Sheet v1 (2026-12-14) compared exact names and so had no Asteraceae
+or Fabaceae in pool B; v2 (2026-12-20) replaces it before any annotation.
+
 The annotator walks each pool in rank order and records whether the species is
 in the chosen book, with names and page. Selection rule for the pilot: the
 first k rows per pool found in the book. Wikidata names are deliberately NOT
@@ -18,6 +23,7 @@ from pathlib import Path
 from vietherb_ontology.pipeline import IntegrityError
 
 from .lotus_profile import FOCUS_FAMILY
+from .vho_taxa import family_key
 
 ROOT = Path(__file__).resolve().parents[2]
 POOL_SIZES = {'A': 150, 'B': 150}
@@ -33,17 +39,31 @@ def is_species_rank(name):
     return len(parts) == 2 and parts[0][:1].isupper() and parts[1][:1].islower()
 
 
+VHO_LINK_RULE = ('genus: candidate genus == VHO genus (lower-case) and that genus lies under '
+                 'the candidate family; family: candidate family == VHO family after '
+                 'family_key (ICN Art. 18.5 names folded onto their -aceae nom. alt.)')
+
+
 def vho_link(cand, vho_genus, vho_family):
-    if cand['genus'] and cand['genus'].lower() in vho_genus:
+    """'genus', 'family' or 'none' (see VHO_LINK_RULE).
+
+    vho_genus maps a VHO genus name to the VHO family above it: a genus name
+    alone can be a homonym from another family or kingdom (VHO's plant genus
+    anabaena, now Romanoa, vs the cyanobacterium Anabaena). vho_family holds
+    family_key forms."""
+    genus = (cand['genus'] or '').lower()
+    family = family_key(cand['family'])
+    if genus in vho_genus and family and family_key(vho_genus[genus]) == family:
         return 'genus'
-    if cand['family'] and cand['family'].lower() in vho_family:
+    if family in vho_family:
         return 'family'
     return 'none'
 
 
 def build_pools(candidates, vho_taxa, sizes=POOL_SIZES, focus_family=FOCUS_FAMILY):
-    vho_family = {t['matchName'] for t in vho_taxa if t['rankHeuristic'] == 'family'}
-    vho_genus = {t['matchName'] for t in vho_taxa if t['rankHeuristic'] == 'genus'}
+    vho_family = {family_key(t['matchName']) for t in vho_taxa if t['rankHeuristic'] == 'family'}
+    vho_genus = {t['matchName']: t.get('family', '') for t in vho_taxa
+                 if t['rankHeuristic'] == 'genus'}
     pools = {'A': [], 'B': []}
     for qid, c in candidates.items():
         if not is_species_rank(c['organismName']):
@@ -86,7 +106,8 @@ def main(argv=None):
     parser.add_argument('--lotus-manifest', type=Path,
                         default=ROOT / 'data/manifests/lotus-frozen-260413.json')
     parser.add_argument('--out', type=Path,
-                        default=ROOT / 'data/annotation/book-names-sheet-v1.csv')
+                        default=ROOT / 'data/annotation/book-names-sheet-v2.csv')
+    parser.add_argument('--note', help='why this sheet version exists (stored in .meta.json)')
     args = parser.parse_args(argv)
     paths, info = _lotus_inputs(args.lotus_manifest)
     candidates, _ = plant_candidates(_csv(paths['frozen']), _csv(paths['metadata']))
@@ -95,7 +116,10 @@ def main(argv=None):
     meta = {'sheet': args.out.name, 'lotusInput': info, 'poolSizes': POOL_SIZES,
             'poolTotalsBeforeCut': pool_totals, 'focusFamily': FOCUS_FAMILY,
             'ranking': 'LOTUS frozen references desc, structures desc, QID asc',
-            'speciesRank': 'binomial names only', 'wikidataNamesShown': False}
+            'speciesRank': 'binomial names only', 'wikidataNamesShown': False,
+            'vhoLinkRule': VHO_LINK_RULE}
+    if args.note:
+        meta['note'] = args.note
     args.out.with_suffix('.meta.json').write_text(
         json.dumps(meta, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print(json.dumps({'rows': len(rows), 'poolTotalsBeforeCut': pool_totals}))
