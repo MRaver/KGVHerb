@@ -4,20 +4,20 @@ Cập nhật: **2026-12-20**. Lịch sử các phiên trước nằm trong git h
 
 ## 1. Trạng thái hiện tại
 
-**Phase:** P0, P1a và **P1b đã xong** (2026-12-10). Tầng 1 (VHO) đã nằm trong `vietherb-test` và qua validation trên server thật. **P2 đang làm:** P2a (thu thập LOTUS frozen 260413 có checksum), P2b (profile) và P2c (snapshot tên Việt từ Wikidata, 2026-12-14) đã xong. Chỉ 6,1% organism thực vật của LOTUS có tên Việt ứng viên, và Wikidata không có tên Việt cho *Euphorbia hirta* (VHO thì có nhãn "cỏ sữa lá lớn") ⇒ P2c-2 (người dùng chốt 2026-12-14 làm cả hai): (1) người dùng tự tải metadata ScienceDB (có thể cần đăng nhập: suy ra từ mã của trang, chưa kiểm); (2) người dùng ghi tên Việt từ sách vào bảng ghi mù `data/annotation/book-names-sheet-v1.csv` theo [hướng dẫn](annotation/BOOK_NAMES_GUIDE.md). Sau đó là P2d. Đã làm trước những phần không cần dữ liệu ghi sách: snapshot GBIF và mapping VHO cho 300 loài (284 loài phân giải được, 16 loài cần review); schema tầng 2 cùng builder offline ([KG_LAYER2_SCHEMA.md](KG_LAYER2_SCHEMA.md)). Writer Neo4j cho tầng 2 chưa làm. Chi tiết và số liệu ở [KG_LAYER2_PILOT.md](KG_LAYER2_PILOT.md). Song song: track L (literature review, người dùng tự đọc). Danh sách đọc L1 gồm 50 paper đã kiểm chứng identifier, ở [docs/literature/](literature/README.md).
+**Phase:** P0, P1a và **P1b đã xong** (2026-12-10). Tầng 1 (VHO) đã nằm trong `vietherb-test` và qua validation trên server thật. **P2 đang làm:** P2a (thu thập LOTUS frozen 260413 có checksum), P2b (profile) và P2c (snapshot tên Việt từ Wikidata, 2026-12-14) đã xong. Chỉ 6,1% organism thực vật của LOTUS có tên Việt ứng viên, và Wikidata không có tên Việt cho *Euphorbia hirta* (VHO thì có nhãn "cỏ sữa lá lớn") ⇒ P2c-2 (người dùng chốt 2026-12-14 làm cả hai): (1) người dùng tự tải metadata ScienceDB (có thể cần đăng nhập: suy ra từ mã của trang, chưa kiểm); (2) người dùng ghi tên Việt từ sách vào bảng ghi mù `data/annotation/book-names-sheet-v2.csv` (v2 thay v1 từ 2026-12-20, §5g) theo [hướng dẫn](annotation/BOOK_NAMES_GUIDE.md). Sau đó là P2d. Đã làm trước những phần không cần dữ liệu ghi sách: snapshot GBIF và mapping VHO cho 300 loài của bảng v2 (285 loài phân giải được, 15 loài cần review); schema tầng 2 cùng builder offline ([KG_LAYER2_SCHEMA.md](KG_LAYER2_SCHEMA.md)). Writer Neo4j cho tầng 2 chưa làm. Chi tiết và số liệu ở [KG_LAYER2_PILOT.md](KG_LAYER2_PILOT.md). Song song: track L (literature review, người dùng tự đọc). Danh sách đọc L1 gồm 50 paper đã kiểm chứng identifier, ở [docs/literature/](literature/README.md).
 
 **Audit 2026-12-14:** đã kiểm lại mọi kết luận từ đầu dự án bằng script độc lập. Kết quả: 22 đúng, 17 vội, 8 sai hoặc lỗi thời, 2 chưa kiểm được. Tài liệu đã sửa. Tình trạng các đề xuất:
 - Đề xuất 1–3 (sửa code khớp tên với VHO) đã làm ngày 2026-12-20 (§5f).
 - Đề xuất 5 (pool B) đã chốt ngày 2026-12-19: giữ nguyên thứ tự.
 - Còn lại đề xuất 4, 6, 7.
-- **Mới, chờ người dùng quyết:** pool B không có loài nào thuộc Asteraceae hay Fabaceae (§5f).
+- Pool B thiếu Asteraceae và Fabaceae: người dùng chốt ngày 2026-12-20, đã sinh lại thành bảng v2 (§5g).
 
 Xem [AUDIT_2026-12-14.md](AUDIT_2026-12-14.md) và §5e.
 
 | Hạng mục | Trạng thái |
 |---|---|
 | Parser/codec RDF-faithful, ImportPlan, guarded writer, runner | Implemented, kiểm chứng offline và trên Neo4j thật |
-| Test offline | **144 passed, 84.996s** (2026-12-20, sau khi sửa code khớp tên với VHO, §5f) |
+| Test offline | **147 passed, 53.674s** (2026-12-20, sau khi có bảng ghi sách v2, §5g) |
 | Dry-run offline | Pass: 2646 triple, 6 root, 1288 IRI term, 97 literal term, missing/extra/mismatch 0/0/0 |
 | Import Neo4j thật | **Pass** (§5d): import, 5 rollback probe, round-trip strict, idempotency, duplicate-role rejection, validation sau rollback |
 | Layer 2 (dữ liệu làm giàu) | Đang làm (P2): snapshot LOTUS, Wikidata và GBIF; mapping VHO ở bậc loài, chi, họ; schema và builder offline. Writer Neo4j chưa làm. Xem [KG_LAYER2_PILOT.md](KG_LAYER2_PILOT.md) |
@@ -64,6 +64,21 @@ Thiết kế và API importer: [KG_LAYER1_IMPORTER.md](KG_LAYER1_IMPORTER.md). B
 2. Chưa có nguồn công dụng tiếng Việt vừa có quyền sử dụng vừa có provenance (HERBAL_DATA_FEASIBILITY).
 3. ~~snapshotKey phụ thuộc đường dẫn~~ → **đã sửa ở P1a**, xem §5.
 
+## 5g. Bảng ghi sách v2, có thêm họ Cúc và họ Đậu (2026-12-20)
+
+- Người dùng chốt: sinh lại pool B rồi push.
+- **Bảng cần ghi từ nay là `data/annotation/book-names-sheet-v2.csv`.** v1 giữ lại để đối chiếu; lúc thay, v1 chưa có dòng nào được ghi. Hướng dẫn ghi đã lên v2.
+- Pool A giống hệt v1. Pool B giữ 110 dòng, thay 40 (26 Fabaceae, 14 Asteraceae). Cách xếp hạng không đổi.
+- Code:
+  - `pilot_pool`: so tên họ qua `family_key`; chỉ gắn nhãn `genus` khi chi VHO cùng họ với loài (không đổi kết quả trên dữ liệu này); `.meta.json` ghi thêm quy tắc và lý do có v2.
+  - `gbif_taxa fetch --reuse-from`: chép response của request trùng từ snapshot đã xong, từ chối nếu backbone đã đổi.
+  - `vietherb_layer2.build`: mặc định dùng v2, thêm `--gbif-snapshot`.
+- GBIF `gbif-pilot-20261220`: 285 loài phân giải, 15 cần review; map VHO 1 loài / 143 chi / 141 họ. 260 loài chung cho kết quả giống hệt v1.
+- Đáng chú ý: mã GBIF mà LOTUS gán cho *Artemisia annua* trỏ tới bản ghi đồng âm *A. annua* Pall., không phải *A. annua* L. Ca này đang ở danh sách review.
+- Plan tầng 2 cho v2: 38.554 entity, 47.267 assertion, fingerprint `2af694cdcc54786a…`. Chưa ghi gì vào Neo4j.
+- `wikidata_names` (P2c) vẫn so tên họ y hệt, nên dòng "thuộc họ có trong VHO" của P2c chưa tính hai họ này.
+- Phần code và dữ liệu nằm ở commit `05d164b`; tài liệu nằm ở commit kế tiếp.
+
 ## 5f. Sửa code khớp tên với VHO (2026-12-20)
 
 - Người dùng đồng ý làm đề xuất 1–3 của audit và dặn ghi chú rằng chi thực vật *Anabaena* nay gọi là *Romanoa*.
@@ -103,10 +118,7 @@ Thiết kế và API importer: [KG_LAYER1_IMPORTER.md](KG_LAYER1_IMPORTER.md). B
   - GBIF: map bậc loài 1 (*E. hirta* → `euphorbia_hira`, qua `rdfs:label` "euphorbia hirta"@en), bậc chi 143, bậc họ 138, không map 2. Có 0 ca bị từ chối.
     - Ngoài *E. hirta*, chỉ đổi phần method của 143 dòng bậc chi (thêm "VHO family euphorbiaceae == backbone family").
   - Plan tầng 2: `VhoClass` 73 → 74, entity 36.349 → 36.350, `MAPPED_TO` vẫn 282. Fingerprint `0e4e7f12…` → `10a53f96b97dd164…`. Các số khác giữ nguyên.
-- **Chờ người dùng quyết:** pool B không có loài nào thuộc Asteraceae (4.283 organism trong LOTUS) hay Fabaceae (2.561).
-  - Nguyên nhân: `pilot_pool.vho_link` so tên họ y hệt, mà VHO ghi `compositae`/`leguminosae`.
-  - Code `pilot_pool` và `wikidata_names` được giữ nguyên, để file bảng ghi sách và snapshot P2c vẫn tái lập được.
-  - Bảng chưa có dòng nào được ghi, nên nếu sinh lại pool B bây giờ thì không mất công ghi.
+- Phát hiện thêm: pool B của bảng v1 không có loài nào thuộc Asteraceae hay Fabaceae. Đã xử lý ở §5g.
 - Việc có thể làm sau (chưa làm): đối chiếu 287 chi VHO với tên accepted trong GBIF, để biết trong 220 chi không khớp có bao nhiêu chi mang tên cũ như *Anabaena* → *Romanoa*.
 
 ## 5e. Audit kết luận (2026-12-14)

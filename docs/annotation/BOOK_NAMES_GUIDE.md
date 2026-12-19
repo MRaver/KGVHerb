@@ -1,10 +1,10 @@
-# Hướng dẫn ghi tên Việt từ sách (P2c-2) — v1
+# Hướng dẫn ghi tên Việt từ sách (P2c-2) — v2 (2026-12-20)
 
 **Mục đích:** tạo một bộ tên Việt cho các loài pilot mà chính mình kiểm chứng được, có nguồn và số trang. Bộ này dùng để:
 1. đo xem tên Việt trên Wikidata (và ScienceDB) đúng bao nhiêu, thiếu bao nhiêu;
 2. làm dữ liệu chuẩn cho bước nối tên Việt với taxon (entity linking).
 
-**File cần điền:** `data/annotation/book-names-sheet-v1.csv` (Excel mở được, giữ nguyên dấu tiếng Việt). Sách khai báo trong `data/annotation/books.csv`.
+**File cần điền:** `data/annotation/book-names-sheet-v2.csv` (**không điền vào bản v1**; Excel mở được, giữ nguyên dấu tiếng Việt). Sách khai báo trong `data/annotation/books.csv`.
 
 ## 1. Khai báo sách trước khi bắt đầu
 
@@ -55,4 +55,9 @@ Quy tắc:
   - Nếu được, nhờ một bạn thứ hai ghi độc lập khoảng 20% số dòng, chọn ngẫu nhiên có seed. Khi đó có thể tính độ đồng thuận.
 - Sách là nguồn thứ cấp, có năm xuất bản. Tên khoa học trong sách có thể đã cũ so với GBIF.
 
-Mọi thay đổi hướng dẫn thì tăng số phiên bản (v2…) và ghi ngày.
+Mọi thay đổi hướng dẫn thì tăng số phiên bản và ghi ngày.
+
+## Lịch sử phiên bản
+
+- **v2 (2026-12-20):** chuyển sang `book-names-sheet-v2.csv`. Pool B của v1 thiếu hẳn họ Cúc (Asteraceae) và họ Đậu (Fabaceae) vì code so tên họ y hệt. Pool A và cách ghi không đổi. Lúc chuyển, v1 chưa có dòng nào được ghi.
+- **v1 (2026-12-14):** bản đầu.

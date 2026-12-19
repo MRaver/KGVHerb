@@ -31,3 +31,10 @@ Các bảng sinh ra **một cách tất định** từ snapshot đã có manifes
 - **Mapping VHO chỉ là `heuristic-candidate`, chưa ai review.** Quy tắc nằm ở `gbif_taxa.map_to_vho` và được chép vào trường `vhoMappingPolicy` của profile. IRI của VHO không bị sửa.
 - Cột `gbif_species` và `vho_refused` có từ 2026-12-20.
 - Số liệu tổng hợp ở `data/profiles/gbif-pilot-20261214.json`.
+- Đây là bảng của bản ghi sách **v1**. Lệnh trên cần thêm `--sheet data/annotation/book-names-sheet-v1.csv`, vì mặc định nay là v2.
+
+## gbif-pilot-20261220.tsv
+
+- Bảng đang dùng, cho `data/annotation/book-names-sheet-v2.csv`. Cột, nguồn và giấy phép như bảng trên.
+- Lệnh tạo: `python -m vietherb_enrichment.gbif_taxa analyze --snapshot gbif-pilot-20261220`
+- Manifest `data/manifests/gbif-pilot-20261220.json` ghi `reusedFrom` cho các response chép từ snapshot 20261214.

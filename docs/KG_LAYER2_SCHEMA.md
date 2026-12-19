@@ -107,6 +107,22 @@ entity ∈ Taxon | Compound | Reference | VernacularName | ExternalId | VhoClass
 - Locator của evidence `derived-mapping` có thêm trường `gbifSpecies`.
 - Fingerprint đổi từ `0e4e7f12…` sang `10a53f96b97dd164…`, vì method của 143 mapping bậc chi giờ ghi thêm phần kiểm tra họ.
 
+**Chạy cho bảng v2 (2026-12-20)**, snapshot `gbif-pilot-20261220`. Đây là plan hiện tại, vẫn chưa phải pilot:
+
+| | v1 | v2 |
+|---|---|---|
+| Entity | 36.350 | 38.554 |
+| `Taxon` / `Compound` / `Reference` | 579 / 24.539 / 10.614 | 579 / 25.840 / 11.530 |
+| `VernacularName` / `ExternalId` / `VhoClass` | 247 / 297 / 74 | 238 / 296 / 71 |
+| `FOUND_IN` | 42.872 | 46.163 |
+| `HAS_VERNACULAR_NAME` / `HAS_IDENTIFIER` | 247 / 297 | 238 / 296 |
+| `SAME_TAXON_AS` / `MAPPED_TO` | 284 / 282 | 285 / 285 |
+| Evidence | 70.245 | 76.292 |
+| `source-asserted` / `source-validated` / `heuristic-candidate` | 69.627 / 22 / 596 | 75.681 / 18 / 593 |
+
+- Fingerprint v2: `2af694cdcc54786a…`.
+- Lệnh build mặc định dùng v2. Muốn build lại v1 thì thêm `--sheet data/annotation/book-names-sheet-v1.csv --gbif-snapshot gbif-pilot-20261214`.
+
 ## 6. Chưa làm
 
 - Writer Neo4j và constraint.

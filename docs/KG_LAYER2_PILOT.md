@@ -168,17 +168,49 @@ Người dùng chốt làm **cả hai** hướng.
 - Mô tả của bộ dữ liệu nói tên Việt là "curated", nhưng nguồn của từng tên chưa rõ. Đối chiếu với bộ ghi từ sách sẽ cho biết ScienceDB đúng đến đâu.
 
 **(2) Bảng ghi mù từ sách** (`vietherb_enrichment.pilot_pool`):
-- File `data/annotation/book-names-sheet-v1.csv` (UTF-8 có BOM để Excel hiển thị đúng dấu), kèm `.meta.json`.
+- File cần ghi: `data/annotation/book-names-sheet-v2.csv` (UTF-8 có BOM để Excel hiển thị đúng dấu), kèm `.meta.json`. Bản v1 (2026-12-14) được giữ lại để đối chiếu, không dùng để ghi.
 - Pool A: loài (chỉ tên hai từ) thuộc Euphorbiaceae. Pool B: loài thuộc các họ khác có trong VHO. Mỗi pool 150 dòng, xếp theo số reference trong LOTUS, sau đó theo số cấu trúc, sau đó theo QID.
-  - **Lưu ý (audit 2026-12-14):** số reference trong LOTUS đo mức độ được nghiên cứu hóa học, không đo mức độ dùng làm thuốc. Vì vậy trong 32 dòng đầu của pool B có *Arabidopsis thaliana* (rank 2), *Solanum lycopersicum*, *Zea mays*, *Nicotiana tabacum*, *Oryza sativa*.
+  - **Lưu ý (audit 2026-12-14):** số reference trong LOTUS đo mức độ được nghiên cứu hóa học, không đo mức độ dùng làm thuốc. Vì vậy trong 32 dòng đầu của pool B có *Arabidopsis thaliana* (rank 2), *Solanum lycopersicum*, *Zea mays*, *Nicotiana tabacum* (đúng với cả v1 và v2).
   - Quyết định ở §1 ("cây thuốc phổ biến") chỉ được bảo đảm nhờ bước lọc `in_book = y` với sách cây thuốc.
   - **Người dùng chốt giữ nguyên thứ tự này (2026-12-19).** Vì vậy pool B của pilot được hiểu là "loài thuộc họ khác có trong VHO, được nghiên cứu hóa học nhiều (theo LOTUS) và có trong sách cây thuốc". Loài sách không có thì ghi `n` rồi đi tiếp.
-  - **Phát hiện 2026-12-20, chờ người dùng quyết:** pool B **không có loài nào thuộc Asteraceae hay Fabaceae**. `pilot_pool.vho_link` so tên họ y hệt, mà VHO ghi hai họ này là `compositae` và `leguminosae`, còn LOTUS ghi Asteraceae và Fabaceae. Hai họ này có 4.283 và 2.561 organism trong LOTUS. Đây là lỗ hổng trong cách chọn mẫu, khác với chuyện thứ tự đã chốt. Code `pilot_pool` được giữ nguyên để file bảng hiện tại vẫn tái lập được. Bảng chưa có dòng nào được ghi (`in_book` trống ở cả 300 dòng), nên nếu cần thì sinh lại bây giờ không mất công ghi.
+  - **v2 thay v1 (người dùng chốt 2026-12-20).** Pool B của v1 không có loài nào thuộc Asteraceae hay Fabaceae, vì `pilot_pool` so tên họ y hệt: VHO ghi `compositae`/`leguminosae`, còn LOTUS ghi Asteraceae/Fabaceae. Từ v2, tên họ được quy đổi theo ICN Điều 18.5 trước khi so.
+    - Pool A giống hệt v1. Cách xếp hạng không đổi.
+    - Số loài đủ điều kiện vào pool B tăng từ 17.054 lên 23.667.
+    - Trong 150 dòng pool B: giữ 110, thay 40 (v1 rank 111–150 ra; 26 Fabaceae và 14 Asteraceae vào).
+    - 32 dòng đầu có thêm 6 loài: *Glycine max* (10), *Artemisia annua* (14), *Phaseolus vulgaris* (15), *Pisum sativum* (19), *Glycyrrhiza glabra* (23), *Sophora flavescens* (27).
+    - v1 chưa có dòng nào được ghi, nên không mất dữ liệu. Muốn sinh lại v1 thì dùng code ở commit `4bdd03e`; đã kiểm code đó cho ra đúng các loài và thứ tự của v1.
 - **Không hiện tên Wikidata**, để bộ ghi từ sách dùng được làm chuẩn đánh giá không thiên lệch.
 - Quy tắc chọn pilot: 48 dòng `in_book = y` đầu tiên của pool A và 32 dòng đầu tiên của pool B, tính theo rank, tổng khoảng 80 loài.
 - Hướng dẫn ở [annotation/BOOK_NAMES_GUIDE.md](annotation/BOOK_NAMES_GUIDE.md). Giới hạn: chỉ một người ghi.
 
-### P2d (phần không phụ thuộc vào việc ghi sách) — GBIF backbone (2026-12-14)
+### P2d (phần không phụ thuộc vào việc ghi sách) — GBIF backbone
+
+#### Bảng v2 — snapshot `gbif-pilot-20261220` (bản đang dùng)
+
+- Tạo bởi `gbif_taxa fetch --snapshot gbif-pilot-20261220 --reuse-from gbif-pilot-20261214`, rồi `analyze`. Kết quả nằm ở `data/profiles/` và `data/derived/`.
+- 599 response: 519 chép nguyên byte từ snapshot cũ (manifest giữ thời điểm lấy gốc và ghi `reusedFrom`), 80 lấy mới.
+- Kiểm tra hai lần lấy có cùng backbone không:
+  - bản ghi backbone lấy lại có DOI, `pubDate` (2023-08-28) và `modified` như cũ; code từ chối dùng lại nếu khác;
+  - cả 39 bản ghi loài mới đều mang `datasetKey` của backbone này;
+  - gọi lại 2 request cũ của *E. hirta* cho các trường chính giống hệt. Đây chỉ là mẫu 2 request.
+
+| | v1 (300 loài) | v2 (300 loài) |
+|---|---|---|
+| `agree` / `matchOnly` (chấp nhận) | 277 / 7 = 284 | 278 / 7 = **285** |
+| `conflict` / `lotusOnly` / `unresolved` (review) | 6 / 8 / 2 = 16 | 5 / 7 / 3 = **15** |
+| Map VHO: loài / chi / họ / không map | 1 / 143 / 138 / 2 | 1 / 143 / 141 / 0 |
+| Mapping bị từ chối vì khác họ | 0 | 0 |
+
+- 260 loài chung có kết quả giống hệt nhau giữa hai bản. Hai loài không map được ở v1 (*Peganum harmala*, *Rehmannia glutinosa*) không còn trong v2.
+- Trong 40 loài mới, 37 map ở bậc họ nhờ quy đổi tên (`compositae`, `leguminosae`), 3 cần review:
+  - ***Artemisia annua*** (pool B rank 14, `conflict`): mã LOTUS trỏ tới *A. annua* **Pall.**, synonym của *A. gmelinii*. So tên chính xác ra *A. annua* **L.** (ACCEPTED). Cùng kiểu với *Euphorbia esula*: hai bản ghi đồng âm khác tác giả. Chưa kiểm tài liệu LOTUS trích dẫn.
+  - *Astragalus membranaceus* (rank 125, `lotusOnly`): mã LOTUS là synonym của *A. mongholicus* Bunge, nhưng so tên strict chỉ ra tới chi.
+  - *Cullen corylifolia* (rank 109, `unresolved`): LOTUS không có mã GBIF; so tên chỉ khớp gần đúng với *Cullen corylifolium* (L.) Medik.
+- Cặp QID trùng accepted key: 11 theo mã thô, 6 sau khi phân giải. Cặp mới đã phân giải là *Matricaria chamomilla* / *Chamomilla recutita*.
+
+#### Bảng v1 — snapshot `gbif-pilot-20261214` (lịch sử)
+
+Các số và phân tích từ đây tới hết mục P2d là của v1.
 
 Tạo bởi `python -m vietherb_enrichment.gbif_taxa fetch|analyze --snapshot gbif-pilot-20261214`.
 - Đầu vào: 300 loài của bảng ghi sách (pool A + B).
@@ -242,7 +274,7 @@ Tên khoa học không kèm tác giả là mơ hồ, và các hệ phân loại 
 - Từ 2026-12-20: **1 loài map ở bậc loài** (*Euphorbia hirta* → `euphorbia_hira`, qua `rdfs:label` của VHO), 143 ở bậc chi, 138 ở bậc họ, 2 không map được. Code cũ chỉ thử chi rồi đến họ, cho kết quả 144 / 138 / 2.
 - Map ở bậc loài hoặc bậc chi chỉ được nhận khi class VHO nằm dưới cùng họ với bản ghi GBIF. Hai họ được so sau khi quy đổi tên theo ICN Điều 18.5. Nếu khác họ, mức đó bị từ chối và ghi vào cột `vho_refused` cùng trường `vhoMappingRefusals`, rồi code thử mức kế tiếp (đề xuất 2 của audit).
   - Lần chạy 2026-12-20: **không có ca nào bị từ chối**. Cả 143 loài map bậc chi đều có họ GBIF là Euphorbiaceae, trùng với họ của các chi VHO.
-- Tên họ ở bậc họ cũng được quy đổi như vậy (VHO `compositae` khớp GBIF Asteraceae). Trong 300 loài của bảng không có loài nào thuộc Asteraceae hay Fabaceae (xem bảng ghi sách ở mục P2c-2), nên quy tắc này chưa được dùng tới.
+- Tên họ ở bậc họ cũng được quy đổi như vậy (VHO `compositae` khớp GBIF Asteraceae). Trong 300 loài của v1 không có loài nào thuộc Asteraceae hay Fabaceae, nên quy tắc này chỉ được dùng tới từ v2.
 - *Peganum harmala* không map được vì GBIF xếp vào Tetradiclidaceae; *Rehmannia glutinosa* vì GBIF xếp vào Rehmanniaceae.
   - VHO không có hai họ này, nhưng có `zygophyllaceae`, `nitrariaceae`, `scrophulariaceae` và `orobanchaceae`. Theo hiểu biết của agent (chưa kiểm nguồn), đây là các họ mà hệ phân loại khác từng dùng cho hai chi này.
   - Vì vậy đây **có thể** là khác biệt về cách giới hạn họ giữa các hệ phân loại. Đây là diễn giải, chưa kiểm bằng nguồn thứ hai.
