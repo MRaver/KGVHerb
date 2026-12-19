@@ -63,6 +63,8 @@ Tạo bởi `python -m vietherb_enrichment.lotus_profile`. Kết quả ở `data
 - Họ: 310/410 tên họ của VHO có trong LOTUS (18.361 organism thuộc các họ khớp).
 - **Chi: 67/287** (483 organism thực vật).
   - Bản trước ghi 68/287 (493 organism) là **sai** (audit 2026-12-14). Chi thực vật `anabaena` của VHO (dưới `euphorbiaceae`) đã khớp tên với 10 organism *Anabaena*/*Dolichospermum* của LOTUS; đó là vi khuẩn lam, kingdom để trống. Khớp tên mà không ràng buộc kingdom sẽ gặp đồng âm khác giới.
+    - Nguồn (tra 2026-12-19): IPNI có *Anabaena* A.Juss., Euphorbiaceae. GBIF backbone ghi đây là synonym, tên accepted là *Romanoa* Trevis. Vì là tên cũ nên tìm kiếm thông thường chỉ ra vi khuẩn lam (*Anabaena* Bory ex Bornet & Flahault).
+    - Class `anabaena` của VHO không có nhãn. Ít nhất chi này của VHO mang tên cũ; các chi khác có như vậy không thì chưa kiểm.
   - File `data/profiles/lotus-260413.json` vẫn ghi 68/493 cho tới khi sửa code (đề xuất 1 của audit).
   - 220/287 chi (77%) không khớp chính xác tên chi nào trong LOTUS. Điều này **không** chứng minh các chi đó không có dữ liệu hóa học: LOTUS có thể dùng tên khác (synonym) cho cùng chi. Chưa kiểm.
 - Loài: 1/2. `euphorbia_hira` của VHO **không khớp**. Nhiều khả năng đây là lỗi chính tả của *Euphorbia hirta*.
@@ -157,7 +159,8 @@ Người dùng chốt làm **cả hai** hướng.
 - File `data/annotation/book-names-sheet-v1.csv` (UTF-8 có BOM để Excel hiển thị đúng dấu), kèm `.meta.json`.
 - Pool A: loài (chỉ tên hai từ) thuộc Euphorbiaceae. Pool B: loài thuộc các họ khác có trong VHO. Mỗi pool 150 dòng, xếp theo số reference trong LOTUS, sau đó theo số cấu trúc, sau đó theo QID.
   - **Lưu ý (audit 2026-12-14):** số reference trong LOTUS đo mức độ được nghiên cứu hóa học, không đo mức độ dùng làm thuốc. Vì vậy trong 32 dòng đầu của pool B có *Arabidopsis thaliana* (rank 2), *Solanum lycopersicum*, *Zea mays*, *Nicotiana tabacum*, *Oryza sativa*.
-  - Quyết định ở §1 ("cây thuốc phổ biến") chỉ được bảo đảm nhờ bước lọc `in_book = y` với sách cây thuốc. Nếu muốn đổi tiêu chí xếp hạng thì phải đổi trước khi ghi sách.
+  - Quyết định ở §1 ("cây thuốc phổ biến") chỉ được bảo đảm nhờ bước lọc `in_book = y` với sách cây thuốc.
+  - **Người dùng chốt giữ nguyên thứ tự này (2026-12-19).** Vì vậy pool B của pilot được hiểu là "loài thuộc họ khác có trong VHO, được nghiên cứu hóa học nhiều (theo LOTUS) và có trong sách cây thuốc". Loài sách không có thì ghi `n` rồi đi tiếp.
 - **Không hiện tên Wikidata**, để bộ ghi từ sách dùng được làm chuẩn đánh giá không thiên lệch.
 - Quy tắc chọn pilot: 48 dòng `in_book = y` đầu tiên của pool A và 32 dòng đầu tiên của pool B, tính theo rank, tổng khoảng 80 loài.
 - Hướng dẫn ở [annotation/BOOK_NAMES_GUIDE.md](annotation/BOOK_NAMES_GUIDE.md). Giới hạn: chỉ một người ghi.

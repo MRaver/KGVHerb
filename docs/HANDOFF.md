@@ -1,17 +1,17 @@
 # KGVHerb — Handoff
 
-Cập nhật: **2026-12-14**. Lịch sử các phiên trước nằm trong git history. Lộ trình xem ở [RESEARCH_ROADMAP.md](RESEARCH_ROADMAP.md).
+Cập nhật: **2026-12-19**. Lịch sử các phiên trước nằm trong git history. Lộ trình xem ở [RESEARCH_ROADMAP.md](RESEARCH_ROADMAP.md).
 
 ## 1. Trạng thái hiện tại
 
 **Phase:** P0, P1a và **P1b đã xong** (2026-12-10). Tầng 1 (VHO) đã nằm trong `vietherb-test` và qua validation trên server thật. **P2 đang làm:** P2a (thu thập LOTUS frozen 260413 có checksum), P2b (profile) và P2c (snapshot tên Việt từ Wikidata, 2026-12-14) đã xong. Chỉ 6,1% organism thực vật của LOTUS có tên Việt ứng viên, và Wikidata không có tên Việt cho *Euphorbia hirta* (VHO thì có nhãn "cỏ sữa lá lớn") ⇒ P2c-2 (người dùng chốt 2026-12-14 làm cả hai): (1) người dùng tự tải metadata ScienceDB (có thể cần đăng nhập: suy ra từ mã của trang, chưa kiểm); (2) người dùng ghi tên Việt từ sách vào bảng ghi mù `data/annotation/book-names-sheet-v1.csv` theo [hướng dẫn](annotation/BOOK_NAMES_GUIDE.md). Sau đó là P2d. Đã làm trước những phần không cần dữ liệu ghi sách: snapshot GBIF và mapping VHO cho 300 loài (284 loài phân giải được, 16 loài cần review); schema tầng 2 cùng builder offline ([KG_LAYER2_SCHEMA.md](KG_LAYER2_SCHEMA.md)). Writer Neo4j cho tầng 2 chưa làm. Chi tiết và số liệu ở [KG_LAYER2_PILOT.md](KG_LAYER2_PILOT.md). Song song: track L (literature review, người dùng tự đọc). Danh sách đọc L1 gồm 50 paper đã kiểm chứng identifier, ở [docs/literature/](literature/README.md).
 
-**Audit 2026-12-14:** đã kiểm lại mọi kết luận từ đầu dự án bằng script độc lập. Kết quả: 22 đúng, 17 vội, 8 sai hoặc lỗi thời, 2 chưa kiểm được. Tài liệu đã sửa; còn 7 đề xuất chờ người dùng quyết. Xem [AUDIT_2026-12-14.md](AUDIT_2026-12-14.md) và §5e.
+**Audit 2026-12-14:** đã kiểm lại mọi kết luận từ đầu dự án bằng script độc lập. Kết quả: 22 đúng, 17 vội, 8 sai hoặc lỗi thời, 2 chưa kiểm được. Tài liệu đã sửa. Còn 6 đề xuất chờ người dùng quyết; đề xuất về pool B đã chốt giữ nguyên (2026-12-19). Xem [AUDIT_2026-12-14.md](AUDIT_2026-12-14.md) và §5e.
 
 | Hạng mục | Trạng thái |
 |---|---|
 | Parser/codec RDF-faithful, ImportPlan, guarded writer, runner | Implemented, kiểm chứng offline và trên Neo4j thật |
-| Test offline | **136 passed, 99.818s** (2026-12-14, sau audit; đợt audit không sửa code) |
+| Test offline | **136 passed, 54.151s** (2026-12-19, sau khi bổ sung nguồn Anabaena; không sửa code) |
 | Dry-run offline | Pass: 2646 triple, 6 root, 1288 IRI term, 97 literal term, missing/extra/mismatch 0/0/0 |
 | Import Neo4j thật | **Pass** (§5d): import, 5 rollback probe, round-trip strict, idempotency, duplicate-role rejection, validation sau rollback |
 | Layer 2 (dữ liệu làm giàu) | Đang làm (P2): snapshot LOTUS, Wikidata và GBIF; schema và builder offline. Writer Neo4j chưa làm. Xem [KG_LAYER2_PILOT.md](KG_LAYER2_PILOT.md) |
@@ -75,7 +75,8 @@ Thiết kế và API importer: [KG_LAYER1_IMPORTER.md](KG_LAYER1_IMPORTER.md). B
   - cả 287 chi VHO đều thuộc `euphorbiaceae`;
   - 32 dòng đầu của pool B có những loài được nghiên cứu nhiều nhưng chưa chắc là cây thuốc, như *Arabidopsis*, ngô, lúa;
   - ma trận paper lấy sai họ của 2 tác giả Việt.
-- Không sửa code và file sinh tự động. 7 đề xuất chờ người dùng quyết (mục "Đề xuất" của báo cáo).
+- Không sửa code và file sinh tự động. 7 đề xuất (mục "Đề xuất" của báo cáo); người dùng đã chốt đề xuất 5 ngày 2026-12-19: **giữ nguyên thứ tự pool B**.
+- 2026-12-19: người dùng hỏi lại vì tìm kiếm chỉ ra vi khuẩn lam. Đã tra nguồn: IPNI có *Anabaena* A.Juss. (Euphorbiaceae); GBIF ghi là synonym của *Romanoa* Trevis. Kết luận về lỗi khớp nhầm giữ nguyên, nay có nguồn.
 
 ## 5d. P1b — integration suite PASS (2026-12-10 18:4x local, ~11:42Z)
 
