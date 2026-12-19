@@ -165,8 +165,8 @@ class AdapterTests(unittest.TestCase):
         rows = [dict(base, qid='Q1', organism_name='Euphorbia hirta', lotus_gbif_id='3068937',
                      resolution='agree', resolved_key='3068937', lotus_key_status='ACCEPTED',
                      match_type='EXACT', vho_iri=VHO,
-                     vho_match_rank='genus', vho_method='exact', gbif_genus='Euphorbia',
-                     gbif_family='Euphorbiaceae'),
+                     vho_match_rank='species', vho_method='exact', gbif_species='Euphorbia hirta',
+                     gbif_genus='Euphorbia', gbif_family='Euphorbiaceae'),
                 dict(base, qid='Q2', organism_name='Eichhornia crassipes', lotus_gbif_id='2765940',
                      resolution='agree', resolved_key='2765942', lotus_key_status='SYNONYM',
                      match_type='EXACT'),
@@ -179,12 +179,15 @@ class AdapterTests(unittest.TestCase):
         stats = adapters.gbif_taxa(self.b, rows, {'Q1', 'Q2', 'Q3', 'Q4'}, gb, self.src,
                                    'gbif-pilot-20261214', '2023-08-28')
         plan = self.b.build()
-        self.assertEqual(stats, {'hasIdentifier': 3, 'mappedTo:genus': 1, 'mappedTo:none': 3,
+        self.assertEqual(stats, {'hasIdentifier': 3, 'mappedTo:species': 1, 'mappedTo:none': 3,
                                  'needsReview:unresolved': 1, 'sameTaxonAs:agree': 3})
         same = [a for a in plan.assertions if a['type'] == 'SAME_TAXON_AS']
         self.assertEqual(len({a['objectKey'] for a in same}), 2)  # Q2 and Q3 share one
         mapped = next(e for e in plan.evidences if e['evidenceType'] == 'derived-mapping')
         self.assertEqual(mapped['status'], 'heuristic-candidate')
+        self.assertEqual(mapped['locator']['gbifSpecies'], 'Euphorbia hirta')
+        rel = next(a for a in plan.assertions if a['type'] == 'MAPPED_TO')
+        self.assertEqual(rel['qualifiers'], {'matchRank': 'species'})
 
 if __name__ == '__main__':
     unittest.main()

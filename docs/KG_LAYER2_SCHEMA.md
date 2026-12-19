@@ -100,9 +100,16 @@ entity ∈ Taxon | Compound | Reference | VernacularName | ExternalId | VhoClass
 
 - Evidence theo trạng thái: `source-asserted` 69.627, `source-validated` 22, `heuristic-candidate` 596.
 
+**Chạy lại 2026-12-20**, sau khi sửa mapping VHO (thêm bậc loài qua `rdfs:label` và guard nhất quán họ; xem KG_LAYER2_PILOT, mục GBIF). Kết quả:
+- `MAPPED_TO` vẫn là 282 assertion, chia thành 1 bậc loài, 143 bậc chi và 138 bậc họ (trước đó 144 bậc chi và 138 bậc họ).
+- Entity `VhoClass` tăng từ 73 lên 74, vì có thêm `euphorbia_hira`. Tổng số entity tăng từ 36.349 lên 36.350.
+- Các số đếm khác giữ nguyên.
+- Locator của evidence `derived-mapping` có thêm trường `gbifSpecies`.
+- Fingerprint đổi từ `0e4e7f12…` sang `10a53f96b97dd164…`, vì method của 143 mapping bậc chi giờ ghi thêm phần kiểm tra họ.
+
 ## 6. Chưa làm
 
 - Writer Neo4j và constraint.
 - Adapter cho sách và ScienceDB (chờ dữ liệu).
-- `SAME_TAXON_AS` từ GBIF (P2d).
+- `SAME_TAXON_AS` từ GBIF: đã có trong plan offline (284 assertion, xem §5); chưa ghi vào Neo4j.
 - Review UI.

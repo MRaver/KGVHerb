@@ -28,10 +28,12 @@
     "resolution:matchOnly": 7,
     "resolution:unresolved": 2,
     "vhoMapping:family": 138,
-    "vhoMapping:genus": 144,
-    "vhoMapping:none": 2
+    "vhoMapping:genus": 143,
+    "vhoMapping:none": 2,
+    "vhoMapping:species": 1
   },
   "resolutionPolicy": "Conservative resolution of one LOTUS organism to a backbone accepted usage. agree : LOTUS key's accepted usage == strict EXACT name match's accepted usage matchOnly : LOTUS key missing or DOUBTFUL, and the strict name match is EXACT/ACCEPTED lotusOnly : LOTUS key resolves but the name does not match exactly (homonyms, higher-rank match) -> review conflict : both resolve, to different usages -> review unresolved: neither resolves -> review Returns (resolution, accepted key or None, genus, family).",
+  "vhoMappingPolicy": "First VHO class whose name equals the backbone accepted species, genus or family name (names: rank -> name), tried in that order. A species or genus hit is refused unless the VHO class lies under the same family as the backbone record (compared with family_key): one spelling can name unrelated taxa, e.g. VHO's plant genus anabaena (Anabaena A.Juss., Euphorbiaceae; GBIF: synonym of Romanoa Trevis.) and the cyanobacterium Anabaena (Nostocaceae). A key shared by several VHO classes is refused as ambiguous. Returns (mapping, refusal notes); refusals are for review.",
   "needsReview": [
     {
       "pool": "A",
@@ -226,6 +228,7 @@
       "resolution": "conflict"
     }
   ],
+  "vhoMappingRefusals": [],
   "acceptedKeysSharedByMultipleTaxa": {
     "3057864": [
       "Q3005001",

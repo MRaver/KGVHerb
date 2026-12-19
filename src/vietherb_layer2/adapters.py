@@ -103,7 +103,8 @@ def wikidata_names(builder, tsv_rows, organism_qids, source_key, snapshot_id):
 def gbif_taxa(builder, tsv_rows, organism_qids, gbif_source, lotus_source, snapshot_id,
               backbone_version):
     """HAS_IDENTIFIER (LOTUS gbifid), SAME_TAXON_AS (-> backbone accepted usage) and
-    MAPPED_TO (-> VHO genus/family class) from the derived GBIF table.
+    MAPPED_TO (-> VHO species/genus/family class, see gbif_taxa.map_to_vho) from the
+    derived GBIF table.
 
     gbif:<key> taxa carry no name: the API mixes canonical and authored names
     across synonym/accepted records, which would make one key's payload differ.
@@ -142,6 +143,7 @@ def gbif_taxa(builder, tsv_rows, organism_qids, gbif_source, lotus_source, snaps
             a = builder.assertion('MAPPED_TO', taxon, vho, {'matchRank': row['vho_match_rank']})
             builder.evidence(a, gbif_source,
                              {'snapshot': snapshot_id, 'qid': row['qid'],
+                              'gbifSpecies': row.get('gbif_species', ''),  # absent in older tables
                               'gbifGenus': row['gbif_genus'], 'gbifFamily': row['gbif_family']},
                              'derived-mapping', 'heuristic-candidate', method=row['vho_method'])
             c[f"mappedTo:{row['vho_match_rank']}"] += 1

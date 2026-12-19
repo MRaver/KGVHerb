@@ -17,28 +17,32 @@ SHEET = [
     {'pool': 'B', 'rank': '2', 'qid': 'Q3', 'organism_name': 'Pontederia crassipes', 'gbif_id': '2765942'},
     {'pool': 'B', 'rank': '3', 'qid': 'Q4', 'organism_name': 'Annona muricata', 'gbif_id': ''},
 ]
-VHO = [{'iri': NS + 'euphorbia', 'local': 'euphorbia', 'matchName': 'euphorbia', 'rankHeuristic': 'genus'},
+VHO = [{'iri': NS + 'euphorbia', 'local': 'euphorbia', 'matchName': 'euphorbia', 'rankHeuristic': 'genus',
+        'family': 'euphorbiaceae', 'labels': []},
        {'iri': NS + 'pontederiaceae', 'local': 'pontederiaceae', 'matchName': 'pontederiaceae',
-        'rankHeuristic': 'family'},
+        'rankHeuristic': 'family', 'family': 'pontederiaceae', 'labels': []},
+       # misspelt local name; VHO's own label carries the accepted spelling
        {'iri': NS + 'euphorbia_hira', 'local': 'euphorbia_hira', 'matchName': 'euphorbia hira',
-        'rankHeuristic': 'species'}]
+        'rankHeuristic': 'species', 'family': 'euphorbiaceae',
+        'labels': [('cỏ sữa lá lớn', 'vn'), ('euphorbia hirta', 'en')]}]
 SPECIES = {
     '3068937': {'key': 3068937, 'canonicalName': 'Euphorbia hirta', 'taxonomicStatus': 'ACCEPTED',
-                'genus': 'Euphorbia', 'family': 'Euphorbiaceae'},
+                'species': 'Euphorbia hirta', 'genus': 'Euphorbia', 'family': 'Euphorbiaceae'},
     '2765940': {'key': 2765940, 'taxonomicStatus': 'SYNONYM', 'acceptedKey': 2765942,
-                'accepted': 'Pontederia crassipes Mart.', 'genus': 'Pontederia',
-                'family': 'Pontederiaceae'},
+                'accepted': 'Pontederia crassipes Mart.', 'species': 'Pontederia crassipes',
+                'genus': 'Pontederia', 'family': 'Pontederiaceae'},
     '2765942': {'key': 2765942, 'canonicalName': 'Pontederia crassipes',
-                'taxonomicStatus': 'ACCEPTED', 'genus': 'Pontederia', 'family': 'Pontederiaceae'},
+                'taxonomicStatus': 'ACCEPTED', 'species': 'Pontederia crassipes',
+                'genus': 'Pontederia', 'family': 'Pontederiaceae'},
 }
 MATCH = {
     'Euphorbia hirta': {'usageKey': 3068937, 'matchType': 'EXACT', 'status': 'ACCEPTED',
-                        'genus': 'Euphorbia', 'family': 'Euphorbiaceae'},
+                        'species': 'Euphorbia hirta', 'genus': 'Euphorbia', 'family': 'Euphorbiaceae'},
     'Eichhornia crassipes': {'usageKey': 2765940, 'acceptedUsageKey': 2765942,
                              'matchType': 'EXACT', 'status': 'SYNONYM'},
     'Pontederia crassipes': {'usageKey': 2765942, 'matchType': 'EXACT', 'status': 'ACCEPTED'},
     'Annona muricata': {'usageKey': 5407273, 'matchType': 'EXACT', 'status': 'ACCEPTED',
-                        'genus': 'Annona', 'family': 'Annonaceae'},
+                        'species': 'Annona muricata', 'genus': 'Annona', 'family': 'Annonaceae'},
     'Euphorbia hira': {'usageKey': 3068937, 'matchType': 'FUZZY', 'confidence': 90,
                        'scientificName': 'Euphorbia hirta L.', 'status': 'ACCEPTED'},
 }
@@ -114,11 +118,19 @@ class GbifTests(unittest.TestCase):
         self.assertEqual((by['Q2']['resolution'], by['Q2']['resolved_key']), ('agree', 2765942))
         self.assertEqual((by['Q4']['resolution'], by['Q4']['resolved_key']), ('matchOnly', 5407273))
         self.assertEqual(profile['acceptedKeysSharedByMultipleTaxa'], {'2765942': ['Q2', 'Q3']})
-        self.assertEqual(by['Q1']['vho_match_rank'], 'genus')
-        self.assertEqual(by['Q1']['vho_iri'], NS + 'euphorbia')
+        # species level through the VHO label; the IRI is VHO's own, unchanged
+        self.assertEqual((by['Q1']['vho_match_rank'], by['Q1']['vho_iri']),
+                         ('species', NS + 'euphorbia_hira'))
+        self.assertIn('VHO rdfs:label "euphorbia hirta"@en', by['Q1']['vho_method'])
+        self.assertIn('VHO family euphorbiaceae == backbone family', by['Q1']['vho_method'])
+        self.assertEqual(by['Q1']['gbif_species'], 'Euphorbia hirta')
         self.assertEqual(by['Q3']['vho_match_rank'], 'family')  # genus not in VHO
+        self.assertEqual(by['Q2']['gbif_species'], 'Pontederia crassipes')  # accepted, via synonym
         self.assertEqual(by['Q4']['lotus_key_status'], 'NO_LOTUS_GBIF_ID')
         self.assertEqual(by['Q4']['vho_match_rank'], '')
+        self.assertEqual(profile['tally']['vhoMapping:species'], 1)
+        self.assertEqual(profile['vhoMappingRefusals'], [])
+        self.assertEqual({r['vho_refused'] for r in rows}, {''})
         self.assertEqual(profile['tally']['resolution:agree'], 3)
         self.assertEqual(profile['tally']['resolution:matchOnly'], 1)
         self.assertEqual(profile['needsReview'], [])
@@ -132,6 +144,48 @@ class GbifTests(unittest.TestCase):
         with self.assertRaises(IntegrityError):
             gt.load_responses(m, raw_root=self.raw)
 
+
+    def test_vho_mapping_refuses_a_homonym_from_another_family(self):
+        # VHO anabaena: plant genus under euphorbiaceae (Anabaena A.Juss.; GBIF:
+        # synonym of Romanoa Trevis.). A backbone record of the cyanobacterium
+        # Anabaena (Nostocaceae) has the same spelling and must not map to it.
+        vho = [{'iri': NS + 'anabaena', 'local': 'anabaena', 'matchName': 'anabaena',
+                'rankHeuristic': 'genus', 'family': 'euphorbiaceae', 'labels': []}]
+        mapping, refused = gt.map_to_vho(gt.vho_index(vho), 'agree',
+                                         {'species': 'Anabaena flos-aquae', 'genus': 'Anabaena',
+                                          'family': 'Nostocaceae'})
+        self.assertEqual(mapping['vhoIri'], '')
+        self.assertEqual(refused, ['genus anabaena: VHO family euphorbiaceae '
+                                   '!= backbone family Nostocaceae'])
+        # no family above the VHO class: cannot be checked, so refused too
+        vho[0]['family'] = ''
+        mapping, refused = gt.map_to_vho(gt.vho_index(vho), 'agree',
+                                         {'genus': 'Anabaena', 'family': 'Euphorbiaceae'})
+        self.assertEqual((mapping['vhoIri'], len(refused)), ('', 1))
+        self.assertIn('VHO family unknown', refused[0])
+
+    def test_vho_mapping_falls_back_and_refuses_ambiguous_names(self):
+        vho = [dict(VHO[0]),
+               {'iri': NS + 'a', 'local': 'a', 'matchName': 'euphorbia x', 'rankHeuristic': 'species',
+                'family': 'euphorbiaceae', 'labels': []},
+               {'iri': NS + 'b', 'local': 'b', 'matchName': 'euphorbia y', 'rankHeuristic': 'species',
+                'family': 'euphorbiaceae', 'labels': [('Euphorbia x', 'en')]}]
+        mapping, refused = gt.map_to_vho(gt.vho_index(vho), 'agree',
+                                         {'species': 'Euphorbia x', 'genus': 'Euphorbia',
+                                          'family': 'Euphorbiaceae'})
+        self.assertEqual((mapping['matchRank'], mapping['vhoIri']), ('genus', NS + 'euphorbia'))
+        self.assertEqual(refused, ['species Euphorbia x: matches 2 VHO classes'])
+
+    def test_vho_family_mapping_uses_conserved_alternative_names(self):
+        vho = [{'iri': NS + 'compositae', 'local': 'compositae', 'matchName': 'compositae',
+                'rankHeuristic': 'family', 'family': 'compositae', 'labels': []}]
+        mapping, refused = gt.map_to_vho(gt.vho_index(vho), 'agree',
+                                         {'species': 'Ageratum conyzoides', 'genus': 'Ageratum',
+                                          'family': 'Asteraceae'})
+        self.assertEqual((mapping['matchRank'], mapping['vhoIri'], refused),
+                         ('family', NS + 'compositae', []))
+        self.assertIn('VHO local name compositae (ICN Art. 18.5 family name; nom. alt. asteraceae)',
+                      mapping['method'])
 
     def test_resolution_policy_sends_disagreements_to_review(self):
         acc = {'key': 1, 'taxonomicStatus': 'ACCEPTED', 'genus': 'G', 'family': 'F'}

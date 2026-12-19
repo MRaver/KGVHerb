@@ -329,8 +329,8 @@
   "vhoOverlap": {
     "family": {
       "vhoNames": 410,
-      "matchedInLotus": 310,
-      "lotusOrganismsUnderMatched": 18361,
+      "matchedInLotus": 312,
+      "lotusOrganismsUnderMatched": 25205,
       "unmatchedSample": [
         "achatocarpaceae",
         "aextoxicaceae",
@@ -352,12 +352,18 @@
         "butomaceae",
         "carlemanniaceae",
         "centrolepidaceae"
-      ]
+      ],
+      "matchedVia": {
+        "compositae": "ICN Art. 18.5 family name, compared as its nom. alt. asteraceae",
+        "leguminosae": "ICN Art. 18.5 family name, compared as its nom. alt. fabaceae"
+      },
+      "kingdomFilter": "Archaeplastida",
+      "matchedOnlyOutsideKingdom": {}
     },
     "genus": {
       "vhoNames": 287,
-      "matchedInLotus": 68,
-      "lotusOrganismsUnderMatched": 493,
+      "matchedInLotus": 67,
+      "lotusOrganismsUnderMatched": 483,
       "unmatchedSample": [
         "acidocroton",
         "acidoton",
@@ -375,19 +381,26 @@
         "alphandia",
         "amperea",
         "amyrea",
+        "anabaena",
         "angostylis",
         "anisepta",
-        "anisophyllum",
-        "annesijoa"
-      ]
+        "anisophyllum"
+      ],
+      "kingdomFilter": "Archaeplastida",
+      "matchedOnlyOutsideKingdom": {
+        "anabaena": {
+          "EMPTY": 10
+        }
+      }
     },
     "species": {
       "vhoNames": 2,
-      "matchedInLotus": 1,
-      "lotusOrganismsUnderMatched": 6,
-      "unmatchedSample": [
-        "euphorbia hira"
-      ]
+      "matchedInLotus": 2,
+      "lotusOrganismsUnderMatched": 2,
+      "unmatchedSample": [],
+      "matchedVia": {
+        "euphorbia hira": "rdfs:label \"euphorbia hirta\"@en"
+      }
     }
   }
 }

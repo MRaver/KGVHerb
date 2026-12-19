@@ -3,6 +3,18 @@ overlap with VHO plant taxa. Reads the verified local artifact only.
 
 Output (data/profiles/lotus-<version>.json) records the input SHA-256 from the
 acquisition manifest so every number is traceable to exact bytes.
+
+VHO overlap rules (name level, not reviewed):
+- family and genus names count only in rows of the VHO kingdom (Archaeplastida).
+  The same spelling can name a taxon in another kingdom: VHO's plant genus
+  anabaena (Anabaena A.Juss., Euphorbiaceae; GBIF: synonym of Romanoa Trevis.)
+  is spelt like the cyanobacterium Anabaena Bory ex Bornet & Flahault, which
+  LOTUS lists with an empty kingdom. Names seen only outside the kingdom are
+  reported, not counted.
+- family names are compared after folding the ICN Art. 18.5 names of long usage
+  onto their -aceae nom. alt. (VHO compositae = LOTUS Asteraceae).
+- species names are compared with the VHO local name and with VHO rdfs:label
+  (euphorbia_hira has the label "euphorbia hirta"@en).
 """
 import argparse
 import collections
@@ -13,12 +25,17 @@ from pathlib import Path
 
 from vietherb_ontology.pipeline import IntegrityError
 
+from .vho_taxa import family_key, label_key
+
 ROOT = Path(__file__).resolve().parents[2]
 TRIPLET = ('structure_inchikey', 'organism_wikidata', 'reference_wikidata')
 FILL_COLUMNS = ('reference_doi', 'structure_nameTraditional', 'organism_taxonomy_gbifid',
                 'organism_taxonomy_ncbiid', 'organism_taxonomy_06family',
                 'organism_taxonomy_08genus', 'organism_taxonomy_09species')
 FOCUS_FAMILY = 'Euphorbiaceae'
+# LOTUS organism_taxonomy_02kingdom value for plants (Open Tree of Life naming;
+# it also covers green and red algae).
+VHO_KINGDOM = 'Archaeplastida'
 TOP_N = 25
 csv.field_size_limit(1 << 30)
 
@@ -37,15 +54,18 @@ def iter_rows(path):
         yield from reader
 
 
-def profile(rows, vho_taxa, focus_family=FOCUS_FAMILY, top_n=TOP_N):
+def profile(rows, vho_taxa, focus_family=FOCUS_FAMILY, top_n=TOP_N, vho_kingdom=VHO_KINGDOM):
     n = 0
     triplets = set()
     fill = collections.Counter()
     validation = collections.Counter()
     kingdoms = collections.Counter()
     organisms, structures, references = set(), set(), set()
-    family_orgs = collections.defaultdict(set)
+    family_orgs = collections.defaultdict(set)  # rows of vho_kingdom only
     genus_orgs = collections.defaultdict(set)
+    # names in rows of any other (or no) kingdom: name -> kingdom -> organisms
+    family_orgs_other = collections.defaultdict(lambda: collections.defaultdict(set))
+    genus_orgs_other = collections.defaultdict(lambda: collections.defaultdict(set))
     focus = {'rows': 0, 'organisms': set(), 'structures': set(), 'references': set()}
     per_species = collections.defaultdict(lambda: {'rows': 0, 'structures': set(),
                                                    'references': set(), 'genus': None,
@@ -57,17 +77,25 @@ def profile(rows, vho_taxa, focus_family=FOCUS_FAMILY, top_n=TOP_N):
             if not blank(row[c]):
                 fill[c] += 1
         validation[row['manual_validation'] or 'EMPTY'] += 1
-        kingdoms[row['organism_taxonomy_02kingdom'] or 'EMPTY'] += 1
+        kingdom = row['organism_taxonomy_02kingdom'] or 'EMPTY'
+        kingdoms[kingdom] += 1
         org = row['organism_wikidata']
         organisms.add(org)
         structures.add(row['structure_inchikey'])
         references.add(row['reference_wikidata'])
         family = row['organism_taxonomy_06family']
         genus = row['organism_taxonomy_08genus']
+        in_kingdom = kingdom == vho_kingdom
         if not blank(family):
-            family_orgs[family.lower()].add(org)
+            if in_kingdom:
+                family_orgs[family_key(family)].add(org)
+            else:
+                family_orgs_other[family_key(family)][kingdom].add(org)
         if not blank(genus):
-            genus_orgs[genus.lower()].add(org)
+            if in_kingdom:
+                genus_orgs[genus.lower()].add(org)
+            else:
+                genus_orgs_other[genus.lower()][kingdom].add(org)
         if family == focus_family:
             focus['rows'] += 1
             focus['organisms'].add(org)
@@ -84,13 +112,55 @@ def profile(rows, vho_taxa, focus_family=FOCUS_FAMILY, top_n=TOP_N):
                 if not blank(row['organism_taxonomy_gbifid']):
                     s['gbifid'] = row['organism_taxonomy_gbifid']
 
-    def overlap(rank, index):
-        names = sorted({t['matchName'] for t in vho_taxa if t['rankHeuristic'] == rank})
-        matched = [m for m in names if m in index]
-        return {'vhoNames': len(names), 'matchedInLotus': len(matched),
-                'lotusOrganismsUnderMatched': len(set().union(*(index[m] for m in matched)))
-                if matched else 0,
-                'unmatchedSample': [m for m in names if m not in index][:20]}
+    def plain_keys(t):
+        return [(t['matchName'], None)]
+
+    def family_keys(t):
+        key = family_key(t['matchName'])
+        return [(key, None if key == t['matchName'] else
+                 f'ICN Art. 18.5 family name, compared as its nom. alt. {key}')]
+
+    def species_keys(t):
+        keys = [(t['matchName'], None)]
+        for value, lang in t.get('labels', ()):
+            keys.append((label_key(value), f'rdfs:label "{value}"' + (f'@{lang}' if lang else '')))
+        return keys
+
+    def overlap(rank, index, keys=plain_keys, other=None):
+        """VHO names of one rank heuristic found in a LOTUS name -> organisms index.
+        keys(t) gives (lookup key, rule note) pairs, tried in order; a note is
+        reported for every name matched by a rule other than its plain local name."""
+        by_name = {}
+        for t in vho_taxa:
+            if t['rankHeuristic'] == rank:
+                by_name.setdefault(t['matchName'], t)
+        matched, unmatched, via, orgs = [], [], {}, set()
+        for name in sorted(by_name):
+            hit = next(((k, note) for k, note in keys(by_name[name]) if k in index), None)
+            if hit is None:
+                unmatched.append(name)
+                continue
+            matched.append(name)
+            orgs |= index[hit[0]]
+            if hit[1]:
+                via[name] = hit[1]
+        result = {'vhoNames': len(by_name), 'matchedInLotus': len(matched),
+                  'lotusOrganismsUnderMatched': len(orgs), 'unmatchedSample': unmatched[:20]}
+        if via:
+            result['matchedVia'] = via
+        if other is not None:
+            outside = {}
+            for name in unmatched:
+                key = next((k for k, _ in keys(by_name[name]) if k in other), None)
+                if key is not None:
+                    outside[name] = {k: len(v) for k, v in sorted(other[key].items())}
+            result['kingdomFilter'] = vho_kingdom
+            result['matchedOnlyOutsideKingdom'] = outside
+        return result
+
+    species_index = collections.defaultdict(set)
+    for name, s in per_species.items():
+        species_index[label_key(name)] |= s['wikidata']
 
     top = sorted(per_species.items(),
                  key=lambda kv: (-len(kv[1]['references']), -len(kv[1]['structures']), kv[0]))
@@ -114,10 +184,10 @@ def profile(rows, vho_taxa, focus_family=FOCUS_FAMILY, top_n=TOP_N):
              'organismWikidata': sorted(v['wikidata']), 'rows': v['rows'],
              'structures': len(v['structures']), 'references': len(v['references'])}
             for k, v in top[:top_n]],
-        'vhoOverlap': {'family': overlap('family', family_orgs),
-                       'genus': overlap('genus', genus_orgs),
-                       'species': overlap('species', {k.lower(): v for k, v in
-                                                      per_species.items()})},
+        # species: focus-family species only, as before
+        'vhoOverlap': {'family': overlap('family', family_orgs, family_keys, family_orgs_other),
+                       'genus': overlap('genus', genus_orgs, plain_keys, genus_orgs_other),
+                       'species': overlap('species', species_index, species_keys)},
     }
 
 

@@ -59,17 +59,27 @@ Tạo bởi `python -m vietherb_enrichment.lotus_profile`. Kết quả ở `data
 - Top 25 loài theo số reference nằm trong file JSON. Ví dụ: Euphorbia hirta 38 ref / 87 chất; Ricinus communis 29 / 35; Jatropha curcas 19 / 75; Croton tiglium 19 / 45.
 - Các loài này **chưa** được xác nhận là có ở Việt Nam hay có tên Việt; việc đó thuộc P2c.
 
-**Khớp tên với VHO** (chỉ khớp chính xác tên, không phân biệt hoa thường; rank suy ra từ tên):
-- Họ: 310/410 tên họ của VHO có trong LOTUS (18.361 organism thuộc các họ khớp).
+**Khớp tên với VHO** (khớp chính xác tên, không phân biệt hoa thường; rank suy ra từ tên). Từ 2026-12-20, `lotus_profile` theo ba quy tắc sau (đề xuất 1 và 3 của audit):
+- Tên họ và tên chi chỉ tính ở dòng LOTUS có kingdom `Archaeplastida`. Tên chỉ khớp ở dòng thuộc giới khác (hoặc không ghi giới) được liệt kê riêng trong `matchedOnlyOutsideKingdom`, không tính vào số khớp.
+- Tên họ được so sau khi quy đổi các tên họ dùng lâu đời không có đuôi -aceae (ICN Điều 18.5, ví dụ Compositae, Leguminosae) về tên thay thế -aceae của chúng (nom. alt., được phép dùng theo Điều 18.6: Asteraceae, Fabaceae). Văn bản ICN đã tra trên trang IAPT ngày 2026-12-20; trang không ghi phiên bản Code.
+  - Papilionaceae không được quy đổi. Điều 18.5 cũng liệt kê nó với nom. alt. Fabaceae, nhưng chỉ áp dụng khi Papilionaceae được coi là một họ riêng, tách khỏi phần còn lại của Leguminosae. Khi đó nó là một nhóm hẹp hơn Fabaceae của GBIF. VHO cũng không có `papilionaceae`.
+- Tên loài được so với cả local name lẫn `rdfs:label` của VHO.
+
+- Họ: **312/410** (25.205 organism thuộc các họ khớp).
+  - 310 họ khớp đúng tên, gồm 18.361 organism. Hai họ còn lại khớp nhờ quy đổi tên: `compositae` = Asteraceae (4.283 organism) và `leguminosae` = Fabaceae (2.561 organism). LOTUS chỉ ghi Asteraceae/Fabaceae, không có dòng nào ghi Compositae hay Leguminosae.
+  - Bản trước ghi 310/410 (18.361). Số đó đúng nếu so tên y hệt, nhưng bỏ sót hai họ lớn này.
+  - Không họ nào chỉ khớp ở giới khác.
 - **Chi: 67/287** (483 organism thực vật).
   - Bản trước ghi 68/287 (493 organism) là **sai** (audit 2026-12-14). Chi thực vật `anabaena` của VHO (dưới `euphorbiaceae`) đã khớp tên với 10 organism *Anabaena*/*Dolichospermum* của LOTUS; đó là vi khuẩn lam, kingdom để trống. Khớp tên mà không ràng buộc kingdom sẽ gặp đồng âm khác giới.
     - Nguồn (tra 2026-12-19): IPNI có *Anabaena* A.Juss., Euphorbiaceae. GBIF backbone ghi đây là synonym, tên accepted là *Romanoa* Trevis. Vì là tên cũ nên tìm kiếm thông thường chỉ ra vi khuẩn lam (*Anabaena* Bory ex Bornet & Flahault).
     - Class `anabaena` của VHO không có nhãn. Ít nhất chi này của VHO mang tên cũ; các chi khác có như vậy không thì chưa kiểm.
-  - File `data/profiles/lotus-260413.json` vẫn ghi 68/493 cho tới khi sửa code (đề xuất 1 của audit).
+    - **Ghi chú về tên (2026-12-20):** chi thực vật này nay gọi là *Romanoa* Trevis. Code của mình **không đổi tên, không sửa VHO**: IRI `anabaena` vẫn giữ nguyên trong `src/VHO.owl` và trong Neo4j `vietherb-test`. Chỉ code khớp tên của mình biết đến chuyện này. Tên accepted được ghi trong docstring của `lotus_profile`, `gbif_taxa.map_to_vho` và trong test.
+  - Đã sửa code (2026-12-20). Profile giờ ghi 67/483 và `matchedOnlyOutsideKingdom: {"anabaena": {"EMPTY": 10}}`.
   - 220/287 chi (77%) không khớp chính xác tên chi nào trong LOTUS. Điều này **không** chứng minh các chi đó không có dữ liệu hóa học: LOTUS có thể dùng tên khác (synonym) cho cùng chi. Chưa kiểm.
-- Loài: 1/2. `euphorbia_hira` của VHO **không khớp**. Nhiều khả năng đây là lỗi chính tả của *Euphorbia hirta*.
-  - Bằng chứng nằm ngay trong VHO (tìm thấy khi audit): class này có `rdfs:label` "euphorbia hirta" và "cỏ sữa lá lớn". Tức là local name lệch với nhãn của chính nó.
-  - **Không sửa IRI gốc.** P2d sẽ ghi nhận đây là một candidate mapping, có method và cần review.
+- Loài: **2/2** (2 organism).
+  - `euphorbia_hira` khớp *Euphorbia hirta* qua `rdfs:label` "euphorbia hirta"@en của chính VHO. Nhãn còn lại là "cỏ sữa lá lớn"@vn. Local name lệch với nhãn của chính class này, nhiều khả năng do lỗi chính tả. Bằng chứng về nhãn được tìm thấy khi audit.
+  - **Không sửa IRI gốc.** Đây chỉ là khớp tên; quy tắc đã dùng được ghi trong `matchedVia`, và kết quả chưa được review.
+  - Bản trước ghi 1/2. Số organism của dòng loài khi đó là 6, và đó là **lỗi code**: code cũ đếm số khóa trong bản ghi theo loài thay vì số organism. Đã sửa; số đúng là 2.
 
 ### P2c — tên tiếng Việt từ Wikidata (2026-12-14)
 
@@ -109,6 +119,8 @@ Tạo bởi `python -m vietherb_enrichment.wikidata_names fetch|analyze --snapsh
 | Euphorbiaceae | 486 | **36 (7,4%)** | 435 |
 | Thuộc họ có trong VHO | 18.361 | 1.301 (7,1%) | 16.439 |
 | Thuộc chi có trong VHO | 483 | 36 | 433 |
+
+- Hai dòng "thuộc họ/chi có trong VHO" lấy từ profile P2c (`wikidata_names`, chạy 2026-12-14). Ở đó tên được so y hệt, và code P2c giữ nguyên. Vì vậy dòng họ chưa tính 6.844 organism thuộc Asteraceae và Fabaceae (VHO ghi hai họ này là Compositae và Leguminosae; xem P2b). Độ phủ tên Việt trong hai họ này chưa đo.
 
 - **Gần như mọi taxon đều "có nhãn tiếng Việt" (27.930), nhưng 90,8% chỉ là tên Latin chép lại.** Nếu đếm thô, độ phủ sẽ bị thổi phồng khoảng 16 lần (tính theo phân loại heuristic ở trên).
   - Nguồn gốc của bản chép Latin. Bản trước khẳng định "phần lớn từ bài do bot tạo" khi chưa kiểm; số dưới đây đo khi audit 2026-12-14:
@@ -161,6 +173,7 @@ Người dùng chốt làm **cả hai** hướng.
   - **Lưu ý (audit 2026-12-14):** số reference trong LOTUS đo mức độ được nghiên cứu hóa học, không đo mức độ dùng làm thuốc. Vì vậy trong 32 dòng đầu của pool B có *Arabidopsis thaliana* (rank 2), *Solanum lycopersicum*, *Zea mays*, *Nicotiana tabacum*, *Oryza sativa*.
   - Quyết định ở §1 ("cây thuốc phổ biến") chỉ được bảo đảm nhờ bước lọc `in_book = y` với sách cây thuốc.
   - **Người dùng chốt giữ nguyên thứ tự này (2026-12-19).** Vì vậy pool B của pilot được hiểu là "loài thuộc họ khác có trong VHO, được nghiên cứu hóa học nhiều (theo LOTUS) và có trong sách cây thuốc". Loài sách không có thì ghi `n` rồi đi tiếp.
+  - **Phát hiện 2026-12-20, chờ người dùng quyết:** pool B **không có loài nào thuộc Asteraceae hay Fabaceae**. `pilot_pool.vho_link` so tên họ y hệt, mà VHO ghi hai họ này là `compositae` và `leguminosae`, còn LOTUS ghi Asteraceae và Fabaceae. Hai họ này có 4.283 và 2.561 organism trong LOTUS. Đây là lỗ hổng trong cách chọn mẫu, khác với chuyện thứ tự đã chốt. Code `pilot_pool` được giữ nguyên để file bảng hiện tại vẫn tái lập được. Bảng chưa có dòng nào được ghi (`in_book` trống ở cả 300 dòng), nên nếu cần thì sinh lại bây giờ không mất công ghi.
 - **Không hiện tên Wikidata**, để bộ ghi từ sách dùng được làm chuẩn đánh giá không thiên lệch.
 - Quy tắc chọn pilot: 48 dòng `in_book = y` đầu tiên của pool A và 32 dòng đầu tiên của pool B, tính theo rank, tổng khoảng 80 loài.
 - Hướng dẫn ở [annotation/BOOK_NAMES_GUIDE.md](annotation/BOOK_NAMES_GUIDE.md). Giới hạn: chỉ một người ghi.
@@ -225,8 +238,11 @@ Tên khoa học không kèm tác giả là mơ hồ, và các hệ phân loại 
 - tranh chấp danh pháp hoặc khác cách xếp giữa các hệ phân loại: *Cinnamomum cassia*, *Piper methysticum*, *Citrus deliciosa*, *Citrus unshiu*, *Malus pumila*, *Prunus domestica*…
 - Phân loại này là quan sát trên từng ca, cần review lại khi có nguồn phân loại thứ hai.
 
-**Map sang VHO** (chỉ tính 284 loài đã phân giải; theo tên chi/họ của backbone, khớp chính xác chữ thường):
-- 144 loài map ở bậc chi, 138 ở bậc họ, 2 không map được.
+**Map sang VHO** (chỉ tính 284 loài đã phân giải; theo tên loài, chi, họ của backbone, khớp chính xác chữ thường). Quy tắc đầy đủ nằm ở `gbif_taxa.map_to_vho` và được chép vào trường `vhoMappingPolicy` của profile:
+- Từ 2026-12-20: **1 loài map ở bậc loài** (*Euphorbia hirta* → `euphorbia_hira`, qua `rdfs:label` của VHO), 143 ở bậc chi, 138 ở bậc họ, 2 không map được. Code cũ chỉ thử chi rồi đến họ, cho kết quả 144 / 138 / 2.
+- Map ở bậc loài hoặc bậc chi chỉ được nhận khi class VHO nằm dưới cùng họ với bản ghi GBIF. Hai họ được so sau khi quy đổi tên theo ICN Điều 18.5. Nếu khác họ, mức đó bị từ chối và ghi vào cột `vho_refused` cùng trường `vhoMappingRefusals`, rồi code thử mức kế tiếp (đề xuất 2 của audit).
+  - Lần chạy 2026-12-20: **không có ca nào bị từ chối**. Cả 143 loài map bậc chi đều có họ GBIF là Euphorbiaceae, trùng với họ của các chi VHO.
+- Tên họ ở bậc họ cũng được quy đổi như vậy (VHO `compositae` khớp GBIF Asteraceae). Trong 300 loài của bảng không có loài nào thuộc Asteraceae hay Fabaceae (xem bảng ghi sách ở mục P2c-2), nên quy tắc này chưa được dùng tới.
 - *Peganum harmala* không map được vì GBIF xếp vào Tetradiclidaceae; *Rehmannia glutinosa* vì GBIF xếp vào Rehmanniaceae.
   - VHO không có hai họ này, nhưng có `zygophyllaceae`, `nitrariaceae`, `scrophulariaceae` và `orobanchaceae`. Theo hiểu biết của agent (chưa kiểm nguồn), đây là các họ mà hệ phân loại khác từng dùng cho hai chi này.
   - Vì vậy đây **có thể** là khác biệt về cách giới hạn họ giữa các hệ phân loại. Đây là diễn giải, chưa kiểm bằng nguồn thứ hai.
@@ -234,7 +250,7 @@ Tên khoa học không kèm tác giả là mơ hồ, và các hệ phân loại 
 
 **`euphorbia_hira` (VHO):** GBIF (strict=false) chỉ khớp tới chi *Euphorbia* (HIGHERRANK, DOUBTFUL). Các phương án khác có confidence 16, và *E. hirta* không nằm trong 5 phương án đầu. GBIF không giúp được ca này.
 - Nhưng **bằng chứng có sẵn trong VHO**, mà bản trước bỏ sót (audit 2026-12-14): class này có `rdfs:label` "euphorbia hirta" và "cỏ sữa lá lớn". Local name `euphorbia_hira` lệch với nhãn của chính nó. Bản trước viết "vẫn chỉ là giả thuyết" là thấp hơn mức bằng chứng cho phép.
-- ⇒ Có thể tạo candidate mapping `euphorbia_hira` → *E. hirta* với method "khớp `rdfs:label` của VHO", trạng thái `heuristic-candidate`. Tên Việt từ sách cho *E. hirta* (pool A rank 1) sẽ là bằng chứng độc lập thứ hai. Không sửa IRI gốc.
+- ⇒ **Đã làm (2026-12-20):** `gbif_taxa.map_to_vho` map *E. hirta* (Q36177, pool A rank 1) → `euphorbia_hira` ở bậc loài. Method ghi `VHO rdfs:label "euphorbia hirta"@en`, trạng thái `heuristic-candidate`, IRI giữ nguyên. Tên Việt từ sách cho *E. hirta* sẽ là bằng chứng độc lập thứ hai.
 
 ## 3. Các bước P2
 
