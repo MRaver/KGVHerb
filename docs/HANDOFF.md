@@ -4,7 +4,7 @@ Cập nhật: **2026-12-20**. Lịch sử các phiên trước nằm trong git h
 
 ## 1. Trạng thái hiện tại
 
-**Phase:** P0, P1a và **P1b đã xong** (2026-12-10). Tầng 1 (VHO) đã nằm trong `vietherb-test` và qua validation trên server thật. **P2 đang làm:** P2a (thu thập LOTUS frozen 260413 có checksum), P2b (profile) và P2c (snapshot tên Việt từ Wikidata, 2026-12-14) đã xong. Chỉ 6,1% organism thực vật của LOTUS có tên Việt ứng viên, và Wikidata không có tên Việt cho *Euphorbia hirta* (VHO thì có nhãn "cỏ sữa lá lớn") ⇒ P2c-2 (người dùng chốt 2026-12-14 làm cả hai): (1) người dùng tự tải metadata ScienceDB (có thể cần đăng nhập: suy ra từ mã của trang, chưa kiểm); (2) người dùng ghi tên Việt từ sách vào bảng ghi mù `data/annotation/book-names-sheet-v2.csv` (v2 thay v1 từ 2026-12-20, §5g) theo [hướng dẫn](annotation/BOOK_NAMES_GUIDE.md). Sau đó là P2d. Đã làm trước những phần không cần dữ liệu ghi sách: snapshot GBIF và mapping VHO cho 300 loài của bảng v2 (285 loài phân giải được, 15 loài cần review); schema tầng 2 cùng builder offline ([KG_LAYER2_SCHEMA.md](KG_LAYER2_SCHEMA.md)). Writer Neo4j cho tầng 2 chưa làm. Chi tiết và số liệu ở [KG_LAYER2_PILOT.md](KG_LAYER2_PILOT.md). Song song: track L (literature review, người dùng tự đọc). Danh sách đọc L1 gồm 50 paper đã kiểm chứng identifier, ở [docs/literature/](literature/README.md).
+**Phase:** P0, P1a và **P1b đã xong** (2026-12-10). Tầng 1 (VHO) đã nằm trong `vietherb-test` và qua validation trên server thật. **P2 đang làm:** P2a (thu thập LOTUS frozen 260413 có checksum), P2b (profile) và P2c (snapshot tên Việt từ Wikidata, 2026-12-14) đã xong. Chỉ 6,1% organism thực vật của LOTUS có tên Việt ứng viên, và Wikidata không có tên Việt cho *Euphorbia hirta* (VHO thì có nhãn "cỏ sữa lá lớn") ⇒ P2c-2 (người dùng chốt 2026-12-14 làm cả hai): (1) người dùng tự tải metadata ScienceDB (có thể cần đăng nhập: suy ra từ mã của trang, chưa kiểm); (2) người dùng ghi tên Việt từ sách vào bảng ghi mù `data/annotation/book-names-sheet-v2.csv` (v2 thay v1 từ 2026-12-20, §5g) theo [hướng dẫn](annotation/BOOK_NAMES_GUIDE.md). Sau đó là P2d. Đã làm trước những phần không cần dữ liệu ghi sách: snapshot GBIF và mapping VHO cho 300 loài của bảng v2 (285 loài phân giải được, 15 loài cần review); schema tầng 2 cùng builder offline ([KG_LAYER2_SCHEMA.md](KG_LAYER2_SCHEMA.md)). Writer Neo4j cho tầng 2 đã viết và test offline, chưa chạy trên server thật (§5h). Chi tiết và số liệu ở [KG_LAYER2_PILOT.md](KG_LAYER2_PILOT.md). Song song: track L (literature review, người dùng tự đọc). Danh sách đọc L1 gồm 50 paper đã kiểm chứng identifier, ở [docs/literature/](literature/README.md).
 
 **Audit 2026-12-14:** đã kiểm lại mọi kết luận từ đầu dự án bằng script độc lập. Kết quả: 22 đúng, 17 vội, 8 sai hoặc lỗi thời, 2 chưa kiểm được. Tài liệu đã sửa. Tình trạng các đề xuất:
 - Đề xuất 1–3 (sửa code khớp tên với VHO) đã làm ngày 2026-12-20 (§5f).
@@ -17,10 +17,10 @@ Xem [AUDIT_2026-12-14.md](AUDIT_2026-12-14.md) và §5e.
 | Hạng mục | Trạng thái |
 |---|---|
 | Parser/codec RDF-faithful, ImportPlan, guarded writer, runner | Implemented, kiểm chứng offline và trên Neo4j thật |
-| Test offline | **147 passed, 53.674s** (2026-12-20, sau khi có bảng ghi sách v2, §5g) |
+| Test offline | **171 passed, 81.588s** (2026-12-20, sau khi có writer tầng 2, §5h) |
 | Dry-run offline | Pass: 2646 triple, 6 root, 1288 IRI term, 97 literal term, missing/extra/mismatch 0/0/0 |
 | Import Neo4j thật | **Pass** (§5d): import, 5 rollback probe, round-trip strict, idempotency, duplicate-role rejection, validation sau rollback |
-| Layer 2 (dữ liệu làm giàu) | Đang làm (P2): snapshot LOTUS, Wikidata và GBIF; mapping VHO ở bậc loài, chi, họ; schema và builder offline. Writer Neo4j chưa làm. Xem [KG_LAYER2_PILOT.md](KG_LAYER2_PILOT.md) |
+| Layer 2 (dữ liệu làm giàu) | Đang làm (P2): snapshot LOTUS, Wikidata và GBIF; mapping VHO ở bậc loài, chi, họ; schema, builder và writer (test offline, chưa chạy trên server thật). Xem [KG_LAYER2_PILOT.md](KG_LAYER2_PILOT.md) |
 | Benchmark, GraphRAG | Chưa bắt đầu |
 
 Thiết kế và API importer: [KG_LAYER1_IMPORTER.md](KG_LAYER1_IMPORTER.md). Báo cáo dry-run có manifest gần nhất: [phase2b_offline/](phase2b_offline/VALIDATION_REPORT.md). Manifest này được tạo ở đường dẫn cũ `D:\vietherb_rag`, giữ nguyên làm provenance.
@@ -64,6 +64,17 @@ Thiết kế và API importer: [KG_LAYER1_IMPORTER.md](KG_LAYER1_IMPORTER.md). B
 2. Chưa có nguồn công dụng tiếng Việt vừa có quyền sử dụng vừa có provenance (HERBAL_DATA_FEASIBILITY).
 3. ~~snapshotKey phụ thuộc đường dẫn~~ → **đã sửa ở P1a**, xem §5.
 
+## 5h. Writer Neo4j cho tầng 2 (2026-12-20)
+
+- Thêm `vietherb_layer2/writer.py`, `vietherb_layer2/integration_runner.py`, `tools/layer2_constraints.cypher`, `tests/test_layer2_writer.py`. Thiết kế và lệnh ở [KG_LAYER2_SCHEMA.md](KG_LAYER2_SCHEMA.md) §6.
+- **Chưa ghi gì vào Neo4j.** Server đang tắt lúc viết, nên Cypher mới chỉ được test bằng driver giả.
+- Đổi trong code cũ:
+  - Key evidence sang `l2-evidence-v2` (phủ toàn bộ nội dung). Fingerprint plan v2 thành `7e2b51cf5e5ba737…`, số đếm không đổi.
+  - `Builder.build` từ chối entity hoặc nguồn không có evidence nào dẫn tới. Adapter GBIF vì thế bỏ qua loài không có claim nào, vẫn đếm vào `needsReview`.
+  - `inspect_target` và `rollback_probes` nhận thêm tham số `required`; mặc định vẫn là tầng 1.
+- Plan v1 và v2 dùng chung 32.256 entity, 38.413 assertion và 60.817 evidence, không có xung đột payload. Hai snapshot có thể cùng nằm trong một database.
+- **Bước tiếp (người dùng):** bật `VietherbDB`, chạy script constraint trên `vietherb-test`, chạy `--read-only`, rồi chạy `--execute-writes`.
+
 ## 5g. Bảng ghi sách v2, có thêm họ Cúc và họ Đậu (2026-12-20)
 
 - Người dùng chốt: sinh lại pool B rồi push.
@@ -74,8 +85,9 @@ Thiết kế và API importer: [KG_LAYER1_IMPORTER.md](KG_LAYER1_IMPORTER.md). B
   - `gbif_taxa fetch --reuse-from`: chép response của request trùng từ snapshot đã xong, từ chối nếu backbone đã đổi.
   - `vietherb_layer2.build`: mặc định dùng v2, thêm `--gbif-snapshot`.
 - GBIF `gbif-pilot-20261220`: 285 loài phân giải, 15 cần review; map VHO 1 loài / 143 chi / 141 họ. 260 loài chung cho kết quả giống hệt v1.
-- Đáng chú ý: mã GBIF mà LOTUS gán cho *Artemisia annua* trỏ tới bản ghi đồng âm *A. annua* Pall., không phải *A. annua* L. Ca này đang ở danh sách review.
-- Plan tầng 2 cho v2: 38.554 entity, 47.267 assertion, fingerprint `2af694cdcc54786a…`. Chưa ghi gì vào Neo4j.
+- *Artemisia annua* vào danh sách review vì mã GBIF trong LOTUS trỏ tới bản đồng âm *A. annua* Pall. Đã đối chiếu thêm: mã NCBI và Open Tree của LOTUS vẫn đúng *A. annua* L., và mã GBIF đó trùng với Wikidata. **Không phải lỗi xác định loài của LOTUS.**
+- **Quy tắc (người dùng, 2026-12-20):** trước khi nhận xét dữ liệu đã công bố là sai, phải đối chiếu lại với nguồn độc lập.
+- Plan tầng 2 cho v2: 38.554 entity, 47.267 assertion, fingerprint `2af694cdcc54786a…` (từ §5h là `7e2b51cf5e5ba737…`). Chưa ghi gì vào Neo4j.
 - `wikidata_names` (P2c) vẫn so tên họ y hệt, nên dòng "thuộc họ có trong VHO" của P2c chưa tính hai họ này.
 - Phần code và dữ liệu nằm ở commit `05d164b`; tài liệu nằm ở commit kế tiếp.
 

@@ -1,6 +1,6 @@
 # KG Layer 2 — schema assertion-level provenance (P2e) — v1 draft
 
-Cập nhật 2026-12-14. Builder offline (`vietherb_layer2`) đã implement và chạy thử, xem §5. Writer Neo4j chưa làm. Tài liệu này không chứa số liệu thực nghiệm.
+Cập nhật 2026-12-20. Builder offline (`vietherb_layer2`) đã chạy thử (§5). Writer Neo4j đã viết và test offline, **chưa chạy trên server thật** (§6). Tài liệu này không chứa số liệu thực nghiệm.
 
 ## 1. Nguyên tắc
 
@@ -43,7 +43,9 @@ entity ∈ Taxon | Compound | Reference | VernacularName | ExternalId | VhoClass
 
 **Key của assertion:** `["l2-assertion-v1", type, subjectKey, predicate, objectKey, qualifiers]`. Key này **không chứa nguồn**.
 
-**Key của evidence:** `["l2-evidence-v1", assertionKey, sourceKey, locator]`.
+**Key của evidence:** `["l2-evidence-v2", {assertionKey, sourceKey, locator, evidenceType, status, method, confidence, citesKey}]`.
+- Key chứa toàn bộ nội dung (v1 chỉ có ba trường đầu). Nhờ vậy, khi đổi `method` hoặc `status`, snapshot mới tạo evidence mới, không xung đột với snapshot cũ.
+- Trong một plan, một record nguồn chỉ được nói một điều về mỗi assertion. Vi phạm thì build fail.
 - `locator` là JSON chỉ ra đúng chỗ trong nguồn: số dòng, QID và kind, hoặc số trang. Dựa vào locator, người đọc tự mở lại nguồn để kiểm tra.
 
 ## 3. Từ vựng có kiểm soát
@@ -73,10 +75,10 @@ entity ∈ Taxon | Compound | Reference | VernacularName | ExternalId | VhoClass
 
 ## 4. Snapshot và gate
 
-- `L2Snapshot.key` = hash của (danh sách `L2Source.manifestSha256` đã sắp xếp, `mappingVersion`, tập pilot).
+- `L2Snapshot.key` = hash của `["l2-snapshot-v1", mappingVersion, fingerprint của plan]`. Fingerprint phủ mọi record, kể cả `manifestSha256` của từng nguồn.
 - Thứ tự gate giống tầng 1: build plan offline → validate (từ vựng, ràng buộc tham chiếu, xung đột key) → ghi → export và so sánh strict → `VALIDATED`.
 - Writer chỉ ghi vào `vietherb-test`.
-- Constraint của tầng 2 (unique `key` cho từng label) là DDL, nên **người dùng tự tạo** khi tới bước ghi. Agent sẽ gửi script.
+- Constraint của tầng 2 (11 unique constraint) là DDL, nên **người dùng tự tạo** bằng [layer2_constraints.cypher](../tools/layer2_constraints.cypher).
 - Projection cho GraphRAG (ví dụ cạnh `(:Compound)-[:FOUND_IN]->(:Taxon)` mang `assertionKey`) chỉ được sinh sau validation và luôn có thể tạo lại.
 
 ## 5. Đã implement (offline) và chạy thử
@@ -120,12 +122,49 @@ entity ∈ Taxon | Compound | Reference | VernacularName | ExternalId | VhoClass
 | Evidence | 70.245 | 76.292 |
 | `source-asserted` / `source-validated` / `heuristic-candidate` | 69.627 / 22 / 596 | 75.681 / 18 / 593 |
 
-- Fingerprint v2: `2af694cdcc54786a…`.
+- Fingerprint v2: `7e2b51cf5e5ba737…`; v1: `6db9d86cf32aba58…`. Trước khi đổi key evidence sang `l2-evidence-v2` (cùng ngày), hai giá trị này là `2af694cdcc54786a…` và `10a53f96b97dd164…`. Các số đếm trong bảng không đổi.
 - Lệnh build mặc định dùng v2. Muốn build lại v1 thì thêm `--sheet data/annotation/book-names-sheet-v1.csv --gbif-snapshot gbif-pilot-20261214`.
 
-## 6. Chưa làm
+## 6. Writer Neo4j
 
-- Writer Neo4j và constraint.
+Code: `vietherb_layer2.writer` và `vietherb_layer2.integration_runner`. Quy tắc an toàn giống tầng 1 ([KG_LAYER1_IMPORTER.md](KG_LAYER1_IMPORTER.md)): chỉ `vietherb-test`, mặc định tắt ghi, một writer tại một thời điểm, không DDL, không xóa, không tự phục hồi.
+
+**Cách lưu:**
+- `qualifiers` và `locator` lưu thành chuỗi JSON canonical (`qualifiersJson`, `locatorJson`), vì property của Neo4j không chứa được map.
+- `confidence` và `citesKey` vắng mặt khi không có giá trị.
+- `(:L2Run {id})-[:TARGETS]->(:L2Snapshot)` ghi lại môi trường, git HEAD, hash của code và kết quả validation.
+
+**Trình tự:**
+1. Dựng lại plan từ từng record và so fingerprint. Plan bị sửa thì dừng trước khi mở kết nối.
+2. Kiểm tra database và 11 constraint.
+3. Kiểm tra mọi `VhoClass` đều là `RdfTerm` có cùng IRI trong snapshot tầng 1 đã `VALIDATED`.
+4. Ghi theo lô, tối đa 500 dòng mỗi transaction, và so payload trả về. Plan v2 có 483 lô.
+5. Đọc lại toàn bộ snapshot, so nhãn, property và số lượng từng quan hệ. Khớp hết mới đặt `VALIDATED`.
+
+Người đọc chỉ được dùng snapshot `VALIDATED`. Nếu tiến trình bị ngắt, snapshot ở lại `LOADING` và chạy tiếp được bằng đúng `--run-id` cũ. Nếu ghi hoặc validate lỗi, snapshot thành `FAILED` và phải xem lại thủ công.
+
+**`--execute-writes` chạy thêm các kiểm tra sau:**
+- rollback probe cho 11 constraint;
+- smoke test: ghi và đọc lại khoảng 1.000 evidence, đủ 5 loại assertion, trong một transaction luôn rollback;
+- import lần hai để kiểm tra idempotency;
+- tạo một quan hệ trùng trong transaction rollback để chắc validator bắt được;
+- so số node và quan hệ của tầng 1 trước và sau.
+
+**Giới hạn của test hiện tại:** test dùng driver giả bằng Python, không chạy Cypher. Cú pháp, query plan và thời gian chạy chỉ biết được khi chạy trên server thật.
+
+**Lệnh** (PowerShell; credential lấy từ biến môi trường như tầng 1):
+
+```powershell
+$env:PYTHONPATH='src'
+.\venv\Scripts\python.exe -B -m vietherb_layer2.integration_runner --database vietherb-test               # offline
+.\venv\Scripts\python.exe -B -m vietherb_layer2.integration_runner --database vietherb-test --read-only   # chỉ đọc
+.\venv\Scripts\python.exe -B -m vietherb_layer2.integration_runner --database vietherb-test `
+    --execute-writes --confirm-database vietherb-test --exclusive-writer                                  # ghi
+```
+
+## 7. Chưa làm
+
+- Chạy writer trên server thật.
 - Adapter cho sách và ScienceDB (chờ dữ liệu).
-- `SAME_TAXON_AS` từ GBIF: đã có trong plan offline (284 assertion, xem §5); chưa ghi vào Neo4j.
+- Projection cho GraphRAG.
 - Review UI.

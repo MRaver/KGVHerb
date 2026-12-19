@@ -203,7 +203,15 @@ Người dùng chốt làm **cả hai** hướng.
 
 - 260 loài chung có kết quả giống hệt nhau giữa hai bản. Hai loài không map được ở v1 (*Peganum harmala*, *Rehmannia glutinosa*) không còn trong v2.
 - Trong 40 loài mới, 37 map ở bậc họ nhờ quy đổi tên (`compositae`, `leguminosae`), 3 cần review:
-  - ***Artemisia annua*** (pool B rank 14, `conflict`): mã LOTUS trỏ tới *A. annua* **Pall.**, synonym của *A. gmelinii*. So tên chính xác ra *A. annua* **L.** (ACCEPTED). Cùng kiểu với *Euphorbia esula*: hai bản ghi đồng âm khác tác giả. Chưa kiểm tài liệu LOTUS trích dẫn.
+  - ***Artemisia annua*** (pool B rank 14, `conflict`): mã LOTUS trỏ tới *A. annua* **Pall.**, synonym của *A. gmelinii*. So tên chính xác ra *A. annua* **L.** (ACCEPTED). Cùng kiểu với *Euphorbia esula*: hai bản ghi đồng âm khác tác giả.
+    - **Đây không phải lỗi xác định loài của LOTUS** (đối chiếu thêm ba nguồn ngày 2026-12-20). Trong cùng dòng LOTUS, mã NCBI và mã Open Tree đều chỉ đúng loài; chỉ mã GBIF trỏ vào bản đồng âm, và mã đó **trùng với mã GBIF trên Wikidata** (P846).
+
+      | Loài | NCBI trong LOTUS | Open Tree trong LOTUS → mã GBIF của Open Tree | GBIF trong LOTUS = Wikidata P846 |
+      |---|---|---|---|
+      | *A. annua* | 35608 = *A. annua* L., 1753 | 637444 → 8373355 (*A. annua* L.) | 3121605 (*A. annua* Pall.) |
+      | *E. esula* | 3993 = *E. esula* L., 1753 | 864028 → 8203538 | 3064250 (*E. esula* Kotschy) |
+
+    - Khi viết bài: gọi đây là "một mã định danh ngoài trỏ vào bản ghi đồng âm, cả LOTUS và Wikidata cùng ghi", không viết "LOTUS sai". Mã đi từ Wikidata sang LOTUS hay ngược lại thì chưa kiểm.
   - *Astragalus membranaceus* (rank 125, `lotusOnly`): mã LOTUS là synonym của *A. mongholicus* Bunge, nhưng so tên strict chỉ ra tới chi.
   - *Cullen corylifolia* (rank 109, `unresolved`): LOTUS không có mã GBIF; so tên chỉ khớp gần đúng với *Cullen corylifolium* (L.) Medik.
 - Cặp QID trùng accepted key: 11 theo mã thô, 6 sau khi phân giải. Cặp mới đã phân giải là *Matricaria chamomilla* / *Chamomilla recutita*.
@@ -248,7 +256,7 @@ Tên khoa học không kèm tác giả là mơ hồ, và các hệ phân loại 
 
 | Loài | Mã LOTUS trỏ tới | Phân tích |
 |---|---|---|
-| *Euphorbia esula* | *E. esula* **Kotschy**, accepted là *E. esula* Kotschy ex Boiss. | Tra tên EXACT ra *E. esula* **L.** (ACCEPTED). Mã LOTUS trỏ vào **bản ghi đồng âm của tác giả khác**. Chưa kiểm tra tài liệu LOTUS trích dẫn nói về taxon nào |
+| *Euphorbia esula* | *E. esula* **Kotschy**, accepted là *E. esula* Kotschy ex Boiss. | Tra tên EXACT ra *E. esula* **L.** (ACCEPTED). Mã GBIF trong LOTUS trỏ vào **bản ghi đồng âm của tác giả khác**. Mã NCBI và Open Tree của LOTUS vẫn chỉ đúng *E. esula* L.; mã GBIF này trùng với Wikidata (xem mục v2) |
 | *Cinnamomum cassia* | *C. cassia* **(L.) J.Presl** (tên gốc *Laurus cassia* L.); backbone coi là synonym của *Neolitsea cassia* | Backbone có **5** bản ghi mang tên *C. cassia*, **không bản nào ACCEPTED**: 4 synonym trỏ về 3 taxon khác nhau (*Neolitsea cassia* ×2, *C. burmanni*, *C. cassia* Nees ex Blume) và 1 DOUBTFUL. Vì vậy so tên strict chỉ ra bậc họ. LOTUS dùng tên này làm tên organism, còn backbone 2023 không có bản ghi ACCEPTED nào cho nó: các nguồn **xử lý tên này khác nhau**, chưa kết luận được LOTUS sai. Cần đối chiếu một nguồn thứ hai (POWO/WFO); tra POWO tự động không thành công. (Bản trước viết "và accepted *C. aromaticum* Nees" dễ hiểu nhầm: *C. aromaticum* Nees là một bản ghi ACCEPTED riêng, không bản *C. cassia* nào trỏ tới nó.) |
 | *Piper methysticum* (kava) | *P. methysticum* **G.Forst.**: đúng tên của kava | Backbone 2023 chấp nhận *Macropiper methysticum* (G.Forst.) Hook. & Arn. Theo cách ghi tác giả "(G.Forst.)", tên này được lập từ *P. methysticum* G.Forst. ⇒ **cùng một loài, khác cách xếp chi**. **Không phải lỗi của LOTUS.** Lưu ý: bản ghi GBIF không có trường basionym và lại gắn nhãn HETEROTYPIC_SYNONYM, không khớp với suy luận trên (cùng tên gốc thì phải là homotypic). So tên strict chỉ ra bậc họ vì backbone có 3 bản ghi cùng tên (Roxb., L.fil., G.Forst.) |
 
@@ -293,4 +301,4 @@ Tên khoa học không kèm tác giả là mơ hồ, và các hệ phân loại 
 | P2c | Tên Việt từ Wikidata: SPARQL có phiên bản (query, response hash, UTC) | ✅ 2026-12-14 (Wikidata) |
 | P2c-2 | Nguồn tên Việt thứ hai: (1) ScienceDB, (2) bảng ghi mù từ sách. Người dùng chốt làm cả hai (2026-12-14) | Đang làm: chờ người dùng tải ScienceDB và ghi sách |
 | P2d | Chọn loài pilot và map sang chi/họ VHO (exact match tên khoa học cùng backbone GBIF; ghi method/confidence) | GBIF + mapping cho 300 loài ✅; chọn pilot chờ ghi sách |
-| P2e | Schema assertion-level provenance cho tầng 2, importer có test, tách khỏi tầng 1 | Schema + builder offline ✅ ([KG_LAYER2_SCHEMA.md](KG_LAYER2_SCHEMA.md)); writer Neo4j chưa làm |
+| P2e | Schema assertion-level provenance cho tầng 2, importer có test, tách khỏi tầng 1 | Schema + builder offline ✅ ([KG_LAYER2_SCHEMA.md](KG_LAYER2_SCHEMA.md)); writer Neo4j đã viết và test offline, chưa chạy trên server thật |

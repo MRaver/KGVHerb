@@ -76,6 +76,26 @@ class ModelTests(unittest.TestCase):
             self.b.evidence(a, self.src, {'row': 1}, 'database-aggregation', 'source-asserted',
                             cites_key=t)
 
+    def test_evidence_key_covers_the_payload_and_one_record_says_one_thing(self):
+        def evidence(b, method):
+            s = b.source('lotus', 'v', 'CC-BY-4.0', SHA)
+            a = b.assertion('FOUND_IN', b.entity('Compound', IK1), b.taxon('wikidata', 'Q1'))
+            return b.evidence(a, s, {'row': 1}, 'derived-mapping', 'source-asserted', method=method)
+        self.assertNotEqual(evidence(Builder(), 'm1'), evidence(Builder(), 'm2'))
+        b = Builder()
+        self.assertEqual(evidence(b, 'm1'), evidence(b, 'm1'))
+        with self.assertRaises(IntegrityError):
+            evidence(b, 'm2')
+
+    def test_unreachable_entity_blocks_build(self):
+        a = self.b.assertion('FOUND_IN', self.b.entity('Compound', IK1),
+                             self.b.taxon('wikidata', 'Q1'))
+        self.b.evidence(a, self.src, {'row': 1}, 'database-aggregation', 'source-asserted')
+        self.b.build()
+        self.b.entity('Compound', IK2)
+        with self.assertRaises(IntegrityError):
+            self.b.build()
+
     def test_unsupported_assertion_blocks_build(self):
         t = self.b.taxon('wikidata', 'Q1', scientificName='Ricinus communis')
         self.b.assertion('FOUND_IN', self.b.entity('Compound', IK1), t)
@@ -128,6 +148,7 @@ class AdapterTests(unittest.TestCase):
         self.assertTrue(all(e['citesKey'] for e in plan.evidences))
 
     def test_wikidata_names_keep_only_vietnamese_candidates(self):
+        self.b = Builder()  # without the unused LOTUS source
         wd = self.b.source('wikidata-vi-names-20261214', 's', 'CC0-1.0', 'c' * 64)
         rows = [{'qid': 'Q1', 'organism_name': 'Ricinus communis', 'family': 'Euphorbiaceae',
                  'kind': 'label@vi', 'value': 'Thầu dầu', 'category': 'vietnameseCandidate'},

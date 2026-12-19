@@ -11,13 +11,13 @@ from .target import TEST_DATABASE,REQUIRED,require_target,inspect_target
 from .neo4j_io import Neo4jWriter,export_snapshot,bounded,TX_TIMEOUT_SECONDS
 
 
-def rollback_probes(driver,database):
+def rollback_probes(driver,database,required=REQUIRED):
     """Real server probes, executed only by the explicitly enabled write mode."""
     from neo4j.exceptions import ConstraintError
     require_target(database)
     evidence=[]
     with driver.session(database=database) as session:
-        for name,(label,prop) in REQUIRED.items():
+        for name,(label,prop) in required.items():
             # Label/property identifiers are from the constant reviewed allowlist.
             marker=digest(['integration-probe',uuid4().hex,name])
             query=f'CREATE (n:{label} {{{prop}:$marker}}) RETURN n.{prop} AS value'

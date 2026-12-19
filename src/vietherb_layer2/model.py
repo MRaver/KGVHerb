@@ -93,6 +93,7 @@ class Plan:
 class Builder:
     def __init__(self):
         self._entities, self._sources, self._assertions, self._evidences = {}, {}, {}, {}
+        self._slots = {}  # (assertion, source, locator) -> evidence key
 
     @staticmethod
     def _put(table, record):
@@ -157,19 +158,84 @@ class Builder:
             raise IntegrityError('Confidence must be a float in [0, 1] or absent')
         if cites_key is not None and self._entities.get(cites_key, {}).get('kind') != 'Reference':
             raise IntegrityError('Evidence can only cite a Reference entity')
-        key = digest(['l2-evidence-v1', assertion_key, source_key, locator])
-        record = {'key': key, 'assertionKey': assertion_key, 'sourceKey': source_key,
+        record = {'assertionKey': assertion_key, 'sourceKey': source_key,
                   'locator': dict(locator), 'evidenceType': evidence_type, 'status': status,
                   'method': method, 'confidence': confidence, 'citesKey': cites_key}
-        return self._put(self._evidences, record)
+        # The key covers the whole payload, so snapshots made with another method or
+        # status hold different Evidence nodes instead of colliding. Within one plan
+        # a source record may still say only one thing about an assertion.
+        key = digest(['l2-evidence-v2', record])
+        slot = canonical([assertion_key, source_key, locator])
+        if self._slots.setdefault(slot, key) != key:
+            raise IntegrityError('Same source record gives two different evidences')
+        return self._put(self._evidences, {'key': key, **record})
 
     def build(self):
         supported = {e['assertionKey'] for e in self._evidences.values()}
         if set(self._assertions) - supported:
             raise IntegrityError('Every assertion needs at least one evidence')
+        used = {a[k] for a in self._assertions.values() for k in ('subjectKey', 'objectKey')}
+        used |= {e['citesKey'] for e in self._evidences.values() if e['citesKey']}
+        if (set(self._entities) - used
+                or set(self._sources) - {e['sourceKey'] for e in self._evidences.values()}):
+            raise IntegrityError('Every entity and source must be reachable from an evidence')
         order = lambda table: tuple(table[k] for k in sorted(table))  # noqa: E731
         entities, sources = order(self._entities), order(self._sources)
         assertions, evidences = order(self._assertions), order(self._evidences)
         fingerprint = digest(['l2-plan-v1', [canonical(r) for r in
                                              (*entities, *sources, *assertions, *evidences)]])
         return Plan(entities, sources, assertions, evidences, fingerprint)
+
+
+def rebuild(entities, sources, assertions, evidences):
+    """Re-derive a Plan from plain records, re-checking every key and rule."""
+    b = Builder()
+
+    def same(key, record):
+        if key != record['key']:
+            raise IntegrityError('Record key does not match its content')
+    for r in entities:
+        same(b.entity(r['kind'], r['id'],
+                      **{k: v for k, v in r.items() if k not in ('key', 'kind', 'id')}), r)
+    for r in sources:
+        same(b.source(r['artifact'], r['version'], r['license'], r['manifestSha256'],
+                      r['citation']), r)
+    for r in assertions:
+        key = b.assertion(r['type'], r['subjectKey'], r['objectKey'], r['qualifiers'])
+        same(key, r)
+        if b._assertions[key] != r:
+            raise IntegrityError('Assertion record altered')
+    for r in evidences:
+        same(b.evidence(r['assertionKey'], r['sourceKey'], r['locator'], r['evidenceType'],
+                        r['status'], method=r['method'], confidence=r['confidence'],
+                        cites_key=r['citesKey']), r)
+    return b.build()
+
+
+def verify_plan(plan):
+    """Refuse a plan whose records no longer reproduce its fingerprint."""
+    try:
+        fresh = rebuild(plan.entities, plan.sources, plan.assertions, plan.evidences)
+    except (KeyError, TypeError) as exc:
+        raise IntegrityError('Malformed plan record') from exc
+    if fresh != plan:
+        raise IntegrityError('Plan content does not match its fingerprint')
+    return plan
+
+
+def subset(plan, per_type):
+    """Up to per_type evidences of every assertion type, with all they refer to."""
+    by_key = {a['key']: a for a in plan.assertions}
+    taken, evidences = dict.fromkeys(ASSERTION_TYPES, 0), []
+    for e in plan.evidences:
+        type_ = by_key[e['assertionKey']]['type']
+        if taken[type_] < per_type:
+            taken[type_] += 1
+            evidences.append(e)
+    a_keys = {e['assertionKey'] for e in evidences}
+    assertions = [a for a in plan.assertions if a['key'] in a_keys]
+    used = {a[k] for a in assertions for k in ('subjectKey', 'objectKey')}
+    used |= {e['citesKey'] for e in evidences if e['citesKey']}
+    s_keys = {e['sourceKey'] for e in evidences}
+    return rebuild([e for e in plan.entities if e['key'] in used],
+                   [s for s in plan.sources if s['key'] in s_keys], assertions, evidences)

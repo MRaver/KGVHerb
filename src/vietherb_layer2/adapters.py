@@ -114,8 +114,13 @@ def gbif_taxa(builder, tsv_rows, organism_qids, gbif_source, lotus_source, snaps
     for row in tsv_rows:
         if row['qid'] not in wanted:
             continue
-        taxon = builder.taxon('wikidata', row['qid'], scientificName=row['organism_name'])
         gbif_id = row['lotus_gbif_id']
+        if not (gbif_id or row['vho_iri'] or row['resolution'] in ('agree', 'matchOnly')):
+            # Nothing to state: creating the taxon here would leave it without evidence.
+            c[f"needsReview:{row['resolution']}"] += 1
+            c['mappedTo:none'] += 1
+            continue
+        taxon = builder.taxon('wikidata', row['qid'], scientificName=row['organism_name'])
         if gbif_id:
             ext = builder.entity('ExternalId', f'gbif:{gbif_id}', scheme='gbif', value=gbif_id)
             a = builder.assertion('HAS_IDENTIFIER', taxon, ext)
