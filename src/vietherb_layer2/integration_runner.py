@@ -95,6 +95,7 @@ def run(argv=None, *, driver_factory=None, plan_factory=build.build_plan):
     parser.add_argument('--sheet', type=Path,
                         default=build.ROOT / 'data/annotation/book-names-sheet-v2.csv')
     parser.add_argument('--gbif-snapshot', default=build.GBIF_SNAPSHOT)
+    parser.add_argument('--book-snapshot', help='frozen book annotation; its pilot replaces --sheet')
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--read-only', action='store_true')
     mode.add_argument('--execute-writes', action='store_true')
@@ -109,10 +110,10 @@ def run(argv=None, *, driver_factory=None, plan_factory=build.build_plan):
     username, password = os.environ.get('NEO4J_USERNAME'), os.environ.get('NEO4J_PASSWORD')
     if connect and (not username or not password):
         raise IntegrityError('Neo4j environment credentials required; never pass them on CLI')
-    qids = build.pilot_qids_from_sheet(args.sheet)
-    plan, _ = plan_factory(qids, gbif_snapshot=args.gbif_snapshot)
+    qids, books, pilot_source = build.select_pilot(args.sheet, args.book_snapshot)
+    plan, _ = plan_factory(qids, gbif_snapshot=args.gbif_snapshot, books=books)
     verify_plan(plan)
-    context = {'pilotSheet': args.sheet.name, 'pilotTaxa': len(qids),
+    context = {'pilotSheet': pilot_source, 'pilotTaxa': len(qids),
                'gbifSnapshot': args.gbif_snapshot}
     offline = {'fingerprint': plan.fingerprint, 'snapshotKey': writer.snapshot_key(plan),
                'counts': plan.counts(), 'batches': len(writer.write_steps(plan)), **context}

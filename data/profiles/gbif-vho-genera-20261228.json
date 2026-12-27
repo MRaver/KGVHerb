@@ -1,0 +1,75 @@
+{
+  "snapshot": "gbif-vho-genera-20261228",
+  "snapshotManifestSha256": "b5d5a01f4e880dcf0742343d0348c8e3973395e0673ee44d0a8e6845a991c3b8",
+  "backbone": {
+    "datasetKey": "d7dddbf4-2cf0-4f39-9b2a-bb099caae36c",
+    "title": "GBIF Backbone Taxonomy",
+    "doi": "10.48580/d477p",
+    "pubDate": "2023-08-28T00:00:00.000+00:00",
+    "modified": "2026-12-25T08:59:40.645+00:00"
+  },
+  "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+  "lotus": {
+    "artifact": "lotus-frozen-260413",
+    "doi": "10.5281/zenodo.19360665",
+    "license": "CC-BY-4.0",
+    "file": "260413_frozen_metadata.csv.gz",
+    "sha256": "09885dcfb3bc0e6d700fefcd5778e91446a1f9d5d2fbbcbf00eb5d2e83b68844"
+  },
+  "vhoGenusClasses": 287,
+  "policy": "Status of one VHO genus name in the backbone, from its name usages. Only GENUS usages in kingdom Plantae count: the same spelling in another kingdom is an unrelated taxon. For a synonym the backbone reports the family of the accepted usage, so 'in the VHO family' is about that one (compared with family_key). accepted : an ACCEPTED usage in the VHO family synonym : no such usage; the synonyms in the VHO family share one accepted usage severalAccepted : they lead to different accepted usages, or one is PROPARTE -> review otherFamily : accepted or synonym usages exist, all in other plant families. Either the family is drawn differently or the name is a homonym; not decided here doubtfulOnly : plant usages exist but none is accepted or a synonym otherKingdom : GENUS usages exist, none of them in Plantae notFound : no GENUS usage of this name Returns (status, targets); targets are the accepted usages behind the status.",
+  "status": {
+    "accepted": 230,
+    "doubtfulOnly": 2,
+    "otherFamily": 1,
+    "severalAccepted": 1,
+    "synonym": 53
+  },
+  "statusAndLotus": {
+    "accepted:byName": 66,
+    "accepted:none": 164,
+    "doubtfulOnly:byName": 1,
+    "doubtfulOnly:none": 1,
+    "otherFamily:byAcceptedNameOnly": 1,
+    "severalAccepted:byAcceptedNameOnly": 1,
+    "synonym:byAcceptedNameOnly": 44,
+    "synonym:none": 9
+  },
+  "synonymsWhoseAcceptedGenusIsAlsoAVhoClass": 52,
+  "lotusGeneraInTheVhoFamily": {
+    "total": 67,
+    "sameNameAsAVhoClass": 67,
+    "acceptedNameOfAVhoClassOnly": [],
+    "neither": []
+  },
+  "needsReview": [
+    {
+      "vho_local": "anisophyllum",
+      "status": "severalAccepted",
+      "accepted_name": "Euphorbia L. | Croton L.",
+      "accepted_family": "Euphorbiaceae | Euphorbiaceae",
+      "other_kingdoms": "Animalia"
+    },
+    {
+      "vho_local": "coulejia",
+      "status": "otherFamily",
+      "accepted_name": "Antidesma L.",
+      "accepted_family": "Phyllanthaceae",
+      "other_kingdoms": ""
+    },
+    {
+      "vho_local": "euphorbia",
+      "status": "doubtfulOnly",
+      "accepted_name": "",
+      "accepted_family": "",
+      "other_kingdoms": ""
+    },
+    {
+      "vho_local": "leonardia",
+      "status": "doubtfulOnly",
+      "accepted_name": "",
+      "accepted_family": "",
+      "other_kingdoms": "Animalia"
+    }
+  ]
+}

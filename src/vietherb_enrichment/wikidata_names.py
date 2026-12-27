@@ -161,7 +161,7 @@ def fetch(snapshot_id, qids, *, raw_root, manifest_dir, input_info, opener=urlli
     qid_file = raw / 'qids.txt'
     if qid_file.exists() and qid_file.read_text(encoding='utf-8') != qid_text:
         raise IntegrityError('Partial snapshot was started with a different QID list')
-    qid_file.write_text(qid_text, encoding='utf-8')
+    qid_file.write_text(qid_text, encoding='utf-8', newline='\n')
     started = now().isoformat()
     batches = []
     for i in range(0, len(qids), batch_size):
@@ -179,7 +179,7 @@ def fetch(snapshot_id, qids, *, raw_root, manifest_dir, input_info, opener=urlli
             dest.write_bytes(payload)
             info = {'file': name, 'qids': len(chunk), 'qidsSha256': chunk_sha,
                     'retrievedUtc': now().isoformat(), **_hashes(dest)}
-            meta.write_text(json.dumps(info, indent=2) + '\n', encoding='utf-8')
+            meta.write_text(json.dumps(info, indent=2) + '\n', encoding='utf-8', newline='\n')
             sleep(pause)
         batches.append(info)
     manifest = {
@@ -191,7 +191,7 @@ def fetch(snapshot_id, qids, *, raw_root, manifest_dir, input_info, opener=urlli
         'rawDir': f'data/raw/wikidata/{snapshot_id}', 'batches': batches}
     manifest_path.parent.mkdir(parents=True, exist_ok=True)
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n',
-                             encoding='utf-8')
+                             encoding='utf-8', newline='\n')
     return manifest
 
 
@@ -429,7 +429,7 @@ def main(argv=None):
               'license': LICENSE, 'lotusInput': info, 'excludedOrganismsByKingdom': excluded,
               **profile}
     out = ROOT / 'data/profiles' / f'{args.snapshot}.json'
-    out.write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    out.write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
     table = ROOT / 'data/derived' / f'{args.snapshot}.tsv'
     table.parent.mkdir(parents=True, exist_ok=True)
     with open(table, 'w', encoding='utf-8', newline='') as fh:

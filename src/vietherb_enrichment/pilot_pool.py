@@ -17,6 +17,7 @@ shown, so the book annotation can later serve as an unbiased reference.
 """
 import argparse
 import csv
+import hashlib
 import json
 from pathlib import Path
 
@@ -31,6 +32,14 @@ SHEET_COLUMNS = ('pool', 'rank', 'qid', 'organism_name', 'family', 'genus', 'gbi
                  'vho_link', 'lotus_references', 'lotus_structures',
                  'in_book', 'vietnamese_names', 'book_id', 'page', 'annotator_note')
 ANNOTATION_COLUMNS = SHEET_COLUMNS[SHEET_COLUMNS.index('in_book'):]
+GENERATED_COLUMNS = SHEET_COLUMNS[:SHEET_COLUMNS.index('in_book')]
+
+
+def generated_digest(rows):
+    """SHA-256 over the machine-made columns only: annotation and Excel's re-saving
+    do not change it, editing or reordering the taxa does."""
+    text = json.dumps([[str(r[c]) for c in GENERATED_COLUMNS] for r in rows], ensure_ascii=False)
+    return hashlib.sha256(text.encode('utf-8')).hexdigest()
 
 
 def is_species_rank(name):
@@ -117,11 +126,11 @@ def main(argv=None):
             'poolTotalsBeforeCut': pool_totals, 'focusFamily': FOCUS_FAMILY,
             'ranking': 'LOTUS frozen references desc, structures desc, QID asc',
             'speciesRank': 'binomial names only', 'wikidataNamesShown': False,
-            'vhoLinkRule': VHO_LINK_RULE}
+            'vhoLinkRule': VHO_LINK_RULE, 'generatedColumnsSha256': generated_digest(rows)}
     if args.note:
         meta['note'] = args.note
     args.out.with_suffix('.meta.json').write_text(
-        json.dumps(meta, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+        json.dumps(meta, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
     print(json.dumps({'rows': len(rows), 'poolTotalsBeforeCut': pool_totals}))
 
 

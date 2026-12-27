@@ -1,0 +1,2327 @@
+{
+  "snapshot": "gbif-vho-genera-20261228",
+  "source": "gbif",
+  "api": "https://api.gbif.org/v1",
+  "userAgent": "kgvherb-research-client",
+  "backbone": {
+    "datasetKey": "d7dddbf4-2cf0-4f39-9b2a-bb099caae36c",
+    "title": "GBIF Backbone Taxonomy",
+    "doi": "10.48580/d477p",
+    "pubDate": "2023-08-28T00:00:00.000+00:00",
+    "modified": "2026-12-25T08:59:40.645+00:00"
+  },
+  "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+  "input": {
+    "ontology": "src/VHO.owl",
+    "ontologySha256": "2f7083f9fc1758edfadd45bf3b721661c585f1c2d3c750d509d94af78976aa73",
+    "vhoGenusClasses": 287
+  },
+  "requestListSha256": "981a6a8eb07ba0e9ab216b26be206d28618dc9b42d7104c5793547f69353d573",
+  "rawDir": "data/raw/gbif/gbif-vho-genera-20261228",
+  "responses": [
+    {
+      "file": "backbone-dataset.json",
+      "path": "/dataset/d7dddbf4-2cf0-4f39-9b2a-bb099caae36c",
+      "retrievedUtc": "2026-12-27T21:04:12.839638+00:00",
+      "sha256": "2c8ce9546c81dc6a275e80e919956d9510ae5af1f854bbcd47c2f4dfd7dcd941",
+      "md5": "968ac3a78f4b8b9100b3b717b060bef6",
+      "bytes": 12383
+    },
+    {
+      "file": "genus-acalypha.json",
+      "path": "/species?name=Acalypha&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:04:13.795333+00:00",
+      "sha256": "7d58138307c00c0378ea32283330b3863d2f3b327891b68b6a05cca19275999e",
+      "md5": "392b6cd889a89eb725df314fc29b38c7",
+      "bytes": 913
+    },
+    {
+      "file": "genus-acidocroton.json",
+      "path": "/species?name=Acidocroton&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:04:14.770633+00:00",
+      "sha256": "b90c3aa716cdaeb7644865312987f36a00a70a520fe43d6aeec57a970730dd63",
+      "md5": "e4e133ce9d913b5b9208ab50de1e9cfb",
+      "bytes": 908
+    },
+    {
+      "file": "genus-acidoton.json",
+      "path": "/species?name=Acidoton&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:04:15.719524+00:00",
+      "sha256": "2e616ad53ce11cc24a70e342e220b7f3f1a0ea3b6ce295c7fa808a324bfde5c7",
+      "md5": "0c0f8dc12781755598048d0e53598963",
+      "bytes": 1803
+    },
+    {
+      "file": "genus-actephilopsis.json",
+      "path": "/species?name=Actephilopsis&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:04:16.611977+00:00",
+      "sha256": "333fd9327b79faed74d3dc815b564dab53985eb2cfbaaf6cafeb94177d392791",
+      "md5": "a74ef2f388b83a6973af9a453f447e4c",
+      "bytes": 977
+    },
+    {
+      "file": "genus-actinostemon.json",
+      "path": "/species?name=Actinostemon&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:04:17.495416+00:00",
+      "sha256": "b6606a15d3911b2b848a22587df1136318a36922ec958e0fdde5cb1af4a75f70",
+      "md5": "f77c7ad1ccb610739cdf666cc4f22cd8",
+      "bytes": 936
+    },
+    {
+      "file": "genus-adelia.json",
+      "path": "/species?name=Adelia&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:04:18.396649+00:00",
+      "sha256": "7ab6e8c8fa06d94a4d3bc02fe29b3cd36407198b17c7a7c9f79b446bfc464b21",
+      "md5": "845b8f8b8e9443942a359e8a76966b52",
+      "bytes": 2779
+    },
+    {
+      "file": "genus-adenochlaena.json",
+      "path": "/species?name=Adenochlaena&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:04:19.264506+00:00",
+      "sha256": "170feb3248372cd645982e367f6a5ec592238ae5bc63aa3fa77aef9cf52b7d65",
+      "md5": "db98de69177505127313c1eee88dbe55",
+      "bytes": 929
+    },
+    {
+      "file": "genus-adenocline.json",
+      "path": "/species?name=Adenocline&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:04:20.138716+00:00",
+      "sha256": "cdb4cad7fcbb7742bd97814af84376c1eb505cdb6abf6c8a9ca210a5afaaa551",
+      "md5": "1481364cfcd83144980457308bcf8d8f",
+      "bytes": 926
+    },
+    {
+      "file": "genus-adenopeltis.json",
+      "path": "/species?name=Adenopeltis&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:04:21.040503+00:00",
+      "sha256": "3e1bc3b6ac1dd11379d2652c1421f79f214d3ebbec94c354d40349fd487681f6",
+      "md5": "a44050de202287307c65439dc78a1bca",
+      "bytes": 1888
+    },
+    {
+      "file": "genus-adenophaedra.json",
+      "path": "/species?name=Adenophaedra&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:04:21.908398+00:00",
+      "sha256": "c085363c791f72090fdd1965452bc30da2f3a0bb7c5ded1efda6e3c2c37ec4aa",
+      "md5": "55ba7f75b85e887f160d60eae6e72c47",
+      "bytes": 982
+    },
+    {
+      "file": "genus-adriana.json",
+      "path": "/species?name=Adriana&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:04:22.809756+00:00",
+      "sha256": "8465143ce766dc5d882754026c6c86d871916d462ac6c69a4aa5880769071c98",
+      "md5": "4425d35b430804c2044a51a623b54e1a",
+      "bytes": 1732
+    },
+    {
+      "file": "genus-afrotrewia.json",
+      "path": "/species?name=Afrotrewia&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:04:23.688492+00:00",
+      "sha256": "4f55449fb8e0789e45a7f0108df158208e85aaa72eb0561e793e709b2a470ada",
+      "md5": "c4b781ed9f7ab8757b5f5c08951f2e03",
+      "bytes": 947
+    },
+    {
+      "file": "genus-agaloma.json",
+      "path": "/species?name=Agaloma&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:04:24.668728+00:00",
+      "sha256": "e2bbd8c6319b2c11c98c1dfc3aff2e0d1ff72f6ddd420c1ff641e190091ab124",
+      "md5": "d8ebeb273154a10fd27944f5b75f6470",
+      "bytes": 939
+    },
+    {
+      "file": "genus-agrostistachys.json",
+      "path": "/species?name=Agrostistachys&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:04:25.546337+00:00",
+      "sha256": "002011f97764a3a53a2fa82928644993598439846575b40d11eb29c8fb9f5cc4",
+      "md5": "a380a35bf32e9e3b6b35f15d760731aa",
+      "bytes": 935
+    },
+    {
+      "file": "genus-alchornea.json",
+      "path": "/species?name=Alchornea&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:04:26.452742+00:00",
+      "sha256": "46796596db29d2f3642fbbb029323efc60b21103af3a0b96073baeb30e945faf",
+      "md5": "1269614f378ff21ea87c0c57daef4294",
+      "bytes": 900
+    },
+    {
+      "file": "genus-alchorneopsis.json",
+      "path": "/species?name=Alchorneopsis&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:04:27.353176+00:00",
+      "sha256": "962f8a5760a01ddaf2756aaa705da9f79c7e9130f2403a56982243efb6e7b15d",
+      "md5": "a7c434adc0a93574184df10d37c750b8",
+      "bytes": 915
+    },
+    {
+      "file": "genus-aleurites.json",
+      "path": "/species?name=Aleurites&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:04:28.257433+00:00",
+      "sha256": "cfa9622af67ee83a180861f8c41ddeb6677f0d5851a50602913356ab0fbf9501",
+      "md5": "caa61d54f28c412a9c8e7e951cce627f",
+      "bytes": 929
+    },
+    {
+      "file": "genus-algernonia.json",
+      "path": "/species?name=Algernonia&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:04:29.154540+00:00",
+      "sha256": "a364c3fd77e050b991ff181766e16c723de7b9720af0da11ca265d19ff63a961",
+      "md5": "333fcc47540e459e51ed1de927251d59",
+      "bytes": 921
+    },
+    {
+      "file": "genus-alphandia.json",
+      "path": "/species?name=Alphandia&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:04:30.026195+00:00",
+      "sha256": "adf1c2d198d02787d455f8b1f529c63b0322bfe89d2d808c15cca1855f0256f0",
+      "md5": "119a505821c07e9cc5290c1935065e33",
+      "bytes": 896
+    },
+    {
+      "file": "genus-amperea.json",
+      "path": "/species?name=Amperea&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:04:31.046658+00:00",
+      "sha256": "53c8bf3cd77fc04c56251f83ef5a4297a8d7bb2ffc11b61ceb00c036bc5efa0e",
+      "md5": "3457dcb418a6ae727ba1909374bdfc35",
+      "bytes": 894
+    },
+    {
+      "file": "genus-amyrea.json",
+      "path": "/species?name=Amyrea&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:04:31.930411+00:00",
+      "sha256": "853c40c6121c41649a297d5a536d925f3a15d1194624f3369710ddc147e20083",
+      "md5": "2619531b4f106156d350627bcbe8c3c1",
+      "bytes": 901
+    },
+    {
+      "file": "genus-anabaena.json",
+      "path": "/species?name=Anabaena&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:04:32.853746+00:00",
+      "sha256": "c41f29e2fd6b942d8fe52eebb842db9c1ddaaa56ddc9a4252bdf30144a4eb9c1",
+      "md5": "d0aab7dd5e12e11be66256f2bb7c2af6",
+      "bytes": 2832
+    },
+    {
+      "file": "genus-angostylis.json",
+      "path": "/species?name=Angostylis&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:04:33.738669+00:00",
+      "sha256": "47b6a80da7f6b58ec71317f7f13e9cbb13ff5c424b5f4ea55fb5d414b6907664",
+      "md5": "65e061cbfdd06dccbf106938b1b567bc",
+      "bytes": 922
+    },
+    {
+      "file": "genus-anisepta.json",
+      "path": "/species?name=Anisepta&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:04:34.614598+00:00",
+      "sha256": "be342bff240c8473bab676081dba247c586595568d4dadafab267716fc63cc7b",
+      "md5": "2af2a566e9b7b364dd5d330fc4934c41",
+      "bytes": 928
+    },
+    {
+      "file": "genus-anisophyllum.json",
+      "path": "/species?name=Anisophyllum&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:04:35.521934+00:00",
+      "sha256": "4c4567ed75409ee062b14ab22299af233edd17ae2a1b3d588fdc868c8d8c72b4",
+      "md5": "05d0126df45a4d87319d4cc14be41ae1",
+      "bytes": 5281
+    },
+    {
+      "file": "genus-annesijoa.json",
+      "path": "/species?name=Annesijoa&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:04:36.395909+00:00",
+      "sha256": "9be6c7a0998709bf273b8f02f40e037ee23512d0a47b6079a3869d94801bade0",
+      "md5": "4916a3e4ebd0763591475efcb93dbb16",
+      "bytes": 943
+    },
+    {
+      "file": "genus-anomostachys.json",
+      "path": "/species?name=Anomostachys&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:04:37.361253+00:00",
+      "sha256": "83bafb59c217816a0d8c5dc30e606cd95d7cb0196ddd3601e766e2bdb3691ba4",
+      "md5": "4294361dc1217936a329b3dae1e3854a",
+      "bytes": 953
+    },
+    {
+      "file": "genus-anthostema.json",
+      "path": "/species?name=Anthostema&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:04:38.304490+00:00",
+      "sha256": "aca5648f105e1937f17b98a8e9359f9387e5860ec440bd5cb82a351e11f16762",
+      "md5": "b2f38f8a7fd08b38223acd5557481801",
+      "bytes": 902
+    },
+    {
+      "file": "genus-aparisthmium.json",
+      "path": "/species?name=Aparisthmium&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:04:39.196163+00:00",
+      "sha256": "27ab91720a7896b3228bf250bbad0e6a35460bffc1f24613bf3950496d392360",
+      "md5": "1662221369b4a539fd2b7f9749c18da2",
+      "bytes": 901
+    },
+    {
+      "file": "genus-aphora.json",
+      "path": "/species?name=Aphora&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:04:40.093501+00:00",
+      "sha256": "ecd89d7eed7a33fbada11a614d505804d43eb26bc15b5cdb3f8c71740930fd8e",
+      "md5": "0fb5cdddc13480bb1381d630303233bc",
+      "bytes": 2816
+    },
+    {
+      "file": "genus-apodandra.json",
+      "path": "/species?name=Apodandra&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:04:41.023853+00:00",
+      "sha256": "ee5d4c7586d6d54882865104b4dc6300386ed1129abe440333ca7d419ddc3842",
+      "md5": "0375a9cbb6ff244408b9ee1b7e2a6e78",
+      "bytes": 992
+    },
+    {
+      "file": "genus-argithamnia.json",
+      "path": "/species?name=Argithamnia&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:04:41.896464+00:00",
+      "sha256": "19bcd4d58eff10d9de81196439f49058d9a20d84d08687e8d4e82053b965a612",
+      "md5": "f22aa1b3acb53225fae5ca4bcc7d0c01",
+      "bytes": 997
+    },
+    {
+      "file": "genus-argomuellera.json",
+      "path": "/species?name=Argomuellera&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:04:42.767986+00:00",
+      "sha256": "3ccd4bf357db7330feaa4b5bdc928ae70aaf229556abb5beac1c232e988dd017",
+      "md5": "594a2d92e2e86c96967765682d36ca23",
+      "bytes": 908
+    },
+    {
+      "file": "genus-argyrothamnia.json",
+      "path": "/species?name=Argyrothamnia&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:04:43.710473+00:00",
+      "sha256": "b8747a2afde124b3226da7207362c83073463a85be5787396181495728ea3881",
+      "md5": "b80a8e69865c6525347cef139e55db9b",
+      "bytes": 969
+    },
+    {
+      "file": "genus-argythamnia.json",
+      "path": "/species?name=Argythamnia&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:04:44.623942+00:00",
+      "sha256": "49c3e2075411e70e6938e294dc0ca599e44f5379ecdd2b7f47ed4f6cb3bf8c66",
+      "md5": "381be3e3e3c6c971ca88450863023808",
+      "bytes": 951
+    },
+    {
+      "file": "genus-astraea.json",
+      "path": "/species?name=Astraea&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:04:45.564001+00:00",
+      "sha256": "eb1640e2dcb1303b679208b5938a8e852e0f76801cda4aafe557e9d2c2fbbed3",
+      "md5": "f599197647fca27850e153917316f69c",
+      "bytes": 8041
+    },
+    {
+      "file": "genus-astrococcus.json",
+      "path": "/species?name=Astrococcus&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:04:46.569081+00:00",
+      "sha256": "25f41069538bc23c3cb01a295e46a8ab30cf3c5b168f9874677210ac0d3dc085",
+      "md5": "443d6be7d6453ba8a6f18bd695b9f1a4",
+      "bytes": 2720
+    },
+    {
+      "file": "genus-aubertia.json",
+      "path": "/species?name=Aubertia&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:04:47.460380+00:00",
+      "sha256": "9504afcf1edea574663df909b4c1ac878cb23b8e742a9af27645de3b5d614dd4",
+      "md5": "a26b1cfa1b86258f24effde31ae729c6",
+      "bytes": 4684
+    },
+    {
+      "file": "genus-aubletiana.json",
+      "path": "/species?name=Aubletiana&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:04:48.398892+00:00",
+      "sha256": "19148f92e7b26c525f65805a808769c6ded988ea9bd430231ddf548231fa18e2",
+      "md5": "825fe625c1eb185f1f321240bc4b7af1",
+      "bytes": 930
+    },
+    {
+      "file": "genus-avellanita.json",
+      "path": "/species?name=Avellanita&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:04:49.347138+00:00",
+      "sha256": "ef89154f3cb2274b921c6eb0f84eb80052205f4968dbcc71ef0025ed0aa0737e",
+      "md5": "3af1b0cf8bf233bee902ee3c9b0d1e70",
+      "bytes": 897
+    },
+    {
+      "file": "genus-balakata.json",
+      "path": "/species?name=Balakata&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:04:50.221678+00:00",
+      "sha256": "5a5935bd4977982d020f8630abd1754a81505c05dce0b95b50a0aa4e19cb271e",
+      "md5": "9a952ca21e7334c8a93c2edc3fce4e48",
+      "bytes": 890
+    },
+    {
+      "file": "genus-baliospermum.json",
+      "path": "/species?name=Baliospermum&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:04:51.162908+00:00",
+      "sha256": "365c6d1400869d27bd01aacf4925d2bac322940ab65b8aae74714f164ddcc6c7",
+      "md5": "eddd4348ff6439dca44026b668e3cdd0",
+      "bytes": 914
+    },
+    {
+      "file": "genus-baloghia.json",
+      "path": "/species?name=Baloghia&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:04:52.085278+00:00",
+      "sha256": "2887b7a4184f0d584a82835ebee09ee2b64bef2f09deb52a10c0de397e7bc6bd",
+      "md5": "41b4be55b8c13ff1b9c64fa43ac15c26",
+      "bytes": 1777
+    },
+    {
+      "file": "genus-banalia.json",
+      "path": "/species?name=Banalia&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:04:52.974691+00:00",
+      "sha256": "ce48f3eb762d04e62939e7ef029e6968899ab33eb0a85b49564227540dc80a41",
+      "md5": "a2a7d1f8894fbaa608c8a7cb609ef399",
+      "bytes": 2743
+    },
+    {
+      "file": "genus-benoistia.json",
+      "path": "/species?name=Benoistia&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:04:53.859717+00:00",
+      "sha256": "79e7208b8a45263786c4b047e9901a4a67760f771b2255ee7bc811094a1bef92",
+      "md5": "214453aceaf89ec3b95696ad014a0936",
+      "bytes": 3183
+    },
+    {
+      "file": "genus-bernardia.json",
+      "path": "/species?name=Bernardia&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:04:54.771939+00:00",
+      "sha256": "01d7ca804880afb087f70ceac332082497c91773a8339d8cd4b9da06b9e22dc3",
+      "md5": "a560ec8b22d1e1371f0386e2d330cf6a",
+      "bytes": 6557
+    },
+    {
+      "file": "genus-bertya.json",
+      "path": "/species?name=Bertya&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:04:55.734382+00:00",
+      "sha256": "50dc970e136cbcb8a69fe30a981d808f3e79b3d578311f7949dbaa07ec43192a",
+      "md5": "7d66e3f971c429cee4bf90b7972717c1",
+      "bytes": 896
+    },
+    {
+      "file": "genus-beyeria.json",
+      "path": "/species?name=Beyeria&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:04:56.638600+00:00",
+      "sha256": "286773c6e9e6f29dc2d876bf7b7c0ca1b1c68ad31687eea9955d19dac8035eeb",
+      "md5": "d63baba3323356357534004363a4a81a",
+      "bytes": 1928
+    },
+    {
+      "file": "genus-bia.json",
+      "path": "/species?name=Bia&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:04:57.544149+00:00",
+      "sha256": "e3cac5f29c038f8233aea8ca41e8daed487771fd89ad734124a2c6a279d828f0",
+      "md5": "6cc5a75adac72511a13bd07dc463e060",
+      "bytes": 3874
+    },
+    {
+      "file": "genus-blachia.json",
+      "path": "/species?name=Blachia&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:04:58.455592+00:00",
+      "sha256": "999f3bc8b6f1a8319a07a6274f6c270568bf065a64c44b658889fd387ea40c9b",
+      "md5": "11f4a59128f9d37cacd0a41560c8ad56",
+      "bytes": 1740
+    },
+    {
+      "file": "genus-blumeodendron.json",
+      "path": "/species?name=Blumeodendron&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:04:59.402953+00:00",
+      "sha256": "801a654a83359c9274b1329657b28e4d539b383fd40a3fc921ecc7e08b1e0c91",
+      "md5": "5b434f1ec965dd21dc0e4cf7fcddfb45",
+      "bytes": 965
+    },
+    {
+      "file": "genus-bocquillonia.json",
+      "path": "/species?name=Bocquillonia&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:05:00.297438+00:00",
+      "sha256": "d8605decf0e74a6b5ee903c4e6f1bf1551e2b426bef4786c9d85658450c65b41",
+      "md5": "225ffeb777b34b73b1cbd16659d52ae5",
+      "bytes": 907
+    },
+    {
+      "file": "genus-bonania.json",
+      "path": "/species?name=Bonania&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:05:01.218901+00:00",
+      "sha256": "fcd2199090d9b0d299a14f53478f92d4ff7581605161946f14099671ce69faf0",
+      "md5": "0c85ca60d9968b62de72cbd6bb3baae2",
+      "bytes": 922
+    },
+    {
+      "file": "genus-borneodendron.json",
+      "path": "/species?name=Borneodendron&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:05:02.083661+00:00",
+      "sha256": "c754fe1a9f8068a1768a115492466c4f1d8eafbef8118d12e7baa8a65ed37f52",
+      "md5": "828bf7c9fb0fc8165022c4ea09090fe8",
+      "bytes": 916
+    },
+    {
+      "file": "genus-bossera.json",
+      "path": "/species?name=Bossera&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:05:02.969096+00:00",
+      "sha256": "373ec2ff8026c7498081399a7bc0f54d2c2baf3f2be9803ffe19a6328f451959",
+      "md5": "13cd8447bb4dd18d02d9fda6ba83c197",
+      "bytes": 900
+    },
+    {
+      "file": "genus-botryophora.json",
+      "path": "/species?name=Botryophora&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:05:03.889444+00:00",
+      "sha256": "b633813da28390c0b716018fe2ce5e1ba348be02a23c3eb2fd944c3f88ad41a9",
+      "md5": "014ebc4e1d50db6e697000c4c07d4077",
+      "bytes": 1783
+    },
+    {
+      "file": "genus-brasiliocroton.json",
+      "path": "/species?name=Brasiliocroton&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:05:04.827744+00:00",
+      "sha256": "aa5e3a7e8d98098438383d19df3d3e25dcc89d062ee3a29729ab2aa40c492a24",
+      "md5": "4b224499474dad9f42c7e26ef0cade53",
+      "bytes": 942
+    },
+    {
+      "file": "genus-calycopeplus.json",
+      "path": "/species?name=Calycopeplus&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:05:05.747736+00:00",
+      "sha256": "f9a56dedf7bed8bcb16c22b06f6b2ab57b29169a12aac1cdaa2d54366d85e168",
+      "md5": "a46ac689dd4b30ecd01e9687a6abeabf",
+      "bytes": 920
+    },
+    {
+      "file": "genus-caperonia.json",
+      "path": "/species?name=Caperonia&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:05:06.702144+00:00",
+      "sha256": "4f658dc9425179b7f2b16c44a98ca93b5c5614917c0b039b24e4a81b45b1197c",
+      "md5": "01750070130da1e787712f39b1b9e2b1",
+      "bytes": 951
+    },
+    {
+      "file": "genus-caryodendron.json",
+      "path": "/species?name=Caryodendron&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:05:07.636876+00:00",
+      "sha256": "8240dee42ed885e2f42d515c2589f33894e1161b933532043fc9ae1cd0d771a5",
+      "md5": "1d3e50f1e2d9e56eb4afb6c1412a7e04",
+      "bytes": 911
+    },
+    {
+      "file": "genus-caturus.json",
+      "path": "/species?name=Caturus&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:05:08.541052+00:00",
+      "sha256": "1a4a03b624b070f61b03c5e6836865cd7cbaa337e10e04313b12f69a247b26b7",
+      "md5": "ce26d5ae6d9d71f67d7fdbcb477ec504",
+      "bytes": 3495
+    },
+    {
+      "file": "genus-cavacoa.json",
+      "path": "/species?name=Cavacoa&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:05:09.438122+00:00",
+      "sha256": "c3a6273adeaaf075ba5fe0ed59aeac6887172ad9d3c8e90c0c84ea147850a362",
+      "md5": "4aab83f5e04104ca466c3f33cc87d683",
+      "bytes": 923
+    },
+    {
+      "file": "genus-cephalocroton.json",
+      "path": "/species?name=Cephalocroton&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:05:10.364852+00:00",
+      "sha256": "97f1c185b6b0f235f8342e082e0fa6b2adf0e466eebb272d21e46a38d9d6eb10",
+      "md5": "ef86dda4ad4fc8ee1791991cd1a180c0",
+      "bytes": 908
+    },
+    {
+      "file": "genus-cephalocrotonopsis.json",
+      "path": "/species?name=Cephalocrotonopsis&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:05:11.311406+00:00",
+      "sha256": "c76aaea0de3d2eeef537546e90cbc2b1886860b4091d75f61a5327e792bf9f0e",
+      "md5": "9a1f8e210d32caf373c28827e469b0c9",
+      "bytes": 949
+    },
+    {
+      "file": "genus-cephalomappa.json",
+      "path": "/species?name=Cephalomappa&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:05:12.220766+00:00",
+      "sha256": "ea3f55ee0ab5a718c508369f2dd76748b35110f1d91b1c5bd190d2f40e48f8f4",
+      "md5": "56fe3f532b6e459f70fac28066a51bf0",
+      "bytes": 908
+    },
+    {
+      "file": "genus-chamaesyce.json",
+      "path": "/species?name=Chamaesyce&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:05:13.124166+00:00",
+      "sha256": "d4afc48d8e9d7e3231f43d63a94f2e0fb73447526c9d8fc4a12525c3e6748124",
+      "md5": "146b905c8b2b766f72177e7f729d9b0d",
+      "bytes": 1843
+    },
+    {
+      "file": "genus-cheilosa.json",
+      "path": "/species?name=Cheilosa&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:05:14.028808+00:00",
+      "sha256": "cedafee0afeb059d0ff4e219a8cf63b5937a728d9ce879eba61afba1756fd577",
+      "md5": "90047ab43ecd89eb5057b1de74ca6d0c",
+      "bytes": 901
+    },
+    {
+      "file": "genus-chiropetalum.json",
+      "path": "/species?name=Chiropetalum&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:05:14.918230+00:00",
+      "sha256": "e656fb95ca25ad8bd6746071f7274f6b41c755cd2d6bd6a000d9fb42c9ba0361",
+      "md5": "999458035138cc5c2d41022bca27f712",
+      "bytes": 922
+    },
+    {
+      "file": "genus-chlamydojatropha.json",
+      "path": "/species?name=Chlamydojatropha&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:05:15.796908+00:00",
+      "sha256": "2eeaaba298ee5b2b674b1646d6846accbaea7f849a31b64bf7a9cc3119d8d0d5",
+      "md5": "2f95547c4155016d8617531c2a058cb2",
+      "bytes": 967
+    },
+    {
+      "file": "genus-chloropatane.json",
+      "path": "/species?name=Chloropatane&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:05:16.741710+00:00",
+      "sha256": "78334586ea8560c8154a5def6215bd46a50c82fb016a6da66f1f136c7a4f6f17",
+      "md5": "3cd36c7bb95495c59ba991395dac5b9a",
+      "bytes": 967
+    },
+    {
+      "file": "genus-chondrostylis.json",
+      "path": "/species?name=Chondrostylis&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:05:17.609414+00:00",
+      "sha256": "81c1053e1bb7391705861141d9030b314a3bf5d2b8397f812c4b886fef05267a",
+      "md5": "c6b170590e4f6f15276c6e7ad551a8e1",
+      "bytes": 912
+    },
+    {
+      "file": "genus-chrozophora.json",
+      "path": "/species?name=Chrozophora&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:05:18.585865+00:00",
+      "sha256": "de3709a4a9b6b70f683340ebda7e50a1b6d985e9411fba6c62db6a8db9491807",
+      "md5": "959114f638b4d274056faeebc42d5d83",
+      "bytes": 1833
+    },
+    {
+      "file": "genus-cladogelonium.json",
+      "path": "/species?name=Cladogelonium&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:05:19.473463+00:00",
+      "sha256": "0920fa0711ae83dc9469d50361c015f7eafccb32d316f96cd0ca5a65fd3a69d7",
+      "md5": "58628da056fa466815267fbea4d7e6ce",
+      "bytes": 936
+    },
+    {
+      "file": "genus-cladogynos.json",
+      "path": "/species?name=Cladogynos&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:05:20.380030+00:00",
+      "sha256": "7c031fcf82740424b08613b84683b296397f279629425f39c3abb8477ed37a8c",
+      "md5": "174f1a628f1dbd5f3201cae44b5e57b2",
+      "bytes": 915
+    },
+    {
+      "file": "genus-claoxylon.json",
+      "path": "/species?name=Claoxylon&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:05:21.306680+00:00",
+      "sha256": "80d286a33843977e7c31516ec9b07af511d4c85d870b0a12e4b21c7be176aa11",
+      "md5": "764a1f5034b01dea765bec20615d477e",
+      "bytes": 902
+    },
+    {
+      "file": "genus-claoxylopsis.json",
+      "path": "/species?name=Claoxylopsis&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:05:22.188487+00:00",
+      "sha256": "d5c72125e33a7ed88b620083772caa8b16349713ba7895bfe411c6faa9677fce",
+      "md5": "05ef9855956c0fff44a9b2d18df6abd9",
+      "bytes": 933
+    },
+    {
+      "file": "genus-cleidiocarpon.json",
+      "path": "/species?name=Cleidiocarpon&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:05:23.101971+00:00",
+      "sha256": "c0fea06859a8c2d97ce6f1641895ff718bb230bd13fc716764425e3c5a4e877c",
+      "md5": "778eb7d45381739d54f300c8d0772544",
+      "bytes": 916
+    },
+    {
+      "file": "genus-cleidion.json",
+      "path": "/species?name=Cleidion&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:05:24.012237+00:00",
+      "sha256": "37c940185cdbe1152bc66ef6c0ea30a7d3a72e18148c373d21fbfab2aec516fa",
+      "md5": "d6cb393756a11c6b4a486b6d6d3ff706",
+      "bytes": 902
+    },
+    {
+      "file": "genus-clonostylis.json",
+      "path": "/species?name=Clonostylis&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:05:24.979582+00:00",
+      "sha256": "d5fe83d26fcc2481028f4ddc14a868b880ce8dea0aefb15656390a8488f80526",
+      "md5": "c305c816bb04c7b921d4fc9476067d89",
+      "bytes": 912
+    },
+    {
+      "file": "genus-cnesmone.json",
+      "path": "/species?name=Cnesmone&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:05:25.857232+00:00",
+      "sha256": "1eb0e98d7d74bd075f25579ec62ba0363efe5efa050a1a532532fca995a5954b",
+      "md5": "d284cae2def5928eec132a7359f49ad6",
+      "bytes": 902
+    },
+    {
+      "file": "genus-cnidoscolus.json",
+      "path": "/species?name=Cnidoscolus&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:05:26.760069+00:00",
+      "sha256": "ddf5fd3fa3cd30df4120ad50b2cac8e75548d7a0dcc2696688f08908765df867",
+      "md5": "b1f3bbb75888811eee1edbd45d390118",
+      "bytes": 913
+    },
+    {
+      "file": "genus-cocconerion.json",
+      "path": "/species?name=Cocconerion&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:05:27.640941+00:00",
+      "sha256": "32cc079b9980c1602de1d5c603625fb3769e493762887e463a6feed8128721f4",
+      "md5": "0d3a22126e3be448ed4711794fa87e2b",
+      "bytes": 903
+    },
+    {
+      "file": "genus-codiaeum.json",
+      "path": "/species?name=Codiaeum&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:05:28.512414+00:00",
+      "sha256": "7deef820c9036b81d122299dfd938785c9621ecb21bd4fe5c0684703bc41e59e",
+      "md5": "7538be5f4d33e7c95abaf40c5c00eabe",
+      "bytes": 944
+    },
+    {
+      "file": "genus-colliguaja.json",
+      "path": "/species?name=Colliguaja&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:05:29.402374+00:00",
+      "sha256": "6e849c6782d3f9de05e4c7eed8c0c8e63e064ca115976eb65ebce44cda63aea3",
+      "md5": "be6c8d8b4b2ee93275736c0c4c10b834",
+      "bytes": 915
+    },
+    {
+      "file": "genus-colobocarpos.json",
+      "path": "/species?name=Colobocarpos&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:05:30.299370+00:00",
+      "sha256": "35435f6e983365cdf69d991075b06f21879a2b33db50d8ddd0b7b73a408a8b31",
+      "md5": "cb20b55d0403e1938b706e97ae24d3b9",
+      "bytes": 923
+    },
+    {
+      "file": "genus-conceveiba.json",
+      "path": "/species?name=Conceveiba&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:05:31.274064+00:00",
+      "sha256": "2e0c2da832d3751dc0b24809cdf11cd49fd74dab93dec91c657e9822cf7e6d39",
+      "md5": "c7f2987744a71aea7195d56a1493e223",
+      "bytes": 906
+    },
+    {
+      "file": "genus-conosapium.json",
+      "path": "/species?name=Conosapium&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:05:32.143013+00:00",
+      "sha256": "e9e9262626ca1bba1b485ee054c9f1c3b67995e14b2986f54aaecdf61c12a421",
+      "md5": "e4857277b644a41472dedc58d2ac6615",
+      "bytes": 906
+    },
+    {
+      "file": "genus-copianthus.json",
+      "path": "/species?name=Copianthus&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:05:33.010386+00:00",
+      "sha256": "cd1c316ba6078c963632fff4f7cecf76748f6c0d2cd0137651c982b5aded4a1c",
+      "md5": "e1b4950822fdcf6b98ef2eef6ed31f8a",
+      "bytes": 946
+    },
+    {
+      "file": "genus-coulejia.json",
+      "path": "/species?name=Coulejia&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:05:33.979534+00:00",
+      "sha256": "d0931df6c9838bf9c252287a32aed4a689cb1e7f70cdea1e59db45d0c2908a94",
+      "md5": "272165b582174608aa5f028e05416eca",
+      "bytes": 961
+    },
+    {
+      "file": "genus-croton.json",
+      "path": "/species?name=Croton&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:05:34.886304+00:00",
+      "sha256": "62400a482737e2372f6f2cc9082097fdb2cfffba10121b0bb5cb78e060fcffb9",
+      "md5": "27e8448aea2f87e10f19bd7da1322da1",
+      "bytes": 1756
+    },
+    {
+      "file": "genus-crotonogyne.json",
+      "path": "/species?name=Crotonogyne&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:05:35.846891+00:00",
+      "sha256": "f98dcf50da90acdddd3ad1bbbeec25c5f69da4f68b9abf915474da2d38226a4a",
+      "md5": "56517b91bd0e86afadb9f33f07fc84d7",
+      "bytes": 909
+    },
+    {
+      "file": "genus-crotonogynopsis.json",
+      "path": "/species?name=Crotonogynopsis&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:05:36.744611+00:00",
+      "sha256": "0534aef11ce033a62fd1a019ce4d568b4f83f61d0dc6f99fdf4cf10471670159",
+      "md5": "c2b0ec2511ea6d751df6a24569d2a461",
+      "bytes": 918
+    },
+    {
+      "file": "genus-crozophora.json",
+      "path": "/species?name=Crozophora&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:05:37.680284+00:00",
+      "sha256": "0fbab18fc6d8f2415ac3d150c4657d5ae9007d87124070bc9055844907e07e90",
+      "md5": "a62d22c17282a46c3920ca101e193f35",
+      "bytes": 967
+    },
+    {
+      "file": "genus-cyrtogonone.json",
+      "path": "/species?name=Cyrtogonone&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:05:38.561930+00:00",
+      "sha256": "8b029209b87ced09978dff6a90d67f63b841691337c31c225c594834210f055c",
+      "md5": "b8646fce3b2674caa9f389c0efa6c343",
+      "bytes": 918
+    },
+    {
+      "file": "genus-cyttaranthus.json",
+      "path": "/species?name=Cyttaranthus&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:05:39.431520+00:00",
+      "sha256": "ecefcc5956b5d7d771111484b2183303949c19512d2f344499a96c7a5f5bdfd9",
+      "md5": "aef2f3a073e8c79be2409dd55f27b0b0",
+      "bytes": 938
+    },
+    {
+      "file": "genus-dalechampia.json",
+      "path": "/species?name=Dalechampia&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:05:40.326530+00:00",
+      "sha256": "d0f9e2690bca29b55819a745f85069f918a86e6c47ae1359537fd1e8a5ed45dd",
+      "md5": "a5df3c4049d7a77c8ced5d9e866c4f38",
+      "bytes": 946
+    },
+    {
+      "file": "genus-dalembertia.json",
+      "path": "/species?name=Dalembertia&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:05:41.277934+00:00",
+      "sha256": "f4cf89aeb322bc3e39a00adcc501800299ee46716f89257f9e8cf26027d2b8a6",
+      "md5": "46203839c7f8e8126ddf5e7bbf584046",
+      "bytes": 907
+    },
+    {
+      "file": "genus-dendrocousinsia.json",
+      "path": "/species?name=Dendrocousinsia&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:05:42.195148+00:00",
+      "sha256": "feba483cc98fff9a5ce095e1d25516393b31cb964c8983c855dc35e2fe4e61de",
+      "md5": "1908b7e192415aebf5dba19df6305db9",
+      "bytes": 947
+    },
+    {
+      "file": "genus-dendrothrix.json",
+      "path": "/species?name=Dendrothrix&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:05:43.079504+00:00",
+      "sha256": "9bab0083434221333980ca62c0455dcbffea0890f507037ae95c41b47d501a4e",
+      "md5": "dcf78caedf47d5c73daab75f8eb54066",
+      "bytes": 897
+    },
+    {
+      "file": "genus-deutzianthus.json",
+      "path": "/species?name=Deutzianthus&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:05:43.977753+00:00",
+      "sha256": "a3f27fb62c69edefcc3e5fce84f5b54861193c59284f9f30cf4c76ebe22783a4",
+      "md5": "c084ca49de5984769432f7843870ec06",
+      "bytes": 922
+    },
+    {
+      "file": "genus-diadenaria.json",
+      "path": "/species?name=Diadenaria&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:05:44.870482+00:00",
+      "sha256": "a4b1bd4f20a14f2fd57dd5ebf56ff0183f28afb6c9b8b72b2ddfc92ab18fb6aa",
+      "md5": "ed30e966d5f5aa425bd5cad7fbf95953",
+      "bytes": 1010
+    },
+    {
+      "file": "genus-dibrachion.json",
+      "path": "/species?name=Dibrachion&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:05:45.801354+00:00",
+      "sha256": "994d499d1460cfd34327e82e358bbf1252b27306153597ce971086cc36b1af52",
+      "md5": "63c44e8a270cad58b1f060cf6c8c3962",
+      "bytes": 1881
+    },
+    {
+      "file": "genus-dichostemma.json",
+      "path": "/species?name=Dichostemma&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:05:46.687663+00:00",
+      "sha256": "b1b8dcb75090f711d153b23d6b83867320752503a3b0af4edffabf9463c1a5c3",
+      "md5": "ae1f90c765966ff24c595b7dc07e458d",
+      "bytes": 923
+    },
+    {
+      "file": "genus-dimorphocalyx.json",
+      "path": "/species?name=Dimorphocalyx&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:05:47.593409+00:00",
+      "sha256": "9d349f62c02a11f6a83433b1e51e83eef29b3e38bce582af743658accf489d54",
+      "md5": "a783abc263291373734dfdf2ae69204f",
+      "bytes": 962
+    },
+    {
+      "file": "genus-diplostylis.json",
+      "path": "/species?name=Diplostylis&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:05:48.555554+00:00",
+      "sha256": "ac27a5dc4bc92617be053c7bd4fac43317645aafd6f978c21d78112de508b250",
+      "md5": "09c6a680d6bcf1a0b1e053679aa99217",
+      "bytes": 1927
+    },
+    {
+      "file": "genus-discoclaoxylon.json",
+      "path": "/species?name=Discoclaoxylon&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:05:49.458140+00:00",
+      "sha256": "535adf076071e8977f51f22a412d5898287b31e50b79713f3d919ff0d4fd47a7",
+      "md5": "c361ae73d60376a9f4ac5498ea98bce9",
+      "bytes": 988
+    },
+    {
+      "file": "genus-discocleidion.json",
+      "path": "/species?name=Discocleidion&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:05:50.380839+00:00",
+      "sha256": "f42acf02a737a3f5c46150b2db67c9e9437d5547ca929fafd49a4b619c857ad7",
+      "md5": "d5b7f9d2789ee8993642e7cc8f28bf8a",
+      "bytes": 957
+    },
+    {
+      "file": "genus-discoglypremna.json",
+      "path": "/species?name=Discoglypremna&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:05:51.279321+00:00",
+      "sha256": "41a584a4dfb373f6929aeb893cb096ecb2f898015213c203bcb47037df1b38d3",
+      "md5": "0148bcac7b1ed33d57582c6d9b8944ad",
+      "bytes": 927
+    },
+    {
+      "file": "genus-ditaxis.json",
+      "path": "/species?name=Ditaxis&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:05:52.206872+00:00",
+      "sha256": "16697e69a2b1fb0545e0fcbe3af289423346ebcb5f9f7ec199e280410529cfe1",
+      "md5": "07d97cf9250ce7ef3390028ac3c81a69",
+      "bytes": 2800
+    },
+    {
+      "file": "genus-ditrysinia.json",
+      "path": "/species?name=Ditrysinia&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:05:53.073309+00:00",
+      "sha256": "3cbad732669cd508d33c408afcd4676b442b852955a74ab5d6ab332e8bf917fd",
+      "md5": "2a9e42b8bd59fa742f4a2ea139989a77",
+      "bytes": 927
+    },
+    {
+      "file": "genus-ditta.json",
+      "path": "/species?name=Ditta&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:05:53.973216+00:00",
+      "sha256": "7ba6290bf3c685d4d887af11e979a3d11ccefbf871e043ad1421470a3a1f091f",
+      "md5": "fc387e6bda381f6c2ceb430f5d076af5",
+      "bytes": 889
+    },
+    {
+      "file": "genus-dodecastigma.json",
+      "path": "/species?name=Dodecastigma&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:05:54.888144+00:00",
+      "sha256": "b79d422557d723c6937597ff96d6c37b5db74ebcb2537772578cde26412e76ef",
+      "md5": "dde2a53083c661018a5dbf0a8337d349",
+      "bytes": 929
+    },
+    {
+      "file": "genus-doryxylon.json",
+      "path": "/species?name=Doryxylon&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:05:55.830956+00:00",
+      "sha256": "b800c0314348823cdccadd1992e46617d753a60d58ae7a4fe16909eda0cbec42",
+      "md5": "410638d2d3faaf2bac45fd5d071fbcb3",
+      "bytes": 917
+    },
+    {
+      "file": "genus-droceloncia.json",
+      "path": "/species?name=Droceloncia&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:05:56.699444+00:00",
+      "sha256": "f6b7b27c98c66cd328fcb11aac9c7193c8fd630ecaa3328a50a78391d7d3b093",
+      "md5": "ebeb4fd18289d36df8a8747874e470d4",
+      "bytes": 932
+    },
+    {
+      "file": "genus-duvigneaudia.json",
+      "path": "/species?name=Duvigneaudia&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:05:57.662060+00:00",
+      "sha256": "14595d03e2ca604bae0310114bf238c525c1d4e7a5013b9eb2c6e03e45655d4d",
+      "md5": "e02e3b5b58bcf85183898f9b7895b3d9",
+      "bytes": 984
+    },
+    {
+      "file": "genus-dysopsis.json",
+      "path": "/species?name=Dysopsis&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:05:58.593626+00:00",
+      "sha256": "0c98d946a1d4519b5d4e7a9b6c5383dc224534b9d8bf25a0859d8bb809512e65",
+      "md5": "6c71b67716c21b5b7aea0c99eb26d91d",
+      "bytes": 898
+    },
+    {
+      "file": "genus-elateriospermum.json",
+      "path": "/species?name=Elateriospermum&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:05:59.569010+00:00",
+      "sha256": "ca2ddcc477d4858b404e67276050f76582dc79891ca035dbec324001cada40c4",
+      "md5": "b0dfd98ceeba1d84f075d92c173313fb",
+      "bytes": 922
+    },
+    {
+      "file": "genus-endospermum.json",
+      "path": "/species?name=Endospermum&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:06:00.442678+00:00",
+      "sha256": "a5242cf9b1cdea05e1ef8ae1a8afe32a7cbe532c6221e46ebbe9c3c318ac1dca",
+      "md5": "f6ec584a09d49b686e79e9ac50b2e1cd",
+      "bytes": 1804
+    },
+    {
+      "file": "genus-enriquebeltrania.json",
+      "path": "/species?name=Enriquebeltrania&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:06:01.438154+00:00",
+      "sha256": "268b2ca9e386e6241e9fe5a3d5bc1280f60f15c3cee58905ab36e56f6c20fb87",
+      "md5": "e56f5d3ec0d58ff72a699e5f6aa1b952",
+      "bytes": 940
+    },
+    {
+      "file": "genus-epiprinus.json",
+      "path": "/species?name=Epiprinus&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:06:02.312663+00:00",
+      "sha256": "a1fff67f04fce7f1fec3b10f61e2dd286ccde7779590c1eee72769c308d2a822",
+      "md5": "21a538f53f2253b00aa6be2b47e310f8",
+      "bytes": 903
+    },
+    {
+      "file": "genus-eraclyssa.json",
+      "path": "/species?name=Eraclyssa&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:06:03.175542+00:00",
+      "sha256": "0947eba18e8b7f1cb43372c0de0acca72405111c5d41c791ac8dd0c0a604af55",
+      "md5": "ff41ebee3d1a43837cb41cbab32dcaf9",
+      "bytes": 918
+    },
+    {
+      "file": "genus-erismanthus.json",
+      "path": "/species?name=Erismanthus&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:06:04.106004+00:00",
+      "sha256": "07f139825d46f8cd8beb21ec1a21e1250d4245530d076ce54aa29240f160eb7e",
+      "md5": "793eb8d88f0a2def85bdacdaee77d20b",
+      "bytes": 1857
+    },
+    {
+      "file": "genus-erythrochilus.json",
+      "path": "/species?name=Erythrochilus&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:06:05.053726+00:00",
+      "sha256": "8503d8edc55a9c31630980324a15b49cdeaa279fb308f42cec7d16b89cd30cc5",
+      "md5": "5c8b1b74d95837858ea65c900832356e",
+      "bytes": 1862
+    },
+    {
+      "file": "genus-erythrochylus.json",
+      "path": "/species?name=Erythrochylus&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:06:05.989094+00:00",
+      "sha256": "f5380795fe8a68ead01d8669750cbb4cc9018286457d11f044703938fcaf57e0",
+      "md5": "673571f0d2f403b69078676bed2381f4",
+      "bytes": 1923
+    },
+    {
+      "file": "genus-erythrococca.json",
+      "path": "/species?name=Erythrococca&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:06:06.900484+00:00",
+      "sha256": "7072bae7cfd67dbd479a3f4f4f590e7d304f1eafee475c2ff08f1f2697e6397b",
+      "md5": "299670411a3327eb28025a951e438fe9",
+      "bytes": 917
+    },
+    {
+      "file": "genus-esula.json",
+      "path": "/species?name=Esula&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:06:07.770515+00:00",
+      "sha256": "af4ac437853078c6927995a36b40d885c1025974b1a08e54af1e9758c2b9967a",
+      "md5": "8a122020ce0a4119ac15fb848b3381c0",
+      "bytes": 2705
+    },
+    {
+      "file": "genus-euphorbia.json",
+      "path": "/species?name=Euphorbia&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:06:08.686354+00:00",
+      "sha256": "544d9b8e6ce464bbc267deaec909279f8ec84ca97fc3f31bce50fc0376bb7566",
+      "md5": "0e5cbfff9174e104e0ea6efed2a281ba",
+      "bytes": 946
+    },
+    {
+      "file": "genus-euphorbiodendron.json",
+      "path": "/species?name=Euphorbiodendron&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:06:09.654628+00:00",
+      "sha256": "44697c1609fd0d627cf5dd83ece92925fb153e382e09fdf15ab18d849a2d56b9",
+      "md5": "7a6b2f3928442eb59ccca339122cd1b3",
+      "bytes": 991
+    },
+    {
+      "file": "genus-excoecaria.json",
+      "path": "/species?name=Excoecaria&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:06:10.556858+00:00",
+      "sha256": "aee2a0c363e24f40d60ac9a7a7c65d0031928e99d1834224f562a6786fb69443",
+      "md5": "95a03494c196d8aedc56f8178efd871a",
+      "bytes": 934
+    },
+    {
+      "file": "genus-falconeria.json",
+      "path": "/species?name=Falconeria&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:06:11.451720+00:00",
+      "sha256": "7416e7846f9379e1f75e51fb81356d23eb41d5c62b9bbf35b43ec9daf3393439",
+      "md5": "5bf9f7de317c2b0d2c052ace2a3a86e0",
+      "bytes": 4487
+    },
+    {
+      "file": "genus-fontainea.json",
+      "path": "/species?name=Fontainea&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:06:12.372875+00:00",
+      "sha256": "dbb527c7f159b16829a3c3b1b993ccbef7e6ff532300264d31bd0543dde19887",
+      "md5": "52c82665918741be0e591768b1af61f5",
+      "bytes": 1758
+    },
+    {
+      "file": "genus-galarhoeus.json",
+      "path": "/species?name=Galarhoeus&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:06:13.239450+00:00",
+      "sha256": "977d749877563fa3fe7f8fc4fd67d96fd295ea1dd40f54a9fc7218c3a3fd8a7f",
+      "md5": "90eee851cf6d89c3c4cb83e2bfe1a3ea",
+      "bytes": 947
+    },
+    {
+      "file": "genus-garcia.json",
+      "path": "/species?name=Garcia&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:06:14.127934+00:00",
+      "sha256": "8a00c273df6c4dbaeb0dca9afa862785d25086c54fd0935e8f7994f5dbdd222a",
+      "md5": "0f4a80be33a803d5fcaa5ea4be4b2ee6",
+      "bytes": 913
+    },
+    {
+      "file": "genus-garciadelia.json",
+      "path": "/species?name=Garciadelia&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:06:15.026640+00:00",
+      "sha256": "1eb57564ded6815f48dfc4c49e60f5450d8b4e14a35b3e633602413bf67a9e29",
+      "md5": "fbe8b9c1ff7d8ad1e637826e1e355542",
+      "bytes": 938
+    },
+    {
+      "file": "genus-gelonium.json",
+      "path": "/species?name=Gelonium&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:06:15.907367+00:00",
+      "sha256": "b750ebda9e65d55fdf771f8c48b4fae0ece75a4f0c27c48c72a86e746f449457",
+      "md5": "308d473f628a90d662e1866afd04fa34",
+      "bytes": 1890
+    },
+    {
+      "file": "genus-givotia.json",
+      "path": "/species?name=Givotia&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:06:16.860521+00:00",
+      "sha256": "2eac3e0fcc3d9686cfe6ec81c7e548fc8d127003116dce95e94089b5371fe7bf",
+      "md5": "c8e6d0fd1f6f2d8c61a379ee42e80d9b",
+      "bytes": 904
+    },
+    {
+      "file": "genus-glycydendron.json",
+      "path": "/species?name=Glycydendron&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:06:17.759567+00:00",
+      "sha256": "277325c5964073d7fbdb2c3494376247b2d46cc00b62c01970c45cbffa2b2cbb",
+      "md5": "bb3fc1bcbf5b2484cb29d1a32ac28f0d",
+      "bytes": 926
+    },
+    {
+      "file": "genus-grimmeodendron.json",
+      "path": "/species?name=Grimmeodendron&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:06:18.642454+00:00",
+      "sha256": "e201211b4bcf75ed9eeeb498cbd519ff32361f88ece8ffbf0e461b4134117abc",
+      "md5": "d1bff95546446fb282e1d46dfd85ec29",
+      "bytes": 912
+    },
+    {
+      "file": "genus-grossera.json",
+      "path": "/species?name=Grossera&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:06:19.524183+00:00",
+      "sha256": "5a75cda14f6ba39ed603ba1a6157ccec5d26ccdae527bff92ef3271abfa6de4d",
+      "md5": "183c07b55268f62d6a42bf0ac7ce77d3",
+      "bytes": 898
+    },
+    {
+      "file": "genus-gymnanthes.json",
+      "path": "/species?name=Gymnanthes&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:06:20.391686+00:00",
+      "sha256": "421935f25232a0469b399f985f453c9f84e7e9f3ea6ca970e3254cef6857b0ac",
+      "md5": "b62df3b10c3abc4f1d43dbc027b9a569",
+      "bytes": 904
+    },
+    {
+      "file": "genus-haematostemon.json",
+      "path": "/species?name=Haematostemon&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:06:21.357508+00:00",
+      "sha256": "0cf16589ec4a49e5556b04f2074c565d2aca49cfbe25c8964c27e3b2bde6553b",
+      "md5": "c4cc8a0d5bbd9965a0cc7a341c7b5fe1",
+      "bytes": 956
+    },
+    {
+      "file": "genus-hamilcoa.json",
+      "path": "/species?name=Hamilcoa&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:06:22.286872+00:00",
+      "sha256": "ec19b259ed6dcda9e095691cd36d26739b5ae2c9e9d85905273f08ae9c044179",
+      "md5": "c22b27879d8125db37034f4a6458698a",
+      "bytes": 909
+    },
+    {
+      "file": "genus-hancea.json",
+      "path": "/species?name=Hancea&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:06:23.187511+00:00",
+      "sha256": "a18ad6e55d8ccb0fe2f59f1e9a33ebe07d80d4e286c5f0e9f536d7d907041ce7",
+      "md5": "4634dca8cb7f3ffe81c8f0811d6deaa6",
+      "bytes": 2691
+    },
+    {
+      "file": "genus-hecatea.json",
+      "path": "/species?name=Hecatea&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:06:24.061644+00:00",
+      "sha256": "16a4f72d4fa7f3892a65aa47aff75b1ad89099dc80e0a8327cec3c8607d7d97d",
+      "md5": "450db98665085d77106c4f3a3247621b",
+      "bytes": 952
+    },
+    {
+      "file": "genus-hecaterium.json",
+      "path": "/species?name=Hecaterium&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:06:24.977186+00:00",
+      "sha256": "bfa1d507b39e1ed25dfb1eb1134a6847dbe4375b22dad9efd26591a3709fb843",
+      "md5": "d9c009f0446fcb872c3e6799759b8687",
+      "bytes": 971
+    },
+    {
+      "file": "genus-hendecandra.json",
+      "path": "/species?name=Hendecandra&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:06:25.877656+00:00",
+      "sha256": "1b43b08fd044d4a8d12e7e2a513e2d1d73407bb29b58fbb993d467c5d1a6e792",
+      "md5": "e5451506f66b403623a2aade03d1eaf0",
+      "bytes": 988
+    },
+    {
+      "file": "genus-hevea.json",
+      "path": "/species?name=Hevea&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:06:26.744229+00:00",
+      "sha256": "bc1f8b90b20cdb6c5f065c05ec7e6972b179f64e2e908bf08200f75539ee9f3d",
+      "md5": "acc78d3fac8a986423444899bc733659",
+      "bytes": 891
+    },
+    {
+      "file": "genus-hippomane.json",
+      "path": "/species?name=Hippomane&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:06:27.641058+00:00",
+      "sha256": "b4a4984ca1a35cd8222c1bef0862dd9d12918f6c6c5995af35f3b55bf0370f81",
+      "md5": "5d4ed7ba354598751369f989e61db3a5",
+      "bytes": 886
+    },
+    {
+      "file": "genus-homalanthus.json",
+      "path": "/species?name=Homalanthus&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:06:28.529693+00:00",
+      "sha256": "d59c1d7b9aa4ba8273f23fc487235a1fa12033890e733b8443eee5e722afe695",
+      "md5": "605844eb6f1f45e6f867895d35a8313f",
+      "bytes": 1822
+    },
+    {
+      "file": "genus-homonoia.json",
+      "path": "/species?name=Homonoia&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:06:29.413370+00:00",
+      "sha256": "fd0f4647b82de1392f23fcb11900dcec85d8d920d54543bf0564e0dfcb533e49",
+      "md5": "cc53ea1e947cd493b65480ea2694ea14",
+      "bytes": 895
+    },
+    {
+      "file": "genus-hura.json",
+      "path": "/species?name=Hura&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:06:30.383086+00:00",
+      "sha256": "560a69eef2ab646ce08ef49e5527de6f72f954ecec4a9f3efa1da85ce8df4693",
+      "md5": "3c73b8f0d962b13e239c84cf33d3f656",
+      "bytes": 1791
+    },
+    {
+      "file": "genus-hylandia.json",
+      "path": "/species?name=Hylandia&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:06:31.286505+00:00",
+      "sha256": "9b32389515c5c10b7f4ff9bebf529ee644a0d98748e6caeefc043c4a3566a9f7",
+      "md5": "112ad6489da41bbcd7113115b89eeda6",
+      "bytes": 901
+    },
+    {
+      "file": "genus-janipha.json",
+      "path": "/species?name=Janipha&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:06:32.169548+00:00",
+      "sha256": "38db53751d3101e13a75393c2c1b68a61a1328ab436cb503e706377c5a3368ab",
+      "md5": "221825ce35b0e3605d921f1b7c18f9a5",
+      "bytes": 1880
+    },
+    {
+      "file": "genus-jatropha.json",
+      "path": "/species?name=Jatropha&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:06:33.120488+00:00",
+      "sha256": "6ce06e036214409e2daf46812ecfc0357c1f7afcf92ffbd82c81b5d8c2f62ce6",
+      "md5": "ac0d1407ce508fa239d0335e0445ff01",
+      "bytes": 917
+    },
+    {
+      "file": "genus-joannesia.json",
+      "path": "/species?name=Joannesia&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:06:34.011055+00:00",
+      "sha256": "f7e3371a3e481fb2c2ce5a79664ae381b8daded99994467347bf030189e89e39",
+      "md5": "647b98ffd51e0a3c10f3c74ee9def8d7",
+      "bytes": 1805
+    },
+    {
+      "file": "genus-julocroton.json",
+      "path": "/species?name=Julocroton&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:06:34.956409+00:00",
+      "sha256": "8914d5c76bbe60fd1ac1e0e8e671f2ef13b77b9f84a83dc46429502ac4ea7514",
+      "md5": "78831e5d2e14c263ded79fd08033374c",
+      "bytes": 938
+    },
+    {
+      "file": "genus-klaineanthus.json",
+      "path": "/species?name=Klaineanthus&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:06:35.863665+00:00",
+      "sha256": "af47b7c13ddc90a9f6037d03892c8fb5ab545975a873ac54c5a539f718a37bf7",
+      "md5": "45d9b89d1e044b4d7130062f4f59418b",
+      "bytes": 1859
+    },
+    {
+      "file": "genus-koilodepas.json",
+      "path": "/species?name=Koilodepas&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:06:36.779116+00:00",
+      "sha256": "a0c9524e89187f2c61744d11f1e24cc1b68744fd78e62479a89c5df98a2f5f4c",
+      "md5": "5c19abaccfa219b02ddf57862b1a0d81",
+      "bytes": 943
+    },
+    {
+      "file": "genus-lascadium.json",
+      "path": "/species?name=Lascadium&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:06:37.700855+00:00",
+      "sha256": "a1fd7fc41ebb40f525e7ed2b78e06a7f5bcbcffa2c0a4c537efbb66e17b72f93",
+      "md5": "4a1dec7d7c1fdd593456c3822d9985f9",
+      "bytes": 933
+    },
+    {
+      "file": "genus-lasiococca.json",
+      "path": "/species?name=Lasiococca&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:06:38.596953+00:00",
+      "sha256": "45e4d2218e5ef72c8d45e4876bf59ffeb117e4abd635001b235694732a3838a0",
+      "md5": "4853e3225f0ddb7b944b4e746713ec44",
+      "bytes": 916
+    },
+    {
+      "file": "genus-lasiocroton.json",
+      "path": "/species?name=Lasiocroton&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:06:39.482882+00:00",
+      "sha256": "aa82ee8893b4cf36cfda2eb6fde841ecd3bcadadb8b43eb9cd579907a83c8f93",
+      "md5": "2d45a4ee823c149c3e1fc51e36c16c58",
+      "bytes": 909
+    },
+    {
+      "file": "genus-lasiostyles.json",
+      "path": "/species?name=Lasiostyles&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:06:40.350464+00:00",
+      "sha256": "fa326c18db1c4a0e78c80871ac8ecc358c85342bdcbc5abc5dd3d6bd65d9a3ea",
+      "md5": "dfbe04fc768a4ea4cb46aeb05b00086c",
+      "bytes": 1881
+    },
+    {
+      "file": "genus-leeuwenbergia.json",
+      "path": "/species?name=Leeuwenbergia&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:06:41.237618+00:00",
+      "sha256": "9bbed841ba2610b70941c0a161341bf58ead9ebb85a705faff61678ec7206bd9",
+      "md5": "09ad8962159375f07eafca5209c11d95",
+      "bytes": 943
+    },
+    {
+      "file": "genus-leidesia.json",
+      "path": "/species?name=Leidesia&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:06:42.194940+00:00",
+      "sha256": "dff7bd526020a1722055aacab648d1d373ed40d2c92f60988b33283f08fc8be3",
+      "md5": "101d2eb88941f6eee6dbac0d02bf314d",
+      "bytes": 920
+    },
+    {
+      "file": "genus-leonardia.json",
+      "path": "/species?name=Leonardia&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:06:43.210611+00:00",
+      "sha256": "86eca3646c28a287560f0590d4f5100257f131b236c82b89ef1071c1a89a3969",
+      "md5": "0fca593c5ad2b56a09bcdf666e939c67",
+      "bytes": 3003
+    },
+    {
+      "file": "genus-lepidoturus.json",
+      "path": "/species?name=Lepidoturus&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:06:44.127717+00:00",
+      "sha256": "76bbdf5d3fef75983e28584264c89c84ff845c8ad7fb7b8308a2712a3052a014",
+      "md5": "e70947aef061bfbdb905bcea37b51797",
+      "bytes": 1877
+    },
+    {
+      "file": "genus-leucadenia.json",
+      "path": "/species?name=Leucadenia&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:06:45.054250+00:00",
+      "sha256": "9dc80c14b3af156b419651a8b3411adda51d03bad7bd3703b532227528b09b85",
+      "md5": "1646184b3c139843acd013acaa7d6389",
+      "bytes": 1838
+    },
+    {
+      "file": "genus-leucocroton.json",
+      "path": "/species?name=Leucocroton&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:06:45.955997+00:00",
+      "sha256": "7a0b90b07735838969cfb5ec694190b3bf64d51637357a1eb5c037004f80acaf",
+      "md5": "443a28704bb6bbe6edde25c8c5adbc7f",
+      "bytes": 931
+    },
+    {
+      "file": "genus-lobanilia.json",
+      "path": "/species?name=Lobanilia&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:06:46.890005+00:00",
+      "sha256": "527989f5b68e170cc91fbc7f89b572083ccc3bdbccb599ed717773fa68c98c66",
+      "md5": "21561c22fbf8cdf09d58ad1262fd3100",
+      "bytes": 906
+    },
+    {
+      "file": "genus-loureira.json",
+      "path": "/species?name=Loureira&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:06:47.771878+00:00",
+      "sha256": "a4c5d373466e22901c45b6b83fa78e9e898325e13ee309981f61f07f0c5f1c0b",
+      "md5": "d0021e11ffc4665a6c7d920b2d82df42",
+      "bytes": 2797
+    },
+    {
+      "file": "genus-mabea.json",
+      "path": "/species?name=Mabea&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:06:48.653645+00:00",
+      "sha256": "13cd61f0d3489bdb73e4412d105b4ee19ac513f0325a17f919604c8452a25cc1",
+      "md5": "20592a34f2a48c923a12ebde94bf61ba",
+      "bytes": 891
+    },
+    {
+      "file": "genus-macaranga.json",
+      "path": "/species?name=Macaranga&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:06:49.593922+00:00",
+      "sha256": "132ea8506ff4058438f81e1d49bec226d4eed0eabb1fd050dad78e735a90392b",
+      "md5": "0f9ee45449078094596be2ccef40e0cf",
+      "bytes": 908
+    },
+    {
+      "file": "genus-mallotus.json",
+      "path": "/species?name=Mallotus&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:06:50.531154+00:00",
+      "sha256": "73a657cece66d17d5e90d17c1bc7c22a63751f2aae849280ed72ef22cc093c4e",
+      "md5": "e9e53681f331d2ed2d29985899515510",
+      "bytes": 2195
+    },
+    {
+      "file": "genus-manihot.json",
+      "path": "/species?name=Manihot&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:06:51.482117+00:00",
+      "sha256": "e0437229a87fd1a2a49d97d97e7088d164b904b3e83732157fbb87311a771dea",
+      "md5": "0b635da9b093ff4d52d39a71acfbf90d",
+      "bytes": 1846
+    },
+    {
+      "file": "genus-manniophyton.json",
+      "path": "/species?name=Manniophyton&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:06:52.384624+00:00",
+      "sha256": "43646bdd338f7d0078b90b0dc5257c16acc66e9481378b4f9e55c1fda5b7cb36",
+      "md5": "9da5ddae9b190cb48b3a0f1f3af7595d",
+      "bytes": 912
+    },
+    {
+      "file": "genus-maprounea.json",
+      "path": "/species?name=Maprounea&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:06:53.287008+00:00",
+      "sha256": "9e3368a644b58c8228310d6f00ce55c4280633069bb201bf909acd089e1094d2",
+      "md5": "6471eeb8b14c4d6fa016a12a5924a9c9",
+      "bytes": 903
+    },
+    {
+      "file": "genus-mareya.json",
+      "path": "/species?name=Mareya&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:06:54.157523+00:00",
+      "sha256": "972006f9678b14d8295f92788cde1823ffe5681bf1823e8833b9067c33ee3222",
+      "md5": "0bf14a993bcda08bd6516fa491390335",
+      "bytes": 898
+    },
+    {
+      "file": "genus-mareyopsis.json",
+      "path": "/species?name=Mareyopsis&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:06:55.121018+00:00",
+      "sha256": "a7aa7edd57f1d66f58c3876a44efddd2ce3a1e17d032cd291d6a815322792fbf",
+      "md5": "41ac69d0ba406bde50967cd05b498773",
+      "bytes": 948
+    },
+    {
+      "file": "genus-mecostylis.json",
+      "path": "/species?name=Mecostylis&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:06:56.050038+00:00",
+      "sha256": "fc99601d48e5174beb82c7a09eeff8fe57c666f5fac1163968f6ee7b81dddcff",
+      "md5": "2998363e82d86de0e07998f353fe5611",
+      "bytes": 1006
+    },
+    {
+      "file": "genus-megistostigma.json",
+      "path": "/species?name=Megistostigma&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:06:56.933677+00:00",
+      "sha256": "e1b5075bcca59a0a1fec4bebfd21af598d9f8c6cccebae4817c3180a15649c9d",
+      "md5": "6ea78317d5b5d0aefabb9380dd51510b",
+      "bytes": 922
+    },
+    {
+      "file": "genus-melanolepis.json",
+      "path": "/species?name=Melanolepis&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:06:57.832254+00:00",
+      "sha256": "377f8089623ec2b7d6c06bcd31b984c9b9a6ceb346a50f43248b38f9a77aa9bd",
+      "md5": "a6629ea6e3dae4a4da60bc408746a6e7",
+      "bytes": 1781
+    },
+    {
+      "file": "genus-mercurialis.json",
+      "path": "/species?name=Mercurialis&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:06:58.706059+00:00",
+      "sha256": "c2368c64a7d94eae09c800f5500a5371988d3e22e04342c2d612058e820a2c7f",
+      "md5": "75cae159a58ee8415306897807fcf82c",
+      "bytes": 922
+    },
+    {
+      "file": "genus-merleta.json",
+      "path": "/species?name=Merleta&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:06:59.580226+00:00",
+      "sha256": "638d42acbd865a00841685d20da9298c122924d3d76da5f088bd8a905600913f",
+      "md5": "cf8549bb912672ae6b45c0d581fd1c56",
+      "bytes": 929
+    },
+    {
+      "file": "genus-meterana.json",
+      "path": "/species?name=Meterana&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:07:00.504991+00:00",
+      "sha256": "c30eb37212543c759f0542cf11b716e7b26f3ac87ba18e8d0b5adb6140645fa3",
+      "md5": "1ace9f936f4a0fc5960be7ce146d0caa",
+      "bytes": 1848
+    },
+    {
+      "file": "genus-micrandra.json",
+      "path": "/species?name=Micrandra&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:07:01.452360+00:00",
+      "sha256": "ab77f7ab4eee9185d1cc509a8b8e6a41616a7a7ac870d876d6e809b82b991d23",
+      "md5": "e61188a56a883311b096b5aeaef14bde",
+      "bytes": 1810
+    },
+    {
+      "file": "genus-micrandropsis.json",
+      "path": "/species?name=Micrandropsis&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:07:02.438582+00:00",
+      "sha256": "c45ae4e3b8db33493c90cc8ad54f76cc236888279f029af91b3fdf4376d7c064",
+      "md5": "ed6a1dccc62ab2425adec29b9bab1950",
+      "bytes": 926
+    },
+    {
+      "file": "genus-micrococca.json",
+      "path": "/species?name=Micrococca&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:07:03.321777+00:00",
+      "sha256": "af24ea2127f3bdc5b63b6e58799d30fd6742e15f48e5d17816d9b8ec027f105b",
+      "md5": "1faa38225124317fd5d981601c5755e3",
+      "bytes": 911
+    },
+    {
+      "file": "genus-microstachys.json",
+      "path": "/species?name=Microstachys&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:07:04.315559+00:00",
+      "sha256": "d5f87cebff56d98df8c04c0520583f018411d66628f6d386da3e1dc0e04ccbb0",
+      "md5": "d665276004af5419a5e5dcbcb5c7f94f",
+      "bytes": 910
+    },
+    {
+      "file": "genus-mildbraedia.json",
+      "path": "/species?name=Mildbraedia&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:07:05.191126+00:00",
+      "sha256": "cbc139364d860deddcf2fc820cecf0570c2fbc6e0f1232ecc49ca3d724ac88cf",
+      "md5": "d14d6523528a9bee0974a9dbac538e7c",
+      "bytes": 906
+    },
+    {
+      "file": "genus-moacroton.json",
+      "path": "/species?name=Moacroton&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:07:06.182596+00:00",
+      "sha256": "9f11fef572f9ecd67148e504d2c71c585eb3d68baef79f607b316b6d6429da19",
+      "md5": "94062db50712c2f30cc3504e5f6f1473",
+      "bytes": 948
+    },
+    {
+      "file": "genus-molina.json",
+      "path": "/species?name=Molina&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:07:07.076749+00:00",
+      "sha256": "068f276f67cc7a558a84869315f291701cb0efd77337f098e8fadd8b1136da18",
+      "md5": "5095c86f117899138ef8a98f06ff7fd0",
+      "bytes": 4722
+    },
+    {
+      "file": "genus-monadenium.json",
+      "path": "/species?name=Monadenium&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:07:07.979012+00:00",
+      "sha256": "7cfc0d8819e5afc44b270ac35ebbe59f9db87c6a4a916cc256d129dc173065d3",
+      "md5": "5472e28b1b84e7bc65e254282cf14927",
+      "bytes": 951
+    },
+    {
+      "file": "genus-monotaxis.json",
+      "path": "/species?name=Monotaxis&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:07:08.856212+00:00",
+      "sha256": "5b65db11c44e10cd852a49810985f7c45eb95238bde802de0b166f82ed1032e6",
+      "md5": "6826a05953fdd9d6cbd277c1033fc287",
+      "bytes": 7026
+    },
+    {
+      "file": "genus-moultonianthus.json",
+      "path": "/species?name=Moultonianthus&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:07:09.752374+00:00",
+      "sha256": "c3558aacca4f3827bda8f44957e0151bccb5c69022fbf2b27c1f53638309e714",
+      "md5": "2b629d60b47a2e237e948f9075cd9e3a",
+      "bytes": 920
+    },
+    {
+      "file": "genus-muricococcum.json",
+      "path": "/species?name=Muricococcum&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:07:10.682841+00:00",
+      "sha256": "ef11ac0ecdb40f658e581377d424704c1226bc03d712708af0213040f6884a04",
+      "md5": "dfaa7bcb09c7c92221725b884efb97b6",
+      "bytes": 985
+    },
+    {
+      "file": "genus-myricanthe.json",
+      "path": "/species?name=Myricanthe&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:07:11.557050+00:00",
+      "sha256": "28d76a03c665aa1948612311c967dd0fc309338215fca9df6ae7ef433c8955c6",
+      "md5": "50060f659fff032e8b09a6ab77e55aaf",
+      "bytes": 907
+    },
+    {
+      "file": "genus-nealchornea.json",
+      "path": "/species?name=Nealchornea&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:07:12.474052+00:00",
+      "sha256": "d464d435c54514417f09a4afea2e9d154127bed69b58eb2aa9e117f85be70d88",
+      "md5": "4dce04d8a6a61608f075535541fd21e6",
+      "bytes": 928
+    },
+    {
+      "file": "genus-necepsia.json",
+      "path": "/species?name=Necepsia&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:07:13.343419+00:00",
+      "sha256": "e99d17eecd04fd817274b4de14369946379510316ad3e836d01c0421d6658365",
+      "md5": "4296e511b64e9b87bfcd8c6fb5831df6",
+      "bytes": 910
+    },
+    {
+      "file": "genus-neoboutonia.json",
+      "path": "/species?name=Neoboutonia&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:07:14.243244+00:00",
+      "sha256": "e6852e6463871c4a6abf7cf537e1a180b19409c1342c32c11a539eae1bb544b7",
+      "md5": "e73120f54720966810c19c695a33f72b",
+      "bytes": 909
+    },
+    {
+      "file": "genus-neoguillauminia.json",
+      "path": "/species?name=Neoguillauminia&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:07:15.215695+00:00",
+      "sha256": "ceeccf8805857b3f55936050975bc65cc551877b621fc408c5613f0f71d9c7be",
+      "md5": "021208cbd4bebe6604e75554728cdd58",
+      "bytes": 936
+    },
+    {
+      "file": "genus-neoscortechinia.json",
+      "path": "/species?name=Neoscortechinia&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:07:16.136087+00:00",
+      "sha256": "b1103583402e352778ca05302ee142b2b4e27e4086b6716d14a106dcfa11ff2c",
+      "md5": "9e210778507e23e4546ba2a89b1d1e8c",
+      "bytes": 955
+    },
+    {
+      "file": "genus-neoshirakia.json",
+      "path": "/species?name=Neoshirakia&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:07:17.021969+00:00",
+      "sha256": "9271c0045dba37c9c672c78a91e4ca588f913b0e16d980aaf05f3c6d62cad2c4",
+      "md5": "2af027a5a1016675598ba0aeaa5698bc",
+      "bytes": 899
+    },
+    {
+      "file": "genus-oligoceras.json",
+      "path": "/species?name=Oligoceras&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:07:17.986458+00:00",
+      "sha256": "80541626b6d84caed7d8c93b77e170c76794cbad6cd250976e39202b93bac220",
+      "md5": "e65d7a38a71a1c0d16cff31ed1d471cb",
+      "bytes": 2933
+    },
+    {
+      "file": "genus-omalanthus.json",
+      "path": "/species?name=Omalanthus&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:07:18.862580+00:00",
+      "sha256": "36a08d5af4a95aa4a2d0d6cedac5088b978325de65bcd7b9730a8e771967620a",
+      "md5": "0426ee02f60c22ba3e2ef2cce6042d36",
+      "bytes": 1869
+    },
+    {
+      "file": "genus-omphalea.json",
+      "path": "/species?name=Omphalea&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:07:19.783995+00:00",
+      "sha256": "f9df98a81e6806f6ceefde859e8e022d08d258e9eeee7ae0f259b3266d85f56e",
+      "md5": "9f381fae2eedd1b70b194efae8351822",
+      "bytes": 897
+    },
+    {
+      "file": "genus-ophellantha.json",
+      "path": "/species?name=Ophellantha&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:07:20.689782+00:00",
+      "sha256": "de41feba9c7b047eace6b6c7622870981e297a0e939c00db4e9a763844da91ff",
+      "md5": "253c4de2010f4f7dfb566822728f75e0",
+      "bytes": 920
+    },
+    {
+      "file": "genus-ophthalmoblapton.json",
+      "path": "/species?name=Ophthalmoblapton&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:07:21.627492+00:00",
+      "sha256": "50e306dbd4f87043c6379352bb29b4d78fb3049f9645349f749a60b543cd02f9",
+      "md5": "1f0e58f8ef91859d3bdac4033ad5e11c",
+      "bytes": 925
+    },
+    {
+      "file": "genus-orfilea.json",
+      "path": "/species?name=Orfilea&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:07:22.559575+00:00",
+      "sha256": "eead364dbf59779320da38392a44a4c6b8321dd4c161bca17746a6fd37f220b7",
+      "md5": "7160f315dc3acdf61dcbe2ad43140d13",
+      "bytes": 895
+    },
+    {
+      "file": "genus-ostodes.json",
+      "path": "/species?name=Ostodes&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:07:23.453238+00:00",
+      "sha256": "11e3cc8cb72ea99ba35d28c3bec8e022ba3443d5685efd259a3d5d051acf53a5",
+      "md5": "f52a6c1c6cef22988ffc2507eb38f176",
+      "bytes": 1955
+    },
+    {
+      "file": "genus-oxydectes.json",
+      "path": "/species?name=Oxydectes&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:07:24.362005+00:00",
+      "sha256": "0e1d6d16ebbd0c52e56f517f19f45814cf5137dc51847c051d64f4fbe5b2fd4f",
+      "md5": "087db677c32114de4fc20b6ced591d0f",
+      "bytes": 956
+    },
+    {
+      "file": "genus-pachystroma.json",
+      "path": "/species?name=Pachystroma&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:07:25.236447+00:00",
+      "sha256": "3149deff7d8d73f6ef291bd38c3a20db7592f9a6347670b06aefbb88a6764381",
+      "md5": "d13e111f954f0a5b00c05138a052eb19",
+      "bytes": 1655
+    },
+    {
+      "file": "genus-pachystylidium.json",
+      "path": "/species?name=Pachystylidium&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:07:26.176099+00:00",
+      "sha256": "2701b9da923645f6b5148b27247992032f8673f388e82f078308888645d00099",
+      "md5": "d4c8460276d740115ffd495ca9f26c79",
+      "bytes": 961
+    },
+    {
+      "file": "genus-pantadenia.json",
+      "path": "/species?name=Pantadenia&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:07:27.104081+00:00",
+      "sha256": "93d323f653dd45cdb95dd4dc48a64592f079d0a5e3ef03d7c6d92f41cade12be",
+      "md5": "f1434cc780efbccc6c015404fc3820f4",
+      "bytes": 927
+    },
+    {
+      "file": "genus-paracelsea.json",
+      "path": "/species?name=Paracelsea&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:07:28.004031+00:00",
+      "sha256": "d065054106e7265f22f637357dd514de8a3f4427a231e259073b84a9434b3815",
+      "md5": "a0b99ad554d827b93ddedac4e0e8235e",
+      "bytes": 964
+    },
+    {
+      "file": "genus-paracroton.json",
+      "path": "/species?name=Paracroton&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:07:28.941486+00:00",
+      "sha256": "4b156439ea3456ec9f232c4003bd039b014f70da679cb17033c97fc24e835489",
+      "md5": "ccd2017dda878709f2fe428c1ac96fef",
+      "bytes": 903
+    },
+    {
+      "file": "genus-paranecepsia.json",
+      "path": "/species?name=Paranecepsia&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:07:29.818099+00:00",
+      "sha256": "49856480451c990a8324f1d29db9794773697749e39fc8bdaba28df70e3da82e",
+      "md5": "e0e115829c7f6867df174a40c6136dc9",
+      "bytes": 926
+    },
+    {
+      "file": "genus-parapantadenia.json",
+      "path": "/species?name=Parapantadenia&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:07:30.722671+00:00",
+      "sha256": "b5237009eba8bd682a75aec868d2eb5328f2cb68abd3983a2937db836c1cee07",
+      "md5": "d270ced1172ca83c0ce9d5fed8643132",
+      "bytes": 971
+    },
+    {
+      "file": "genus-pausandra.json",
+      "path": "/species?name=Pausandra&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:07:31.632553+00:00",
+      "sha256": "b1b6c769c2622a9ae5ef725cc4b1bef3e8567192301f9b8cdbb3c0a0a03c2c98",
+      "md5": "ee32d8487226fb9fd5296cd174be57ae",
+      "bytes": 893
+    },
+    {
+      "file": "genus-pedilanthus.json",
+      "path": "/species?name=Pedilanthus&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:07:32.636997+00:00",
+      "sha256": "f42fca3b88337da801bb06c600642836288a5f9b8493666617a7c6bbdff3fdd3",
+      "md5": "43e685da6b1ea712eb05ab87f0fe2e1b",
+      "bytes": 2842
+    },
+    {
+      "file": "genus-philyra.json",
+      "path": "/species?name=Philyra&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:07:35.215913+00:00",
+      "sha256": "4cc95d0f891fc567504d7df063fb65f5119af4938178a9f174cfe6216a146f2a",
+      "md5": "03718a8d46239f3b62d91bd0d195c76e",
+      "bytes": 4895
+    },
+    {
+      "file": "genus-pimelodendron.json",
+      "path": "/species?name=Pimelodendron&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:07:36.098843+00:00",
+      "sha256": "70e68adf651a4f42554fadb8311f057145b9c268af1046dfe35c07a94dee983d",
+      "md5": "7642dfe6e9a2756085ffdfc3bfdb8c68",
+      "bytes": 951
+    },
+    {
+      "file": "genus-plagiostyles.json",
+      "path": "/species?name=Plagiostyles&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:07:37.025821+00:00",
+      "sha256": "027a398cff9494e86b37a688b1778ea621e95084629e5742caeff1d1d85b0f7e",
+      "md5": "b83045e5a799504505e66206123e2fe9",
+      "bytes": 926
+    },
+    {
+      "file": "genus-platygyna.json",
+      "path": "/species?name=Platygyna&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:07:37.938687+00:00",
+      "sha256": "787602b552991cda6a9ce418e95f8b747f119e3168d05d7fe2166cc92658f704",
+      "md5": "9bc514e9f5d5fcc6237494ceaff81d3b",
+      "bytes": 915
+    },
+    {
+      "file": "genus-pleradenophora.json",
+      "path": "/species?name=Pleradenophora&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:07:38.871191+00:00",
+      "sha256": "07d7f451a5fe2d98aa1c38e505c0234bba314c0594e79f766568738cfe0de161",
+      "md5": "2f6f62e03c7e1fa9711700211ed039b0",
+      "bytes": 931
+    },
+    {
+      "file": "genus-plesiatropha.json",
+      "path": "/species?name=Plesiatropha&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:07:39.825221+00:00",
+      "sha256": "ec54be347d1c8e8884fbb8baab76f260533bed6ca1912d9222e08028537b30eb",
+      "md5": "2e81c20642d7bc91d9953a21194caed4",
+      "bytes": 2789
+    },
+    {
+      "file": "genus-plukenetia.json",
+      "path": "/species?name=Plukenetia&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:07:40.711986+00:00",
+      "sha256": "97b3499f4bd1dafc12d58165171a81228e3b550afc175737d212b8166177eb2e",
+      "md5": "9ee86e4198113f2f72d6234b3f273c72",
+      "bytes": 890
+    },
+    {
+      "file": "genus-podadenia.json",
+      "path": "/species?name=Podadenia&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:07:41.631515+00:00",
+      "sha256": "3cabc5f1c9dee92c7821b525b142a33a75069bbff41cc85a4c175d29d498e39b",
+      "md5": "61edf3fd285ac687cd0d01d72f30a7c0",
+      "bytes": 905
+    },
+    {
+      "file": "genus-pseudagrostistachys.json",
+      "path": "/species?name=Pseudagrostistachys&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:07:42.599058+00:00",
+      "sha256": "64e090a14b8e46f6685b7e7893fe734f2399807308ec4dbccc300c31acd4f750",
+      "md5": "e62beafa8e2a1dcae2627f4b3f547644",
+      "bytes": 974
+    },
+    {
+      "file": "genus-pseudosenefeldera.json",
+      "path": "/species?name=Pseudosenefeldera&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:07:43.509370+00:00",
+      "sha256": "6eba2a7c0306575d13d2521f66262bb0ba4abbe49fd8c3916d376dade7e84178",
+      "md5": "717bc37cccfba060cf63a236d1948606",
+      "bytes": 940
+    },
+    {
+      "file": "genus-ptychopyxis.json",
+      "path": "/species?name=Ptychopyxis&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:07:44.404092+00:00",
+      "sha256": "30450b95eab380558709f0ce58e961357c3aea47a735c7ac150015c435cfc603",
+      "md5": "b6fefbff0c237b781f804f6396457eff",
+      "bytes": 916
+    },
+    {
+      "file": "genus-pycnocoma.json",
+      "path": "/species?name=Pycnocoma&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:07:45.357905+00:00",
+      "sha256": "ab8dc403057acdc7f98285feb000c74c00cf4ca93b79cde6f520c02dddeeb3fc",
+      "md5": "9cd134ecea0027c6a33b54ad0b4a5570",
+      "bytes": 908
+    },
+    {
+      "file": "genus-radcliffea.json",
+      "path": "/species?name=Radcliffea&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:07:46.233196+00:00",
+      "sha256": "eea0b21fa2def9dfb46c1c7c0d0aa554e8699960a49f766f39ee253b48ede904",
+      "md5": "661e4ccce86c72eb09145fce169af573",
+      "bytes": 937
+    },
+    {
+      "file": "genus-reutealis.json",
+      "path": "/species?name=Reutealis&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:07:47.166578+00:00",
+      "sha256": "d3d1d6c5d785ca1ea5bb509cd11759099813d8f5fe67d7ee5d917ab7cb74d002",
+      "md5": "ec644d564ed45e64d414100a70e29229",
+      "bytes": 904
+    },
+    {
+      "file": "genus-rhodothyrsus.json",
+      "path": "/species?name=Rhodothyrsus&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:07:48.062887+00:00",
+      "sha256": "920c667c21258ad5840e5bae0a939e7d4f954960ad6d931c00455f134a0b6458",
+      "md5": "10b4b0cfe9161496f319e27d5cb2cd74",
+      "bytes": 905
+    },
+    {
+      "file": "genus-ricinocarpos.json",
+      "path": "/species?name=Ricinocarpos&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:07:48.944043+00:00",
+      "sha256": "ae52270d98bad31c201b11411a5c429d638d79f49f35ad5037abc7176b0683ba",
+      "md5": "6d81836ec97bb9cca32b32eb1d4ba12a",
+      "bytes": 917
+    },
+    {
+      "file": "genus-ricinodendron.json",
+      "path": "/species?name=Ricinodendron&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:07:49.926219+00:00",
+      "sha256": "e49c3fab4c3a1067ad3a4d70ed5eebd2234433ce72894b2059816684250c955c",
+      "md5": "3ecc28ccf2128ecc8cec45eae37239a4",
+      "bytes": 914
+    },
+    {
+      "file": "genus-ricinus.json",
+      "path": "/species?name=Ricinus&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:07:50.856847+00:00",
+      "sha256": "646188579f89385a74de85d412a36db36d565a990b424c6a6a793a518354ae36",
+      "md5": "3cfdf9cbde2aeb713702d66fcb59c044",
+      "bytes": 3583
+    },
+    {
+      "file": "genus-rockinghamia.json",
+      "path": "/species?name=Rockinghamia&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:07:51.763731+00:00",
+      "sha256": "34a76403003bab7a1480d2eb353bca64073d3146fbad28b157f0b3a14764100d",
+      "md5": "e2e1b6f2dd215eb18ed75c99d7da5447",
+      "bytes": 912
+    },
+    {
+      "file": "genus-romanoa.json",
+      "path": "/species?name=Romanoa&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:07:52.699108+00:00",
+      "sha256": "05ba6e7e0066d5a2984603222a9bf3eaf4902bddea022608594ff9b3219ab181",
+      "md5": "4a4a78f83a1d2a31e2d604eb0c7611f2",
+      "bytes": 1708
+    },
+    {
+      "file": "genus-rottlera.json",
+      "path": "/species?name=Rottlera&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:07:53.585318+00:00",
+      "sha256": "8a617bdb6c82ed3be7072370b5ab54f4f4089124dd540cc4e8d3cd567983e108",
+      "md5": "087a69ff62636dc71467fcb55756ebd7",
+      "bytes": 2751
+    },
+    {
+      "file": "genus-sagotia.json",
+      "path": "/species?name=Sagotia&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:07:54.488489+00:00",
+      "sha256": "231f724f3bd8af666438b22769188cae01e4828ff0d1f2503155370f36f53aa3",
+      "md5": "c4fda12fc0e4f9c596515b359b578292",
+      "bytes": 1791
+    },
+    {
+      "file": "genus-sampantaea.json",
+      "path": "/species?name=Sampantaea&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:07:55.361516+00:00",
+      "sha256": "c7f97f4a92e6799bb7c174d10779d1407d9032383b231f8d9e9c025fc5b1e0a6",
+      "md5": "837ba67891a97e34d9b0063bfb3f2705",
+      "bytes": 908
+    },
+    {
+      "file": "genus-sandwithia.json",
+      "path": "/species?name=Sandwithia&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:07:56.246961+00:00",
+      "sha256": "9746fff8a80f2ecb6a3d7a83397de42e63409ef1d02c3ef6cd35421ebc6eb949",
+      "md5": "fb388ec20a8d220da5ffc1eec0abbf81",
+      "bytes": 916
+    },
+    {
+      "file": "genus-sapium.json",
+      "path": "/species?name=Sapium&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:07:57.145694+00:00",
+      "sha256": "c9376e4ff518d0545b7322fd693dd5681d0974ad864c37e4e4180cfd7d34699c",
+      "md5": "784e7c08cf322b20d4aae5fa13abd4bf",
+      "bytes": 1830
+    },
+    {
+      "file": "genus-schinziophyton.json",
+      "path": "/species?name=Schinziophyton&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:07:58.050353+00:00",
+      "sha256": "8e1029d8147bcb7fcff1ca78cad7bd5cb88a958d9f1dd3fb65b1f29f02c0d1d0",
+      "md5": "3e09a6bdfc9362f06f95664827874acc",
+      "bytes": 940
+    },
+    {
+      "file": "genus-sclerocroton.json",
+      "path": "/species?name=Sclerocroton&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:07:58.935478+00:00",
+      "sha256": "e3660a3feba1190122aeeb6ed2641013c1505baed99a5065d51700756495ab35",
+      "md5": "139a043de1b3e37ca1c44e21fa5fe542",
+      "bytes": 905
+    },
+    {
+      "file": "genus-sebastiania.json",
+      "path": "/species?name=Sebastiania&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:07:59.844025+00:00",
+      "sha256": "55b22a64b2c97ebc0fa9a0e731d58029a780445fb3ca00d2ce29313dc937f4ce",
+      "md5": "0430f06c3672f44ce56ecd5480566a77",
+      "bytes": 1871
+    },
+    {
+      "file": "genus-seidelia.json",
+      "path": "/species?name=Seidelia&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:08:00.756164+00:00",
+      "sha256": "fba59679e061cbdcf422d914f8d451bb5cddce61e55d5521763ccd3337b7e7f8",
+      "md5": "a01947740cb2e3bd25e08a47445e8510",
+      "bytes": 899
+    },
+    {
+      "file": "genus-senefeldera.json",
+      "path": "/species?name=Senefeldera&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:08:01.675305+00:00",
+      "sha256": "d37a1cac9166dc304e542c0f0318f9674bacf941237fda1e0a20d1557dc6aaa6",
+      "md5": "3ff80b1ae033eb47fd3fc35329015497",
+      "bytes": 901
+    },
+    {
+      "file": "genus-senefelderopsis.json",
+      "path": "/species?name=Senefelderopsis&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:08:02.569118+00:00",
+      "sha256": "5d624998e16387c2be8b06d71bb0938ae1612e91764ba0bb07ce8f4d9e746d9c",
+      "md5": "873c318de6de8d378c86d71c7b79d1da",
+      "bytes": 927
+    },
+    {
+      "file": "genus-shirakiopsis.json",
+      "path": "/species?name=Shirakiopsis&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:08:03.452759+00:00",
+      "sha256": "83a7dcb18f60c994d22aeb6393089455b7cc365f91fd7e49449da0342ae79ac5",
+      "md5": "ff085398cf069836ba5d5b7cc5994e1b",
+      "bytes": 903
+    },
+    {
+      "file": "genus-shonia.json",
+      "path": "/species?name=Shonia&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:08:04.340319+00:00",
+      "sha256": "299af8f44c288b6a98f543318035da5d7ca29260f03ef51c519dec8b3d3f08a8",
+      "md5": "79bf6abc0d2e01efb92dd128f1db66dc",
+      "bytes": 923
+    },
+    {
+      "file": "genus-siphonanthus.json",
+      "path": "/species?name=Siphonanthus&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:08:05.251610+00:00",
+      "sha256": "39b0579fe1335d8a30a7d28598d0bcc42ea1fb6ca3d5949f57c3eb3ea06c2de8",
+      "md5": "ffc315f09f813280c1f29e1461fea5d5",
+      "bytes": 1848
+    },
+    {
+      "file": "genus-spathiostemon.json",
+      "path": "/species?name=Spathiostemon&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:08:06.162857+00:00",
+      "sha256": "59bfcda5aed625048430ed69ddabaf43e554e35043ed03912a8b653146e532ea",
+      "md5": "6294e9220b88342f0e291b42eb269372",
+      "bytes": 917
+    },
+    {
+      "file": "genus-spegazziniophytum.json",
+      "path": "/species?name=Spegazziniophytum&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:08:07.080442+00:00",
+      "sha256": "5adf4fdcba36b09790af55c2d55e789ea3c5a798d31bf149345d4d8660cd79f0",
+      "md5": "818cedf51c7e6f34499c6170289a818e",
+      "bytes": 941
+    },
+    {
+      "file": "genus-speranskia.json",
+      "path": "/species?name=Speranskia&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:08:07.961974+00:00",
+      "sha256": "f75898cf6583dfe416c18a0862e7c880a2b1b0aea24409aa918c4519d8bd83fd",
+      "md5": "a5f7615d1d7e441570770a1d0c115ff0",
+      "bytes": 905
+    },
+    {
+      "file": "genus-sphaerostylis.json",
+      "path": "/species?name=Sphaerostylis&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:08:08.880099+00:00",
+      "sha256": "93c0a783d567d797940d79057976d4b920d00edb4a92035b921dfc2a44d5775c",
+      "md5": "809d00c6781ae8a503e7fc1f4062801c",
+      "bytes": 914
+    },
+    {
+      "file": "genus-sphyranthera.json",
+      "path": "/species?name=Sphyranthera&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:08:09.787033+00:00",
+      "sha256": "925643c45bc95c86863acd72e3a049ddcca5b96fcde064a765dfbf75571b068c",
+      "md5": "e3e0f55d3ea8beb0b1f08b4483a0370d",
+      "bytes": 923
+    },
+    {
+      "file": "genus-spirostachys.json",
+      "path": "/species?name=Spirostachys&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:08:10.776071+00:00",
+      "sha256": "7ee0fde7d4a6659562f9802316de66d6c591e03d8d1078f7689f2a3ca90477b0",
+      "md5": "7266d9de333939accaedf2da2d13e0fa",
+      "bytes": 2815
+    },
+    {
+      "file": "genus-stillingia.json",
+      "path": "/species?name=Stillingia&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:08:11.646578+00:00",
+      "sha256": "aef15848c8d3f654f2df0b3e47de0b2798038f8d870b6602c7222cc32dc31182",
+      "md5": "2348759560450ea9fcd9743c701e1e87",
+      "bytes": 1848
+    },
+    {
+      "file": "genus-strophioblachia.json",
+      "path": "/species?name=Strophioblachia&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:08:12.624211+00:00",
+      "sha256": "c1c00c212907bb58ee6b0ec6b8a8d74e088139c27ef8db4869826c3caecf728d",
+      "md5": "40a8689142640e92de4861e8762c781f",
+      "bytes": 927
+    },
+    {
+      "file": "genus-sumbaviopsis.json",
+      "path": "/species?name=Sumbaviopsis&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:08:13.645120+00:00",
+      "sha256": "22766b460349889a7338f0f0312be10913190a5fa8e5eef171541f2211578fd7",
+      "md5": "0573aebcfaf92f016f5b9f9fe8bfaa80",
+      "bytes": 932
+    },
+    {
+      "file": "genus-suregada.json",
+      "path": "/species?name=Suregada&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:08:14.597584+00:00",
+      "sha256": "26547d49adf254bd386fba97ddb62b3b65d918f18c99d747554811a3a31e50eb",
+      "md5": "278d5a08a749a3bf6ef9048498445d1c",
+      "bytes": 1893
+    },
+    {
+      "file": "genus-synadenium.json",
+      "path": "/species?name=Synadenium&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:08:15.571813+00:00",
+      "sha256": "e7f07e8d3036678b7ac2a9fab35f84bac4c3822f1cde9fce25896e431fce5069",
+      "md5": "c061aec0cfc4a86c6b6d6277ec2c41d2",
+      "bytes": 967
+    },
+    {
+      "file": "genus-syndyophyllum.json",
+      "path": "/species?name=Syndyophyllum&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:08:16.462438+00:00",
+      "sha256": "531770298d3a4d9bb1286b7ef29ff5d2fab1af8daeb8cb249f8a73802b4559f1",
+      "md5": "21489ba6ad22d38fe65aab4d09acdbd0",
+      "bytes": 947
+    },
+    {
+      "file": "genus-taeniosapium.json",
+      "path": "/species?name=Taeniosapium&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:08:17.452255+00:00",
+      "sha256": "9bcf2ae38aef5d1f59fafe56bd7494fea546bda88a5a3339c0bf1c78436c958b",
+      "md5": "e957d95f80f8fe75d26e4217e8a8dcd7",
+      "bytes": 980
+    },
+    {
+      "file": "genus-tanarius.json",
+      "path": "/species?name=Tanarius&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:08:18.360647+00:00",
+      "sha256": "aa9daab4b6841fc48064b14f9a6b561d1014954c4df51c1a3affaad16be6f2c3",
+      "md5": "98e203bf6b9005dfaa55e46e54e7a009",
+      "bytes": 1887
+    },
+    {
+      "file": "genus-tannodia.json",
+      "path": "/species?name=Tannodia&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:08:22.544425+00:00",
+      "sha256": "528a5dde4971d207ce8d67d637a8d5ba4deee09d819515a6888a09bd02a568b8",
+      "md5": "d4826b4d45315244c34158e93e1b66bd",
+      "bytes": 907
+    },
+    {
+      "file": "genus-tapoides.json",
+      "path": "/species?name=Tapoides&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:08:23.546566+00:00",
+      "sha256": "65825060e8ee4befffe3e10b92b73eedc8b0bb1598bebf78a7f898bc410327cb",
+      "md5": "880bb23625ab57ab92ef287d702879d9",
+      "bytes": 902
+    },
+    {
+      "file": "genus-tetraplandra.json",
+      "path": "/species?name=Tetraplandra&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:08:24.539213+00:00",
+      "sha256": "43612835ba531c1bcbf677da84430bb8dedaa76e553965a78d788dbcb344b497",
+      "md5": "b47cdb3dd66b4b80e898e789e39ab8d8",
+      "bytes": 978
+    },
+    {
+      "file": "genus-tetrorchidium.json",
+      "path": "/species?name=Tetrorchidium&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:08:25.454338+00:00",
+      "sha256": "e7310fca4dc40dbe1f028e374253b907e9b92f038c17b1c9f451305f5e387d76",
+      "md5": "57382d907763d9b1a5e30bb3b6e58c7d",
+      "bytes": 947
+    },
+    {
+      "file": "genus-thyrsanthera.json",
+      "path": "/species?name=Thyrsanthera&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:08:26.366750+00:00",
+      "sha256": "2f72581a11335347dddb1b2837ecc0e11656b6fcd7240ae71926a35b312e7a6f",
+      "md5": "592b2d1bb40f27f5351f7dffc0170cac",
+      "bytes": 954
+    },
+    {
+      "file": "genus-tithymalus.json",
+      "path": "/species?name=Tithymalus&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:08:27.285063+00:00",
+      "sha256": "e57be466c705014dc15a59b51b13116a6270b315aeefe6fba7244c7220d073dc",
+      "md5": "dfc438da9ed57729bab1116c00d3e84a",
+      "bytes": 5380
+    },
+    {
+      "file": "genus-tragia.json",
+      "path": "/species?name=Tragia&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:08:28.190206+00:00",
+      "sha256": "919f4c65da56d6e2d8b518a57d00a34da85bff2bb9f4792bfb4a3bcbd6f6e31f",
+      "md5": "84d973f29210f42a020e6e258665b6c2",
+      "bytes": 925
+    },
+    {
+      "file": "genus-tragiella.json",
+      "path": "/species?name=Tragiella&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:08:29.106825+00:00",
+      "sha256": "258a76994de1946ce7eea2e93897f6ef3e51b9a35658827b8a12bf88dd5b3005",
+      "md5": "095db5b501eb711d7e8133f2cd5a32e9",
+      "bytes": 946
+    },
+    {
+      "file": "genus-trevia.json",
+      "path": "/species?name=Trevia&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:08:30.014834+00:00",
+      "sha256": "cefa493d1ac990112a187b7333a94148d6f8a6d2829901b38dd1efad6fd85e62",
+      "md5": "36c559d30371c1a27fd0fe823bc88187",
+      "bytes": 929
+    },
+    {
+      "file": "genus-trewia.json",
+      "path": "/species?name=Trewia&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:08:30.940686+00:00",
+      "sha256": "e10f374ac94a6fdca7ce3e0ca30ce784a42fd8e956f249efd93fb8fcfbce8c40",
+      "md5": "c6088752c514a6a6889c7fa7c20388c8",
+      "bytes": 931
+    },
+    {
+      "file": "genus-triadica.json",
+      "path": "/species?name=Triadica&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:08:31.897982+00:00",
+      "sha256": "bc18b6d76559e862029fcca440aecbf5c3291da9fd38a76303cfb7292d047146",
+      "md5": "6c1261ddb83064e8874e3223f6023f01",
+      "bytes": 925
+    },
+    {
+      "file": "genus-tridesmis.json",
+      "path": "/species?name=Tridesmis&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:08:33.146311+00:00",
+      "sha256": "47899c4575865500d675181e81187e15b5ebd611675ee8cadad0c1acb6e7a377",
+      "md5": "9a2d66b019f2a374d5612ffbb11c9bb5",
+      "bytes": 1869
+    },
+    {
+      "file": "genus-trigonostemon.json",
+      "path": "/species?name=Trigonostemon&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:08:34.078023+00:00",
+      "sha256": "ed6f17b1767f9e04b60f9cf895514c604b8612ce9baf2e7f5271c5a938b4b9c8",
+      "md5": "da93a643c82aa228fa51b4a063c39ae7",
+      "bytes": 918
+    },
+    {
+      "file": "genus-usteria.json",
+      "path": "/species?name=Usteria&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:08:35.266570+00:00",
+      "sha256": "261c8cda29d095a4b05e0e750143eed4df4885b9b5d9326ade7ab5df23cf4f80",
+      "md5": "a3776549bd2e0729ea41dc9224deadea",
+      "bytes": 4491
+    },
+    {
+      "file": "genus-vandera.json",
+      "path": "/species?name=Vandera&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:08:36.163520+00:00",
+      "sha256": "124ed402917f539d36275b659835ec6d6686c734d2de73b0bc80235d0c120db7",
+      "md5": "83d0af514907bdc6bc11b2f882487bb9",
+      "bytes": 930
+    },
+    {
+      "file": "genus-vaupesia.json",
+      "path": "/species?name=Vaupesia&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:08:37.048660+00:00",
+      "sha256": "1d96404c91a809b964e66afddc60dfa1f4b4b8cc43e2215bb5d2497aebf4a3e4",
+      "md5": "db5997002666d9d313e3dae4d575d3d9",
+      "bytes": 912
+    },
+    {
+      "file": "genus-ventenatia.json",
+      "path": "/species?name=Ventenatia&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:08:37.960132+00:00",
+      "sha256": "f6354eb7a1449fbe66724450e5c0a92c94e02186ebb1423d9800346642d05150",
+      "md5": "afd6e941e1f9ca1183b8eb500cdf7a3f",
+      "bytes": 3691
+    },
+    {
+      "file": "genus-vernicia.json",
+      "path": "/species?name=Vernicia&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:08:38.874946+00:00",
+      "sha256": "d9c1d88a1f918791c9822fa0e1d8f43fd6f2d1cc18e7d405228ebb249f09bc3c",
+      "md5": "ef2ab8d8ffc0f983018c895a5bcf3270",
+      "bytes": 919
+    },
+    {
+      "file": "genus-wetria.json",
+      "path": "/species?name=Wetria&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:08:39.790575+00:00",
+      "sha256": "22f56b1fe36d16503021c674af3107b898ec938db4d66cad856c88f1a4b11c07",
+      "md5": "a54e41954afe14e0be2d324fb82bd8e3",
+      "bytes": 893
+    },
+    {
+      "file": "genus-xamesike.json",
+      "path": "/species?name=Xamesike&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100",
+      "retrievedUtc": "2026-12-27T21:08:40.688680+00:00",
+      "sha256": "e8c7b467c484b0ba1822b6ef455da6d51d70ff08a2e97a6916cf8eca80a76033",
+      "md5": "466258a3d7618aec362dc8b6eb7df05e",
+      "bytes": 943
+    }
+  ]
+}

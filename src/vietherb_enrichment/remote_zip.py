@@ -185,7 +185,7 @@ def main(argv=None):
             if out.exists():
                 raise IntegrityError('Manifest exists; refusing to overwrite')
             out.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n',
-                           encoding='utf-8')
+                           encoding='utf-8', newline='\n')
             print(json.dumps({'manifest': out.name, 'files': files}, ensure_ascii=False, indent=2))
 
 

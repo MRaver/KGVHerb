@@ -12,6 +12,7 @@ from pathlib import Path
 from vietherb_ontology.pipeline import IntegrityError
 
 from vietherb_enrichment.acquire import _hashes
+from vietherb_enrichment.book_sheet import load_frozen
 from vietherb_enrichment.wikidata_names import _csv, _lotus_inputs
 
 from . import adapters
@@ -37,8 +38,21 @@ def _verified_table(root, snapshot):
     return manifest, profile, root / 'data/derived' / f'{snapshot}.tsv'
 
 
+def select_pilot(sheet, book_snapshot=None, root=ROOT):
+    """(QIDs, books argument of build_plan, name of the pilot's source).
+
+    With a frozen book annotation the pilot is the one it pins; without, every row
+    of the sheet (provisional, for trial builds)."""
+    if not book_snapshot:
+        return pilot_qids_from_sheet(sheet), None, Path(sheet).name
+    path = root / 'data/manifests' / f'{book_snapshot}.json'
+    manifest, pilot = load_frozen(path, root / 'data/annotation')
+    return ([r['qid'] for r in pilot], (pilot, manifest, _hashes(path)['sha256']),
+            book_snapshot)
+
+
 def build_plan(qids, *, wd_snapshot=WD_SNAPSHOT, gbif_snapshot=GBIF_SNAPSHOT,
-               lotus_manifest=LOTUS_MANIFEST, root=ROOT):
+               lotus_manifest=LOTUS_MANIFEST, root=ROOT, books=None):
     b = Builder()
     paths, _ = _lotus_inputs(lotus_manifest)
     lotus_src = adapters.source_from_manifest(b, lotus_manifest)
@@ -56,6 +70,8 @@ def build_plan(qids, *, wd_snapshot=WD_SNAPSHOT, gbif_snapshot=GBIF_SNAPSHOT,
         stats['gbif'] = adapters.gbif_taxa(
             b, csv.DictReader(fh, delimiter='\t'), qids, gb_src, lotus_src, gbif_snapshot,
             gb_profile['backbone']['pubDate'][:10])
+    if books:
+        stats['books'] = adapters.book_names(b, *books)
     return b.build(), stats
 
 
@@ -66,18 +82,21 @@ def main(argv=None):
                         help='take pilot QIDs from this sheet (provisional until annotated)')
     parser.add_argument('--gbif-snapshot', default=GBIF_SNAPSHOT,
                         help='GBIF snapshot made for that sheet')
+    parser.add_argument('--book-snapshot',
+                        help='frozen book annotation (book-names-YYYYMMDD): its pilot replaces '
+                             'the whole sheet, and its names are added')
     parser.add_argument('--out', type=Path, default=ROOT / '.tmp/layer2-plan-summary.json')
     parser.add_argument('--jsonl', type=Path, help='also write every record as JSON Lines')
     args = parser.parse_args(argv)
-    qids = pilot_qids_from_sheet(args.sheet)
-    plan, stats = build_plan(qids, gbif_snapshot=args.gbif_snapshot)
-    summary = {'pilotTaxa': len(qids), 'pilotSource': args.sheet.name,
+    qids, books, pilot_source = select_pilot(args.sheet, args.book_snapshot)
+    plan, stats = build_plan(qids, gbif_snapshot=args.gbif_snapshot, books=books)
+    summary = {'pilotTaxa': len(qids), 'pilotSource': pilot_source,
                'gbifSnapshot': args.gbif_snapshot,
                'fingerprint': plan.fingerprint, 'counts': plan.counts(), 'adapters': stats}
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(json.dumps(summary, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    args.out.write_text(json.dumps(summary, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
     if args.jsonl:
-        with open(args.jsonl, 'w', encoding='utf-8') as fh:
+        with open(args.jsonl, 'w', encoding='utf-8', newline='\n') as fh:
             for table in ('sources', 'entities', 'assertions', 'evidences'):
                 for record in getattr(plan, table):
                     fh.write(json.dumps({'table': table, **record}, ensure_ascii=False) + '\n')

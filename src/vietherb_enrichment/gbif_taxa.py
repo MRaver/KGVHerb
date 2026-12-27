@@ -109,7 +109,7 @@ def fetch(snapshot_id, reqs, *, raw_root=RAW_ROOT, manifest_dir=ROOT / 'data/man
     plan_file = raw / 'requests.json'
     if plan_file.exists() and plan_file.read_text(encoding='utf-8') != plan_text:
         raise IntegrityError('Partial snapshot was started with a different request list')
-    plan_file.write_text(plan_text, encoding='utf-8')
+    plan_file.write_text(plan_text, encoding='utf-8', newline='\n')
     entries = []
     for name, path in reqs:
         dest, meta = raw / name, raw / (name + '.meta')
@@ -124,7 +124,7 @@ def fetch(snapshot_id, reqs, *, raw_root=RAW_ROOT, manifest_dir=ROOT / 'data/man
             dest.write_bytes(src.read_bytes())
             info = {**old[name], 'reusedFrom': reuse_from}
             meta.write_text(json.dumps(info, ensure_ascii=False, indent=2) + '\n',
-                            encoding='utf-8')
+                            encoding='utf-8', newline='\n')
         else:
             payload = _get(path, opener, sleep)
             json.loads(payload)  # refuse to keep a non-JSON response
@@ -132,7 +132,7 @@ def fetch(snapshot_id, reqs, *, raw_root=RAW_ROOT, manifest_dir=ROOT / 'data/man
             info = {'file': name, 'path': path, 'retrievedUtc': now().isoformat(),
                     **_hashes(dest)}
             meta.write_text(json.dumps(info, ensure_ascii=False, indent=2) + '\n',
-                            encoding='utf-8')
+                            encoding='utf-8', newline='\n')
             sleep(pause)
         if old_backbone is not None and name == 'backbone-dataset.json':
             fresh = json.loads(dest.read_bytes())
@@ -152,7 +152,7 @@ def fetch(snapshot_id, reqs, *, raw_root=RAW_ROOT, manifest_dir=ROOT / 'data/man
         manifest['reusedFrom'] = reuse_from
     manifest_path.parent.mkdir(parents=True, exist_ok=True)
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n',
-                             encoding='utf-8')
+                             encoding='utf-8', newline='\n')
     return manifest
 
 
@@ -380,7 +380,7 @@ def main(argv=None):
     out.write_text(json.dumps({'snapshot': args.snapshot,
                                'snapshotManifestSha256': _hashes(manifest_path)['sha256'],
                                'backbone': manifest['backbone'], 'license': manifest['license'],
-                               **profile}, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+                               **profile}, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
     table = ROOT / 'data/derived' / f'{args.snapshot}.tsv'
     with open(table, 'w', encoding='utf-8', newline='') as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0]), delimiter='\t', lineterminator='\n')

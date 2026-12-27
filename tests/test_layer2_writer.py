@@ -402,7 +402,7 @@ class RunnerTests(unittest.TestCase):
                 contextlib.redirect_stderr(io.StringIO()), \
                 patch.object(runner, 'rollback_probes', return_value=[]):
             result = runner.run(['--database', DB, *args], driver_factory=factory,
-                                plan_factory=lambda qids, gbif_snapshot: (self.plan, {}))
+                                plan_factory=lambda qids, gbif_snapshot, books: (self.plan, {}))
         return result, factory
 
     def test_default_is_offline(self):

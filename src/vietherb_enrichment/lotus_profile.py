@@ -211,7 +211,7 @@ def main(argv=None):
               'vhoPlantTaxa': dict(collections.Counter(t['rankHeuristic'] for t in taxa)),
               **profile(iter_rows(path), taxa)}
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    args.out.write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
     print(json.dumps({k: result[k] for k in ('rows', 'uniqueTriplets', 'focusFamily',
                                               'vhoPlantTaxa')}, ensure_ascii=False))
 

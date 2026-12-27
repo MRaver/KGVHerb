@@ -1,6 +1,6 @@
 # KG Layer 2 — schema assertion-level provenance (P2e) — v1 draft
 
-Cập nhật 2026-12-20. Builder offline (`vietherb_layer2`) đã chạy thử (§5). Writer Neo4j đã viết và test offline, **chưa chạy trên server thật** (§6). Tài liệu này không chứa số liệu thực nghiệm.
+Cập nhật 2026-12-28. Builder offline (`vietherb_layer2`) đã chạy thử (§5). Writer Neo4j đã viết và test offline, **chưa chạy trên server thật** (§6). Tài liệu này không chứa số liệu thực nghiệm.
 
 ## 1. Nguyên tắc
 
@@ -36,10 +36,16 @@ entity ∈ Taxon | Compound | Reference | VernacularName | ExternalId | VhoClass
 | `SAME_TAXON_AS` | Taxon → Taxon | GBIF backbone (synonym → accepted) | `backboneVersion` |
 
 **Key của entity:** `["l2-entity-v1", kind, id]`. Trong đó:
-- `Taxon` có id `"<scheme>:<value>"`, ví dụ `wikidata:Q36177` hoặc `gbif:3068937`;
+- `Taxon` có id `"<scheme>:<value>"`, ví dụ `wikidata:Q36177`, `gbif:3068937` hoặc `book:dtl2004/Q155867` (mục trong sách, xem bên dưới);
 - `Compound` có id là InChIKey đầy đủ;
 - `Reference` có id là QID trên Wikidata;
 - `VernacularName` có id `"<lang>:<text NFC>"`, giữ nguyên hoa thường và dấu. Khi so khớp thì dùng khóa chuẩn hóa riêng.
+
+**Mục trong sách** (theo nguyên tắc 3) là một `Taxon` riêng, id `book:<bookId>/<QID>`:
+- `SAME_TAXON_AS` nối mục đó với taxon của LOTUS. Evidence là phán đoán của người ghi: tìm thấy mục bằng tên khoa học. Locator giữ số trang, tên đã tra (`lookedUpName`) và ghi chú của người ghi (`annotatorNote`).
+- `HAS_VERNACULAR_NAME` gắn vào mục trong sách, không gắn thẳng vào taxon của LOTUS. Muốn đếm tên được cả sách và Wikidata xác nhận thì đi qua `SAME_TAXON_AS`.
+- Bảng ghi không có cột "tên khoa học in trong sách", nên mục này không mang `scientificName`.
+- Mỗi cuốn sách là một `L2Source`, artifact `book:<bookId>`, cùng ghim vào SHA-256 của manifest đã khóa.
 
 **Key của assertion:** `["l2-assertion-v1", type, subjectKey, predicate, objectKey, qualifiers]`. Key này **không chứa nguồn**.
 
@@ -84,8 +90,9 @@ entity ∈ Taxon | Compound | Reference | VernacularName | ExternalId | VhoClass
 ## 5. Đã implement (offline) và chạy thử
 
 - `vietherb_layer2.model`: `Builder` và `Plan`. Gồm key, từ vựng có kiểm soát, ràng buộc kiểu của subject/object, phát hiện xung đột payload và fingerprint không phụ thuộc thứ tự.
-- `vietherb_layer2.adapters`: `lotus_occurrences`, `wikidata_names` (chỉ lấy `vietnameseCandidate`), `gbif_taxa` (chỉ lấy loài đã phân giải `agree`/`matchOnly`), `source_from_manifest`.
+- `vietherb_layer2.adapters`: `lotus_occurrences`, `wikidata_names` (chỉ lấy `vietnameseCandidate`), `gbif_taxa` (chỉ lấy loài đã phân giải `agree`/`matchOnly`), `book_names` (bảng ghi sách đã khóa), `source_from_manifest`.
 - `python -m vietherb_layer2.build`: kiểm tra lại các manifest đầu vào rồi build plan. Chỉ ghi file tóm tắt vào `.tmp/`; không ghi vào Neo4j.
+- `--book-snapshot book-names-YYYYMMDD` (cả ở `build` lẫn `integration_runner`): lấy pilot từ bảng ghi sách đã khóa thay vì cả 300 loài, và thêm tên từ sách. Đã chạy thử đến hết bước build bằng bảng ghi **giả** trong thư mục tạm (2026-12-28); chưa có dữ liệu thật.
 
 **Chạy thử 2026-12-14** trên 300 loài của bảng ghi sách. Đây **chưa phải pilot**: pilot chọn sau khi ghi xong sách, khoảng 80 loài.
 - Không record nào vi phạm ràng buộc.
@@ -165,6 +172,6 @@ $env:PYTHONPATH='src'
 ## 7. Chưa làm
 
 - Chạy writer trên server thật.
-- Adapter cho sách và ScienceDB (chờ dữ liệu).
+- Adapter cho ScienceDB (chờ dữ liệu). Adapter cho sách đã có, chờ người dùng ghi bảng.
 - Projection cho GraphRAG.
 - Review UI.

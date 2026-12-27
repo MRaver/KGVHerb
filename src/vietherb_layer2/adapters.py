@@ -12,10 +12,12 @@ from pathlib import Path
 from vietherb_ontology.pipeline import IntegrityError
 
 from vietherb_enrichment.acquire import _hashes
+from vietherb_enrichment.book_sheet import row_names
 
 ENTITY_PREFIX = 'http://www.wikidata.org/entity/'
 LOTUS_FILE = '260413_frozen.csv.gz'
 WIKIDATA_NAME_METHOD = 'wikidata_names.categorize v1: vietnameseCandidate'
+BOOK_ENTRY_METHOD = 'book_sheet v1: annotator found the entry by scientific name'
 _QID = re.compile(r'^Q[1-9][0-9]*$')
 
 
@@ -155,3 +157,55 @@ def gbif_taxa(builder, tsv_rows, organism_qids, gbif_source, lotus_source, snaps
         else:
             c['mappedTo:none'] += 1
     return dict(sorted(c.items()))
+
+
+def book_citation(book):
+    """'Authors (year). Title. Edition. Publisher. ISBN x' from a books.csv row."""
+    parts = [f"{book['authors']} ({book['year']})", book['title'], book['edition'],
+             book['publisher'], f"ISBN {book['isbn']}" if book['isbn'] else '']
+    return '. '.join(p for p in parts if p)
+
+
+def book_names(builder, pilot_rows, manifest, manifest_sha256):
+    """Entries and Vietnamese names read in printed books, from a frozen sheet
+    (book_sheet.load_frozen); one L2Source per book.
+
+    The entry found in a book is a Taxon of its own, book:<bookId>/<QID> (schema
+    rule 3: no silent merge). SAME_TAXON_AS carries the annotator's judgement that
+    it is the LOTUS organism, and HAS_VERNACULAR_NAME hangs off the entry. The
+    sheet has no column for the scientific name as printed, so none is claimed:
+    the locator keeps the name that was looked up and the annotator's note.
+    """
+    books = {b['book_id']: b for b in manifest['books']}
+    c = collections.Counter()
+    for row in pilot_rows:
+        lotus_taxon = builder.taxon('wikidata', row['qid'], scientificName=row['organism_name'])
+        pages = dict(zip((b.strip() for b in row['book_id'].split(';')),
+                         (p.strip() for p in row['page'].split(';'))))
+        names = collections.defaultdict(list)
+        for name, book_id, _ in row_names(row):
+            names[book_id].append(name)
+        c['taxa'] += 1
+        for book_id, page in pages.items():
+            if book_id not in books:
+                raise IntegrityError('Annotation cites a book outside the frozen manifest')
+            book = books[book_id]
+            source = builder.source(f'book:{book_id}', book['edition'] or book['year'],
+                                    manifest['license'], manifest_sha256, book_citation(book))
+            entry = builder.taxon('book', f"{book_id}/{row['qid']}")
+            locator = {'snapshot': manifest['snapshot'], 'row': f"{row['pool']}-{row['rank']}",
+                       'qid': row['qid'], 'bookId': book_id, 'page': page}
+            same = {**locator, 'lookedUpName': row['organism_name']}
+            if row['annotator_note']:
+                same['annotatorNote'] = row['annotator_note']
+            builder.evidence(builder.assertion('SAME_TAXON_AS', entry, lotus_taxon), source, same,
+                             'reference-book', 'annotator-attested', method=BOOK_ENTRY_METHOD)
+            c['entries'] += 1
+            c['entriesWithoutName'] += not names[book_id]
+            for name in names[book_id]:
+                assertion = builder.assertion('HAS_VERNACULAR_NAME', entry,
+                                              builder.vernacular_name(name, 'vi'))
+                builder.evidence(assertion, source, {**locator, 'value': name},
+                                 'reference-book', 'annotator-attested')
+                c['names'] += 1
+    return {k: c[k] for k in ('taxa', 'entries', 'entriesWithoutName', 'names')}

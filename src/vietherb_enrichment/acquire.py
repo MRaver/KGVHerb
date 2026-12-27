@@ -112,7 +112,7 @@ def acquire(artifact_id, *, raw=RAW, manifests=MANIFESTS, opener=urllib.request.
             prior = next((p for p in previous['files'] if p['name'] == f['name']), None)
             if prior and prior.get('retrievedUtc'):
                 f['retrievedUtc'] = prior['retrievedUtc']
-    out.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    out.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
     return manifest
 
 

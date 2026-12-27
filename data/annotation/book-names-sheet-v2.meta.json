@@ -22,5 +22,6 @@
   "speciesRank": "binomial names only",
   "wikidataNamesShown": false,
   "vhoLinkRule": "genus: candidate genus == VHO genus (lower-case) and that genus lies under the candidate family; family: candidate family == VHO family after family_key (ICN Art. 18.5 names folded onto their -aceae nom. alt.)",
-  "note": "Replaces book-names-sheet-v1.csv before any annotation (v1 had no in_book values). v1 compared family names exactly, so pool B had no Asteraceae or Fabaceae species (VHO writes compositae, leguminosae). Ranking unchanged. Decided by the user on 2026-12-20."
+  "note": "Replaces book-names-sheet-v1.csv before any annotation (v1 had no in_book values). v1 compared family names exactly, so pool B had no Asteraceae or Fabaceae species (VHO writes compositae, leguminosae). Ranking unchanged. Decided by the user on 2026-12-20.",
+  "generatedColumnsSha256": "ab0df2a802a350d6458bc5ffe59e68f65238f0014b6d4a93af0cd766b18d7668"
 }

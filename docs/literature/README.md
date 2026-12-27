@@ -2,6 +2,8 @@
 
 Thiết lập ngày 2026-12-14 cho đợt **L1 (scoping)** trong [RESEARCH_ROADMAP.md](../RESEARCH_ROADMAP.md). Người dùng tự đọc; agent chỉ hỗ trợ chiến lược đọc, ma trận và thảo luận.
 
+Từ 2026-12-28 có thêm **[bản tóm tắt đọc song song](compact/README.md)** cho 12 bài tier A, viết theo yêu cầu của người dùng. Các bản này đi theo thứ tự mục của từng bài để đối chiếu khi đọc. Chúng **không thay cho việc đọc bài gốc và không được trích dẫn**.
+
 ## Ma trận: [matrix.csv](matrix.csv)
 
 50 paper, chia 4 cụm: (a) KG/CSDL cây thuốc và natural product, 17 bài; (b) KGQA, GraphRAG, text-to-Cypher, 12 bài; (c) attribution và abstention, 12 bài; (d) NLP y sinh tiếng Việt, 9 bài.

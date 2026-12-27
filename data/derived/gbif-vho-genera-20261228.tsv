@@ -1,0 +1,288 @@
+vho_iri	vho_local	vho_family	status	accepted_key	accepted_name	accepted_genus	accepted_family	accepted_genus_vho_iri	genus_usages	other_kingdoms	usages_with_other_spelling	lotus_organisms_by_name	lotus_organisms_by_accepted_name
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#acalypha	acalypha	euphorbiaceae	accepted	3055964	Acalypha L.	Acalypha	Euphorbiaceae		1		0	7	7
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#acidocroton	acidocroton	euphorbiaceae	accepted	3055940	Acidocroton Griseb.	Acidocroton	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#acidoton	acidoton	euphorbiaceae	accepted	5380354	Acidoton Sw.	Acidoton	Euphorbiaceae		2		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#actephilopsis	actephilopsis	euphorbiaceae	synonym	3063346	Trigonostemon Blume	Trigonostemon	Euphorbiaceae	http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#trigonostemon	1		0	0	12
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#actinostemon	actinostemon	euphorbiaceae	accepted	8265757	Actinostemon Mart. ex Klotzsch	Actinostemon	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#adelia	adelia	euphorbiaceae	accepted	3072378	Adelia L.	Adelia	Euphorbiaceae		3	Animalia	0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#adenochlaena	adenochlaena	euphorbiaceae	accepted	3074923	Adenochlaena Boivin ex Baill.	Adenochlaena	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#adenocline	adenocline	euphorbiaceae	accepted	3073136	Adenocline Turcz.	Adenocline	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#adenopeltis	adenopeltis	euphorbiaceae	accepted	8344961	Adenopeltis Bertero ex A.Juss.	Adenopeltis	Euphorbiaceae		2		0	1	1
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#adenophaedra	adenophaedra	euphorbiaceae	accepted	3061263	Adenophaedra (Müll.Arg.) Müll.Arg.	Adenophaedra	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#adriana	adriana	euphorbiaceae	accepted	3071865	Adriana Gaudich.	Adriana	Euphorbiaceae		2	Animalia	0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#afrotrewia	afrotrewia	euphorbiaceae	accepted	3062859	Afrotrewia Pax & K.Hoffm.	Afrotrewia	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#agaloma	agaloma	euphorbiaceae	synonym	11397237	Euphorbia L.	Euphorbia	Euphorbiaceae	http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#euphorbia	1		0	0	179
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#agrostistachys	agrostistachys	euphorbiaceae	accepted	3063587	Agrostistachys Dalzell	Agrostistachys	Euphorbiaceae		1		0	1	1
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#alchornea	alchornea	euphorbiaceae	accepted	3055345	Alchornea Sw.	Alchornea	Euphorbiaceae		1		0	9	9
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#alchorneopsis	alchorneopsis	euphorbiaceae	accepted	7410955	Alchorneopsis Müll.Arg.	Alchorneopsis	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#aleurites	aleurites	euphorbiaceae	accepted	3072436	Aleurites J.R.Forst. & G.Forst.	Aleurites	Euphorbiaceae		1		0	1	1
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#algernonia	algernonia	euphorbiaceae	accepted	3061274	Algernonia Baill.	Algernonia	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#alphandia	alphandia	euphorbiaceae	accepted	3071913	Alphandia Baill.	Alphandia	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#amperea	amperea	euphorbiaceae	accepted	3072130	Amperea A.Juss.	Amperea	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#amyrea	amyrea	euphorbiaceae	accepted	3071120	Amyrea Leandri	Amyrea	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#anabaena	anabaena	euphorbiaceae	synonym	3061298	Romanoa Trevis.	Romanoa	Euphorbiaceae	http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#romanoa	3	Bacteria	0	0	1
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#angostylis	angostylis	euphorbiaceae	accepted	3062260	Angostylis Benth.	Angostylis	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#anisepta	anisepta	euphorbiaceae	synonym	3057454	Croton L.	Croton	Euphorbiaceae	http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#croton	1		0	0	107
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#anisophyllum	anisophyllum	euphorbiaceae	severalAccepted	11397237 | 3057454	Euphorbia L. | Croton L.	Euphorbia | Croton	Euphorbiaceae | Euphorbiaceae	http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#croton | http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#euphorbia	6	Animalia	0	0	286
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#annesijoa	annesijoa	euphorbiaceae	accepted	3071141	Annesijoa Pax & K.Hoffm.	Annesijoa	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#anomostachys	anomostachys	euphorbiaceae	accepted	9521232	Anomostachys (Baill.) Hurus.	Anomostachys	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#anthostema	anthostema	euphorbiaceae	accepted	3055960	Anthostema A.Juss.	Anthostema	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#aparisthmium	aparisthmium	euphorbiaceae	accepted	3072467	Aparisthmium Endl.	Aparisthmium	Euphorbiaceae		1		0	1	1
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#aphora	aphora	euphorbiaceae	synonym	3071921	Ditaxis Vahl ex A.Juss.	Ditaxis	Euphorbiaceae	http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#ditaxis	3		0	0	1
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#apodandra	apodandra	euphorbiaceae	synonym	3070698	Plukenetia L.	Plukenetia	Euphorbiaceae	http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#plukenetia	1		0	0	1
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#argithamnia	argithamnia	euphorbiaceae	accepted	7276022	Argithamnia Sw.	Argithamnia	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#argomuellera	argomuellera	euphorbiaceae	accepted	3074872	Argomuellera Pax	Argomuellera	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#argyrothamnia	argyrothamnia	euphorbiaceae	accepted	7276017	Argyrothamnia Müll.Arg., 1865	Argyrothamnia	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#argythamnia	argythamnia	euphorbiaceae	accepted	3062144	Argythamnia P.Browne	Argythamnia	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#astraea	astraea	euphorbiaceae	accepted	3074966	Astraea Klotzsch	Astraea	Euphorbiaceae		8	Animalia	0	1	1
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#astrococcus	astrococcus	euphorbiaceae	accepted	3061365	Astrococcus Benth.	Astrococcus	Euphorbiaceae		3	Animalia | Chromista	0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#aubertia	aubertia	euphorbiaceae	synonym	3057454	Croton L.	Croton	Euphorbiaceae	http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#croton	5	Animalia	0	0	107
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#aubletiana	aubletiana	euphorbiaceae	accepted	3072427	Aubletiana J.Murillo	Aubletiana	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#avellanita	avellanita	euphorbiaceae	accepted	3070781	Avellanita Phil.	Avellanita	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#balakata	balakata	euphorbiaceae	accepted	8391284	Balakata Esser	Balakata	Euphorbiaceae		1		0	1	1
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#baliospermum	baliospermum	euphorbiaceae	accepted	3062292	Baliospermum Blume	Baliospermum	Euphorbiaceae		1		0	1	1
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#baloghia	baloghia	euphorbiaceae	accepted	3062055	Baloghia Endl.	Baloghia	Euphorbiaceae		2	Animalia	0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#banalia	banalia	euphorbiaceae	synonym	3057454	Croton L.	Croton	Euphorbiaceae	http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#croton	3		0	0	107
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#benoistia	benoistia	euphorbiaceae	accepted	3063123	Benoistia H.Perrier & Leandri	Benoistia	Euphorbiaceae		3	Animalia	0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#bernardia	bernardia	euphorbiaceae	accepted	3061860	Bernardia Houst. ex Mill.	Bernardia	Euphorbiaceae		7	Animalia	0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#bertya	bertya	euphorbiaceae	accepted	3063040	Bertya Planch.	Bertya	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#beyeria	beyeria	euphorbiaceae	accepted	3072173	Beyeria Miq.	Beyeria	Euphorbiaceae		2	Animalia	0	3	3
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#bia	bia	euphorbiaceae	accepted	8259860	Bia Klotzsch	Bia	Euphorbiaceae		4	Animalia	0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#blachia	blachia	euphorbiaceae	accepted	3063099	Blachia Baill.	Blachia	Euphorbiaceae		2	Animalia	0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#blumeodendron	blumeodendron	euphorbiaceae	accepted	3075031	Blumeodendron (Müll.Arg.) Kurz	Blumeodendron	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#bocquillonia	bocquillonia	euphorbiaceae	accepted	3057390	Bocquillonia Baill.	Bocquillonia	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#bonania	bonania	euphorbiaceae	accepted	3054737	Bonania A.Rich.	Bonania	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#borneodendron	borneodendron	euphorbiaceae	accepted	3062089	Borneodendron Airy Shaw	Borneodendron	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#bossera	bossera	euphorbiaceae	accepted	7967177	Bossera Leandri	Bossera	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#botryophora	botryophora	euphorbiaceae	accepted	3061468	Botryophora Hook.f.	Botryophora	Euphorbiaceae		2		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#brasiliocroton	brasiliocroton	euphorbiaceae	accepted	3072688	Brasiliocroton P.E.Berry & Cordeiro	Brasiliocroton	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#calycopeplus	calycopeplus	euphorbiaceae	accepted	3054826	Calycopeplus Planch.	Calycopeplus	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#caperonia	caperonia	euphorbiaceae	accepted	8152018	Caperonia A.St.-Hil.	Caperonia	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#caryodendron	caryodendron	euphorbiaceae	accepted	3055896	Caryodendron H.Karst.	Caryodendron	Euphorbiaceae		1		0	1	1
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#caturus	caturus	euphorbiaceae	synonym	3055964	Acalypha L.	Acalypha	Euphorbiaceae	http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#acalypha	4	Animalia	0	0	7
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#cavacoa	cavacoa	euphorbiaceae	accepted	3071260	Cavacoa J.Léonard	Cavacoa	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#cephalocroton	cephalocroton	euphorbiaceae	accepted	3055904	Cephalocroton Hochst.	Cephalocroton	Euphorbiaceae		1		0	1	1
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#cephalocrotonopsis	cephalocrotonopsis	euphorbiaceae	accepted	3062889	Cephalocrotonopsis Pax	Cephalocrotonopsis	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#cephalomappa	cephalomappa	euphorbiaceae	accepted	3073709	Cephalomappa Baill.	Cephalomappa	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#chamaesyce	chamaesyce	euphorbiaceae	accepted	8120305	Chamaesyce Rafinesque, 1817	Chamaesyce	Euphorbiaceae		2		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#cheilosa	cheilosa	euphorbiaceae	accepted	3061457	Cheilosa Blume	Cheilosa	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#chiropetalum	chiropetalum	euphorbiaceae	accepted	3072301	Chiropetalum A.Juss.	Chiropetalum	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#chlamydojatropha	chlamydojatropha	euphorbiaceae	accepted	3054532	Chlamydojatropha Pax & K.Hoffm.	Chlamydojatropha	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#chloropatane	chloropatane	euphorbiaceae	synonym	3054536	Erythrococca Benth.	Erythrococca	Euphorbiaceae	http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#erythrococca	1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#chondrostylis	chondrostylis	euphorbiaceae	accepted	3073837	Chondrostylis Boerl.	Chondrostylis	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#chrozophora	chrozophora	euphorbiaceae	accepted	3054428	Chrozophora Neck. ex A.Juss.	Chrozophora	Euphorbiaceae		2		0	10	10
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#cladogelonium	cladogelonium	euphorbiaceae	accepted	3055936	Cladogelonium Leandri	Cladogelonium	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#cladogynos	cladogynos	euphorbiaceae	accepted	3057415	Cladogynos Zipp. ex Span.	Cladogynos	Euphorbiaceae		1		0	1	1
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#claoxylon	claoxylon	euphorbiaceae	accepted	3060484	Claoxylon A.Juss.	Claoxylon	Euphorbiaceae		1		0	2	2
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#claoxylopsis	claoxylopsis	euphorbiaceae	accepted	3054528	Claoxylopsis Leandri	Claoxylopsis	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#cleidiocarpon	cleidiocarpon	euphorbiaceae	accepted	3061403	Cleidiocarpon Airy Shaw	Cleidiocarpon	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#cleidion	cleidion	euphorbiaceae	accepted	3073726	Cleidion Blume	Cleidion	Euphorbiaceae		1		0	2	2
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#clonostylis	clonostylis	euphorbiaceae	accepted	3063567	Clonostylis S.Moore	Clonostylis	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#cnesmone	cnesmone	euphorbiaceae	accepted	3063535	Cnesmone Blume	Cnesmone	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#cnidoscolus	cnidoscolus	euphorbiaceae	accepted	3073435	Cnidoscolus Pohl	Cnidoscolus	Euphorbiaceae		1		0	6	6
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#cocconerion	cocconerion	euphorbiaceae	accepted	3070694	Cocconerion Baill.	Cocconerion	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#codiaeum	codiaeum	euphorbiaceae	accepted	3071464	Codiaeum Rumph. ex A.Juss.	Codiaeum	Euphorbiaceae		1		0	2	2
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#colliguaja	colliguaja	euphorbiaceae	accepted	3073812	Colliguaja Molina	Colliguaja	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#colobocarpos	colobocarpos	euphorbiaceae	accepted	3055873	Colobocarpos Esser & Welzen	Colobocarpos	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#conceveiba	conceveiba	euphorbiaceae	accepted	3074933	Conceveiba Aubl.	Conceveiba	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#conosapium	conosapium	euphorbiaceae	accepted	8418821	Conosapium Müll.Arg.	Conosapium	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#copianthus	copianthus	euphorbiaceae	synonym	3062330	Mallotus Lour.	Mallotus	Euphorbiaceae	http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#mallotus	1		0	0	17
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#coulejia	coulejia	euphorbiaceae	otherFamily	2874170	Antidesma L.	Antidesma	Phyllanthaceae		1		0	0	5
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#croton	croton	euphorbiaceae	accepted	3057454	Croton L.	Croton	Euphorbiaceae		2		0	107	107
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#crotonogyne	crotonogyne	euphorbiaceae	accepted	3062814	Crotonogyne Müll.Arg.	Crotonogyne	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#crotonogynopsis	crotonogynopsis	euphorbiaceae	accepted	3070828	Crotonogynopsis Pax	Crotonogynopsis	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#crozophora	crozophora	euphorbiaceae	synonym	3054428	Chrozophora Neck. ex A.Juss.	Chrozophora	Euphorbiaceae	http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#chrozophora	1		0	0	10
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#cyrtogonone	cyrtogonone	euphorbiaceae	accepted	3063577	Cyrtogonone Prain	Cyrtogonone	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#cyttaranthus	cyttaranthus	euphorbiaceae	accepted	3073824	Cyttaranthus J.Léonard	Cyttaranthus	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#dalechampia	dalechampia	euphorbiaceae	accepted	3055556	Dalechampia Plum. ex L.	Dalechampia	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#dalembertia	dalembertia	euphorbiaceae	accepted	3061449	Dalembertia Baill.	Dalembertia	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#dendrocousinsia	dendrocousinsia	euphorbiaceae	accepted	3062949	Dendrocousinsia Millsp.	Dendrocousinsia	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#dendrothrix	dendrothrix	euphorbiaceae	accepted	3073128	Dendrothrix Esser	Dendrothrix	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#deutzianthus	deutzianthus	euphorbiaceae	accepted	3073833	Deutzianthus Gagnep.	Deutzianthus	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#diadenaria	diadenaria	euphorbiaceae	synonym	11397237	Euphorbia L.	Euphorbia	Euphorbiaceae	http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#euphorbia	1		0	0	179
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#dibrachion	dibrachion	euphorbiaceae	synonym	3072604	Homalanthus A.Juss.	Homalanthus	Euphorbiaceae	http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#homalanthus	2		0	0	2
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#dichostemma	dichostemma	euphorbiaceae	accepted	3074962	Dichostemma Pierre	Dichostemma	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#dimorphocalyx	dimorphocalyx	euphorbiaceae	synonym	3054693	Tritaxis Baill.	Tritaxis	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#diplostylis	diplostylis	euphorbiaceae	synonym	3073136	Adenocline Turcz.	Adenocline	Euphorbiaceae	http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#adenocline	2		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#discoclaoxylon	discoclaoxylon	euphorbiaceae	accepted	3070652	Discoclaoxylon (Müll.Arg.) Pax & K.Hoffm.	Discoclaoxylon	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#discocleidion	discocleidion	euphorbiaceae	accepted	3054520	Discocleidion Pax & K.Hoffm.	Discocleidion	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#discoglypremna	discoglypremna	euphorbiaceae	accepted	3070824	Discoglypremna Prain	Discoglypremna	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#ditaxis	ditaxis	euphorbiaceae	accepted	3071921	Ditaxis Vahl ex A.Juss.	Ditaxis	Euphorbiaceae		3	Animalia	0	1	1
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#ditrysinia	ditrysinia	euphorbiaceae	accepted	8189130	Ditrysinia Raf.	Ditrysinia	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#ditta	ditta	euphorbiaceae	accepted	3072416	Ditta Griseb.	Ditta	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#dodecastigma	dodecastigma	euphorbiaceae	accepted	3072486	Dodecastigma Ducke	Dodecastigma	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#doryxylon	doryxylon	euphorbiaceae	accepted	3055925	Doryxylon Zoll.	Doryxylon	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#droceloncia	droceloncia	euphorbiaceae	accepted	3054515	Droceloncia J.Léonard	Droceloncia	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#duvigneaudia	duvigneaudia	euphorbiaceae	synonym	3061140	Gymnanthes Sw.	Gymnanthes	Euphorbiaceae	http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#gymnanthes	1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#dysopsis	dysopsis	euphorbiaceae	accepted	3073178	Dysopsis Baill.	Dysopsis	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#elateriospermum	elateriospermum	euphorbiaceae	accepted	3071461	Elateriospermum Blume	Elateriospermum	Euphorbiaceae		1		0	1	1
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#endospermum	endospermum	euphorbiaceae	accepted	3063626	Endospermum Benth.	Endospermum	Euphorbiaceae		2		0	1	1
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#enriquebeltrania	enriquebeltrania	euphorbiaceae	accepted	3070644	Enriquebeltrania Rzed.	Enriquebeltrania	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#epiprinus	epiprinus	euphorbiaceae	accepted	3072571	Epiprinus Griff.	Epiprinus	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#eraclyssa	eraclyssa	euphorbiaceae	accepted	3917449	Eraclyssa Scop.	Eraclyssa	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#erismanthus	erismanthus	euphorbiaceae	accepted	3061514	Erismanthus Wall. ex Müll.Arg.	Erismanthus	Euphorbiaceae		2		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#erythrochilus	erythrochilus	euphorbiaceae	synonym	3060484	Claoxylon A.Juss.	Claoxylon	Euphorbiaceae	http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#claoxylon	2		0	0	2
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#erythrochylus	erythrochylus	euphorbiaceae	accepted	3917430	Erythrochylus Reinw. ex Blume, 1823	Erythrochylus	Euphorbiaceae		2		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#erythrococca	erythrococca	euphorbiaceae	accepted	3054536	Erythrococca Benth.	Erythrococca	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#esula	esula	euphorbiaceae	synonym	11397237	Euphorbia L.	Euphorbia	Euphorbiaceae	http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#euphorbia	3		0	0	179
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#euphorbia	euphorbia	euphorbiaceae	doubtfulOnly						1		0	179	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#euphorbiodendron	euphorbiodendron	euphorbiaceae	synonym	11397237	Euphorbia L.	Euphorbia	Euphorbiaceae	http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#euphorbia	1		0	0	179
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#excoecaria	excoecaria	euphorbiaceae	accepted	3054277	Excoecaria L.	Excoecaria	Euphorbiaceae		1		0	6	6
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#falconeria	falconeria	euphorbiaceae	accepted	7943715	Falconeria Royle	Falconeria	Euphorbiaceae		5	Animalia	0	1	1
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#fontainea	fontainea	euphorbiaceae	accepted	3054772	Fontainea Heckel	Fontainea	Euphorbiaceae		2		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#galarhoeus	galarhoeus	euphorbiaceae	synonym	11397237	Euphorbia L.	Euphorbia	Euphorbiaceae	http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#euphorbia	1		0	0	179
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#garcia	garcia	euphorbiaceae	accepted	3071457	Garcia Vahl ex Rohr	Garcia	Euphorbiaceae		1		0	2	2
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#garciadelia	garciadelia	euphorbiaceae	accepted	6709102	Garciadelia Jestrow & Jiménez Rodr.	Garciadelia	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#gelonium	gelonium	euphorbiaceae	synonym	3054853	Suregada Roxb. ex Rottler	Suregada	Euphorbiaceae	http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#suregada	2		0	0	5
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#givotia	givotia	euphorbiaceae	accepted	3071132	Givotia Griff.	Givotia	Euphorbiaceae		1		0	1	1
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#glycydendron	glycydendron	euphorbiaceae	accepted	3061259	Glycydendron Ducke	Glycydendron	Euphorbiaceae		1		0	1	1
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#grimmeodendron	grimmeodendron	euphorbiaceae	accepted	3074575	Grimmeodendron Urb.	Grimmeodendron	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#grossera	grossera	euphorbiaceae	accepted	3061386	Grossera Pax	Grossera	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#gymnanthes	gymnanthes	euphorbiaceae	accepted	3061140	Gymnanthes Sw.	Gymnanthes	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#haematostemon	haematostemon	euphorbiaceae	accepted	3055077	Haematostemon Pax & K.Hoffm.	Haematostemon	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#hamilcoa	hamilcoa	euphorbiaceae	accepted	3054682	Hamilcoa Prain	Hamilcoa	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#hancea	hancea	euphorbiaceae	accepted	3055222	Hancea Seem.	Hancea	Euphorbiaceae		3		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#hecatea	hecatea	euphorbiaceae	synonym	3062195	Omphalea L.	Omphalea	Euphorbiaceae	http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#omphalea	1		0	0	1
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#hecaterium	hecaterium	euphorbiaceae	synonym	3062195	Omphalea L.	Omphalea	Euphorbiaceae	http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#omphalea	1		0	0	1
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#hendecandra	hendecandra	euphorbiaceae	synonym	3057454	Croton L.	Croton	Euphorbiaceae	http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#croton	1		0	0	107
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#hevea	hevea	euphorbiaceae	accepted	3071157	Hevea Aubl.	Hevea	Euphorbiaceae		1		0	6	6
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#hippomane	hippomane	euphorbiaceae	accepted	3063704	Hippomane L.	Hippomane	Euphorbiaceae		1		0	1	1
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#homalanthus	homalanthus	euphorbiaceae	accepted	3072604	Homalanthus A.Juss.	Homalanthus	Euphorbiaceae		2		0	2	2
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#homonoia	homonoia	euphorbiaceae	accepted	3071618	Homonoia Lour.	Homonoia	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#hura	hura	euphorbiaceae	accepted	3071143	Hura L.	Hura	Euphorbiaceae		2		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#hylandia	hylandia	euphorbiaceae	accepted	3073707	Hylandia Airy Shaw	Hylandia	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#janipha	janipha	euphorbiaceae	synonym	3060685	Manihot Mill.	Manihot	Euphorbiaceae	http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#manihot	2		0	0	2
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#jatropha	jatropha	euphorbiaceae	accepted	3072692	Jatropha L.	Jatropha	Euphorbiaceae		1		0	21	21
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#joannesia	joannesia	euphorbiaceae	accepted	3075086	Joannesia Vell.	Joannesia	Euphorbiaceae		2		0	1	1
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#julocroton	julocroton	euphorbiaceae	synonym	3057454	Croton L.	Croton	Euphorbiaceae	http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#croton	1		0	0	107
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#klaineanthus	klaineanthus	euphorbiaceae	accepted	3063737	Klaineanthus Pierre ex Prain	Klaineanthus	Euphorbiaceae		2		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#koilodepas	koilodepas	euphorbiaceae	accepted	3072093	Koilodepas Hassk.	Koilodepas	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#lascadium	lascadium	euphorbiaceae	synonym	3057454	Croton L.	Croton	Euphorbiaceae	http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#croton	1		0	0	107
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#lasiococca	lasiococca	euphorbiaceae	accepted	4930763	Lasiococca Hook.f.	Lasiococca	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#lasiocroton	lasiocroton	euphorbiaceae	accepted	3054817	Lasiocroton Griseb.	Lasiocroton	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#lasiostyles	lasiostyles	euphorbiaceae	synonym	3073726	Cleidion Blume	Cleidion	Euphorbiaceae	http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#cleidion	2		0	0	2
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#leeuwenbergia	leeuwenbergia	euphorbiaceae	accepted	3061400	Leeuwenbergia Letouzey & N.Hallé	Leeuwenbergia	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#leidesia	leidesia	euphorbiaceae	accepted	3054696	Leidesia Müll.Arg.	Leidesia	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#leonardia	leonardia	euphorbiaceae	doubtfulOnly						3	Animalia	0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#lepidoturus	lepidoturus	euphorbiaceae	accepted	7276190	Lepidoturus Bojer, 1837	Lepidoturus	Euphorbiaceae		2		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#leucadenia	leucadenia	euphorbiaceae	synonym	3057454	Croton L.	Croton	Euphorbiaceae	http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#croton	2		0	0	107
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#leucocroton	leucocroton	euphorbiaceae	accepted	3062094	Leucocroton Griseb.	Leucocroton	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#lobanilia	lobanilia	euphorbiaceae	accepted	3054839	Lobanilia Radcl.-Sm.	Lobanilia	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#loureira	loureira	euphorbiaceae	synonym	3072692	Jatropha L.	Jatropha	Euphorbiaceae	http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#jatropha	3		0	0	21
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#mabea	mabea	euphorbiaceae	accepted	3071743	Mabea Aubl.	Mabea	Euphorbiaceae		1		0	3	3
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#macaranga	macaranga	euphorbiaceae	accepted	3073879	Macaranga Thouars	Macaranga	Euphorbiaceae		1		0	18	18
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#mallotus	mallotus	euphorbiaceae	accepted	3062330	Mallotus Lour.	Mallotus	Euphorbiaceae		2	Animalia	0	17	17
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#manihot	manihot	euphorbiaceae	accepted	3060685	Manihot Mill.	Manihot	Euphorbiaceae		2		0	2	2
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#manniophyton	manniophyton	euphorbiaceae	accepted	3072477	Manniophyton Müll.Arg.	Manniophyton	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#maprounea	maprounea	euphorbiaceae	accepted	3054655	Maprounea Aubl.	Maprounea	Euphorbiaceae		1		0	2	2
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#mareya	mareya	euphorbiaceae	accepted	3055856	Mareya Baill.	Mareya	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#mareyopsis	mareyopsis	euphorbiaceae	accepted	3054812	Mareyopsis Pax & K.Hoffm.	Mareyopsis	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#mecostylis	mecostylis	euphorbiaceae	synonym	3073879	Macaranga Thouars	Macaranga	Euphorbiaceae	http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#macaranga	1		0	0	18
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#megistostigma	megistostigma	euphorbiaceae	accepted	3061351	Megistostigma Hook.f.	Megistostigma	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#melanolepis	melanolepis	euphorbiaceae	accepted	3075060	Melanolepis Rchb.f. & Zoll.	Melanolepis	Euphorbiaceae		2	Animalia	0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#mercurialis	mercurialis	euphorbiaceae	accepted	3062956	Mercurialis L.	Mercurialis	Euphorbiaceae		1		0	4	4
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#merleta	merleta	euphorbiaceae	synonym	3057454	Croton L.	Croton	Euphorbiaceae	http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#croton	1		0	0	107
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#meterana	meterana	euphorbiaceae	synonym	8152018	Caperonia A.St.-Hil.	Caperonia	Euphorbiaceae	http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#caperonia	2	Animalia	0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#micrandra	micrandra	euphorbiaceae	accepted	5378802	Micrandra Benth.	Micrandra	Euphorbiaceae		2		0	2	2
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#micrandropsis	micrandropsis	euphorbiaceae	accepted	3072432	Micrandropsis W.A.Rodrigues	Micrandropsis	Euphorbiaceae		1		0	1	1
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#micrococca	micrococca	euphorbiaceae	accepted	3072532	Micrococca Benth.	Micrococca	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#microstachys	microstachys	euphorbiaceae	accepted	3074584	Microstachys A.Juss.	Microstachys	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#mildbraedia	mildbraedia	euphorbiaceae	accepted	7276311	Mildbraedia Pax	Mildbraedia	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#moacroton	moacroton	euphorbiaceae	synonym	3057454	Croton L.	Croton	Euphorbiaceae	http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#croton	1		0	0	107
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#molina	molina	euphorbiaceae	synonym	3073178	Dysopsis Baill.	Dysopsis	Euphorbiaceae	http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#dysopsis	5	Animalia	0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#monadenium	monadenium	euphorbiaceae	synonym	11397237	Euphorbia L.	Euphorbia	Euphorbiaceae	http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#euphorbia	1		0	0	179
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#monotaxis	monotaxis	euphorbiaceae	accepted	3055307	Monotaxis Brongn.	Monotaxis	Euphorbiaceae		7	Animalia | Chromista	0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#moultonianthus	moultonianthus	euphorbiaceae	accepted	3061395	Moultonianthus Merr.	Moultonianthus	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#muricococcum	muricococcum	euphorbiaceae	synonym	3073709	Cephalomappa Baill.	Cephalomappa	Euphorbiaceae	http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#cephalomappa	1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#myricanthe	myricanthe	euphorbiaceae	accepted	3072601	Myricanthe Airy Shaw	Myricanthe	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#nealchornea	nealchornea	euphorbiaceae	accepted	3062050	Nealchornea Huber	Nealchornea	Euphorbiaceae		1		0	1	1
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#necepsia	necepsia	euphorbiaceae	accepted	3062177	Necepsia Prain	Necepsia	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#neoboutonia	neoboutonia	euphorbiaceae	accepted	3070669	Neoboutonia Müll.Arg.	Neoboutonia	Euphorbiaceae		1		0	3	3
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#neoguillauminia	neoguillauminia	euphorbiaceae	accepted	3063564	Neoguillauminia Croizat	Neoguillauminia	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#neoscortechinia	neoscortechinia	euphorbiaceae	accepted	3062266	Neoscortechinia Pax	Neoscortechinia	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#neoshirakia	neoshirakia	euphorbiaceae	accepted	3070783	Neoshirakia Esser	Neoshirakia	Euphorbiaceae		1		0	1	1
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#oligoceras	oligoceras	euphorbiaceae	accepted	3073876	Oligoceras Gagnep.	Oligoceras	Euphorbiaceae		3	Animalia	0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#omalanthus	omalanthus	euphorbiaceae	synonym	3072604	Homalanthus A.Juss.	Homalanthus	Euphorbiaceae	http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#homalanthus	2		0	0	2
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#omphalea	omphalea	euphorbiaceae	accepted	3062195	Omphalea L.	Omphalea	Euphorbiaceae		1		0	1	1
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#ophellantha	ophellantha	euphorbiaceae	accepted	3075026	Ophellantha Standl.	Ophellantha	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#ophthalmoblapton	ophthalmoblapton	euphorbiaceae	accepted	3072420	Ophthalmoblapton Allemão	Ophthalmoblapton	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#orfilea	orfilea	euphorbiaceae	accepted	3054796	Orfilea Baill.	Orfilea	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#ostodes	ostodes	euphorbiaceae	accepted	3063318	Ostodes Blume	Ostodes	Euphorbiaceae		2	Animalia	0	1	1
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#oxydectes	oxydectes	euphorbiaceae	synonym	3057454	Croton L.	Croton	Euphorbiaceae	http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#croton	1		0	0	107
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#pachystroma	pachystroma	euphorbiaceae	accepted	3070632	Pachystroma Müll.Arg.	Pachystroma	Euphorbiaceae		2	Protozoa	0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#pachystylidium	pachystylidium	euphorbiaceae	accepted	3070761	Pachystylidium Pax & K.Hoffm.	Pachystylidium	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#pantadenia	pantadenia	euphorbiaceae	accepted	3071449	Pantadenia Gagnep.	Pantadenia	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#paracelsea	paracelsea	euphorbiaceae	synonym	3055964	Acalypha L.	Acalypha	Euphorbiaceae	http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#acalypha	1		0	0	7
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#paracroton	paracroton	euphorbiaceae	accepted	3072503	Paracroton Miq.	Paracroton	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#paranecepsia	paranecepsia	euphorbiaceae	accepted	3073827	Paranecepsia Radcl.-Sm.	Paranecepsia	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#parapantadenia	parapantadenia	euphorbiaceae	synonym	3071449	Pantadenia Gagnep.	Pantadenia	Euphorbiaceae	http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#pantadenia	1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#pausandra	pausandra	euphorbiaceae	accepted	3075099	Pausandra Radlk.	Pausandra	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#pedilanthus	pedilanthus	euphorbiaceae	accepted	7657175	Pedilanthus Neck., 1790	Pedilanthus	Euphorbiaceae		3		0	1	1
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#philyra	philyra	euphorbiaceae	accepted	3062773	Philyra Klotzsch	Philyra	Euphorbiaceae		5	Animalia	0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#pimelodendron	pimelodendron	euphorbiaceae	accepted	3054784	Pimelodendron Hassk.	Pimelodendron	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#plagiostyles	plagiostyles	euphorbiaceae	accepted	3074867	Plagiostyles Pierre	Plagiostyles	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#platygyna	platygyna	euphorbiaceae	accepted	3075009	Platygyna P.Mercier	Platygyna	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#pleradenophora	pleradenophora	euphorbiaceae	accepted	3073720	Pleradenophora Esser	Pleradenophora	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#plesiatropha	plesiatropha	euphorbiaceae	accepted	7582317	Plesiatropha Pierre	Plesiatropha	Euphorbiaceae		3		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#plukenetia	plukenetia	euphorbiaceae	accepted	3070698	Plukenetia L.	Plukenetia	Euphorbiaceae		1		0	1	1
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#podadenia	podadenia	euphorbiaceae	accepted	3070663	Podadenia Thwaites	Podadenia	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#pseudagrostistachys	pseudagrostistachys	euphorbiaceae	accepted	3055082	Pseudagrostistachys Pax & K.Hoffm.	Pseudagrostistachys	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#pseudosenefeldera	pseudosenefeldera	euphorbiaceae	accepted	3071113	Pseudosenefeldera Esser	Pseudosenefeldera	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#ptychopyxis	ptychopyxis	euphorbiaceae	accepted	3062862	Ptychopyxis Miq.	Ptychopyxis	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#pycnocoma	pycnocoma	euphorbiaceae	accepted	3073842	Pycnocoma Benth.	Pycnocoma	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#radcliffea	radcliffea	euphorbiaceae	accepted	3054770	Radcliffea Petra Hoffm. & K.Wurdack	Radcliffea	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#reutealis	reutealis	euphorbiaceae	accepted	3063617	Reutealis Airy Shaw	Reutealis	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#rhodothyrsus	rhodothyrsus	euphorbiaceae	accepted	8420953	Rhodothyrsus Esser	Rhodothyrsus	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#ricinocarpos	ricinocarpos	euphorbiaceae	accepted	3072236	Ricinocarpos Desf.	Ricinocarpos	Euphorbiaceae		1		0	1	1
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#ricinodendron	ricinodendron	euphorbiaceae	accepted	7533170	Ricinodendron Müll.Arg.	Ricinodendron	Euphorbiaceae		1		0	1	1
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#ricinus	ricinus	euphorbiaceae	accepted	9188216	Ricinus L.	Ricinus	Euphorbiaceae		4	Animalia	0	1	1
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#rockinghamia	rockinghamia	euphorbiaceae	accepted	3063036	Rockinghamia Airy Shaw	Rockinghamia	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#romanoa	romanoa	euphorbiaceae	accepted	3061298	Romanoa Trevis.	Romanoa	Euphorbiaceae		2	Fungi	0	1	1
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#rottlera	rottlera	euphorbiaceae	synonym	3062330	Mallotus Lour.	Mallotus	Euphorbiaceae	http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#mallotus	3		0	0	17
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#sagotia	sagotia	euphorbiaceae	accepted	5939732	Sagotia Baill.	Sagotia	Euphorbiaceae		2		0	1	1
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#sampantaea	sampantaea	euphorbiaceae	accepted	3072150	Sampantaea Airy Shaw	Sampantaea	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#sandwithia	sandwithia	euphorbiaceae	accepted	3071862	Sandwithia Lanj.	Sandwithia	Euphorbiaceae		1		0	1	1
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#sapium	sapium	euphorbiaceae	accepted	5379830	Sapium Jacq.	Sapium	Euphorbiaceae		2		0	6	6
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#schinziophyton	schinziophyton	euphorbiaceae	accepted	3071109	Schinziophyton Hutch. ex Radcl.Sm.	Schinziophyton	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#sclerocroton	sclerocroton	euphorbiaceae	accepted	8265323	Sclerocroton Hochst.	Sclerocroton	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#sebastiania	sebastiania	euphorbiaceae	accepted	8343318	Sebastiania Spreng.	Sebastiania	Euphorbiaceae		2		0	2	2
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#seidelia	seidelia	euphorbiaceae	accepted	3070797	Seidelia Baill.	Seidelia	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#senefeldera	senefeldera	euphorbiaceae	accepted	3063714	Senefeldera Mart.	Senefeldera	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#senefelderopsis	senefelderopsis	euphorbiaceae	accepted	3063570	Senefelderopsis Steyerm.	Senefelderopsis	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#shirakiopsis	shirakiopsis	euphorbiaceae	accepted	8282428	Shirakiopsis Esser	Shirakiopsis	Euphorbiaceae		1		0	1	1
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#shonia	shonia	euphorbiaceae	accepted	3070771	Shonia R.J.F.Hend. & Halford	Shonia	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#siphonanthus	siphonanthus	euphorbiaceae	synonym	3071157	Hevea Aubl.	Hevea	Euphorbiaceae	http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#hevea	2		0	0	6
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#spathiostemon	spathiostemon	euphorbiaceae	accepted	3071099	Spathiostemon Blume	Spathiostemon	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#spegazziniophytum	spegazziniophytum	euphorbiaceae	accepted	3072494	Spegazziniophytum Esser	Spegazziniophytum	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#speranskia	speranskia	euphorbiaceae	accepted	3072589	Speranskia Baill.	Speranskia	Euphorbiaceae		1		0	1	1
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#sphaerostylis	sphaerostylis	euphorbiaceae	accepted	3071859	Sphaerostylis Baill.	Sphaerostylis	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#sphyranthera	sphyranthera	euphorbiaceae	accepted	3070814	Sphyranthera Hook.f.	Sphyranthera	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#spirostachys	spirostachys	euphorbiaceae	accepted	3063512	Spirostachys Sond.	Spirostachys	Euphorbiaceae		3		0	1	1
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#stillingia	stillingia	euphorbiaceae	accepted	3055103	Stillingia L.	Stillingia	Euphorbiaceae		2		0	2	2
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#strophioblachia	strophioblachia	euphorbiaceae	accepted	3063336	Strophioblachia Boerl.	Strophioblachia	Euphorbiaceae		1		0	1	1
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#sumbaviopsis	sumbaviopsis	euphorbiaceae	accepted	3055879	Sumbaviopsis J.J.Sm.	Sumbaviopsis	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#suregada	suregada	euphorbiaceae	accepted	3054853	Suregada Roxb. ex Rottler	Suregada	Euphorbiaceae		2		0	5	5
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#synadenium	synadenium	euphorbiaceae	synonym	11397237	Euphorbia L.	Euphorbia	Euphorbiaceae	http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#euphorbia	1		0	0	179
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#syndyophyllum	syndyophyllum	euphorbiaceae	accepted	3070819	Syndyophyllum K.Schum. & Lauterb.	Syndyophyllum	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#taeniosapium	taeniosapium	euphorbiaceae	synonym	3054277	Excoecaria L.	Excoecaria	Euphorbiaceae	http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#excoecaria	1		0	0	6
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#tanarius	tanarius	euphorbiaceae	accepted	7620666	Tanarius Rumph.	Tanarius	Euphorbiaceae		2		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#tannodia	tannodia	euphorbiaceae	accepted	3063675	Tannodia Baill.	Tannodia	Euphorbiaceae		1		0	1	1
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#tapoides	tapoides	euphorbiaceae	accepted	3062289	Tapoides Airy Shaw	Tapoides	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#tetraplandra	tetraplandra	euphorbiaceae	synonym	3061274	Algernonia Baill.	Algernonia	Euphorbiaceae	http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#algernonia	1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#tetrorchidium	tetrorchidium	euphorbiaceae	accepted	3062897	Tetrorchidium Poepp.	Tetrorchidium	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#thyrsanthera	thyrsanthera	euphorbiaceae	accepted	3071454	Thyrsanthera Pierre ex Gagnep.	Thyrsanthera	Euphorbiaceae		1		0	1	1
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#tithymalus	tithymalus	euphorbiaceae	accepted	7529216	Tithymalus Tourn. ex Haller	Tithymalus	Euphorbiaceae		6		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#tragia	tragia	euphorbiaceae	accepted	3061520	Tragia Plum. ex L.	Tragia	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#tragiella	tragiella	euphorbiaceae	accepted	3073188	Tragiella Pax & K.Hoffm.	Tragiella	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#trevia	trevia	euphorbiaceae	synonym	3062330	Mallotus Lour.	Mallotus	Euphorbiaceae	http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#mallotus	1		0	0	17
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#trewia	trewia	euphorbiaceae	accepted	7276284	Trewia L., 1753	Trewia	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#triadica	triadica	euphorbiaceae	accepted	3054384	Triadica Lour.	Triadica	Euphorbiaceae		1		0	1	1
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#tridesmis	tridesmis	euphorbiaceae	synonym	3057454	Croton L.	Croton	Euphorbiaceae	http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#croton	2		0	0	107
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#trigonostemon	trigonostemon	euphorbiaceae	accepted	3063346	Trigonostemon Blume	Trigonostemon	Euphorbiaceae		1		0	12	12
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#usteria	usteria	euphorbiaceae	synonym	3055964	Acalypha L.	Acalypha	Euphorbiaceae	http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#acalypha	5	Fungi	0	0	7
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#vandera	vandera	euphorbiaceae	synonym	3057454	Croton L.	Croton	Euphorbiaceae	http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#croton	1		0	0	107
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#vaupesia	vaupesia	euphorbiaceae	accepted	3054512	Vaupesia R.E.Schult.	Vaupesia	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#ventenatia	ventenatia	euphorbiaceae	synonym	11397237	Euphorbia L.	Euphorbia	Euphorbiaceae	http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#euphorbia	4		0	0	179
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#vernicia	vernicia	euphorbiaceae	accepted	3074905	Vernicia Lour.	Vernicia	Euphorbiaceae		1		0	3	3
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#wetria	wetria	euphorbiaceae	accepted	3072153	Wetria Baill.	Wetria	Euphorbiaceae		1		0	0	0
+http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#xamesike	xamesike	euphorbiaceae	synonym	11397237	Euphorbia L.	Euphorbia	Euphorbiaceae	http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#euphorbia	1		0	0	179
