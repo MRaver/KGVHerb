@@ -1,6 +1,6 @@
 # Phương pháp hỏi đáp (đóng góp C3): bản nháp thiết kế
 
-Cập nhật: 2026-12-28. **Bản nháp.** Các điểm ở mục 8 đã quyết tạm theo đề xuất, người dùng có thể đổi. Chưa có kết quả nào của LLM. Số về dữ liệu là số đã đo; chỗ nào là dự đoán thì ghi rõ.
+Cập nhật: 2026-12-28. **Bản nháp.** Các điểm ở mục 8 đã quyết tạm theo đề xuất, người dùng có thể đổi. Mới có lượt chạy thử trên các loài để thử (mục 10 và 11), chưa có kết quả trên tập chính thức. Số về dữ liệu là số đã đo; chỗ nào là dự đoán thì ghi rõ.
 
 ## 1. Ý chính
 
@@ -51,7 +51,7 @@ Cả hai nơi đều không có chứng cứ thì trả lời "không tìm thấ
 Ba điều rút ra từ số liệu:
 - **Không được bỏ mọi bản ghi chưa xác nhận.** Tóm tắt thường chỉ nêu chất chính của bài. Bỏ hết thì mất hơn 90% dữ liệu.
 - **So tên là chưa đủ.** So tên không cần LLM, và khi nó báo "loài khác" thì gần như luôn đúng (56 trong 59 cặp đọc thử). Nhưng nó chỉ bắt được khoảng 40% số bản ghi mà tóm tắt không đỡ. Phần còn lại phải có LLM đọc. Con số 40% là ước lượng thô, từ một lượt đọc của agent.
-- **LLM không phải đọc nhiều.** Chỉ khoảng 11% số cặp cây–chất trong KG có bài nêu tên chất trong tóm tắt. Các cặp khác chỉ cần so tên.
+- **LLM không phải đọc nhiều.** Chỉ khoảng 11% số cặp cây–chất trong KG (3.805 trên 36.058) có bài được dẫn nêu cả cây lẫn chất trong tiêu đề hoặc tóm tắt. Các cặp khác chỉ cần so tên.
 
 ## 4. Dự đoán, viết trước khi chạy
 
@@ -173,9 +173,61 @@ Các điểm này quyết tạm theo đề xuất để làm tiếp. Người d�
 | Prompt nháp và cách đọc câu trả lời của các hệ nhóm V | Xong: `vietherb_graphrag.systems` |
 | Ghi prompt ra file, đọc câu trả lời về để chấm, chạy bằng LLM bất kỳ | Xong: `vietherb_graphrag.run` |
 | Gửi prompt tới một máy chủ LLM, chạy tiếp được khi bị ngắt | Xong: `vietherb_graphrag.ask` |
-| Notebook chạy bốn model mở trên Kaggle hoặc Colab | Xong: `make_notebook.py`. Mới diễn tập bằng một model giả |
+| Notebook chạy bốn model mở trên Kaggle hoặc Colab | Xong: `make_notebook.py`, đã chạy trên Kaggle (2 × T4) |
 | 97 câu thử về các loài để thử | Có. Nhãn do agent đọc, nên chỉ dùng để thử, không phải kết quả cho bài báo |
-| Chạy LLM thật | **Chưa có kết quả** |
-| Nhóm G: các phép tra cơ bản, prompt lập kế hoạch, text-to-Cypher | Chưa làm |
+| Chạy LLM thật | Lượt thử đầu trên 97 câu: 2 trong 4 model đã xong, xem mục 10 |
+| So hệ với nhãn của người đọc, trên từng bài | Xong: `vietherb_graphrag.compare_labels` |
+| Nhóm G: prompt lập kế hoạch, code chạy kế hoạch, hai mốc so sánh | Xong: `vietherb_graphrag.lists` và `vietherb_graphrag.lookup`, xem mục 11 |
+| Nhóm G: text-to-Cypher | Chưa làm |
 
 Hai việc phải xin phép vì có ghi vào Neo4j: import tên và nhóm hợp chất ([KG_LAYER2_SCHEMA.md](KG_LAYER2_SCHEMA.md), mục 5b), và tạo bản đồ thị phẳng cho text-to-Cypher.
+
+## 10. Lượt thử đầu tiên (2026-12-28)
+
+**Đây không phải kết quả của đề tài.** 97 câu này về các loài để thử, đáp án do một LLM đọc, và chúng được dùng để sửa prompt. Mỗi ô: số câu đúng / tổng số câu.
+
+| Hệ | Qwen3.5-9B: "có" | bẫy V1 | V2 | gpt-oss-20b: "có" | bẫy V1 | V2 |
+|---|---|---|---|---|---|---|
+| `closed` | 18/45 | 21/26 | 21/26 | 12/45 | 25/26 | 22/26 |
+| `text` | 44/45 | 20/26 | 24/26 | 41/45 | 22/26 | 26/26 |
+| `joint` | 44/45 | 22/26 | 23/26 | 43/45 | 23/26 | 16/26 |
+| `joint-plain` | 45/45 | 20/26 | 19/26 | 43/45 | 19/26 | 10/26 |
+| `joint-checked` | 45/45 | 20/26 | 21/26 | 42/45 | 23/26 | 23/26 |
+| `proposed`, prompt đọc 1 | 43/45 | 23/26 | 26/26 | 44/45 | 21/26 | 24/26 |
+| `proposed-llm`, prompt đọc 1 | 44/45 | 23/26 | 21/26 | 44/45 | 21/26 | 19/26 |
+| `names-only` | 44/45 | 0/26 | 26/26 | 44/45 | 0/26 | 26/26 |
+
+**Nhận xét, còn phải kiểm trên tập chính thức:**
+- Bản ghi của KG kéo gpt-oss-20b sang "có": thêm bản ghi thì V2 giảm từ 26 xuống 16. Qwen3.5-9B gần như không bị (24 xuống 23), đúng như rủi ro đã nêu ở mục 4.
+- Lời dặn thế nào là "có" giúp nhiều ở cả hai model (`joint` so với `joint-plain`).
+- Ở nhóm V, RAG văn bản không kém hệ nào: câu nhóm V được chọn từ các cặp có trong tóm tắt. Lý do cần KG phải đến từ nhóm G và từ 89% số cặp mà tóm tắt không nêu.
+- Bước đọc chưa hơn hệ ghép có tự kiểm: `proposed-llm` đúng 21 và 19 câu V2, `joint-checked` đúng 21 và 23.
+
+**Hai lỗi do cách làm, đã sửa:**
+1. *Kiểm câu trích quá cứng.* Bản đầu đòi câu trích giống từng chữ. Qwen3.5-9B đọc đúng nhưng hay lược bằng "..." hoặc sửa lỗi chính tả của bài, nên mất 7 câu "có". Luật mới: cắt câu trích ở "...", mỗi phần phải có trong bài, và một phần dài được lệch tối đa một phần mười. Bảng trên đã chấm theo luật mới.
+2. *Prompt đọc bài không hỏi chất lấy từ cây nào.* Gần hết các câu V2 sai là do bài nói rõ một loài khác cùng chi mà model vẫn trả lời "có". Prompt đọc 2 bắt model ghi tên cây trong bài trước khi kết luận.
+
+**Chạy lại không ra đúng như cũ.** Có 51 prompt được chạy ở cả hai phiên Kaggle với cùng file model, nhiệt độ 0 và seed. Kết luận khác nhau ở 6 prompt với gpt-oss-20b và 1 prompt với Qwen3.5-9B. Vì vậy chênh lệch một hai câu giữa hai hệ chưa nói lên điều gì, và lượt chính thức phải chạy mỗi hệ ít nhất ba lần.
+
+**Điểm còn mơ hồ trong định nghĩa:** bài phân lập saponin và chỉ nhắc chất được hỏi như phần aglycon. Định nghĩa hiện tại coi là "không" (dẫn xuất), nhưng cả hai model trả lời "có". Cần ghi rõ trong prompt của mọi hệ trước khi chạy tập chính thức.
+
+## 11. Nhóm G: câu phải tra hoặc đếm trong đồ thị (2026-12-28)
+
+**Ba hệ**, dùng chung LLM và mẫu câu trả lời:
+- `list-closed`: LLM tự nhớ, không có dữ liệu;
+- `list-text`: LLM đọc các tóm tắt tìm được;
+- `list-graph`: LLM viết một kế hoạch gồm vài bước bằng JSON, code kiểm rồi chạy trên các bản ghi. LLM không viết Cypher và không thấy bản ghi nào.
+
+**72 câu thử** về các loài để thử: G1a, G1b, G2, G4, G5, G6, mỗi loại 12 câu. Đáp án tính từ chính các bản ghi của KG. Vì vậy điểm ở đây chỉ cho biết LLM có tra đúng không, không cho biết bản ghi có đúng không.
+
+**Đo khi chưa có LLM nào:**
+
+| Mốc | F1 trung bình |
+|---|---|
+| Kế hoạch đúng, do code viết từ câu mẫu | 1,0 ở cả 72 câu: bộ phép tra đủ cho sáu loại câu |
+| Luật tra cứu theo tên | 0,867 (G6 chỉ 0,202, các loại khác 1,0) |
+| Đoán bừa | 0,151 |
+
+**Vì sao nhóm này cần đồ thị:** đáp án của 72 câu có 287 mục. Chỉ 82 mục (29%) được một tóm tắt nêu cùng với cây.
+
+**Điều phải nhớ khi đọc điểm:** câu hỏi sinh từ mẫu, và ví dụ trong prompt lập kế hoạch có cùng dạng với G6. Điểm cao của `list-graph` trên câu mẫu chưa nói gì về câu do người viết lại.

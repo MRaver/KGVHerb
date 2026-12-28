@@ -91,5 +91,5 @@ Mở rộng KG và benchmark, chạy model lớn hơn (DGX), thêm người gán
 3. Citation không đồng nghĩa với entailment: có trích dẫn chưa chắc nguồn nói đúng claim. Đã đo một phần (2026-12-28): ở khoảng 5–6% bản ghi LOTUS của 300 loài, tiêu đề và tóm tắt của bài được dẫn chỉ nêu loài khác cùng chi ([PAPER_SPECIES_CHECK.md](PAPER_SPECIES_CHECK.md)). Đây cũng có thể thành một đóng góp phụ ([METHOD_DESIGN.md](METHOD_DESIGN.md), mục 8).
 4. Thiếu chuyên gia lĩnh vực.
 5. Deadline ngắn → giữ phạm vi pilot.
-6. Họ Thầu dầu có thể không đủ 48 loài trong sách: chỉ 53 trong 150 loài của bảng thấy ghi nhận ở Việt Nam → đã chọn cách bù trước khi ghi dòng nào: ghi hết pool A, rồi ghi tiếp pool B cho đủ 80 loài ([QUOTA_CHECK_20261228.md](annotation/QUOTA_CHECK_20261228.md)).
+6. Họ Thầu dầu có thể không đủ 48 loài trong sách: chỉ 53 trong 150 loài của bảng thấy ghi nhận ở Việt Nam → đã bỏ phụ thuộc vào sách (2026-12-28): 80 loài lấy từ các loài thấy ghi nhận ở Việt Nam, sách chỉ còn cho tên Việt và cho biết loài nào là cây thuốc ([BOOK_NAMES_GUIDE.md](annotation/BOOK_NAMES_GUIDE.md) mục 4).
 7. Câu hỏi có thể quá dễ mà không ai nhận ra → đo các mốc không dùng LLM cho từng loại câu trước khi chốt, và báo cáo kèm. Đã gặp hai lần trong bản nháp ([BENCHMARK_DESIGN.md](BENCHMARK_DESIGN.md), mục 4).

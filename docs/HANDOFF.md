@@ -1,6 +1,6 @@
 # KGVHerb — Handoff
 
-Cập nhật: **2026-12-28**. File này chỉ giữ trạng thái hiện tại. Nhật ký chi tiết đến ngày 2026-12-28 (các mục §5a–§5j mà tài liệu khác nhắc tới) xem bằng `git show 17e0b52:docs/HANDOFF.md`. Báo cáo kiểm lại các kết luận cũ: `git show 17e0b52:docs/AUDIT_2026-12-14.md`. Lộ trình: [RESEARCH_ROADMAP.md](RESEARCH_ROADMAP.md).
+Cập nhật: **2026-12-29**. File này chỉ giữ trạng thái hiện tại. Nhật ký chi tiết đến ngày 2026-12-28 (các mục §5a–§5j mà tài liệu khác nhắc tới) xem bằng `git show 17e0b52:docs/HANDOFF.md`. Báo cáo kiểm lại các kết luận cũ: `git show 17e0b52:docs/AUDIT_2026-12-14.md`. Lộ trình: [RESEARCH_ROADMAP.md](RESEARCH_ROADMAP.md).
 
 ## 1. Trạng thái
 
@@ -9,17 +9,18 @@ Cập nhật: **2026-12-28**. File này chỉ giữ trạng thái hiện tại. 
 | Tầng 1 (VHO) | Đã import vào `vietherb-test`, `VALIDATED` (2026-12-10). Snapshot `ec3062c9…`, 2646 triple, thiếu/thừa/lệch 0/0/0 |
 | Tầng 2 (LOTUS, GBIF, Wikidata) | Plan **300 loài** đã import, `VALIDATED` (2026-12-28), khớp file gốc. Fingerprint `7e2b51cf…`: 38.554 entity, 47.267 assertion, 76.292 evidence. Đây chưa phải pilot 80 loài |
 | Tầng 2 mở rộng (`--extended`) | Plan `f142415b…` có thêm tên hợp chất, nhóm hợp chất, đủ mã GBIF. **Chưa import**: cần thêm 2 constraint và người dùng cho phép ([KG_LAYER2_SCHEMA.md](KG_LAYER2_SCHEMA.md) §5b) |
-| Tên Việt từ sách | 0/300 dòng. Nơi mượn sách ở [BOOK_NAMES_GUIDE.md](annotation/BOOK_NAMES_GUIDE.md) |
-| Benchmark | Bản thiết kế, câu mẫu, code rút câu và chấm điểm. Chưa chọn câu nào ([BENCHMARK_DESIGN.md](BENCHMARK_DESIGN.md)) |
-| Phương pháp GraphRAG | Tám hệ trong `vietherb_graphrag`, notebook chạy model mở trên Kaggle ([METHOD_DESIGN.md](METHOD_DESIGN.md)). Đang chạy thử lần đầu với 4 model mở trên các loài để thử; chưa có kết quả nào |
-| Test offline | **381 passed**, 31 module, 0 lỗi (2026-12-28; mỗi module một tiến trình) |
+| 80 loài pilot | Đã chọn (2026-12-28): 48 Thầu dầu, 32 họ khác, đều thấy ghi nhận ở Việt Nam ([BOOK_NAMES_GUIDE.md](annotation/BOOK_NAMES_GUIDE.md) mục 4) |
+| Tên Việt từ sách | 0/80 loài. Nơi mượn sách ở [BOOK_NAMES_GUIDE.md](annotation/BOOK_NAMES_GUIDE.md) |
+| Benchmark | Bản thiết kế, câu mẫu, code rút câu và chấm điểm. Danh sách đọc của nhóm V đã rút và dịch: 230 mục, 202 bài, chưa mục nào có nhãn. Nhóm G đã rút 160 câu mẫu, chưa viết lại. Nhóm K chưa chọn câu ([BENCHMARK_DESIGN.md](BENCHMARK_DESIGN.md)) |
+| Phương pháp GraphRAG | Tám hệ trong `vietherb_graphrag`, notebook chạy model mở trên Kaggle ([METHOD_DESIGN.md](METHOD_DESIGN.md)). Đã chạy thử 4 model mở trên câu về các loài để thử: 97 câu nhóm V (mục 10) và 72 câu nhóm G (mục 11). Trên nhóm V chưa thấy hệ đề xuất hơn RAG văn bản. Chưa có kết quả nào trên tập chính thức |
+| Test offline | **405 passed**, 34 module, 0 lỗi (2026-12-29; mỗi module một tiến trình) |
 
 **Nhớ khi dùng dữ liệu:** ở khoảng 5–6% bản ghi LOTUS của 300 loài, bài được dẫn chỉ nêu loài khác cùng chi ([PAPER_SPECIES_CHECK.md](PAPER_SPECIES_CHECK.md)). Nhóm hợp chất là do mô hình NPClassifier đoán.
 
 ## 2. Đang chờ người dùng
 
-1. **Đọc thử 50 mục** trên trang đọc (`vietherb_benchmark.label_page`, nhãn lưu thẳng vào `.tmp/doc-thu-sheet.csv`), theo [SOURCE_LABEL_GUIDE.md](annotation/SOURCE_LABEL_GUIDE.md). Không mở `doc-thu-key.csv`. Không cần sách.
-2. **Ghi tên Việt từ sách** vào `data/annotation/book-names-sheet-v2.csv` theo [hướng dẫn](annotation/BOOK_NAMES_GUIDE.md). Pilot 80 loài được chọn từ bảng này.
+1. **Gán nhãn 230 mục của nhóm V:** bấm đúp `doc-nhom-v.bat`, theo [hướng dẫn](annotation/SOURCE_LABEL_GUIDE.md). Nhãn lưu ở `nhan/`, Git bỏ qua, nên phải tự chép `nhan/chi-nhan/` ra USB hoặc chỗ riêng tư. Xong nhóm V thì viết lại 160 câu nhóm G: bấm đúp `viet-lai-cau-hoi.bat`.
+2. **Ghi tên Việt của 80 loài từ sách**, nếu thư viện có sách: bấm đúp `ghi-ten-cay.bat`, làm theo [hướng dẫn](annotation/BOOK_NAMES_GUIDE.md). Việc này không còn chặn các bước khác.
 3. **Duyệt 15 loài** chưa chốt tên: [TAXON_REVIEW_20261228.md](annotation/TAXON_REVIEW_20261228.md).
 4. Đổi mật khẩu Neo4j tạm của user `neo4j`.
 5. Đọc paper: [danh sách](literature/README.md), [bản đọc song song](literature/compact/README.md). Khi đọc bản tạp chí của VietMedKG (DOI 10.1145/3744740), kiểm số mẫu và metric của phần đánh giá trước khi viết nhận xét về họ.
@@ -31,10 +32,12 @@ Các điểm còn mở được quyết tạm để làm tiếp; mọi mục đ�
 
 - **Một người gán nhãn**, vì chưa có người thứ hai. Sau ít nhất 14 ngày đọc lại 20% số mục, báo cáo là độ ổn định của một người, không gọi là đồng thuận giữa hai người. LLM đọc lần hai được báo cáo riêng.
 - **Benchmark và phương pháp:** lấy phương án đề xuất ở BENCHMARK_DESIGN mục 6 và METHOD_DESIGN mục 8. Trọng tâm của C3 là kiểm trích dẫn. Model mở là chính.
-- **Bảng ghi sách:** ghi hết pool A, rồi ghi pool B tới khi đủ 80 loài ([QUOTA_CHECK_20261228.md](annotation/QUOTA_CHECK_20261228.md)).
+- **80 loài không phụ thuộc sách** (người dùng quyết). Đổi lại, "cây thuốc" chỉ chắc với loài có trong sách, nên phải báo cáo riêng số loài đó.
 - **Dữ liệu công dụng** (Dr. Duke, CC0) là phần phụ, chưa đưa vào KG ([USES_DATA.md](USES_DATA.md)).
 
-**Bước tiếp của agent:** khi bảng sách và phiếu 15 loài xong thì khóa bảng, chọn 80 loài, build lại plan với `--extended`, rồi xin phép import.
+**Bước tiếp của agent:** câu nhóm K, danh sách 40 bài của G1a. Khi ghi sách xong thì khóa bảng (`book_sheet freeze`). Import plan `--extended` vẫn cần người dùng cho phép.
+
+**Phép khớp tên chất đã sửa** trước khi rút danh sách nhóm V (BENCHMARK_DESIGN mục 5). Chất chỉ được nhắc như phần aglycone của một saponin tính là `không`; điều này đã ghi trong hướng dẫn gán nhãn và trong định nghĩa chung của các prompt.
 
 **Việc nhỏ còn mở:** tên thuộc nhóm `asciiReview` của `wikidata_names` nên vào danh sách soát thay vì bị bỏ, vì có tên Việt viết toàn ASCII.
 
@@ -44,6 +47,7 @@ Các điểm còn mở được quyết tạm để làm tiếp; mọi mục đ�
 - **Trước khi khóa bảng ghi sách, không viết tên tiếng Việt của loài trong bảng** vào tài liệu hay chat.
 - Tóm tắt bài báo không được phát tán lại: chỉ để ở `data/raw/`, `.tmp/` và notebook riêng tư. **Repo GitHub đang công khai.**
 - Trước khi nhận xét dữ liệu đã công bố là sai, đối chiếu với một nguồn độc lập.
+- **Không nói đáp án của mục nào trong danh sách chính thức cho người gán nhãn**, và không mở `nhan/nhom-v-key.csv` khi đang đọc.
 - Mật khẩu chỉ truyền qua biến môi trường. Script gọi ra ngoài dùng user agent `research-data-client`, không gửi tên dự án, tên người hay email.
 - Smart App Control của Windows chặn chương trình chưa ký (llama.cpp, một số DLL). Giữ nó bật; model chạy trên Kaggle.
 

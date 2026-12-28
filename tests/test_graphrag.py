@@ -139,8 +139,23 @@ class SystemTests(unittest.TestCase):
         text = {'title': 'β-Crotin', 'abstract': 'The oil had (−)-crotin (3%).'}
         for quote, label, expected in (('the oil had (-)-crotin', 'yes', 'yes'), ('β‐crotin', 'Yes', 'yes'),
                                        ('contains crotin', 'yes', 'yesWithoutQuote'), ('', 'yes', 'yesWithoutQuote'),
-                                       ('il had', 'yes', 'yesWithoutQuote'), ('', 'no', 'no'), ('', 'maybe', 'unreadable')):
+                                       ('...', 'yes', 'yesWithoutQuote'), ('', 'no', 'no'), ('', 'maybe', 'unreadable')):
             self.assertEqual(systems.reading(json.dumps({'quote': quote, 'label': label}), text), expected, quote)
+
+    def test_a_quote_may_skip_words_or_correct_a_misprint_but_not_add_a_claim(self):
+        text = ('Two alkaloids fromCroton tiglium', 'Seven compounds were identified as crotin, macckiain and '
+                'tiglin by comparing their spectra with those of authentic samples of each compound.')
+        for quote, expected in (('alkaloids from Croton tiglium', True),
+                                ('Seven compounds were identified ... tiglin', True),
+                                ('Seven compounds \u2026 maackiain', False),       # a short part must be exact
+                                ('Seven compounds were identified as crotin, maackiain and tiglin', True),
+                                ('Seven compounds were identified ... isolated from Croton lechleri', False),
+                                ('Seven compounds of Croton lechleri were identified as crotin', False)):
+            self.assertEqual(systems.is_quoted(quote, ' '.join(text)), expected, quote)
+
+    def test_the_reader_is_asked_for_the_plant_of_the_paper(self):
+        prompt = self.ask('proposed', lambda p: '{"quote": "", "label": "no"}')[1][0][0]
+        self.assertIn('If that is another species than\nCroton tiglium', prompt)
 
     def test_matching_names_alone_needs_no_model(self):
         self.assertEqual(self.ask('names-only', None), (

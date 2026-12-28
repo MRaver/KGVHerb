@@ -17,6 +17,7 @@ machine can run it. This file needs only the standard library and the packs of e
 The prompts are drafts, to be improved on the trial plants only. All systems get the same
 definition of what counts, so a better score does not come from a better instruction.
 """
+import difflib
 import hashlib
 import json
 import re
@@ -26,7 +27,8 @@ COUNTS = '''What counts as found: the title or abstract says that the compound w
 or measured in this plant, in any part, variety or cell culture of it. What does not count: a
 reagent, standard or unit of an assay; a compound that was given to the plant, to animals or to
 cells; a compound of another plant, also of another species of the same genus; a derivative, when
-the compound itself is not reported; an enzyme or gene that could make the compound.
+the compound itself is not reported; a compound that is named only as the aglycone of a glycoside
+or saponin; an enzyme or gene that could make the compound.
 '''
 ASK = '''Answer a question about a medicinal plant. The question is in Vietnamese. {source}
 
@@ -55,8 +57,10 @@ Abstract: {abstract}
 Do they say that the compound {compound} was found in the plant {plant}?
 
 {counts}
+First find the plant that the paper took the compound from. If that is another species than
+{plant}, the label is "no".
 Reply with one JSON object and nothing else:
-{{"quote": "the words that decide it, copied exactly from the title or abstract", "label": "yes", "no" or "unclear"}}
+{{"source": "the plant that the compound was found in, as the paper names it, or none", "quote": "the words that decide it, copied exactly from the title or abstract", "label": "yes", "no" or "unclear"}}
 '''
 
 
@@ -110,16 +114,27 @@ def conclude(output, texts):
 
 
 def squash(text):
-    return ' '.join(re.findall(r'[^\W_]+', unicodedata.normalize('NFKD', text).casefold()))
+    """letters and digits only: spaces and hyphens get lost or added in abstracts and in copies"""
+    return ''.join(re.findall(r'[^\W_]+', unicodedata.normalize('NFKD', text).casefold()))
+
+
+def is_quoted(quote, text):
+    """Is every part of the quote, cut at "...", in the text? Of a part, nine tenths must be there in
+    runs of ten characters or more: models leave words out and correct misprints."""
+    parts, text = [p for p in map(squash, re.split(r'\.{3}|\u2026', quote)) if p], squash(text)
+    return bool(parts) and all(
+        p in text or 0.9 * len(p) <= sum(
+            m.size for m in difflib.SequenceMatcher(None, p, text, autojunk=False).get_matching_blocks() if m.size >= 10)
+        for p in parts)
 
 
 def reading(output, text):
     """'yes', 'no' or 'unclear'. A yes needs a quote that is in the text."""
     reply = last_object(output, 'label')
-    label, quote = str(reply.get('label', '')).strip().lower(), squash(str(reply.get('quote', '')))
+    label = str(reply.get('label', '')).strip().lower()
     if label not in ('yes', 'no', 'unclear'):
         return 'unreadable'
-    if label == 'yes' and not (quote and f' {quote} ' in f" {squash(text['title'] + ' ' + text['abstract'])} "):
+    if label == 'yes' and not is_quoted(str(reply.get('quote', '')), f"{text['title']} {text['abstract']}"):
         return 'yesWithoutQuote'
     return label
 
