@@ -144,6 +144,8 @@ Vì sao là 8 điểm: nếu hai hệ thật sự ngang nhau, và mỗi hệ đ�
 | [PAGORAG](https://arxiv.org/abs/2612.08561), [A2RAG](https://arxiv.org/abs/2601.21162) (2026) | GraphRAG có kiểm chứng cứ, thiếu thì tìm lại hoặc từ chối | Kiểm **câu trả lời** (PAGORAG kiểm từng ý) với đoạn văn đã lấy. Đồ thị được rút từ chính kho văn bản |
 | [GraphRAGProv](https://arxiv.org/abs/2610.37237) (2026) | Mỗi phát biểu nối về đoạn văn gốc, cho thấy lỗi ngay cả khi đáp án đúng | Đồ thị cũng do LLM rút ra. Người dùng tự mở đoạn văn để kiểm |
 | [BRINK](https://arxiv.org/abs/2508.08344) (EACL 2026) | Đo GraphRAG khi KG thiếu dữ kiện | Tác giả tự xóa dữ kiện để tạo chỗ thiếu |
+| [NGDBench](https://arxiv.org/abs/2603.05529) (2026) | Đo text-to-Cypher và GraphRAG trên đồ thị có nhiễu, có cả câu đếm | Ở ba miền có cấu trúc, nhiễu do tác giả thêm vào đồ thị sạch. Ở hai miền còn lại, lỗi đến từ khâu rút đồ thị tự động. Trong phần đã đọc không thấy hệ nào mở nguồn của bản ghi (chưa đọc phụ lục) |
+| [Grider và cs.](https://ceur-ws.org/Vol-4312/paper30.pdf) (RAGE-KG 2026) | Đo KG-RAG y sinh khi ngữ cảnh sai: độ đúng trung bình 59,83%, so với 66,28% khi ngữ cảnh đúng | Chỉ kiểm phát biểu có/không. Đồ thị được rút từ một văn bản đỡ hoặc một văn bản trái với phát biểu, không phải trích dẫn nhầm trong một KG có sẵn |
 | [BioMedHop](https://arxiv.org/abs/2606.16211) (2026) | Hỏi đáp y sinh, ghép KG với văn bản. Hệ BioWeave của họ chấm độ tin của **từng mẩu chứng cứ**, kể cả đường đi trong KG | Độ tin tính từ loại nguồn và số nguồn khác nói giống nhau, không mở bài mà bản ghi dẫn. Đáp án lấy từ mẫu trên KG |
 | [MetaboT](https://arxiv.org/abs/2510.01724) (2025) | Hỏi đáp trên KG hóa thực vật | LLM viết SPARQL. Không thấy phần kiểm bài báo được dẫn |
 | [VietMedKG](https://doi.org/10.1145/3744740) (2025) | Tiếng Việt, y học cổ truyền | Repo của họ không có nguồn cho từng dữ kiện (mình chưa đọc bản tạp chí) |
@@ -153,7 +155,7 @@ Vì sao là 8 điểm: nếu hai hệ thật sự ngang nhau, và mỗi hệ đ�
 2. Mỗi bản ghi được kiểm với chính bài nó dẫn, ngay trong lúc trả lời.
 3. Câu hỏi và tên cây tiếng Việt, chứng cứ tiếng Anh.
 
-**Chưa được viết "đầu tiên".** Mình mới tìm bằng 7 truy vấn web và mở bản arXiv của các bài trên. Đợt đọc L3 phải tìm có hệ thống.
+**Chưa được viết "đầu tiên".** Mình mới tìm bằng 12 truy vấn web và mở bản arXiv (hoặc bản hội thảo) của các bài trên. Bài [Adam và Kliegr](https://arxiv.org/abs/2409.07507) về kiểm phát biểu của Wikidata bằng LLM thì chưa mở. Đợt đọc L3 phải tìm có hệ thống.
 
 ## 8. Đã quyết tạm
 
