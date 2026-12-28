@@ -4,13 +4,16 @@
     list-text     the texts of the search
     list-graph    the model turns the question into a short plan, lookup.py runs the plan on the
                   records of the KG. The model never writes Cypher and never sees a record
+    list-cypher   the model writes a Cypher query for a flat copy of the same records, the usual
+                  way to ask a graph. cypher.py runs it
 
 Generators like those of systems.py, for the packs of lookup.pack. This file needs only the
 standard library, so prompts can be run on another machine. The answer of list-graph holds the
-plan; lookup.Lookup.finish turns it into names. The prompts are drafts, to be improved on the
-trial plants only.
+plan, that of list-cypher the query; lookup.Lookup.finish and cypher.finish turn them into names.
+The prompts are drafts, to be improved on the trial plants only.
 """
 import json
+import re
 
 from .systems import USE_MATERIAL, last_object
 
@@ -49,6 +52,30 @@ Example: Which plants, other than Zea mays, have a compound that 10.1000/abc rep
 
 Question: {question}
 Reply with one JSON object of this form and nothing else.
+'''
+
+CYPHER = '''Write a Cypher query (Neo4j 5) that answers a question about medicinal plants. The question is in
+Vietnamese. Do not answer it yourself.
+
+The graph:
+(:Plant {{name, family}})-[:HAS_COMPOUND {{doi}}]->(:Compound {{name}})-[:IN_CLASS]->(:Class {{name}})
+A HAS_COMPOUND relationship says that one paper, whose DOI is in doi, reports the compound in the
+plant. If several papers report it, there are several relationships. Every property is a string.
+Names are written as in the question. There are no other labels, relationships or properties.
+KGVHerb is the name of the whole graph, not of a paper: leave it out.
+
+The query returns one column: the names of the compounds or plants, each once, or a count when the
+question asks for a number.
+
+Example: Which plants, other than Zea mays, have a compound that 10.1000/abc reports in Zea mays?
+```cypher
+MATCH (:Plant {{name: 'Zea mays'}})-[:HAS_COMPOUND {{doi: '10.1000/abc'}}]->(:Compound)<-[:HAS_COMPOUND]-(p:Plant)
+WHERE p.name <> 'Zea mays'
+RETURN DISTINCT p.name
+```
+
+Question: {question}
+Reply with one query in a ```cypher block and nothing else.
 '''
 
 
@@ -94,6 +121,13 @@ def last_plan(output):
     return found
 
 
+def last_query(output):
+    """The last fenced block of the output, or an output that is a bare query, or None."""
+    blocks = re.findall(r'```(?:cypher)?[ \t]*\n(.*?)```', output, re.DOTALL | re.IGNORECASE)
+    query = (blocks[-1] if blocks else output).strip().rstrip(';').strip()
+    return query if re.match(r'(?:MATCH|OPTIONAL\s+MATCH|WITH|UNWIND|CALL)\b', query, re.IGNORECASE) else None
+
+
 def closed(pack):
     output, = yield [ask(pack)]
     return conclude(output, pack['asksFor'])
@@ -110,4 +144,10 @@ def graph(pack):
     return {'answer': None, 'plan': plan, **({} if plan else {'unreadable': True})}
 
 
-SYSTEMS = {'list-closed': closed, 'list-text': text, 'list-graph': graph}
+def cypher(pack):
+    output, = yield [CYPHER.format(question=pack['question'])]
+    query = last_query(output)
+    return {'answer': None, 'query': query, **({} if query else {'unreadable': True})}
+
+
+SYSTEMS = {'list-closed': closed, 'list-text': text, 'list-graph': graph, 'list-cypher': cypher}

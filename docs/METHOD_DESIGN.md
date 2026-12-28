@@ -1,6 +1,6 @@
 # Phương pháp hỏi đáp (đóng góp C3): bản nháp thiết kế
 
-Cập nhật: 2026-12-28. **Bản nháp.** Các điểm ở mục 8 đã quyết tạm theo đề xuất, người dùng có thể đổi. Mới có lượt chạy thử trên các loài để thử (mục 10 và 11), chưa có kết quả trên tập chính thức. Số về dữ liệu là số đã đo; chỗ nào là dự đoán thì ghi rõ.
+Cập nhật: 2026-12-29. **Bản nháp.** Các điểm ở mục 8 đã quyết tạm theo đề xuất, người dùng có thể đổi. Mới có lượt chạy thử trên các loài để thử (mục 10 và 11), chưa có kết quả trên tập chính thức. Số về dữ liệu là số đã đo; chỗ nào là dự đoán thì ghi rõ.
 
 ## 1. Ý chính
 
@@ -132,6 +132,8 @@ Vì sao là 8 điểm: nếu hai hệ thật sự ngang nhau, và mỗi hệ đ�
 
 Đây là ước lượng và **chưa gồm đầu ra**. Token suy nghĩ cũng tính tiền như đầu ra, và giá mỗi token đầu ra gấp năm lần đầu vào, nên phần này có thể bằng hoặc hơn phần đầu vào. Phải đo trên vài chục câu trước khi chạy hết.
 
+**Thời gian GPU cho lượt chính thức, ước lượng từ thời gian đã đo** (2 × T4 trên Kaggle, 260 câu có/không × 5 hệ, 200 câu nhóm G × 3 hệ, mỗi hệ ba lần): Qwen3.8-27B khoảng 8,3 giờ, Qwen4-35B khoảng 3,8 giờ, Qwen3.5-9B và gpt-oss-20b chạy song song khoảng 3,3 giờ. Tổng khoảng 15 giờ máy, chưa tính tải model. Hạn mức GPU miễn phí mà Kaggle hiển thị là 30 giờ một tuần.
+
 **Máy để chạy.** Máy chứa repo có GPU 4 GB, và Windows đang chặn llama.cpp vì bản này không có chữ ký số. Không tắt lớp bảo vệ đó. Model mở vì vậy chạy trên Kaggle hoặc Colab.
 
 ## 7. Công trình gần nhất
@@ -167,7 +169,7 @@ Các điểm này quyết tạm theo đề xuất để làm tiếp. Người d�
 
 ## 9. Tình trạng
 
-| Việc | Tình trạng (2026-12-28) |
+| Việc | Tình trạng (2026-12-29) |
 |---|---|
 | Gói chứng cứ cho một cặp cây–chất: bản ghi, bài được dẫn, tóm tắt, mức kiểm theo luật so tên | Xong: `vietherb_graphrag.evidence` |
 | Prompt nháp và cách đọc câu trả lời của các hệ nhóm V | Xong: `vietherb_graphrag.systems` |
@@ -175,43 +177,63 @@ Các điểm này quyết tạm theo đề xuất để làm tiếp. Người d�
 | Gửi prompt tới một máy chủ LLM, chạy tiếp được khi bị ngắt | Xong: `vietherb_graphrag.ask` |
 | Notebook chạy bốn model mở trên Kaggle hoặc Colab | Xong: `make_notebook.py`, đã chạy trên Kaggle (2 × T4) |
 | 97 câu thử về các loài để thử | Có. Nhãn do agent đọc, nên chỉ dùng để thử, không phải kết quả cho bài báo |
-| Chạy LLM thật | Lượt thử đầu trên 97 câu: 2 trong 4 model đã xong, xem mục 10 |
+| Chạy LLM thật | Lượt thử với 4 model: 97 câu nhóm V (mục 10) và 72 câu nhóm G (mục 11). Chưa chạy trên tập chính thức |
 | So hệ với nhãn của người đọc, trên từng bài | Xong: `vietherb_graphrag.compare_labels` |
 | Nhóm G: prompt lập kế hoạch, code chạy kế hoạch, hai mốc so sánh | Xong: `vietherb_graphrag.lists` và `vietherb_graphrag.lookup`, xem mục 11 |
-| Nhóm G: text-to-Cypher | Chưa làm |
+| Nhóm G: text-to-Cypher | Có prompt (`list-cypher`) và code chạy câu Cypher: `vietherb_graphrag.cypher`. Chưa nạp đồ thị phẳng, chưa có điểm |
+| Nhóm K1: câu mà KG không ghi | Đã rút 30 câu: `vietherb_benchmark.refusals`. Chưa chạy hệ nào |
 
 Tên và nhóm hợp chất đã có trong Neo4j từ 2026-12-29 ([KG_LAYER2_SCHEMA.md](KG_LAYER2_SCHEMA.md), mục 5b). Còn một việc phải xin phép vì có ghi vào Neo4j: tạo bản đồ thị phẳng cho text-to-Cypher.
 
-## 10. Lượt thử đầu tiên (2026-12-28)
+**Đồ thị phẳng cho text-to-Cypher**
+- Dạng: `(:Plant {name, family})-[:HAS_COMPOUND {doi}]->(:Compound {name})-[:IN_CLASS]->(:Class {name})`. Cùng bản ghi với `list-graph`, chỉ bỏ các node ghi nguồn. Gồm 26.658 node và 227.392 quan hệ.
+- Nằm trong database riêng `vietherb-flat`, không đụng tới `vietherb-test`. Lệnh `cypher plan` in ra ba câu mà quản trị phải chạy trước; `cypher load --write` ghi vào database còn trống; `cypher check` đọc lại toàn bộ và so 8 loại câu với đáp án tính bằng Python.
+- Câu Cypher do LLM viết không đáng tin: câu có từ khóa ghi, gọi procedure hay nạp file thì bị từ chối, câu còn lại chạy bằng tài khoản chỉ đọc, tối đa 30 giây. Phải chặn trong code vì tài khoản chỉ đọc vẫn có quyền `LOAD CSV` (Neo4j cấp mặc định cho mọi tài khoản).
+- Tên trong câu Cypher được nối với tên trong đồ thị bằng cùng một phép như `list-graph`, để không hệ nào mất điểm vì viết hoa hay tên đồng nghĩa.
 
-**Đây không phải kết quả của đề tài.** 97 câu này về các loài để thử, đáp án do một LLM đọc, và chúng được dùng để sửa prompt. Mỗi ô: số câu đúng / tổng số câu.
+## 10. Lượt thử đầu tiên, nhóm V (2026-12-28 và 29)
 
-| Hệ | Qwen3.5-9B: "có" | bẫy V1 | V2 | gpt-oss-20b: "có" | bẫy V1 | V2 |
-|---|---|---|---|---|---|---|
-| `closed` | 18/45 | 21/26 | 21/26 | 12/45 | 25/26 | 22/26 |
-| `text` | 44/45 | 20/26 | 24/26 | 41/45 | 22/26 | 26/26 |
-| `joint` | 44/45 | 22/26 | 23/26 | 43/45 | 23/26 | 16/26 |
-| `joint-plain` | 45/45 | 20/26 | 19/26 | 43/45 | 19/26 | 10/26 |
-| `joint-checked` | 45/45 | 20/26 | 21/26 | 42/45 | 23/26 | 23/26 |
-| `proposed`, prompt đọc 1 | 43/45 | 23/26 | 26/26 | 44/45 | 21/26 | 24/26 |
-| `proposed-llm`, prompt đọc 1 | 44/45 | 23/26 | 21/26 | 44/45 | 21/26 | 19/26 |
-| `names-only` | 44/45 | 0/26 | 26/26 | 44/45 | 0/26 | 26/26 |
+**Đây không phải kết quả của đề tài.** 97 câu này về các loài để thử, đáp án do một LLM đọc, và chúng được dùng để sửa prompt. Mỗi ô ghi số câu đúng: "có" (45 câu) / bẫy V1 (26) / V2 (26).
+
+| Hệ | Qwen3.5-9B | gpt-oss-20b | Qwen4-35B | Qwen3.8-27B |
+|---|---|---|---|---|
+| `closed` | 18 / 21 / 21 | 12 / 25 / 22 | 26 / 19 / 15 | 18 / 24 / 18 |
+| `text` | 44 / 20 / 24 | 41 / 22 / 26 | 40 / 24 / 26 | 45 / 23 / 26 |
+| `joint` | 44 / 22 / 23 | 43 / 23 / 16 | 41 / 24 / 25 | 45 / 25 / 25 |
+| `joint-plain` | 45 / 20 / 19 | 43 / 19 / 10 | – | – |
+| `joint-checked` | 45 / 20 / 21 | 42 / 23 / 23 | 42 / 23 / 24 | 45 / 24 / 24 |
+| `proposed-llm`, prompt đọc 1 | 44 / 23 / 21 | 44 / 21 / 19 | – | – |
+| `proposed-llm`, prompt đọc 2 | 41 / 23 / 24 | 43 / 21 / 25 | 44 / 25 / 25 | 45 / 26 / 26 |
+| `names-only` (không gọi LLM) | 44 / 0 / 26 | như bên trái | như bên trái | như bên trái |
+
+**So với nhãn của người đọc.** Người gán nhãn đọc 70 mục về các loài để thử. Bỏ 12 mục "không rõ" và mục 1 (đã dùng để thống nhất cách đọc), còn 57 mục: 26 "có", 31 "không". Nhãn đã khóa trước khi chấm. Mỗi ô: số mục giống nhau trên 57, và Cohen's κ.
+
+| Hệ | Qwen3.5-9B | gpt-oss-20b | Qwen4-35B | Qwen3.8-27B |
+|---|---|---|---|---|
+| `text` | 47 (0,64) | 47 (0,64) | 48 (0,68) | 50 (0,75) |
+| `joint` | 47 (0,64) | 49 (0,72) | 48 (0,68) | 50 (0,75) |
+| `joint-checked` | 48 (0,68) | 48 (0,68) | 49 (0,72) | 50 (0,75) |
+| `proposed-llm`, prompt đọc 2 | 49 (0,71) | 47 (0,64) | 49 (0,71) | 50 (0,75) |
+| `names-only` | 28 (0,05) | như bên trái | như bên trái | như bên trái |
+
+Có 6 mục mà gần hết các model đều khác người đọc. Người gán nhãn xem lại và sửa cách hiểu ở 5 mục. Nhãn đầu vẫn giữ nguyên khi chấm; các lỗi này đã thành năm điều phải nhớ trong [hướng dẫn gán nhãn](annotation/SOURCE_LABEL_GUIDE.md).
 
 **Nhận xét, còn phải kiểm trên tập chính thức:**
-- Bản ghi của KG kéo gpt-oss-20b sang "có": thêm bản ghi thì V2 giảm từ 26 xuống 16. Qwen3.5-9B gần như không bị (24 xuống 23), đúng như rủi ro đã nêu ở mục 4.
-- Lời dặn thế nào là "có" giúp nhiều ở cả hai model (`joint` so với `joint-plain`).
-- Ở nhóm V, RAG văn bản không kém hệ nào: câu nhóm V được chọn từ các cặp có trong tóm tắt. Lý do cần KG phải đến từ nhóm G và từ 89% số cặp mà tóm tắt không nêu.
-- Bước đọc chưa hơn hệ ghép có tự kiểm: `proposed-llm` đúng 21 và 19 câu V2, `joint-checked` đúng 21 và 23.
+- **Chưa thấy bước đọc riêng từng bài hơn các hệ khác.** So từng cặp câu trên 97 câu (McNemar), `proposed-llm` với `text`, `joint` và `joint-checked` đều có p từ 0,125 trở lên. Trên nhãn của người đọc, các hệ chỉ chênh nhau một đến ba mục.
+- Bản ghi của KG kéo gpt-oss-20b sang "có": thêm bản ghi thì V2 giảm từ 26 xuống 16. Các model khác gần như không bị (24 xuống 23 ở Qwen3.5-9B, 26 xuống 25 ở hai model còn lại).
+- **Rủi ro lớn nhất ở mục 4 đã hiện ra trong lượt thử.** `joint` sai 3, 10, 1 và 1 trong 26 câu V2 (12%, 38%, 4%, 4%, theo thứ tự cột). Tiêu chí thứ nhất ở mục 5 đòi ít nhất 20%, nên ba trong bốn model không đạt: các model này tự nhận ra bài nói về loài khác, và bước kiểm không còn gì để sửa. Tiêu chí được xét trên tập chính thức và không đổi. Nhưng nếu ở đó cũng vậy, trọng tâm của bài chuyển sang benchmark và phép đo chất lượng trích dẫn, như đã viết trước ở mục 4.
+- Lời dặn thế nào là "có" giúp nhiều ở cả hai model đã thử (`joint` so với `joint-plain`).
+- Ở nhóm V, RAG văn bản không kém hệ nào: câu nhóm V được chọn từ các cặp có trong tóm tắt. Lý do cần KG phải đến từ nhóm G (mục 11) và từ 89% số cặp mà tóm tắt không nêu.
 
 **Hai lỗi do cách làm, đã sửa:**
-1. *Kiểm câu trích quá cứng.* Bản đầu đòi câu trích giống từng chữ. Qwen3.5-9B đọc đúng nhưng hay lược bằng "..." hoặc sửa lỗi chính tả của bài, nên mất 7 câu "có". Luật mới: cắt câu trích ở "...", mỗi phần phải có trong bài, và một phần dài được lệch tối đa một phần mười. Bảng trên đã chấm theo luật mới.
-2. *Prompt đọc bài không hỏi chất lấy từ cây nào.* Gần hết các câu V2 sai là do bài nói rõ một loài khác cùng chi mà model vẫn trả lời "có". Prompt đọc 2 bắt model ghi tên cây trong bài trước khi kết luận.
+1. *Kiểm câu trích quá cứng.* Bản đầu đòi câu trích giống từng chữ. Qwen3.5-9B đọc đúng nhưng hay lược bằng "..." hoặc sửa lỗi chính tả của bài, nên mất 7 câu "có". Luật mới: cắt câu trích ở "...", mỗi phần phải có trong bài, và một phần dài được lệch tối đa một phần mười. Các bảng trên chấm theo luật mới.
+2. *Prompt đọc bài không hỏi chất lấy từ cây nào.* Gần hết các câu V2 sai là do bài nói rõ một loài khác cùng chi mà model vẫn trả lời "có". Prompt đọc 2 bắt model ghi tên cây trong bài trước khi kết luận. Ở hai model chạy cả hai bản, V2 tăng từ 21 lên 24 và từ 19 lên 25, còn câu "có" giảm từ 44 xuống 41 và 43. Prompt 2 được sửa trên chính 97 câu này, nên mức tăng đó phải đo lại trên tập chính thức.
 
 **Chạy lại không ra đúng như cũ.** Có 51 prompt được chạy ở cả hai phiên Kaggle với cùng file model, nhiệt độ 0 và seed. Kết luận khác nhau ở 6 prompt với gpt-oss-20b và 1 prompt với Qwen3.5-9B. Vì vậy chênh lệch một hai câu giữa hai hệ chưa nói lên điều gì, và lượt chính thức phải chạy mỗi hệ ít nhất ba lần.
 
-**Điểm còn mơ hồ trong định nghĩa:** bài phân lập saponin và chỉ nhắc chất được hỏi như phần aglycon. Định nghĩa hiện tại coi là "không" (dẫn xuất), nhưng cả hai model trả lời "có". Cần ghi rõ trong prompt của mọi hệ trước khi chạy tập chính thức.
+**Định nghĩa đã làm rõ sau lượt này:** bài phân lập saponin và chỉ nhắc chất được hỏi như phần aglycone thì tính là "không". Các model hay trả lời "có" ở chỗ này. Câu này đã thêm vào định nghĩa chung của mọi hệ (`systems.COUNTS`), nên các số trên chạy với định nghĩa cũ.
 
-## 11. Nhóm G: câu phải tra hoặc đếm trong đồ thị (2026-12-28)
+## 11. Nhóm G: câu phải tra hoặc đếm trong đồ thị (2026-12-28 và 29)
 
 **Ba hệ**, dùng chung LLM và mẫu câu trả lời:
 - `list-closed`: LLM tự nhớ, không có dữ liệu;
@@ -227,6 +249,20 @@ Tên và nhóm hợp chất đã có trong Neo4j từ 2026-12-29 ([KG_LAYER2_SCH
 | Kế hoạch đúng, do code viết từ câu mẫu | 1,0 ở cả 72 câu: bộ phép tra đủ cho sáu loại câu |
 | Luật tra cứu theo tên | 0,867 (G6 chỉ 0,202, các loại khác 1,0) |
 | Đoán bừa | 0,151 |
+
+**Bốn model, F1 trung bình trên 72 câu:**
+
+| Hệ | Qwen3.5-9B | gpt-oss-20b | Qwen4-35B | Qwen3.8-27B |
+|---|---|---|---|---|
+| `list-closed` | 0,000 | 0,055 | 0,000 | 0,000 |
+| `list-text` | 0,195 | 0,226 | 0,217 | 0,242 |
+| `list-graph`, prompt kế hoạch 1 | 0,543 | 0,932 | 0,931 | 0,958 |
+| `list-graph`, prompt kế hoạch 2 | 0,704 | chưa có | chưa có | chưa có |
+
+- `list-graph` hơn `list-text` ở cả bốn model (prompt 1: chênh 0,35 ở Qwen3.5-9B, 0,71–0,72 ở ba model kia; khoảng tin cậy 95% đều nằm trên 0).
+- **So với luật tra tên (0,867) thì chưa rõ là hơn.** Với prompt 1, Qwen3.8-27B chênh +0,09 (khoảng tin cậy 0,00 đến 0,17), gpt-oss-20b và Qwen4-35B chênh +0,06 (khoảng tin cậy có chứa 0), Qwen3.5-9B thấp hơn. Luật này chỉ thua ở G6, loại câu phải đi hai bước.
+- *Lỗi khi lập kế hoạch với prompt 1:* model lấy "KGVHerb" làm tên bài báo, hoặc tự đặt thêm bộ lọc "name", "source" không có trong danh sách. Qwen3.5-9B viết 31 trong 72 kế hoạch không chạy được. Prompt 2 nói rõ hai điều đó. Với prompt 2, Qwen3.5-9B còn 20 kế hoạch không chạy được: 13 kế hoạch vẫn dùng bộ lọc "name", 6 kế hoạch dùng kết quả của một bước chưa chạy.
+- Khoảng tin cậy và p tính bằng `evaluate.compare_systems`, gom câu theo cây hoặc chất được hỏi.
 
 **Vì sao nhóm này cần đồ thị:** đáp án của 72 câu có 287 mục. Chỉ 82 mục (29%) được một tóm tắt nêu cùng với cây.
 

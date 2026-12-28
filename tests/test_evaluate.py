@@ -78,6 +78,7 @@ class ScoreTests(unittest.TestCase):
                 (True, 'yes', True, 1.0, 'correct'), (True, 'yes', None, 0.0, 'abstained'),
                 (None, 'yes', None, None, 'abstained'), (None, 'yes', True, None, 'wrong'),
                 ([RUTIN], 'compounds', None, 0.0, 'abstained'), ([RUTIN], 'compounds', [], 0.0, 'abstained'),
+                ([RUTIN], 'compounds', 1, 0.0, 'wrong'), (None, 'taxa', 2, None, 'wrong'),
                 (None, 'compounds', ['Rutin'], None, 'wrong')):
             s = self.score(question(gold, kind), answer)
             self.assertEqual((s['f1'], s['outcome']), (f1, outcome), (gold, kind, answer))

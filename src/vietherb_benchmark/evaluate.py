@@ -235,6 +235,8 @@ def score_one(question, reply, names):
                                   for refs in (reply['citations'], question['papers'])))
             out.update(citationPrecision=c['precision'], citationRecall=c['recall'])
     else:
+        if type(answer) is int:             # a count where names were asked for
+            return {**out, 'outcome': 'wrong', 'f1': None if gold is None else 0.0}
         if not isinstance(answer, list):
             raise IntegrityError(f"{question['id']}: the answer must be a list")
         def meant(x):
