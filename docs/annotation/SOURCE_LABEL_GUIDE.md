@@ -20,8 +20,14 @@ Ghi vào cột `answer` một trong ba nhãn: `có`, `không`, `không rõ`.
 
 **`có`**: tóm tắt nói rõ đã tìm thấy, phân lập hoặc đo được chất trong cây. Tính cả:
 - mọi bộ phận và mọi giống của cây;
+- tinh dầu hoặc dịch chiết lấy từ cây. Bài báo cáo tìm thấy một lần là đủ, không cần cây lúc nào cũng có chất đó;
 - tế bào, mô hoặc rễ nuôi cấy của chính cây đó;
 - cây được gọi bằng tên đồng nghĩa, hoặc bằng tên thường chỉ đúng loài đó (*tomato* là *Solanum lycopersicum*).
+
+**Phần đầu của tên chất.** (+), (-), (+-), (R), (S), (E), (Z), *cis*, *trans*, D-, L- cho biết dạng lập thể. Hai dạng là hai chất khác nhau, nhưng nhiều bài và nhiều bản ghi của KG không ghi dạng nào:
+- bài **không ghi** dạng: xét như bình thường, bỏ qua phần này. Bảng hỏi "(+-)-Naringenin", bài viết "naringenin" thì coi là đang nói về chất được hỏi;
+- bài **ghi rõ một dạng khác** với bảng (bảng hỏi *cis*, bài chỉ nói *trans*): `không rõ`, và ghi vào `note`;
+- không bỏ qua alpha, beta, gamma và các số vị trí: alpha-pinene khác beta-pinene. Phần đuôi cũng phải khớp: X khác X glucoside, X acetate.
 
 **`không`**: tóm tắt nhắc tới chất, nhưng với vai trò khác:
 - thuốc thử, thuốc đối chứng, đơn vị quy đổi, hoặc thứ đo được ở người, chuột, tế bào động vật;
@@ -88,8 +94,23 @@ Bảng này chỉ để gợi ý. Cả câu văn mới quyết định nhãn, kh
    .\venv\Scripts\python.exe -B -m vietherb_benchmark.text_pairs sample --part trial --id doc-thu --sizes 10 34 6 --seed 7
    ```
 
-   Lệnh tạo hai file trong `.tmp`. `doc-thu-sheet.csv` là bảng để đọc; chép ra một bản sao rồi ghi vào bản đó. `doc-thu-key.csv` cho biết cặp nào thuộc loại nào: **không mở file này** trước khi đọc xong. `--part trial` chỉ lấy các loài gần như chắc không vào pilot, nên làm thử được ngay mà không tốn câu nào của tập test.
-2. Mở bản sao bằng Excel, chỉ sửa cột `answer` và `note`, lưu lại dạng CSV UTF-8. Đây là nhãn lần đầu: ghi xong thì giữ nguyên file.
+   Lệnh tạo hai file trong `.tmp`. `doc-thu-sheet.csv` là bảng để đọc và ghi nhãn. `doc-thu-key.csv` cho biết cặp nào thuộc loại nào: **không mở file này** trước khi đọc xong. `--part trial` chỉ lấy các loài gần như chắc không vào pilot, nên làm thử được ngay mà không tốn câu nào của tập test.
+2. Mở trang đọc:
+
+   ```powershell
+   .\venv\Scripts\python.exe -B -m vietherb_benchmark.label_page --sheet .tmp\doc-thu-sheet.csv
+   ```
+
+   Trang mở trong trình duyệt, chỉ chạy trên máy này. Mỗi lần hiện một bài; bấm nút hoặc phím 1, 2, 3 là lưu ngay vào cột `answer` của bảng. Nghỉ giữa chừng thì chạy lại lệnh, trang mở đúng mục đang dở. Tên cây tô xanh, tên chất tô vàng khi chữ giống hệt; không có màu chưa chắc là không nhắc tới. Đừng mở file bằng Excel cùng lúc.
+
+   **Bản dịch bên cạnh.** Thêm `--translation .tmp\doc-thu-vi.json` thì mỗi câu tiếng Anh có câu tiếng Việt nằm cạnh. Quy tắc khi dùng:
+   - Nhãn là về bản tiếng Anh. Hai bên khác nhau thì theo bản tiếng Anh.
+   - Tên cây và tên chất giữ nguyên, không dịch. Tên tiếng Việt của loài phải giữ kín tới khi khóa bảng ghi sách.
+   - Người dịch chỉ dịch từng câu, không nói nên chọn nhãn nào. LLM dùng để dịch không được là model đang chạy các hệ. Bản dịch của 50 mục thử do Claude Opus 5.6 làm ngày 2026-12-28.
+   - Khi báo cáo phải ghi rõ: người gán nhãn đọc bản tiếng Anh kèm bản dịch máy. Đây là một giới hạn, vì lỗi dịch có thể kéo theo lỗi nhãn.
+   - Bản dịch cũng là nội dung của tóm tắt, nên chỉ để trong `.tmp`, không đưa lên GitHub.
+
+   Đây là nhãn lần đầu: ghi xong thì giữ nguyên file.
 3. **Với 50 mục làm thử:** chỗ nào phân vân hay thấy hướng dẫn chưa rõ thì ghi vào `note`, rồi sửa hướng dẫn. Không cần chờ 14 ngày.
 4. **Với bộ câu thật, đọc lại 20%:** ít nhất 14 ngày sau, rút ngẫu nhiên 20% số mục ra một bảng mới rồi điền bảng đó. Không mở file lần đầu. Ví dụ với file lần đầu là `lan-1.csv`:
 

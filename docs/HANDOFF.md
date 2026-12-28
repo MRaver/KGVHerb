@@ -12,13 +12,13 @@ Cập nhật: **2026-12-28**. File này chỉ giữ trạng thái hiện tại. 
 | Tên Việt từ sách | 0/300 dòng. Nơi mượn sách ở [BOOK_NAMES_GUIDE.md](annotation/BOOK_NAMES_GUIDE.md) |
 | Benchmark | Bản thiết kế, câu mẫu, code rút câu và chấm điểm. Chưa chọn câu nào ([BENCHMARK_DESIGN.md](BENCHMARK_DESIGN.md)) |
 | Phương pháp GraphRAG | Tám hệ trong `vietherb_graphrag`, notebook chạy model mở trên Kaggle ([METHOD_DESIGN.md](METHOD_DESIGN.md)). Đang chạy thử lần đầu với 4 model mở trên các loài để thử; chưa có kết quả nào |
-| Test offline | **378 passed**, 30 module, 0 lỗi (2026-12-28; mỗi module một tiến trình) |
+| Test offline | **381 passed**, 31 module, 0 lỗi (2026-12-28; mỗi module một tiến trình) |
 
 **Nhớ khi dùng dữ liệu:** ở khoảng 5–6% bản ghi LOTUS của 300 loài, bài được dẫn chỉ nêu loài khác cùng chi ([PAPER_SPECIES_CHECK.md](PAPER_SPECIES_CHECK.md)). Nhóm hợp chất là do mô hình NPClassifier đoán.
 
 ## 2. Đang chờ người dùng
 
-1. **Đọc thử 50 mục:** điền cột `answer` trong `.tmp/doc-thu-sheet.csv` theo [SOURCE_LABEL_GUIDE.md](annotation/SOURCE_LABEL_GUIDE.md). Không mở `doc-thu-key.csv`. Không cần sách.
+1. **Đọc thử 50 mục** trên trang đọc (`vietherb_benchmark.label_page`, nhãn lưu thẳng vào `.tmp/doc-thu-sheet.csv`), theo [SOURCE_LABEL_GUIDE.md](annotation/SOURCE_LABEL_GUIDE.md). Không mở `doc-thu-key.csv`. Không cần sách.
 2. **Ghi tên Việt từ sách** vào `data/annotation/book-names-sheet-v2.csv` theo [hướng dẫn](annotation/BOOK_NAMES_GUIDE.md). Pilot 80 loài được chọn từ bảng này.
 3. **Duyệt 15 loài** chưa chốt tên: [TAXON_REVIEW_20261228.md](annotation/TAXON_REVIEW_20261228.md).
 4. Đổi mật khẩu Neo4j tạm của user `neo4j`.

@@ -5,7 +5,8 @@
 
 The notebook holds the packs, so it holds abstracts: keep it in .tmp, and private where it runs.
 Everything it downloads is fixed: a release of llama.cpp and model files, checked by SHA-256.
-The last cell prints the replies as one line of text; unpack() turns that line into files.
+Every model cell ends with a line of text that holds all replies so far; unpack() turns the last
+of these lines into files.
 """
 import argparse
 import base64
@@ -69,6 +70,7 @@ PACKS, GOLD = run.read_lines('packs.jsonl'), json.load(open('gold.json'))
 
 def table(answers):
     """right answers per system: questions whose answer is yes, traps (V1), wrong species (V2)"""
+    if not GOLD: return print('no labels: scored elsewhere')
     print(f"{'':14}{'yes':>8}{'V1 no':>8}{'V2 no':>8}{'unread.':>9}")
     for s, rows in answers.items():
         n = {k: [0, 0] for k in ('yes', 'V1 no', 'V2 no')}
@@ -101,16 +103,21 @@ def test(name, systems, files, parallel, settings, context=10240):
         traceback.print_exc(file=sys.stdout); print(Path('server.log').read_text()[-1500:])
     finally:
         server.terminate(); server.wait()
-        for p in (path, *more): p.unlink()        # the next model needs the room'''
-EXPORT = '''found = {p.name: [{k: v for k, v in r.items() if k != 'thoughts'} for r in run.read_lines(p)] for p in Path('.').glob('*.jsonl') if p.name != 'packs.jsonl'}
-(HOME / 'replies.json').write_text(json.dumps(found))
-print('REPLIES ' + base64.b64encode(lzma.compress(json.dumps(found).encode())).decode() + ' END')'''
+        for p in (path, *more): p.unlink()        # the next model needs the room
+    export()
+
+def export():
+    """all replies so far as one line of text, after every model: a session may end early"""
+    found = {p.name: [{k: v for k, v in r.items() if k != 'thoughts'} for r in run.read_lines(p)] for p in Path('.').glob('*.jsonl') if p.name != 'packs.jsonl'}
+    (HOME / 'replies.json').write_text(json.dumps(found))
+    print('REPLIES ' + base64.b64encode(lzma.compress(json.dumps(found).encode())).decode() + ' END')'''
 
 
 def payload(packs, questions):
     out = io.BytesIO()
     with tarfile.open(fileobj=out, mode='w') as tar:
-        gold = {q['id']: [q['type'], q['gold']] for q in map(json.loads, questions.read_text(encoding='utf-8').splitlines())}
+        rows = [json.loads(line) for line in questions.read_text(encoding='utf-8').splitlines()]
+        gold = {q['id']: [q['type'], q['gold']] for q in rows} if any(q['gold'] for q in rows) else {}      # not labelled yet
         files = {f'graphrag/{n}.py': (ROOT / 'src/vietherb_graphrag' / f'{n}.py').read_bytes() for n in ('systems', 'run', 'ask')}
         for name, data in {'graphrag/__init__.py': b'', **files, 'packs.jsonl': packs.read_bytes(),
                            'gold.json': json.dumps(gold).encode()}.items():
@@ -130,8 +137,8 @@ def notebook(cells):
 
 
 def unpack(text, folder):
-    """The line that the last cell prints -> one file of outputs for each model."""
-    line = re.search(r'REPLIES ([A-Za-z0-9+/=\s]+) END', text)[1]
+    """The last line that the notebook printed -> one file of outputs for each model."""
+    line = re.findall(r'REPLIES ([A-Za-z0-9+/=\s]+?) END', text)[-1]
     for name, rows in json.loads(lzma.decompress(base64.b64decode(line))).items():
         if not re.fullmatch(r'[\w-]+\.jsonl', name):
             raise ValueError(name)
@@ -153,7 +160,7 @@ def main():
     for name, (repository, revision, files, *rest) in (list(MODELS.items())[i] for i in args.models):
         files = {HUB.format(repository, revision, f): sha256 for f, sha256 in files.items()}
         tests.append(f'test({name!r}, {SYSTEMS!r},\n     {files!r}, *{rest!r})')
-    cells = [f"PAYLOAD = '{payload(args.packs, args.questions)}'\n{SETUP}", RUNTIME, RUN, *tests, EXPORT]
+    cells = [f"PAYLOAD = '{payload(args.packs, args.questions)}'\n{SETUP}", RUNTIME, RUN, *tests]
     args.notebook.write_text(json.dumps(notebook(cells)), encoding='utf-8')
     print(args.notebook, args.notebook.stat().st_size, 'bytes')
 
