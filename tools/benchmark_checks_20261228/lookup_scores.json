@@ -1,0 +1,189 @@
+{
+  "first80": {
+    "types": {
+      "G1a": {
+        "questions": 369,
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "G1b": {
+        "questions": 101,
+        "f1": 0.995,
+        "precision": 0.993,
+        "recall": 1.0
+      },
+      "G1c": {
+        "questions": 13,
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "G2": {
+        "questions": 239,
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "G3": {
+        "questions": 114,
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "G4": {
+        "questions": 50,
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "G5": {
+        "questions": 47,
+        "f1": 1.0,
+        "precision": null,
+        "recall": null
+      },
+      "G6": {
+        "questions": 264,
+        "f1": 0.056,
+        "precision": 0.031,
+        "recall": 0.996
+      }
+    },
+    "notExact": {
+      "G1b": {
+        "questions": 1,
+        "examples": [
+          {
+            "question": "Theo KGVHerb, những chất nào thuộc nhóm Carotenoids (C40, Ψ-Ψ) (phân loại NPClassifier) được ghi nhận trong cây Olea europaea?",
+            "gold": [
+              "OVSVTCFNLSGAMM-OUOOUFEBSA-N",
+              "YVLPJIGOMTXXLP-KEKOKYSKSA-N"
+            ],
+            "answer": [
+              "ANVAOWXLWRTKGA-JLTXGRSLSA-N",
+              "ANVAOWXLWRTKGA-NTXLUARGSA-N",
+              "HRQKOYFGHJYEFS-BXOLYSJBSA-N",
+              "KBPHJBAIARWVSC-RGZFRNHPSA-N",
+              "KBPHJBAIARWVSC-RTIVXWJOSA-N",
+              "OENHQHLEOONYIE-JLTXGRSLSA-N",
+              "OVSVTCFNLSGAMM-OUOOUFEBSA-N",
+              "YVLPJIGOMTXXLP-KEKOKYSKSA-N"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "all300": {
+    "types": {
+      "G1a": {
+        "questions": 967,
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "G1b": {
+        "questions": 333,
+        "f1": 0.998,
+        "precision": 0.998,
+        "recall": 1.0
+      },
+      "G1c": {
+        "questions": 69,
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "G2": {
+        "questions": 777,
+        "f1": 0.998,
+        "precision": 1.0,
+        "recall": 0.999
+      },
+      "G3": {
+        "questions": 757,
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "G4": {
+        "questions": 323,
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "G5": {
+        "questions": 134,
+        "f1": 1.0,
+        "precision": null,
+        "recall": null
+      },
+      "G6": {
+        "questions": 706,
+        "f1": 0.071,
+        "precision": 0.04,
+        "recall": 0.999
+      }
+    },
+    "notExact": {
+      "G1b": {
+        "questions": 1,
+        "examples": [
+          {
+            "question": "Theo KGVHerb, những chất nào thuộc nhóm Carotenoids (C40, Ψ-Ψ) (phân loại NPClassifier) được ghi nhận trong cây Olea europaea?",
+            "gold": [
+              "OVSVTCFNLSGAMM-OUOOUFEBSA-N",
+              "YVLPJIGOMTXXLP-KEKOKYSKSA-N"
+            ],
+            "answer": [
+              "ANVAOWXLWRTKGA-JLTXGRSLSA-N",
+              "ANVAOWXLWRTKGA-NTXLUARGSA-N",
+              "HRQKOYFGHJYEFS-BXOLYSJBSA-N",
+              "KBPHJBAIARWVSC-RGZFRNHPSA-N",
+              "KBPHJBAIARWVSC-RTIVXWJOSA-N",
+              "OENHQHLEOONYIE-JLTXGRSLSA-N",
+              "OVSVTCFNLSGAMM-OUOOUFEBSA-N",
+              "YVLPJIGOMTXXLP-KEKOKYSKSA-N"
+            ]
+          }
+        ]
+      },
+      "G2": {
+        "questions": 3,
+        "examples": [
+          {
+            "question": "Theo KGVHerb, chất (-)-Nornuciferine được ghi nhận ở những cây nào?",
+            "gold": [
+              "wikidata:Q10938127",
+              "wikidata:Q158986"
+            ],
+            "answer": [
+              "wikidata:Q10938127",
+              "wikidata:Q158986",
+              "wikidata:Q1709343"
+            ]
+          },
+          {
+            "question": "Theo KGVHerb, chất Acetogenins được ghi nhận ở những cây nào?",
+            "gold": [
+              "wikidata:Q158986",
+              "wikidata:Q1709343"
+            ],
+            "answer": null
+          },
+          {
+            "question": "Theo KGVHerb, chất Schisandrin được ghi nhận ở những cây nào?",
+            "gold": [
+              "wikidata:Q133205",
+              "wikidata:Q900986"
+            ],
+            "answer": [
+              "wikidata:Q900986"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

@@ -87,20 +87,33 @@ class AcquireTests(unittest.TestCase):
         with self.assertRaises(IntegrityError):
             self.run_acquire()
 
+    def test_url_may_be_given_per_file(self):
+        spec = {**SPEC['test-artifact'], 'url': {'data.csv': 'https://example.org/files/42'}}
+        with patch.dict(acq.ARTIFACTS, {'test-artifact': spec}):
+            calls = []
+            m = self.run_acquire(calls=calls)
+        self.assertEqual(calls, ['https://example.org/files/42'])
+        self.assertEqual(m['files'][0]['url'], 'https://example.org/files/42')
+        self.assertEqual((self.raw / 'demo' / 'v1' / 'data.csv').read_bytes(), PAYLOAD)
+
     def test_unknown_artifact_rejected(self):
         with self.assertRaises(IntegrityError):
             acq.acquire('nope', raw=self.raw, manifests=self.manifests)
 
-    def test_pinned_lotus_artifact_is_fully_specified(self):
+    def test_pinned_artifacts_are_fully_specified(self):
         self.patch.stop()
         try:
-            spec = acq.ARTIFACTS['lotus-frozen-260413']
-            self.assertEqual(spec['doi'], '10.5281/zenodo.19360665')
-            self.assertEqual(spec['license'], 'CC-BY-4.0')
-            for name, (alg, digest, size) in spec['files'].items():
-                self.assertEqual(alg, 'md5')
-                self.assertRegex(digest, r'^[0-9a-f]{32}$')
-                self.assertGreater(size, 0)
+            lotus = acq.ARTIFACTS['lotus-frozen-260413']
+            self.assertEqual(lotus['doi'], '10.5281/zenodo.19360665')
+            self.assertEqual(lotus['license'], 'CC-BY-4.0')
+            self.assertEqual(acq.ARTIFACTS['duke-ethnobotany-2016']['license'], 'CC0-1.0')
+            for spec in acq.ARTIFACTS.values():
+                if isinstance(spec['url'], dict):
+                    self.assertEqual(set(spec['url']), set(spec['files']))
+                for alg, digest, size in spec['files'].values():
+                    self.assertEqual(alg, 'md5')
+                    self.assertRegex(digest, r'^[0-9a-f]{32}$')
+                    self.assertGreater(size, 0)
         finally:
             self.patch.start()
 

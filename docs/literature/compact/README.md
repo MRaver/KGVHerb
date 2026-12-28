@@ -52,6 +52,8 @@ Nếu chỉ có một buổi: **lotus, ais, cypherbench**. Ba bài này ảnh h�
 - Có cho người gán nhãn tra bảng đồng nghĩa khi bài gốc dùng tên cũ không?
 - Câu hỏi bằng tên Việt chỉ nhiều loài: đáp án đúng là liệt kê hết, hay hỏi lại?
 
+Ba câu này và bốn câu khác được theo dõi ở [BENCHMARK_DESIGN](../../BENCHMARK_DESIGN.md), mục 6, kèm số liệu đo trên dữ liệu của mình và đề xuất cho từng câu.
+
 ## Bản mình đã đọc
 
 Văn bản tải về nằm ở `.tmp/papers/` (không commit). Mã là 16 ký tự đầu của SHA-256.

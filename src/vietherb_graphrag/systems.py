@@ -1,0 +1,192 @@
+"""The systems of docs/METHOD_DESIGN.md for questions "does this compound occur in this plant?".
+
+A system is a generator: it yields a list of prompts, receives the outputs in the same order,
+may yield again, and returns its answer. It never calls a model itself, so any model on any
+machine can run it. This file needs only the standard library and the packs of evidence.py.
+
+    closed           no material: what the model remembers
+    text             the texts of the search
+    joint            the same, the records of the KG, and the texts of the papers they cite
+    joint-plain      joint without the paragraph on what counts as found
+    joint-checked    joint, then the model checks its own answer against the material
+    proposed         reads every text that names the compound on its own, except those that
+                     name only another species; code draws the conclusion
+    proposed-llm     proposed, but also reads those: nothing is decided by matching names
+    names-only       no model: yes when a text names both
+
+The prompts are drafts, to be improved on the trial plants only. All systems get the same
+definition of what counts, so a better score does not come from a better instruction.
+"""
+import hashlib
+import json
+import re
+import unicodedata
+
+COUNTS = '''What counts as found: the title or abstract says that the compound was isolated from, detected in
+or measured in this plant, in any part, variety or cell culture of it. What does not count: a
+reagent, standard or unit of an assay; a compound that was given to the plant, to animals or to
+cells; a compound of another plant, also of another species of the same genus; a derivative, when
+the compound itself is not reported; an enzyme or gene that could make the compound.
+'''
+ASK = '''Answer a question about a medicinal plant. The question is in Vietnamese. {source}
+
+Question: {question}
+Compound: {compound}
+Plant: {plant}
+{counts}{material}
+Reply with one JSON object and nothing else.
+{reply}
+'''
+USE_MATERIAL = 'Use the material below and nothing else.'
+REPLY = '''If the material shows it: {"answer": "yes", "texts": [numbers of the texts that say so]}
+Otherwise: {"answer": "not found", "texts": []}'''
+CHECK = '''{prompt}
+Your draft reply was:
+{draft}
+
+Check the draft against the material once more, text by text. Correct it if the material does not
+bear it out. Reply with one JSON object of the same form and nothing else.
+'''
+READ = '''Read the title and abstract of one paper.
+
+Title: {title}
+Abstract: {abstract}
+
+Do they say that the compound {compound} was found in the plant {plant}?
+
+{counts}
+Reply with one JSON object and nothing else:
+{{"quote": "the words that decide it, copied exactly from the title or abstract", "label": "yes", "no" or "unclear"}}
+'''
+
+
+# --- prompts -----------------------------------------------------------------
+
+def plant_names(pack):
+    also = pack['plantAlsoCalled']
+    return pack['plant'] + (f" (some texts call it {', '.join(also)})" if also else '')
+
+
+def ask(pack, texts, counts=True, records=False):
+    material = []
+    if records:
+        number = {t['doi']: i for i, t in enumerate(texts, start=1)}
+        lines = [f"- {pack['compound']} was found in {pack['plant']}. Source: "
+                 + (f"text [{number[r['paper']]}]" if r['paper'] in number else f"paper {r['paper']}, text not shown")
+                 for r in pack['records']]
+        material += ['', 'Records of the knowledge graph:',
+                     *(lines or ['- No record of this compound in this plant.'])]
+    if texts:
+        material += ['', 'Titles and abstracts of papers:']
+        for i, t in enumerate(texts, start=1):
+            material += [f"[{i}] Title: {t['title']}", f"Abstract: {t['abstract'] or 'not available'}"]
+    return ASK.format(source=USE_MATERIAL, question=pack['question'], compound=pack['compound'],
+                      plant=plant_names(pack), counts=f'\n{COUNTS}' if counts else '',
+                      material='\n'.join(material) + '\n', reply=REPLY)
+
+
+# --- replies -----------------------------------------------------------------
+
+def last_object(output, field):
+    """The last JSON object of the output that has the field; models may think aloud first."""
+    for found in reversed(re.findall(r'\{[^{}]*\}', output)):
+        try:
+            value = json.loads(found)
+        except ValueError:
+            continue
+        if field in value:
+            return value
+    return {}
+
+
+def conclude(output, texts):
+    """The answer of a prompt from ask(). An output that cannot be read counts as no answer."""
+    reply = last_object(output, 'answer')
+    said = str(reply.get('answer', '')).strip().lower()
+    numbers = reply.get('texts') if isinstance(reply.get('texts'), list) else []
+    cited = [texts[n - 1]['doi'] for n in dict.fromkeys(numbers) if type(n) is int and 0 < n <= len(texts)]
+    out = {'answer': True, 'citations': {'yes': cited}} if said == 'yes' else {'answer': None}
+    return out if said in ('yes', 'not found') else {**out, 'unreadable': True}
+
+
+def squash(text):
+    return ' '.join(re.findall(r'[^\W_]+', unicodedata.normalize('NFKD', text).casefold()))
+
+
+def reading(output, text):
+    """'yes', 'no' or 'unclear'. A yes needs a quote that is in the text."""
+    reply = last_object(output, 'label')
+    label, quote = str(reply.get('label', '')).strip().lower(), squash(str(reply.get('quote', '')))
+    if label not in ('yes', 'no', 'unclear'):
+        return 'unreadable'
+    if label == 'yes' and not (quote and f' {quote} ' in f" {squash(text['title'] + ' ' + text['abstract'])} "):
+        return 'yesWithoutQuote'
+    return label
+
+
+# --- systems -----------------------------------------------------------------
+
+def closed(pack):
+    output, = yield [ASK.format(source='Answer from your own knowledge.', question=pack['question'],
+                                compound=pack['compound'], plant=pack['plant'], counts='', material='',
+                                reply='{"answer": "yes"} or {"answer": "not found"}')]
+    return conclude(output, [])
+
+
+def text(pack):
+    texts = [t for t in pack['texts'] if t['searched']]
+    output, = yield [ask(pack, texts)]
+    return conclude(output, texts)
+
+
+def joint(pack, counts=True, checked=False):
+    prompt = ask(pack, pack['texts'], counts, records=True)
+    output, = yield [prompt]
+    if checked:
+        output, = yield [CHECK.format(prompt=prompt, draft=output.strip())]
+    return conclude(output, pack['texts'])
+
+
+def proposed(pack, by_name=True):
+    refused = {r['paper'] for r in pack['records'] if by_name and r['level'] == 'otherSpecies'}
+    texts = [t for t in pack['texts'] if t['namesCompound'] and t['doi'] not in refused]
+    outputs = (yield [READ.format(title=t['title'], abstract=t['abstract'] or 'not available',
+                                  compound=pack['compound'], plant=plant_names(pack), counts=COUNTS)
+                      for t in texts]) if texts else []
+    read = {t['doi']: reading(output, t) for t, output in zip(texts, outputs)}
+    yes = [doi for doi, label in read.items() if label == 'yes']
+    out = {'answer': True, 'citations': {'yes': yes}} if yes else {'answer': None}
+    return {**out, 'records': {r['paper']: read.get(r['paper'], r['level']) for r in pack['records']}, 'read': read}
+
+
+def names_only(pack):
+    yes = [t['doi'] for t in pack['texts'] if t['namesCompound'] and t['namesPlant']]
+    return {'answer': True, 'citations': {'yes': yes}} if yes else {'answer': None}
+    yield       # makes this a generator like the others
+
+
+SYSTEMS = {
+    'closed': closed, 'text': text, 'joint': joint,
+    'joint-plain': lambda pack: joint(pack, counts=False),
+    'joint-checked': lambda pack: joint(pack, checked=True),
+    'proposed': proposed, 'proposed-llm': lambda pack: proposed(pack, by_name=False),
+    'names-only': names_only,
+}
+
+
+def key(prompt):
+    return hashlib.sha256(prompt.encode('utf-8')).hexdigest()
+
+
+def drive(system, pack, outputs):
+    """(answer, []) when `outputs`, {key of a prompt: output}, holds all that the system asks
+    for on the way, else (None, the prompts that are missing)."""
+    run = SYSTEMS[system](pack)
+    try:
+        prompts = next(run)
+        while True:
+            if missing := [p for p in prompts if key(p) not in outputs]:
+                return None, missing
+            prompts = run.send([outputs[key(p)] for p in prompts])
+    except StopIteration as done:
+        return done.value, []

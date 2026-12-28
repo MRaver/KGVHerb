@@ -42,11 +42,11 @@
   },
   "taxaOfACompound": {
     "compounds": 12282,
-    "withAShortName": 5430,
+    "withAShortName": 5321,
     "answerSizeForShortNames": {
-      "1": 3926,
-      "2-5": 1204,
-      "6-20": 287,
+      "1": 3840,
+      "2-5": 1187,
+      "6-20": 281,
       ">20": 13
     }
   },
@@ -70,10 +70,10 @@
   },
   "taxaOfAVhoFamilyWithACompound": {
     "familiesWithTwoOrMoreTaxa": 5,
-    "familyCompoundPairs": 4141,
+    "familyCompoundPairs": 4054,
     "answerSize": {
-      "1": 3426,
-      "2-5": 694,
+      "1": 3353,
+      "2-5": 680,
       "6-20": 21,
       ">20": 0
     }
@@ -85,24 +85,45 @@
     "namesSharedByTwoPilotTaxa": 0
   },
   "noRecord": {
-    "pairsOfAShortNamedCompoundInTwoOrMoreTaxaWithATaxonThatLacksIt": 113938
+    "pairsOfAShortNamedCompoundInTwoOrMoreTaxaWithATaxonThatLacksIt": 112190
   },
   "compoundNames": {
     "compounds": 12282,
     "withAName": 11852,
-    "withAShortName": 5430,
+    "withAShortName": 5321,
     "shortNameLimit": 30
   },
   "stereoVariants": {
     "skeletons": 8711,
     "skeletonsWithSeveralInchikeys": 2327,
     "compoundsInThem": 5898,
-    "shortNamedCompoundsThatGainTaxaIfVariantsAreMerged": 992
+    "shortNamedCompoundsThatGainTaxaIfVariantsAreMerged": 962
   },
   "vietnameseNamesSharedAcrossLotus": {
     "names": 2368,
     "sharedByTwoOrMoreOrganisms": 35,
     "ofThoseTouchingAPilotTaxon": 2,
     "organismsToAddForThose": 1
+  },
+  "taxaWithTheSameRecords": {
+    "minOverlap": 0.9,
+    "minPapers": 3,
+    "taxaInThem": 2,
+    "groups": 1,
+    "pairs": [
+      {
+        "taxa": [
+          "Citrus deliciosa",
+          "Citrus reticulata"
+        ],
+        "records": [
+          987,
+          987
+        ],
+        "shared": 987,
+        "papers": 157,
+        "overlap": 1.0
+      }
+    ]
   }
 }

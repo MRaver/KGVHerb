@@ -7,15 +7,20 @@ taxa (the pilot) and returns counts of what it kept and skipped.
 import collections
 import json
 import re
+import unicodedata
 from pathlib import Path
 
 from vietherb_ontology.pipeline import IntegrityError
 
 from vietherb_enrichment.acquire import _hashes
 from vietherb_enrichment.book_sheet import row_names
+from vietherb_enrichment.vho_chemistry import CLASS_NAME_METHOD, class_key
+
+from .model import CHEMICAL_LEVELS
 
 ENTITY_PREFIX = 'http://www.wikidata.org/entity/'
 LOTUS_FILE = '260413_frozen.csv.gz'
+LOTUS_METADATA_FILE = '260413_frozen_metadata.csv.gz'
 WIKIDATA_NAME_METHOD = 'wikidata_names.categorize v1: vietnameseCandidate'
 BOOK_ENTRY_METHOD = 'book_sheet v1: annotator found the entry by scientific name'
 _QID = re.compile(r'^Q[1-9][0-9]*$')
@@ -81,6 +86,100 @@ def lotus_occurrences(builder, frozen_rows, organism_qids, source_key):
             'pilotTaxaWithoutOccurrences': len(wanted - found)}
 
 
+COMPOUND_NAME_FIELD = 'structure_nameTraditional'
+CLASS_FIELDS = {level: f'structure_taxonomy_npclassifier_{n:02d}{level}'
+                for n, level in enumerate(CHEMICAL_LEVELS, start=1)}
+CLASS_METHOD = 'NPClassifier (neural network on the structure), as distributed by LOTUS'
+
+
+def _given(value):
+    return '' if value in (None, 'NA') else value.strip()
+
+
+def lotus_metadata(metadata_rows, inchikeys, organism_qids):
+    """What one pass over the LOTUS metadata says about the pilot:
+    ({InChIKey: {field: value}}, {organism QID: every GBIF id}). The file repeats a compound
+    in each of its records. A few records leave a field blank that others fill: the value
+    is taken. Two different values are an error."""
+    fields = (COMPOUND_NAME_FIELD, *CLASS_FIELDS.values())
+    compounds, gbif_ids = {}, collections.defaultdict(set)
+    for row in metadata_rows:
+        key = row['structure_inchikey']
+        if key in inchikeys:
+            record = compounds.setdefault(key, dict.fromkeys(fields, ''))
+            for f in fields:
+                value = _given(row[f])
+                if value and record[f] not in ('', value):
+                    raise IntegrityError('LOTUS metadata disagree about a compound')
+                record[f] = record[f] or value
+        organism = _qid(row['organism_wikidata'])
+        if organism in organism_qids and _given(row['organism_taxonomy_gbifid']):
+            gbif_ids[organism].add(_given(row['organism_taxonomy_gbifid']))
+    return compounds, dict(gbif_ids)
+
+
+def lotus_compounds(builder, compounds, source_key, vho_classes):
+    """HAS_COMPOUND_NAME, HAS_CHEMICAL_CLASS and CLASS_MAPPED_TO.
+
+    The class comes from NPClassifier: a prediction from the structure, not something the
+    cited paper says. All three levels are kept, and ' $ ' separates several classes of one
+    level. `vho_classes` ({class_key: IRI}) links a class to the VHO class of the same name.
+    """
+    c, mapped = collections.Counter(), {}
+    for inchikey, record in compounds.items():
+        compound = builder.entity('Compound', inchikey)
+        name = unicodedata.normalize('NFC', record[COMPOUND_NAME_FIELD]).strip()
+        if name:
+            a = builder.assertion('HAS_COMPOUND_NAME', compound,
+                                  builder.entity('CompoundName', name, text=name))
+            builder.evidence(a, source_key,
+                             {'file': LOTUS_METADATA_FILE, 'structure_inchikey': inchikey,
+                              'field': COMPOUND_NAME_FIELD},
+                             'database-aggregation', 'source-asserted')
+        c['withName' if name else 'withoutName'] += 1
+        reached = False
+        for level, field in CLASS_FIELDS.items():
+            for value in filter(None, record[field].split(' $ ')):
+                chemical = builder.chemical_class(level, value)
+                a = builder.assertion('HAS_CHEMICAL_CLASS', compound, chemical)
+                builder.evidence(a, source_key,
+                                 {'file': LOTUS_METADATA_FILE, 'structure_inchikey': inchikey,
+                                  'field': field},
+                                 'model-prediction', 'source-asserted', method=CLASS_METHOD)
+                c[f'{level}Assertions'] += 1
+                iri = vho_classes.get(class_key(value))
+                if iri:
+                    reached = True
+                    mapped[level, value] = (chemical, iri)
+        c['reachingVhoClass'] += reached
+    for (level, value), (chemical, iri) in sorted(mapped.items()):
+        a = builder.assertion('CLASS_MAPPED_TO', chemical, builder.vho_class(iri))
+        builder.evidence(a, source_key, {'level': level, 'name': value, 'classKey': class_key(value)},
+                         'derived-mapping', 'heuristic-candidate', method=CLASS_NAME_METHOD)
+    return {**dict(sorted(c.items())), 'classesMapped': len(mapped),
+            'vhoClassesReached': len({iri for _, iri in mapped.values()})}
+
+
+def lotus_identifiers(builder, gbif_ids, organism_names, source_key):
+    """HAS_IDENTIFIER for every GBIF id LOTUS gives an organism. gbif_taxa states the first
+    one already; repeating it adds nothing, because record and assertion are the same."""
+    for qid, values in sorted(gbif_ids.items()):
+        taxon = builder.taxon('wikidata', qid, scientificName=organism_names[qid])
+        for value in sorted(values):
+            _gbif_identifier(builder, taxon, qid, value, source_key)
+    return {'organisms': len(gbif_ids), 'identifiers': sum(map(len, gbif_ids.values())),
+            'organismsWithSeveral': sum(len(v) > 1 for v in gbif_ids.values())}
+
+
+def _gbif_identifier(builder, taxon, qid, value, source_key):
+    ext = builder.entity('ExternalId', f'gbif:{value}', scheme='gbif', value=value)
+    a = builder.assertion('HAS_IDENTIFIER', taxon, ext)
+    builder.evidence(a, source_key,
+                     {'file': LOTUS_METADATA_FILE, 'organism_wikidata': qid,
+                      'field': 'organism_taxonomy_gbifid'},
+                     'database-aggregation', 'source-asserted')
+
+
 def wikidata_names(builder, tsv_rows, organism_qids, source_key, snapshot_id):
     """HAS_VERNACULAR_NAME from the derived name table; vietnameseCandidate only."""
     wanted = set(organism_qids)
@@ -124,13 +223,7 @@ def gbif_taxa(builder, tsv_rows, organism_qids, gbif_source, lotus_source, snaps
             continue
         taxon = builder.taxon('wikidata', row['qid'], scientificName=row['organism_name'])
         if gbif_id:
-            ext = builder.entity('ExternalId', f'gbif:{gbif_id}', scheme='gbif', value=gbif_id)
-            a = builder.assertion('HAS_IDENTIFIER', taxon, ext)
-            builder.evidence(a, lotus_source,
-                             {'file': '260413_frozen_metadata.csv.gz',
-                              'organism_wikidata': row['qid'],
-                              'field': 'organism_taxonomy_gbifid'},
-                             'database-aggregation', 'source-asserted')
+            _gbif_identifier(builder, taxon, row['qid'], gbif_id, lotus_source)
             c['hasIdentifier'] += 1
         if row['resolution'] in ('agree', 'matchOnly'):
             accepted = builder.taxon('gbif', row['resolved_key'])

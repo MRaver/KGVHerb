@@ -50,6 +50,7 @@ Mình đọc: toàn văn bản eLife, thêm mã nguồn `lotus-processor` và `l
 
 - **C2, guideline gán nhãn:** ba tiêu chí (i)–(iii) dùng được gần như nguyên vẹn để chấm "nguồn có nói đúng claim `FOUND_IN` không", và có bài để trích.
 - **C2, câu không trả lời được:** dữ liệu rất thưa và thiên về chất mới hoặc có hoạt tính. Vì vậy "không có trong KG" **không** đồng nghĩa với "không có trong cây". Đáp án đúng phải là "không đủ chứng cứ trong KG".
+- **C2, chọn bản ghi làm đáp án chuẩn:** bộ lọc của họ chỉ kiểm tên *chi* trong tiêu đề (mục Methods: Data validation), nên bài về loài khác cùng chi vẫn lọt. Mình đã đo trên 300 loài của pilot: khoảng 5–6% bản ghi, xem [PAPER_SPECIES_CHECK.md](../../PAPER_SPECIES_CHECK.md). Khi đọc mục này, để ý chỗ tác giả viết bước nối tài liệu ban đầu chưa đạt, và những nguồn nào được miễn bộ lọc.
 - **C3, tên mơ hồ:** ví dụ hay để trích: *Lotus* là một chi họ Đậu, cũng là tên thường của *Nelumbo nucifera*; *Ficus variegata* vừa là cây vừa là ốc. Tên thường nào dịch ra thêm tính ngữ loài thì họ bỏ ("Aloe" → "Aloe vera").
 - **Cẩn thận:** con số 97% đo trên dữ liệu năm 2021. Bản 260413 mình dùng được xuất thẳng từ Wikidata hiện tại (mọi phát biểu `P703` có nguồn), nên có cả dữ liệu người khác thêm sau này. Không được viết "dữ liệu của mình đúng 97%".
 

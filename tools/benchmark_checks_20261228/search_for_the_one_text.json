@@ -1,0 +1,31 @@
+{
+  "texts": 11338,
+  "trial": {
+    "recorded": {
+      "pairs": 659,
+      "bm25": 0.888
+    },
+    "unrecorded": {
+      "pairs": 281,
+      "bm25": 0.826
+    },
+    "otherSpecies": {
+      "pairs": 27,
+      "bm25": 0.667
+    }
+  },
+  "benchmark": {
+    "recorded": {
+      "pairs": 1793,
+      "bm25": 0.887
+    },
+    "unrecorded": {
+      "pairs": 964,
+      "bm25": 0.746
+    },
+    "otherSpecies": {
+      "pairs": 74,
+      "bm25": 0.595
+    }
+  }
+}

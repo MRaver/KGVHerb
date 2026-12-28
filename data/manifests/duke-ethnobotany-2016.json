@@ -1,0 +1,32 @@
+{
+  "source": "duke",
+  "version": "2016",
+  "record": "https://agdatacommons.nal.usda.gov/articles/dataset/Dr_Duke_s_Phytochemical_and_Ethnobotanical_Databases/24660351",
+  "doi": "10.15482/USDA.ADC/1239279",
+  "title": "Dr. Duke's Phytochemical and Ethnobotanical Databases",
+  "publicationDate": "2016-03-02",
+  "license": "CC0-1.0",
+  "artifact": "duke-ethnobotany-2016",
+  "files": [
+    {
+      "name": "Duke-Source-CSV.zip",
+      "url": "https://ndownloader.figshare.com/files/43363335",
+      "rawPath": "data/raw/duke/2016/Duke-Source-CSV.zip",
+      "publisherChecksum": "md5:45ae44a0544586b8ac22a232beaac344",
+      "retrievedUtc": "2026-12-28T01:36:22.865868+00:00",
+      "sha256": "ff325bc477c355799d12194e2d172c9e181ba44e59056c5ca97f41db595b7d19",
+      "md5": "45ae44a0544586b8ac22a232beaac344",
+      "bytes": 6033990
+    },
+    {
+      "name": "DrDukesDatabaseDataDictionary-prelim.csv",
+      "url": "https://ndownloader.figshare.com/files/43363338",
+      "rawPath": "data/raw/duke/2016/DrDukesDatabaseDataDictionary-prelim.csv",
+      "publisherChecksum": "md5:ee486f85c5aecd88c1c27d08c47b88be",
+      "retrievedUtc": "2026-12-28T01:36:24.333527+00:00",
+      "sha256": "1b211fe8785f7ae3bc6049afabae75d12cb6581f60c0f9fcf7dccb53c8db1398",
+      "md5": "ee486f85c5aecd88c1c27d08c47b88be",
+      "bytes": 20719
+    }
+  ]
+}

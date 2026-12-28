@@ -1,6 +1,6 @@
 # KGVHerb — Tầng 2 (enrichment) pilot — P2
 
-Cập nhật: 2026-12-14 (sửa theo [audit](AUDIT_2026-12-14.md)). Tài liệu thiết kế, kèm dữ kiện đã đo. Chưa có kết quả thực nghiệm.
+Cập nhật: 2026-12-28. Mới trong ngày: nghĩa của `manual_validation`, tên chi VHO so với GBIF, các loài trùng bộ bản ghi, tên khác của 300 loài, kiểm tra database với file gốc, kiểm tra trích dẫn. Tài liệu thiết kế, kèm dữ kiện đã đo. Chưa có kết quả thực nghiệm.
 
 ## 1. Quyết định (người dùng chốt 2026-12-10)
 
@@ -51,9 +51,19 @@ Tạo bởi `python -m vietherb_enrichment.lotus_profile`. Kết quả ở `data
 
 - Kingdom: Archaeplastida 558.566, Fungi 57.029, Metazoa 34.551, để trống 59.594.
 - **`manual_validation`: chỉ 187 dòng `Y`, còn lại là `NA`.** Trong file frozen: 178 dòng `Y`, còn lại để trống.
-  - File không định nghĩa `NA` hay ô trống nghĩa là gì. Bản trước viết "gần như toàn bộ occurrence chưa được kiểm tra thủ công": đó là **diễn giải chưa kiểm** (audit 2026-12-14). Bài LOTUS mô tả quy trình kiểm định riêng, nên phải đọc bài trước khi viết về chất lượng occurrence.
-  - Ở tầng 2, dòng không có `Y` được gắn `source-asserted`, nghĩa là "nguồn khẳng định, không có cờ kiểm định thủ công". Nó **không** có nghĩa là "chưa được kiểm chứng".
+  - **Nghĩa của cột (tra 2026-12-28, trong mã nguồn; bài báo không nhắc tên cột này):** `Y` là cặp nằm trong tập tác giả đã chấm tay là đúng (`ssot_union_wikidata.R`). `lotus_exporter.py` đặt mọi dòng là trống rồi chép lại các `Y` của bản trước. Vậy ô trống nghĩa là **"không nằm trong mẫu kiểm tay"**, không phải "sai" hay "chưa ai lọc".
+  - Bài báo kiểm tay 420 cặp để đặt luật lọc, rồi kiểm thêm 100 cặp: 97 đúng (khoảng tin cậy 95% là 91,5–99,0%, mình tính). Con số này đo trên dữ liệu năm 2021. **Không được viết "dữ liệu của mình đúng 97%".**
+  - Ở tầng 2, dòng không có `Y` được gắn `source-asserted`, nghĩa là "nguồn khẳng định, không có cờ kiểm định thủ công". Cách gắn này vẫn đúng.
   - Việc tự gán nhãn source-entailment (C2) vẫn cần, vì citation không đồng nghĩa với entailment, bất kể LOTUS đã kiểm định đến đâu.
+
+**Bản 260413 lấy từ đâu:** theo `lotus_exporter.py`, bản này xuất thẳng từ Wikidata hiện tại (các phát biểu `P703` có nguồn), nên có cả dữ liệu do người khác thêm sau bài báo. Mã GBIF trong file cũng lấy từ Wikidata (`P846`).
+
+**Loài trùng bộ bản ghi (đo 2026-12-28 trên 300 loài của bảng v2):** 25 loài nằm trong 12 nhóm có bộ bản ghi (chất, bài báo) gần như trùng nhau: phần chung từ 90% trở lên và đến từ ít nhất 3 bài.
+- Trùng hoàn toàn và nhiều bản ghi nhất: *Citrus deliciosa* / *C. reticulata* (987), *C. grandis* / *C. maxima* (471), *Malus domestica* / *M. pumila* (448), *Matricaria chamomilla* / *Chamomilla recutita* (403).
+- Đây là số đo về dữ liệu, không phải kết luận phân loại. Bài báo LOTUS cho biết một tên gốc có thể ứng với nhiều tên chấp nhận; đó có thể là lý do, nhưng chưa kiểm từng ca.
+- Hệ quả: các loài này không phải quan sát độc lập. Khi đếm "chất C có ở bao nhiêu cây" hoặc chia tập dev/test, phải tính chúng là một nhóm. Danh sách đầy đủ ở `data/profiles/benchmark-counts-20261228.json`, mục `taxaWithTheSameRecords`.
+- KG **không** gộp các node này. Việc ghi sách cũng không đổi: cứ ghi từng dòng theo rank.
+- Đã xem từng nhóm (2026-12-28): 6 trong 12 nhóm là hai tên của cùng một loài, các nhóm còn lại có loài khác nhau theo GBIF. Danh sách và đề xuất ở [TAXON_REVIEW_20261228.md](annotation/TAXON_REVIEW_20261228.md).
 
 **Họ Thầu dầu (Euphorbiaceae):** 9.634 dòng, 486 organism, 445 loài, 4.791 cấu trúc, 1.264 reference.
 - Top 25 loài theo số reference nằm trong file JSON. Ví dụ: Euphorbia hirta 38 ref / 87 chất; Ricinus communis 29 / 35; Jatropha curcas 19 / 75; Croton tiglium 19 / 45.
@@ -72,14 +82,33 @@ Tạo bởi `python -m vietherb_enrichment.lotus_profile`. Kết quả ở `data
 - **Chi: 67/287** (483 organism thực vật).
   - Bản trước ghi 68/287 (493 organism) là **sai** (audit 2026-12-14). Chi thực vật `anabaena` của VHO (dưới `euphorbiaceae`) đã khớp tên với 10 organism *Anabaena*/*Dolichospermum* của LOTUS; đó là vi khuẩn lam, kingdom để trống. Khớp tên mà không ràng buộc kingdom sẽ gặp đồng âm khác giới.
     - Nguồn (tra 2026-12-19): IPNI có *Anabaena* A.Juss., Euphorbiaceae. GBIF backbone ghi đây là synonym, tên accepted là *Romanoa* Trevis. Vì là tên cũ nên tìm kiếm thông thường chỉ ra vi khuẩn lam (*Anabaena* Bory ex Bornet & Flahault).
-    - Class `anabaena` của VHO không có nhãn. Ít nhất chi này của VHO mang tên cũ; các chi khác có như vậy không thì chưa kiểm.
+    - Class `anabaena` của VHO không có nhãn. Chi này của VHO mang tên cũ; các chi khác xem mục "Tên chi của VHO so với GBIF" bên dưới.
     - **Ghi chú về tên (2026-12-20):** chi thực vật này nay gọi là *Romanoa* Trevis. Code của mình **không đổi tên, không sửa VHO**: IRI `anabaena` vẫn giữ nguyên trong `src/VHO.owl` và trong Neo4j `vietherb-test`. Chỉ code khớp tên của mình biết đến chuyện này. Tên accepted được ghi trong docstring của `lotus_profile`, `gbif_taxa.map_to_vho` và trong test.
   - Đã sửa code (2026-12-20). Profile giờ ghi 67/483 và `matchedOnlyOutsideKingdom: {"anabaena": {"EMPTY": 10}}`.
-  - 220/287 chi (77%) không khớp chính xác tên chi nào trong LOTUS. Điều này **không** chứng minh các chi đó không có dữ liệu hóa học: LOTUS có thể dùng tên khác (synonym) cho cùng chi. Chưa kiểm.
+  - 220/287 chi (77%) không khớp chính xác tên chi nào trong LOTUS. Điều này **không** chứng minh các chi đó không có dữ liệu hóa học. Phần do tên đồng nghĩa đã đo ở mục "Tên chi của VHO so với GBIF" bên dưới.
 - Loài: **2/2** (2 organism).
   - `euphorbia_hira` khớp *Euphorbia hirta* qua `rdfs:label` "euphorbia hirta"@en của chính VHO. Nhãn còn lại là "cỏ sữa lá lớn"@vn. Local name lệch với nhãn của chính class này, nhiều khả năng do lỗi chính tả. Bằng chứng về nhãn được tìm thấy khi audit.
   - **Không sửa IRI gốc.** Đây chỉ là khớp tên; quy tắc đã dùng được ghi trong `matchedVia`, và kết quả chưa được review.
   - Bản trước ghi 1/2. Số organism của dòng loài khi đó là 6, và đó là **lỗi code**: code cũ đếm số khóa trong bản ghi theo loài thay vì số organism. Đã sửa; số đúng là 2.
+
+### Tên chi của VHO so với GBIF (2026-12-28)
+
+Câu hỏi: trong 287 chi của VHO, bao nhiêu chi mang tên cũ như *Anabaena* → *Romanoa*, và tên cũ có đang giấu dữ liệu LOTUS không? Tạo bởi `python -m vietherb_enrichment.vho_genera`, snapshot `gbif-vho-genera-20261228` (một yêu cầu cho mỗi chi). Chỉ tính tên bậc chi thuộc giới Plantae. **Chỉ là báo cáo: VHO, Neo4j và quy tắc map đều không đổi.**
+
+| Trạng thái trong GBIF backbone | Số chi | Khớp tên với LOTUS | Chỉ khớp qua tên chấp nhận | Không có trong LOTUS |
+|---|---|---|---|---|
+| Tên được chấp nhận, thuộc Euphorbiaceae | 230 | 66 | – | 164 |
+| Tên đồng nghĩa của một chi Euphorbiaceae | 53 | 0 | 44 | 9 |
+| Trỏ tới nhiều chi (`anisophyllum` → *Euphorbia* và *Croton*) | 1 | 0 | 1 | 0 |
+| Trỏ sang họ khác (`coulejia` → *Antidesma*, Phyllanthaceae) | 1 | 0 | 1 | 0 |
+| Chỉ có bản ghi DOUBTFUL (`euphorbia`, `leonardia`) | 2 | 1 | 0 | 1 |
+
+- **Tên cũ không giấu thêm chi nào.** LOTUS có 67 chi thuộc Euphorbiaceae, và cả 67 đều trùng tên với một class của VHO.
+- **VHO giữ song song tên cũ và tên mới.** Trong 53 chi đồng nghĩa, 52 chi có tên chấp nhận cũng là một class riêng của VHO, ví dụ `anabaena` và `romanoa`. Ngoại lệ là `dimorphocalyx` → *Tritaxis*.
+- 164 chi được GBIF chấp nhận nhưng không có organism nào trong LOTUS 260413. Điều này chỉ nói về bản LOTUS này, không nói rằng tài liệu hóa học không có.
+- ***Euphorbia* L. bị GBIF ghi là `DOUBTFUL`** trong bản backbone này (mã 11397237; endpoint `match` trả về giống vậy), dù chín chi đồng nghĩa của VHO vẫn trỏ về nó. Đây là trạng thái của bản ghi trong GBIF, không phải nhận xét về chi *Euphorbia*.
+- **Không được suy ngược.** Chi đồng nghĩa thường chỉ là một phần của chi chấp nhận. Một loài *Euphorbia* vì vậy không tự động thuộc class `agaloma`, dù GBIF ghi *Agaloma* là đồng nghĩa của *Euphorbia*. Quy tắc map hiện tại (theo tên chấp nhận) giữ nguyên.
+- **GBIF đổi DOI của backbone ngày 2026-12-25:** từ `10.15468/39omei` sang `10.48580/d477p`. Ngày xuất bản vẫn là 2023-08-28, và 6 bản ghi loài tải lại giống hệt bản cũ. Hệ quả: `gbif_taxa fetch --reuse-from` sẽ từ chối dùng lại hai snapshot pilot cũ; lần lấy sau phải tải mới.
 
 ### P2c — tên tiếng Việt từ Wikidata (2026-12-14)
 
@@ -132,18 +161,8 @@ Tạo bởi `python -m vietherb_enrichment.wikidata_names fetch|analyze --snapsh
     - Ngược lại, 2/25 giá trị `asciiReview` lấy mẫu là tên Việt viết toàn ASCII ("Ba chia", "Nim"). Vì vậy con số 6,1% có thể hơi thấp.
 - Nguồn của tên ứng viên, tính theo số organism: tiêu đề vi.wikipedia 1.570, nhãn 1.042, alias 355, P1843 164.
 - **Thiếu những loài quan trọng:** *Euphorbia hirta* (Q36177, 38 reference, nhiều nhất họ) chỉ có bản chép Latin. Tương tự với *E. helioscopia*, *Mallotus japonicus*, *E. fischeriana*… ⇒ Wikidata một mình không đủ làm nguồn tên Việt, nên P2c-2 (ScienceDB hoặc nguồn khác) là cần thiết.
-- Euphorbiaceae có tên ứng viên, xếp theo số reference:
-
-  | Loài | Tên ứng viên |
-  |---|---|
-  | *E. lathyris* | tục tùy |
-  | *Excoecaria agallocha* | trà mủ |
-  | *Ricinus communis* | thầu dầu |
-  | *E. kansui* | cam toại |
-  | *Croton tiglium* | ba đậu |
-  | *Jatropha curcas* | cọc giậu, dầu mè |
-  | *Manihot esculenta* | sắn, khoai mì |
-  | … | danh sách đủ trong profile |
+- Euphorbiaceae có tên ứng viên, xếp theo số reference: *E. lathyris*, *Excoecaria agallocha*, *Ricinus communis*, *E. kansui*, *Croton tiglium*, *Jatropha curcas*, *Manihot esculenta*… Danh sách đủ nằm trong profile.
+  - **Tên cụ thể được ẩn ở đây từ 2026-12-28**, vì các loài này nằm trong bảng ghi sách và việc ghi phải mù. Chỉ mở profile hoặc bảng tên Wikidata sau khi đã khóa bảng ghi sách.
 
 **Độ mơ hồ:** 38 tên ứng viên gắn với 72 organism.
 - 15 trường hợp là `rankCollision`: chi và loài, hoặc họ và chi, dùng chung tên. Ví dụ "vạn thọ" gắn cho *Tagetes* lẫn *T. patula*; "cà phê" gắn cho *Coffea* lẫn Rubiaceae.
@@ -211,10 +230,20 @@ Người dùng chốt làm **cả hai** hướng.
       | *A. annua* | 35608 = *A. annua* L., 1753 | 637444 → 8373355 (*A. annua* L.) | 3121605 (*A. annua* Pall.) |
       | *E. esula* | 3993 = *E. esula* L., 1753 | 864028 → 8203538 | 3064250 (*E. esula* Kotschy) |
 
-    - Khi viết bài: gọi đây là "một mã định danh ngoài trỏ vào bản ghi đồng âm, cả LOTUS và Wikidata cùng ghi", không viết "LOTUS sai". Mã đi từ Wikidata sang LOTUS hay ngược lại thì chưa kiểm.
+    - Khi viết bài: gọi đây là "một mã định danh ngoài trỏ vào bản ghi đồng âm, cả LOTUS và Wikidata cùng ghi", không viết "LOTUS sai". Trong bản 260413, mã đi từ Wikidata sang LOTUS (theo `lotus_exporter.py`, tra 2026-12-28).
   - *Astragalus membranaceus* (rank 125, `lotusOnly`): mã LOTUS là synonym của *A. mongholicus* Bunge, nhưng so tên strict chỉ ra tới chi.
   - *Cullen corylifolia* (rank 109, `unresolved`): LOTUS không có mã GBIF; so tên chỉ khớp gần đúng với *Cullen corylifolium* (L.) Medik.
 - Cặp QID trùng accepted key: 11 theo mã thô, 6 sau khi phân giải. Cặp mới đã phân giải là *Matricaria chamomilla* / *Chamomilla recutita*.
+
+#### Tên khác của 300 loài (2026-12-28)
+
+Tạo bởi `python -m vietherb_enrichment.pilot_synonyms fetch|fetch-ncbi|analyze`. Kết quả: `data/annotation/pilot-synonyms-20261228.tsv`, một dòng cho mỗi loài.
+- Hai nguồn: đồng nghĩa trong GBIF (280 phản hồi) và NCBI Taxonomy (279 loài có mã NCBI trong LOTUS). Tên chỉ có ở NCBI được đánh dấu `[NCBI]`.
+- 274 trong 300 loài có ít nhất một tên khác.
+- Tên có kèm tác giả, vì tên không tác giả dễ nhầm. Có 32 tên trùng chữ với tên của một dòng khác trong bảng; có khi là cùng loài, có khi không. Ví dụ *E. lathyris* Georgi là đồng nghĩa của *E. fischeriana*, không phải *E. lathyris* L.
+- Hai nguồn có lúc khác nhau. *Euphorbia pilulifera* L. là tên cũ của *E. hirta* theo NCBI, còn GBIF xếp nó vào *E. parviflora*.
+- Bảng này chỉ chứa tên khoa học, nên không ảnh hưởng tới việc ghi mù tên tiếng Việt.
+- 15 loài chưa chốt được tên: đề xuất cho từng loài ở [TAXON_REVIEW_20261228.md](annotation/TAXON_REVIEW_20261228.md), chờ người dùng duyệt.
 
 #### Bảng v1 — snapshot `gbif-pilot-20261214` (lịch sử)
 
@@ -292,6 +321,28 @@ Tên khoa học không kèm tác giả là mơ hồ, và các hệ phân loại 
 - Nhưng **bằng chứng có sẵn trong VHO**, mà bản trước bỏ sót (audit 2026-12-14): class này có `rdfs:label` "euphorbia hirta" và "cỏ sữa lá lớn". Local name `euphorbia_hira` lệch với nhãn của chính nó. Bản trước viết "vẫn chỉ là giả thuyết" là thấp hơn mức bằng chứng cho phép.
 - ⇒ **Đã làm (2026-12-20):** `gbif_taxa.map_to_vho` map *E. hirta* (Q36177, pool A rank 1) → `euphorbia_hira` ở bậc loài. Method ghi `VHO rdfs:label "euphorbia hirta"@en`, trạng thái `heuristic-candidate`, IRI giữ nguyên. Tên Việt từ sách cho *E. hirta* sẽ là bằng chứng độc lập thứ hai.
 
+### Kiểm tra database với file gốc (2026-12-28)
+
+Plan v2 (300 loài, chưa phải pilot) đã nằm trong `vietherb-test`, chi tiết ở [KG_LAYER2_SCHEMA.md](KG_LAYER2_SCHEMA.md) §6. Để chắc chắn dữ liệu trong database đúng với nguồn, `tools/layer2_checks_20261228/compare_db_with_raw.py` đọc lại database bằng tài khoản chỉ đọc và so với file gốc. Script không dùng code nào của dự án.
+
+| So với | Kết quả |
+|---|---|
+| LOTUS: chất, cây, bài báo | 75.118/75.118 bản ghi giống hệt; trạng thái, DOI và tên loài không lệch chỗ nào |
+| Wikidata: tên tiếng Việt | 238/238 tên có trong phản hồi gốc |
+| GBIF: nối loài và gắn vào VHO | 285/285 và 285/285; mọi class VHO đều có trong tầng 1 |
+| LOTUS: mã GBIF của loài | 296/299. **Thiếu 3 mã**, giải thích bên dưới |
+
+Ba mã thiếu là do LOTUS ghi hai mã GBIF cho cùng một loài, còn code chỉ giữ mã đầu tiên:
+- *Euphorbia lathyris*: 3066965 và 3917809 (tên đồng nghĩa);
+- *Euphorbia burmanni*: 3068433 và 4924295 (GBIF đã xóa năm 2016);
+- *Datura inoxia*: 2928745 và 2928755 (tên được chấp nhận).
+
+Không liên kết loài nào sai vì chuyện này. Trong toàn bộ LOTUS, 54 trên 27.543 thực vật có mã GBIF mang hai mã. Đã sửa trong plan mở rộng (`--extended`, chưa import; [KG_LAYER2_SCHEMA.md](KG_LAYER2_SCHEMA.md) mục 5b). Plan mặc định giữ nguyên để vẫn tái lập đúng snapshot đã import.
+
+### Bài báo được dẫn có nêu đúng loài không? (2026-12-28)
+
+Ở khoảng 5–6% bản ghi LOTUS của 300 loài, tiêu đề và tóm tắt của bài được dẫn chỉ nêu loài khác cùng chi. Riêng họ Thầu dầu là 12,6%. Đây là vấn đề của trích dẫn, chưa chắc là dữ kiện sai. Số liệu, cách kiểm lại và cách viết cho đúng ở [PAPER_SPECIES_CHECK.md](PAPER_SPECIES_CHECK.md). KG chưa đổi gì; benchmark nên lọc.
+
 ## 3. Các bước P2
 
 | Bước | Việc | Trạng thái |
@@ -301,4 +352,4 @@ Tên khoa học không kèm tác giả là mơ hồ, và các hệ phân loại 
 | P2c | Tên Việt từ Wikidata: SPARQL có phiên bản (query, response hash, UTC) | ✅ 2026-12-14 (Wikidata) |
 | P2c-2 | Nguồn tên Việt thứ hai: (1) ScienceDB, (2) bảng ghi mù từ sách. Người dùng chốt làm cả hai (2026-12-14) | Đang làm: chờ người dùng tải ScienceDB và ghi sách |
 | P2d | Chọn loài pilot và map sang chi/họ VHO (exact match tên khoa học cùng backbone GBIF; ghi method/confidence) | GBIF + mapping cho 300 loài ✅; chọn pilot chờ ghi sách |
-| P2e | Schema assertion-level provenance cho tầng 2, importer có test, tách khỏi tầng 1 | Schema + builder offline ✅ ([KG_LAYER2_SCHEMA.md](KG_LAYER2_SCHEMA.md)); writer Neo4j đã viết và test offline, chưa chạy trên server thật |
+| P2e | Schema assertion-level provenance cho tầng 2, importer có test, tách khỏi tầng 1 | ✅ 2026-12-28: schema, builder và writer ([KG_LAYER2_SCHEMA.md](KG_LAYER2_SCHEMA.md)). Plan 300 loài đã import vào `vietherb-test` và qua kiểm tra với file gốc. Import lại khi có pilot thật |

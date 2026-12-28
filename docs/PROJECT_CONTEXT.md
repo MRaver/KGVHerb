@@ -32,12 +32,26 @@ See docs/HANDOFF.md (single source of truth for status).
   into vietherb-test and validated on the real server
   (2026-12-10).
 - Layer 2 (enrichment with provenance) in progress (P2):
-  see docs/KG_LAYER2_PILOT.md.
+  see docs/KG_LAYER2_PILOT.md. A trial plan of 300 species
+  is in vietherb-test and validated (2026-12-28); the pilot
+  of about 80 species waits for the book annotation.
+- Benchmark design is a draft: docs/BENCHMARK_DESIGN.md.
+  Question templates, scoring and tests exist; no question
+  has been selected yet.
+- Method design (systems to compare, criteria set in advance,
+  closest related work) is a draft: docs/METHOD_DESIGN.md.
+  No LLM has been run yet.
+- A CC0 source of recorded plant uses was found and is not
+  used yet: docs/USES_DATA.md. A recorded use is never
+  evidence that a plant works.
+- Read docs/PAPER_SPECIES_CHECK.md before using LOTUS
+  records as gold answers: some cited papers name another
+  species than the record.
 - Audit of all conclusions so far: docs/AUDIT_2026-12-14.md.
 
 ## Next milestone
-See docs/RESEARCH_ROADMAP.md: finish P2 (pilot species,
-layer-2 writer), then P3 evidence-annotated benchmark.
+See docs/RESEARCH_ROADMAP.md: finish P2 (book names, pilot
+species), then P3 evidence-annotated benchmark.
 
 ## Research integrity
 No experimental result is accepted without evidence.

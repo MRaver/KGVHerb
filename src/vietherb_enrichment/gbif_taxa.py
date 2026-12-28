@@ -73,7 +73,7 @@ def _get(path, opener, sleep):
                 raise
             exc.close()
             sleep(5 * 2 ** attempt)
-        except (ConnectionError, TimeoutError):
+        except (urllib.error.URLError, ConnectionError, TimeoutError):
             if attempt == MAX_ATTEMPTS:
                 raise
             sleep(5 * 2 ** attempt)

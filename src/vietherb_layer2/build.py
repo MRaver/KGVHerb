@@ -13,6 +13,7 @@ from vietherb_ontology.pipeline import IntegrityError
 
 from vietherb_enrichment.acquire import _hashes
 from vietherb_enrichment.book_sheet import load_frozen
+from vietherb_enrichment.vho_chemistry import load_chemical_classes
 from vietherb_enrichment.wikidata_names import _csv, _lotus_inputs
 
 from . import adapters
@@ -22,6 +23,8 @@ ROOT = Path(__file__).resolve().parents[2]
 LOTUS_MANIFEST = ROOT / 'data/manifests/lotus-frozen-260413.json'
 WD_SNAPSHOT = 'wikidata-vi-names-20261214'
 GBIF_SNAPSHOT = 'gbif-pilot-20261220'  # for sheet v2; gbif-pilot-20261214 was for sheet v1
+EXTENDED_HELP = ('also compound names, chemical classes and every GBIF id; gives another plan, '
+                 'and importing it needs two more constraints')
 
 
 def pilot_qids_from_sheet(path, pools=('A', 'B')):
@@ -52,7 +55,9 @@ def select_pilot(sheet, book_snapshot=None, root=ROOT):
 
 
 def build_plan(qids, *, wd_snapshot=WD_SNAPSHOT, gbif_snapshot=GBIF_SNAPSHOT,
-               lotus_manifest=LOTUS_MANIFEST, root=ROOT, books=None):
+               lotus_manifest=LOTUS_MANIFEST, root=ROOT, books=None, extended=False):
+    """(Plan, adapter statistics). `extended` only adds records: without it the plan is the
+    one imported on 2026-12-28."""
     b = Builder()
     paths, _ = _lotus_inputs(lotus_manifest)
     lotus_src = adapters.source_from_manifest(b, lotus_manifest)
@@ -67,11 +72,19 @@ def build_plan(qids, *, wd_snapshot=WD_SNAPSHOT, gbif_snapshot=GBIF_SNAPSHOT,
     gb_manifest, gb_profile, gb_table = _verified_table(root, gbif_snapshot)
     gb_src = adapters.source_from_manifest(b, gb_manifest, artifact=gbif_snapshot)
     with open(gb_table, encoding='utf-8', newline='') as fh:
-        stats['gbif'] = adapters.gbif_taxa(
-            b, csv.DictReader(fh, delimiter='\t'), qids, gb_src, lotus_src, gbif_snapshot,
-            gb_profile['backbone']['pubDate'][:10])
+        gbif_rows = list(csv.DictReader(fh, delimiter='\t'))
+    stats['gbif'] = adapters.gbif_taxa(b, gbif_rows, qids, gb_src, lotus_src, gbif_snapshot,
+                                       gb_profile['backbone']['pubDate'][:10])
     if books:
         stats['books'] = adapters.book_names(b, *books)
+    if extended:
+        inchikeys = b.ids('Compound')
+        compounds, gbif_ids = adapters.lotus_metadata(_csv(paths['metadata']), inchikeys, set(qids))
+        stats['lotusCompounds'] = {
+            'withoutMetadata': len(inchikeys - set(compounds)),
+            **adapters.lotus_compounds(b, compounds, lotus_src, load_chemical_classes())}
+        stats['lotusIdentifiers'] = adapters.lotus_identifiers(
+            b, gbif_ids, {r['qid']: r['organism_name'] for r in gbif_rows}, lotus_src)
     return b.build(), stats
 
 
@@ -85,13 +98,15 @@ def main(argv=None):
     parser.add_argument('--book-snapshot',
                         help='frozen book annotation (book-names-YYYYMMDD): its pilot replaces '
                              'the whole sheet, and its names are added')
+    parser.add_argument('--extended', action='store_true', help=EXTENDED_HELP)
     parser.add_argument('--out', type=Path, default=ROOT / '.tmp/layer2-plan-summary.json')
     parser.add_argument('--jsonl', type=Path, help='also write every record as JSON Lines')
     args = parser.parse_args(argv)
     qids, books, pilot_source = select_pilot(args.sheet, args.book_snapshot)
-    plan, stats = build_plan(qids, gbif_snapshot=args.gbif_snapshot, books=books)
+    plan, stats = build_plan(qids, gbif_snapshot=args.gbif_snapshot, books=books,
+                             extended=args.extended)
     summary = {'pilotTaxa': len(qids), 'pilotSource': pilot_source,
-               'gbifSnapshot': args.gbif_snapshot,
+               'gbifSnapshot': args.gbif_snapshot, 'extended': args.extended,
                'fingerprint': plan.fingerprint, 'counts': plan.counts(), 'adapters': stats}
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(summary, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')

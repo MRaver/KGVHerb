@@ -1,0 +1,86 @@
+{
+  "recordsCitingTheBook": 1873,
+  "withOneHeading": 1227,
+  "countryMexico": {
+    "mexico": 95,
+    "mexicoAndOther": 8,
+    "noPlace": 598,
+    "onlyAnotherPlace": 80,
+    "unclear": 13,
+    "wordNotFound": 372
+  },
+  "examples": [
+    {
+      "ethno": "53855",
+      "taxon": "Jatropha multifida",
+      "use": "Venereal",
+      "sentence": "The yellow sap is used in Brazil in the treatment of wounds, and the roasted seeds for fevers and venereal diseases."
+    },
+    {
+      "ethno": "51368",
+      "taxon": "Drimys winteri",
+      "use": "Ache(Tooth)",
+      "sentence": "In Costa Rica the bark is chewed for toothache."
+    },
+    {
+      "ethno": "65643",
+      "taxon": "Piper medium",
+      "use": "Bite(Snake)",
+      "sentence": "In Costa Rica the plant is reputed to be a cure for snake bites."
+    },
+    {
+      "ethno": "12469",
+      "taxon": "Triumfetta lappula",
+      "use": "Cold",
+      "sentence": "The leaves and bark contain a sweet, slightly astringent mucilage, and an infusion is used in Costa Rica as a remedy for colds."
+    },
+    {
+      "ethno": "60136",
+      "taxon": "Petiveria alliacea",
+      "use": "Repellant(Insect)",
+      "sentence": "Descourtilz reports that in the West Indies the roots were placed among woolen goods to protect them from insects."
+    },
+    {
+      "ethno": "62792",
+      "taxon": "Ximenia americana",
+      "use": "Purgative",
+      "sentence": "The fruit is said to have purgative properties, and Grosourdy states that a sirup made from it is used in the West Indies for dropsy, rheumatism, etc."
+    },
+    {
+      "ethno": "59478",
+      "taxon": "Menispermum canadense",
+      "use": "Tonic",
+      "sentence": "The roots of moonseed have been used in the United States in domestic medicine as a tonic and for venereal diseases."
+    },
+    {
+      "ethno": "53866",
+      "taxon": "Menispermum canadense",
+      "use": "Venereal",
+      "sentence": "The roots of moonseed have been used in the United States in domestic medicine as a tonic and for venereal diseases."
+    },
+    {
+      "ethno": "19174",
+      "taxon": "Moringa oleifera",
+      "use": "Dropsy",
+      "sentence": "a decoction of them is used in Nicaragua for dropsy, and their juice is applied as a rubefacient or counter-irritant."
+    },
+    {
+      "ethno": "19527",
+      "taxon": "Drimys winteri",
+      "use": "Dysentery",
+      "sentence": "In Brazil it is used for dysentery and for gastric disturbances."
+    },
+    {
+      "ethno": "31382",
+      "taxon": "Cephalanthus occidentalis",
+      "use": "Laxative",
+      "sentence": "Known in the United States as ‘‘buttonbush.’’ The bark is bitter, with tonic and laxative properties, and has been employed for periodic fevers."
+    },
+    {
+      "ethno": "27035",
+      "taxon": "Urera baccifera",
+      "use": "Gonorrhea",
+      "sentence": "According to Grosourdy,* the root has been used in Porto Rico as a popular remedy for gonorrhoea, and the juice of the leaves for chills in intermittent fevers, while diuretic properties are ascribed to the plant."
+    }
+  ]
+}

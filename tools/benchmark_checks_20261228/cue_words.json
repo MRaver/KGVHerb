@@ -1,0 +1,26 @@
+{
+  "pairs": {
+    "có": 55,
+    "không": 37
+  },
+  "cueWords": {
+    "rightOnYesPercent": 65,
+    "rightOnTrapsPercent": 78,
+    "meanPercent": 71.5
+  },
+  "theKgHasARecord": {
+    "rightOnYesPercent": 67,
+    "rightOnTrapsPercent": 92,
+    "meanPercent": 79.5
+  },
+  "either": {
+    "rightOnYesPercent": 87,
+    "rightOnTrapsPercent": 70,
+    "meanPercent": 78.5
+  },
+  "bothOfThem": {
+    "rightOnYesPercent": 45,
+    "rightOnTrapsPercent": 100,
+    "meanPercent": 72.5
+  }
+}

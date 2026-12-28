@@ -8,6 +8,7 @@ Nothing here touches layer 1: VHO classes are referenced by IRI and term key.
 import math
 import re
 import unicodedata
+from collections import Counter
 from dataclasses import dataclass
 
 from rdflib import URIRef
@@ -23,8 +24,20 @@ ASSERTION_TYPES = {
     'MAPPED_TO': ('Taxon', 'VhoClass', 'mapped_to'),
     'SAME_TAXON_AS': ('Taxon', 'Taxon', 'same_taxon_as'),
 }
+# Only plans built with `extended` hold these. They are kept apart because the snapshot
+# imported on 2026-12-28 pins the counts of the kinds and types above, and its database has
+# constraints for those only.
+EXTENDED_KINDS = ('CompoundName', 'ChemicalClass')
+EXTENDED_TYPES = {
+    'HAS_COMPOUND_NAME': ('Compound', 'CompoundName', 'has_compound_name'),
+    'HAS_CHEMICAL_CLASS': ('Compound', 'ChemicalClass', 'has_chemical_class'),
+    'CLASS_MAPPED_TO': ('ChemicalClass', 'VhoClass', 'mapped_to'),
+}
+ALL_KINDS = ENTITY_KINDS + EXTENDED_KINDS
+ALL_TYPES = {**ASSERTION_TYPES, **EXTENDED_TYPES}
+CHEMICAL_LEVELS = ('pathway', 'superclass', 'class')      # of NPClassifier
 EVIDENCE_TYPES = ('database-aggregation', 'knowledge-base', 'curated-dataset', 'reference-book',
-                  'taxonomic-backbone', 'derived-mapping')
+                  'taxonomic-backbone', 'derived-mapping', 'model-prediction')
 STATUSES = ('source-asserted', 'source-validated', 'heuristic-candidate', 'annotator-attested',
             'reviewed-accepted', 'reviewed-rejected')
 TAXON_SCHEMES = ('wikidata', 'gbif', 'sciencedb', 'book')
@@ -66,6 +79,13 @@ def _entity_id(kind, ident, props):
     elif kind == 'VhoClass':
         if props.get('termKey') != encode_term(URIRef(ident))['key']:
             raise IntegrityError('VhoClass termKey must be the layer-1 key of its IRI')
+    elif kind == 'CompoundName':
+        if not ident or ident != props.get('text') or ident != unicodedata.normalize('NFC', ident).strip():
+            raise IntegrityError('CompoundName id must be its NFC, trimmed text')
+    elif kind == 'ChemicalClass':
+        if (props.get('level') not in CHEMICAL_LEVELS or not props.get('name')
+                or ident != f"npclassifier:{props['level']}:{props['name']}"):
+            raise IntegrityError('ChemicalClass id must be npclassifier:<level>:<name>')
     else:
         raise IntegrityError('Unknown entity kind')
 
@@ -85,6 +105,11 @@ class Plan:
             out[f'entity:{kind}'] = sum(e['kind'] == kind for e in self.entities)
         for t in ASSERTION_TYPES:
             out[f'assertion:{t}'] = sum(a['type'] == t for a in self.assertions)
+        # Stored with a snapshot, so a plan without extended records must not change.
+        out.update(Counter(f"entity:{e['kind']}" for e in self.entities
+                           if e['kind'] in EXTENDED_KINDS))
+        out.update(Counter(f"assertion:{a['type']}" for a in self.assertions
+                           if a['type'] in EXTENDED_TYPES))
         for s in STATUSES:
             out[f'status:{s}'] = sum(e['status'] == s for e in self.evidences)
         return out
@@ -119,6 +144,13 @@ class Builder:
     def vho_class(self, iri):
         return self.entity('VhoClass', iri, termKey=encode_term(URIRef(iri))['key'])
 
+    def chemical_class(self, level, name):
+        return self.entity('ChemicalClass', f'npclassifier:{level}:{name}', level=level, name=name)
+
+    def ids(self, kind):
+        """Ids of the entities of one kind added so far."""
+        return {e['id'] for e in self._entities.values() if e['kind'] == kind}
+
     def source(self, artifact, version, license, manifest_sha256, citation=''):
         if not SHA256.match(manifest_sha256 or ''):
             raise IntegrityError('Source needs the SHA-256 of its manifest')
@@ -128,9 +160,9 @@ class Builder:
         return self._put(self._sources, record)
 
     def assertion(self, type_, subject_key, object_key, qualifiers=None):
-        if type_ not in ASSERTION_TYPES:
+        if type_ not in ALL_TYPES:
             raise IntegrityError('Unknown assertion type')
-        s_kind, o_kind, predicate = ASSERTION_TYPES[type_]
+        s_kind, o_kind, predicate = ALL_TYPES[type_]
         s, o = self._entities.get(subject_key), self._entities.get(object_key)
         if s is None or o is None:
             raise IntegrityError('Assertion refers to an unknown entity')
@@ -226,7 +258,7 @@ def verify_plan(plan):
 def subset(plan, per_type):
     """Up to per_type evidences of every assertion type, with all they refer to."""
     by_key = {a['key']: a for a in plan.assertions}
-    taken, evidences = dict.fromkeys(ASSERTION_TYPES, 0), []
+    taken, evidences = dict.fromkeys(ALL_TYPES, 0), []
     for e in plan.evidences:
         type_ = by_key[e['assertionKey']]['type']
         if taken[type_] < per_type:

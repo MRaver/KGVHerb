@@ -14,7 +14,8 @@ from unittest.mock import Mock, patch
 
 from vietherb_layer2 import integration_runner as runner
 from vietherb_layer2 import writer
-from vietherb_layer2.model import ASSERTION_TYPES, ENTITY_KINDS, Builder, subset, verify_plan
+from vietherb_layer2.model import (ALL_KINDS, ALL_TYPES, ASSERTION_TYPES, Builder, subset,
+                                   verify_plan)
 from vietherb_ontology import target
 from vietherb_ontology.pipeline import IntegrityError
 
@@ -22,8 +23,9 @@ DB = 'vietherb-test'
 VHO = 'http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#euphorbia'
 
 
-def small_plan(method='genus match'):
-    """One assertion of every type; FOUND_IN has two references."""
+def small_plan(method='genus match', extended=False):
+    """One assertion of every core type; FOUND_IN has two references. `extended` adds one
+    assertion of every extended type."""
     b = Builder()
     lotus = b.source('lotus', 'v', 'CC-BY-4.0', 'a' * 64)
     gbif = b.source('gbif', 'v', 'CC-BY-4.0', 'b' * 64)
@@ -44,6 +46,15 @@ def small_plan(method='genus match'):
                {'row': 3}, 'taxonomic-backbone', 'source-asserted', confidence=0.5)
     b.evidence(b.assertion('MAPPED_TO', t, b.vho_class(VHO), {'matchRank': 'genus'}), gbif,
                {'row': 4}, 'derived-mapping', 'heuristic-candidate', method=method)
+    if extended:
+        flavonoids = b.chemical_class('superclass', 'Flavonoids')
+        for row, (type_, s, o) in enumerate((
+                ('HAS_COMPOUND_NAME', c, b.entity('CompoundName', 'Quercetin', text='Quercetin')),
+                ('HAS_CHEMICAL_CLASS', c, flavonoids),
+                ('CLASS_MAPPED_TO', flavonoids, b.vho_class(VHO.replace('euphorbia', 'flavonoids')))),
+                start=5):
+            b.evidence(b.assertion(type_, s, o), lotus, {'row': row}, 'model-prediction',
+                       'source-asserted')
     return b.build()
 
 
@@ -130,7 +141,7 @@ class FakeDriver:
                 return [self.merge(label, r) for r in p['rows']]
         for type_, text in writer.ASSERTIONS.items():
             if query == text:
-                s, o, _ = ASSERTION_TYPES[type_]
+                s, o, _ = ALL_TYPES[type_]
                 return [self.merge('Assertion', r, ('SUBJECT', r['key'], r['subjectKey']),
                                    ('OBJECT', r['key'], r['objectKey'])) for r in p['rows']
                         if self.known(s, r['subjectKey']) and self.known(o, r['objectKey'])]
@@ -267,6 +278,20 @@ class WriterTests(unittest.TestCase):
         self.assertNotIn(writer.INIT, self.driver.calls)
         self.assertEqual((self.driver.nodes, self.driver.snapshots), ({}, {}))
 
+    def test_an_extended_plan_needs_its_own_constraints(self):
+        plan = small_plan(extended=True)
+        self.driver.layer1 = {e['termKey']: e['id'] for e in plan.entities if e['kind'] == 'VhoClass'}
+        with self.assertRaises(IntegrityError):
+            self.load(plan)
+        self.assertEqual((self.driver.nodes, self.driver.snapshots), ({}, {}))
+        self.driver.constraints.update(writer.EXTENDED_REQUIRED)
+        self.assertTrue(self.load(plan)['passed'])
+        self.assertEqual({label for label, _ in self.driver.nodes.values()} & set(ALL_KINDS),
+                         set(ALL_KINDS))
+        # The core plan still loads next to it and shares its nodes.
+        self.assertTrue(self.load(run_id='r2')['passed'])
+        self.assertEqual(len(self.driver.snapshots), 2)
+
     def test_failure_is_recorded_and_not_retried(self):
         self.driver.fail_on = {writer.EVIDENCES: 0}
         with self.assertRaises(RuntimeError):
@@ -360,12 +385,13 @@ class CypherContractTests(unittest.TestCase):
 
     def test_row_writes_are_slotted_and_lookups_hinted(self):
         writes = [*writer.NODES.values(), *writer.ASSERTIONS.values(), writer.EVIDENCES, writer.CITES]
-        self.assertEqual(len(writes), len(ENTITY_KINDS) + 1 + len(ASSERTION_TYPES) + 2)
+        self.assertEqual(len(writes), len(ALL_KINDS) + 1 + len(ALL_TYPES) + 2)
+        constrained = {**writer.REQUIRED, **writer.EXTENDED_REQUIRED}.values()
         for query in writes:
             self.assertTrue(query.startswith('CYPHER runtime=slotted\n'))
             for var, label, rest in re.findall(r'MATCH \((\w+):(\w+) \{key:row\.\w+\}\)(.*)', query):
                 self.assertEqual(rest.strip(), f'USING INDEX {var}:{label}(key)')
-                self.assertIn((label, 'key'), writer.REQUIRED.values())
+                self.assertIn((label, 'key'), constrained)
 
     def test_no_ddl_delete_or_layer1_write(self):
         everything = [*self.QUERIES.values(), *writer.NODES.values(), *writer.ASSERTIONS.values()]
@@ -374,11 +400,15 @@ class CypherContractTests(unittest.TestCase):
             self.assertNotRegex(query, r'(MERGE|CREATE) \(\w*:(Rdf|Import|SourceArtifact)')
 
     def test_constraint_script_matches_the_code(self):
-        path = Path(__file__).parents[1] / 'tools/layer2_constraints.cypher'
-        lines = path.read_text(encoding='utf-8').splitlines()
-        self.assertEqual([x for x in lines if not x.startswith('//')],
-                         writer.constraints_script().splitlines())
+        for name, required in (('layer2_constraints', writer.REQUIRED),
+                               ('layer2_constraints_extended', writer.EXTENDED_REQUIRED)):
+            path = Path(__file__).parents[1] / f'tools/{name}.cypher'
+            lines = path.read_text(encoding='utf-8').splitlines()
+            self.assertEqual([x for x in lines if not x.startswith('//')],
+                             writer.constraints_script(required).splitlines())
         self.assertEqual(len(writer.REQUIRED), 11)
+        self.assertEqual(writer.required_for(small_plan()), writer.REQUIRED)
+        self.assertFalse(set(writer.REQUIRED) & set(writer.EXTENDED_REQUIRED))
         self.assertFalse(set(writer.REQUIRED) & set(target.REQUIRED))
 
     def test_every_transaction_has_a_timeout(self):
@@ -409,6 +439,14 @@ class RunnerTests(unittest.TestCase):
         result, factory = self.run_cli()
         self.assertFalse(result['connectionOpened'])
         factory.assert_not_called()
+
+    def test_extended_reaches_the_builder_only_when_asked_for(self):
+        for args, expected in (((), {}), (('--extended',), {'extended': True})):
+            factory = Mock(return_value=(self.plan, {}))
+            result = runner.run(['--database', DB, *args], plan_factory=factory)
+            self.assertEqual({k: v for k, v in factory.call_args.kwargs.items() if k == 'extended'},
+                             expected)
+            self.assertEqual(result['plan'].get('extended', False), bool(args))
 
     def test_write_flags_and_credentials_are_required(self):
         for args in (('--execute-writes',), ('--execute-writes', '--confirm-database', DB),

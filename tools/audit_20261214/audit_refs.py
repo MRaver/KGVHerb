@@ -8,7 +8,7 @@ import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 
-UA = {'User-Agent': 'kgvherb-research-client'}
+UA = {'User-Agent': 'research-data-client'}
 
 
 def get(url):

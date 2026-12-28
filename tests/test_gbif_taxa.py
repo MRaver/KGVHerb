@@ -2,6 +2,7 @@ import io
 import json
 import tempfile
 import unittest
+import urllib.error
 import urllib.parse
 from datetime import datetime, timezone
 from pathlib import Path
@@ -93,6 +94,17 @@ class GbifTests(unittest.TestCase):
         self.assertEqual(sum(n.startswith('match-Q') for n in names), 4)
         self.assertIn('match-vho-euphorbia_hira.json', names)
         self.assertEqual(reqs, gt.request_plan(SHEET, [VHO[2]]))
+
+    def test_lost_connection_is_retried(self):
+        calls, good = [], api([])
+
+        def flaky(req, timeout):
+            calls.append(req)
+            if len(calls) == 1:
+                raise urllib.error.URLError(ConnectionResetError())
+            return good(req, timeout)
+        self.assertIn(b'GBIF Backbone', gt._get('/dataset/x', flaky, lambda s: None))
+        self.assertEqual(len(calls), 2)
 
     def test_fetch_records_backbone_and_is_immutable(self):
         calls = []

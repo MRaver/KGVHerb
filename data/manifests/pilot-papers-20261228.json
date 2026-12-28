@@ -1,0 +1,1632 @@
+{
+  "snapshot": "pilot-papers-20261228",
+  "source": "openalex",
+  "license": "CC0 (OpenAlex metadata); abstracts stay with their publishers and are not redistributed",
+  "userAgent": "research-data-client",
+  "inputs": {
+    "lotusFrozenSha256": "c0744fb4d4395a638739078601836d9472612c1ed6db6c8e4f0b5e8a972ced70",
+    "taxaSha256": "134783f5c3236e39ed703d0673fdab6f39ca40a908540464c2b3ab5692a54269"
+  },
+  "requests": "feasibility.probe_requests(DOIs of these taxa), OpenAlex part only",
+  "dois": 11524,
+  "rawDir": "data/raw/papers/pilot-papers-20261228",
+  "responses": [
+    {
+      "file": "openalex-00.json",
+      "retrievedUtc": "2026-12-27T21:42:22.904305+00:00",
+      "sha256": "21a9f2034a21841c74e3a51191e6b9ffedec1ffc351454a589d6e1648a97f5e2",
+      "md5": "cbb45310279203b492b0699472cd5caa",
+      "bytes": 113888
+    },
+    {
+      "file": "openalex-01.json",
+      "retrievedUtc": "2026-12-27T21:42:23.183093+00:00",
+      "sha256": "dac21030aaac065d0df013f0f08eaef6e3a0a4d43f0080016f7df9b2f54a06ce",
+      "md5": "ae5d2e19013a45e3c7cfcf0f39f8b0fd",
+      "bytes": 100369
+    },
+    {
+      "file": "openalex-02.json",
+      "retrievedUtc": "2026-12-27T21:42:22.896462+00:00",
+      "sha256": "617128bcf600758cd1def5411817a8d791795c0796956870d2864fd629c11c64",
+      "md5": "5d63d373ca4e02d7becac33c2966ed06",
+      "bytes": 44004
+    },
+    {
+      "file": "openalex-03.json",
+      "retrievedUtc": "2026-12-27T21:42:22.956915+00:00",
+      "sha256": "3a8a4adee53fd8eafe783d4b07c68480c19fc5c09a7b8b2219e3f5cdd858722f",
+      "md5": "85497afccf528be069d12ccf080766f6",
+      "bytes": 102004
+    },
+    {
+      "file": "openalex-04.json",
+      "retrievedUtc": "2026-12-27T21:42:23.508192+00:00",
+      "sha256": "2d52927a0353054c3bfae97842619e35672189707099d3608c2db9293a12a4bb",
+      "md5": "f7b8966874a99911a224528b1c2a1d65",
+      "bytes": 39459
+    },
+    {
+      "file": "openalex-05.json",
+      "retrievedUtc": "2026-12-27T21:42:23.722519+00:00",
+      "sha256": "55504966c6157babcda153f17eae9e556c193c6dc5344b0b7e00e56025ddb948",
+      "md5": "a6b526d14d9c2d28ab9dd6859efca0cf",
+      "bytes": 25111
+    },
+    {
+      "file": "openalex-06.json",
+      "retrievedUtc": "2026-12-27T21:42:23.867704+00:00",
+      "sha256": "890df5c402bc17998cce426c9256829e1a80dde8efad9aa0afad121792b96ab7",
+      "md5": "e34dd8b9a0fcaf7d0c2d7bdbe454a56b",
+      "bytes": 75374
+    },
+    {
+      "file": "openalex-07.json",
+      "retrievedUtc": "2026-12-27T21:42:24.026790+00:00",
+      "sha256": "baa442359cde63084ab9ce7cd154b445a6a412718d953f4764cb09ff954cfec1",
+      "md5": "aec72415631eb6cf8e125a38705acd9e",
+      "bytes": 59592
+    },
+    {
+      "file": "openalex-08.json",
+      "retrievedUtc": "2026-12-27T21:42:24.380512+00:00",
+      "sha256": "e227e7a4a5d8024abaca3bcfcb03ce81d85eb370d4fe60c7c429b33be3ff06f3",
+      "md5": "408e620d42af0a88d52350c3b6bb55b6",
+      "bytes": 84553
+    },
+    {
+      "file": "openalex-09.json",
+      "retrievedUtc": "2026-12-27T21:42:24.788856+00:00",
+      "sha256": "65f4fc1d6848e05a0d5b51a8694a1ed14fc23281cd304ef15a1bd10110f9f68a",
+      "md5": "9a0e40f8155a7580299c870a2865b616",
+      "bytes": 82494
+    },
+    {
+      "file": "openalex-10.json",
+      "retrievedUtc": "2026-12-27T21:42:24.800412+00:00",
+      "sha256": "692219682cb93789b2450ebd85230e301c9b545fb84b8ed0b7f3844f7e701a4c",
+      "md5": "ef94b4bd608f487d299ed718ea9fb57c",
+      "bytes": 72252
+    },
+    {
+      "file": "openalex-11.json",
+      "retrievedUtc": "2026-12-27T21:42:25.177436+00:00",
+      "sha256": "fe8a3734865a2adc5499d71d717dcef0bd4fbbbac398790e684d272b9ced0438",
+      "md5": "5331886264ca56e885c4e447c5174b99",
+      "bytes": 26979
+    },
+    {
+      "file": "openalex-12.json",
+      "retrievedUtc": "2026-12-27T21:42:25.516589+00:00",
+      "sha256": "8357380a6bee4ff84b608355c701d5a02f7dc90257de01d53c6f89dddc937c3f",
+      "md5": "f77044439dff8243e25554c03fc02c1f",
+      "bytes": 110529
+    },
+    {
+      "file": "openalex-13.json",
+      "retrievedUtc": "2026-12-27T21:42:25.659990+00:00",
+      "sha256": "5d596c4b7a7b37e801cfadb8102ea34f8547a62b4306ac21b6e756a54f91d392",
+      "md5": "4bc1cfb4abdb4d3406f47445c46f6f76",
+      "bytes": 109202
+    },
+    {
+      "file": "openalex-14.json",
+      "retrievedUtc": "2026-12-27T21:42:26.061985+00:00",
+      "sha256": "0eb320a0d054dc44420359bc479b946aaaf182ab9a57fd3af88dc37b58d2853e",
+      "md5": "38fdbc11096c8f80305a791e2a70e10a",
+      "bytes": 108694
+    },
+    {
+      "file": "openalex-15.json",
+      "retrievedUtc": "2026-12-27T21:42:26.368310+00:00",
+      "sha256": "a05b9e5a443d81c63477dc6cbdb085f3d09be6a5a8c427db8eafaf4c606a67eb",
+      "md5": "65f9f9e7aaf1c68b2fc1c77a3597f63f",
+      "bytes": 110152
+    },
+    {
+      "file": "openalex-16.json",
+      "retrievedUtc": "2026-12-27T21:42:26.100669+00:00",
+      "sha256": "2fb181ddb22618642e0baff085ea763b5d6c250337c70dfee1e8e8efd778d1e1",
+      "md5": "af4bf3db65ae559558795001f546bfed",
+      "bytes": 100201
+    },
+    {
+      "file": "openalex-17.json",
+      "retrievedUtc": "2026-12-27T21:42:26.544091+00:00",
+      "sha256": "1463ab15b1d0dc5008bc9ccd9b8fcbd251cd977f4fa176ecfd6a8c53f8146de5",
+      "md5": "53f1cc5a4ad77dbcd384a0f355e466fb",
+      "bytes": 53950
+    },
+    {
+      "file": "openalex-18.json",
+      "retrievedUtc": "2026-12-27T21:42:26.971500+00:00",
+      "sha256": "88dbd47780e50e54ab11e178f8aba60d862a4f4f283407c122178f82e9a65eac",
+      "md5": "48ab4d86c0750e539f306868b651ca88",
+      "bytes": 17965
+    },
+    {
+      "file": "openalex-19.json",
+      "retrievedUtc": "2026-12-27T21:42:26.744442+00:00",
+      "sha256": "0089376892024230b05b4d70a446ee4cbfa926b0ee57479f08cef77b0c7d49dd",
+      "md5": "a6eb824d674371b0ea2b4f50174916d5",
+      "bytes": 16787
+    },
+    {
+      "file": "openalex-20.json",
+      "retrievedUtc": "2026-12-27T21:42:26.969290+00:00",
+      "sha256": "67442f39495638edaee6626634e137f414ec9a30534baf24f9a5df11e15fb9ee",
+      "md5": "8480a59d5815cbde27b33214b202e3ba",
+      "bytes": 15901
+    },
+    {
+      "file": "openalex-21.json",
+      "retrievedUtc": "2026-12-27T21:42:27.197065+00:00",
+      "sha256": "9abeab0f24c710ae9e04084991349e9318f8b13dedb77fa28d069b8ae4d89c44",
+      "md5": "e8e162eacadf9baaba1bbf3341188af5",
+      "bytes": 14713
+    },
+    {
+      "file": "openalex-22.json",
+      "retrievedUtc": "2026-12-27T21:42:27.392116+00:00",
+      "sha256": "4fcc7ceeca26b24eaf3066e5341f3324b4ff96a79fb18bebb9ee0b4861d36e4c",
+      "md5": "151467194e1528d07ea8db303def41fa",
+      "bytes": 13974
+    },
+    {
+      "file": "openalex-23.json",
+      "retrievedUtc": "2026-12-27T21:42:27.611862+00:00",
+      "sha256": "392881f1826a7623ac2a1d88526841eeea7b2dc25cf091538a1dca10a4e94c8e",
+      "md5": "1fee125646b6aec31da41633c71997cd",
+      "bytes": 14279
+    },
+    {
+      "file": "openalex-24.json",
+      "retrievedUtc": "2026-12-27T21:42:27.611613+00:00",
+      "sha256": "26d5dc730e79f649fff456f23bf49d15438b7e2467d2cfc86cb40ba182b20dcb",
+      "md5": "7f67fb8f3864434fd733a1acf4c493e8",
+      "bytes": 14738
+    },
+    {
+      "file": "openalex-25.json",
+      "retrievedUtc": "2026-12-27T21:42:27.585075+00:00",
+      "sha256": "f25d4e200e1827e6308181fc47eab19ecc14c05ae7d6588b6edda69210591f28",
+      "md5": "dbefebd0aa9655cace7a34f534d96af8",
+      "bytes": 15071
+    },
+    {
+      "file": "openalex-26.json",
+      "retrievedUtc": "2026-12-27T21:42:28.043638+00:00",
+      "sha256": "a425356e2e950206dae014b397470cde18ea28c3ab135c655588097fdbce5c34",
+      "md5": "92e341b94df990ed7971c428b985dee6",
+      "bytes": 17304
+    },
+    {
+      "file": "openalex-27.json",
+      "retrievedUtc": "2026-12-27T21:42:28.235885+00:00",
+      "sha256": "ec6c864f8a2e81d6cd31e57f8260e2e7c0e71f60d229cd0adbaaa6d7d2b1ae26",
+      "md5": "3c754e4cf0d7fab8d65c25f85c071793",
+      "bytes": 15491
+    },
+    {
+      "file": "openalex-28.json",
+      "retrievedUtc": "2026-12-27T21:42:28.691199+00:00",
+      "sha256": "f2d8c88f2312e5276ef558f4d235cf92a2343f3a9bfc93a4401afee303965970",
+      "md5": "af082a21412e6bca04c4ca9e7c08e2f2",
+      "bytes": 44648
+    },
+    {
+      "file": "openalex-29.json",
+      "retrievedUtc": "2026-12-27T21:42:28.487898+00:00",
+      "sha256": "914cd2f8a4073788a1d56b802ba422d27954bffe8d604f7c9fd3c442b02f9fd1",
+      "md5": "d1c7a9404093a5af72d36e699cabc198",
+      "bytes": 54849
+    },
+    {
+      "file": "openalex-30.json",
+      "retrievedUtc": "2026-12-27T21:42:28.691120+00:00",
+      "sha256": "ca5b4d0c38b7b6fc7734df73f6e50d3b140ff32351d029e9531b7eea5f0cea06",
+      "md5": "fe01d38c081ce74e56b463a33c5bbd31",
+      "bytes": 24404
+    },
+    {
+      "file": "openalex-31.json",
+      "retrievedUtc": "2026-12-27T21:42:29.459781+00:00",
+      "sha256": "23b4a821216454220a1a8ca127ebec4ec691d6c7e7204ced7d55e4944ebab9c5",
+      "md5": "da62c6c6f7cb748d77c73c9ecd54c2f1",
+      "bytes": 17023
+    },
+    {
+      "file": "openalex-32.json",
+      "retrievedUtc": "2026-12-27T21:42:29.140387+00:00",
+      "sha256": "1007b0b9e577908199cad0f8ae0f8b858e81c63ea0f5736350bfdc833fca3f56",
+      "md5": "a2aa8a59472d34695fc9b8f567209411",
+      "bytes": 28956
+    },
+    {
+      "file": "openalex-33.json",
+      "retrievedUtc": "2026-12-27T21:42:29.153179+00:00",
+      "sha256": "90283d2aefc6ad24606c7c971b6cf8bb74521a78ba537c98365bc07f9cc6db8c",
+      "md5": "987f902525bb73d046097cc04e04d804",
+      "bytes": 22056
+    },
+    {
+      "file": "openalex-34.json",
+      "retrievedUtc": "2026-12-27T21:42:29.153076+00:00",
+      "sha256": "47d492b79b77bc29b80092f05a27849ad026dedc9b63d187cdc4e63dcfe02b4c",
+      "md5": "873995b26fd2470a45deb3bbde6728b8",
+      "bytes": 16491
+    },
+    {
+      "file": "openalex-35.json",
+      "retrievedUtc": "2026-12-27T21:42:29.818529+00:00",
+      "sha256": "5718cc67bf3df3617a56df6c1a49f9cfa4465bc49d26ed1fa37e4418e01ef269",
+      "md5": "88b3deeaea7049205eb1b79ec5a50bb8",
+      "bytes": 34977
+    },
+    {
+      "file": "openalex-36.json",
+      "retrievedUtc": "2026-12-27T21:42:30.138259+00:00",
+      "sha256": "40a47b3f42ad4ac2d40cf21065a7b79460468b003f8537f2f8a5ce7e4f330425",
+      "md5": "21317c894eb3ed8be37b5e1e4c0618bb",
+      "bytes": 41408
+    },
+    {
+      "file": "openalex-37.json",
+      "retrievedUtc": "2026-12-27T21:42:29.874121+00:00",
+      "sha256": "f3ecfb6516d7e4beaf48c3532d8d8ed82b600c3aa6b625eada03b18314a28dcb",
+      "md5": "0315d90f0998be48124b0f0073ec001c",
+      "bytes": 26367
+    },
+    {
+      "file": "openalex-38.json",
+      "retrievedUtc": "2026-12-27T21:42:30.168833+00:00",
+      "sha256": "c34c54c86362bbbd7a60747f3c95b52c8adc99d065d8c62fb9e99a31db433420",
+      "md5": "f9e31e8f581a8c57bad2cd8e8cf30068",
+      "bytes": 30641
+    },
+    {
+      "file": "openalex-39.json",
+      "retrievedUtc": "2026-12-27T21:42:30.445497+00:00",
+      "sha256": "70e662d8d13eaa8d56bee62a43823e9fd1049ec15efa0e8141673fa81b542012",
+      "md5": "e831a38a10ca65434de88a763f2f4256",
+      "bytes": 20265
+    },
+    {
+      "file": "openalex-40.json",
+      "retrievedUtc": "2026-12-27T21:42:30.522062+00:00",
+      "sha256": "5cb2c97ccb9a0b71e1ff1621f03e17e9a4a0c8207a241141e36701848128eee9",
+      "md5": "3302e07cd29d43d6dca3e1a27b425234",
+      "bytes": 17419
+    },
+    {
+      "file": "openalex-41.json",
+      "retrievedUtc": "2026-12-27T21:42:30.765573+00:00",
+      "sha256": "d3cca5deaaee3d2085b72d2adfb6dbdc296de0589cdc9b14f57f243af0afcafd",
+      "md5": "d8b65a1ca20a0b61083178c3c5a8d41e",
+      "bytes": 18181
+    },
+    {
+      "file": "openalex-42.json",
+      "retrievedUtc": "2026-12-27T21:42:30.845736+00:00",
+      "sha256": "755d8e1f078a3a8cae25eb3e0d073f23e3090edd7cdca1f0161389cd55250ae2",
+      "md5": "cd71613ab79c3e60b0bd6764d4be13ed",
+      "bytes": 17952
+    },
+    {
+      "file": "openalex-43.json",
+      "retrievedUtc": "2026-12-27T21:42:31.070234+00:00",
+      "sha256": "d7773c839429892856ed9f45013fbe612d3a9764f5a4e442764e96a91956cc88",
+      "md5": "8fc75691cdcd165e183bde29cb0ef367",
+      "bytes": 17958
+    },
+    {
+      "file": "openalex-44.json",
+      "retrievedUtc": "2026-12-27T21:42:31.114867+00:00",
+      "sha256": "c62dc2a19fb36263bd4d5b28d98c09df36b733b65853c5718b7413160e97efae",
+      "md5": "2a57b0c405ab20f8e368d283c37d0300",
+      "bytes": 18304
+    },
+    {
+      "file": "openalex-45.json",
+      "retrievedUtc": "2026-12-27T21:42:31.427266+00:00",
+      "sha256": "706dffd9cc25e56ac1372cb8322929cbc17118ae919a59163be578c1160ff5e9",
+      "md5": "136b1a7b52d3bbc7995c724ec82a1141",
+      "bytes": 21705
+    },
+    {
+      "file": "openalex-46.json",
+      "retrievedUtc": "2026-12-27T21:42:31.430042+00:00",
+      "sha256": "aced187b77875080837296869e4c656f67991ff3ac9c0419121f35e34b9e3f10",
+      "md5": "ad698430ec132f41f2faff9244f5c8a6",
+      "bytes": 19114
+    },
+    {
+      "file": "openalex-47.json",
+      "retrievedUtc": "2026-12-27T21:42:31.761730+00:00",
+      "sha256": "b9b06734eef76f4bfa59a9f868b2c76165fb2a945e1dc0043c8e4b751d5bb534",
+      "md5": "5e61a61352ad520310ef2324c937133d",
+      "bytes": 18251
+    },
+    {
+      "file": "openalex-48.json",
+      "retrievedUtc": "2026-12-27T21:42:31.558559+00:00",
+      "sha256": "c1b87c184d2323852bde955d4a3186091cba0ebc5476bfa973df3f2a3d735f90",
+      "md5": "186b0064d5f95fd143c2d48610c0d413",
+      "bytes": 17376
+    },
+    {
+      "file": "openalex-49.json",
+      "retrievedUtc": "2026-12-27T21:42:32.068587+00:00",
+      "sha256": "7b9c3422a6f62661403e4a204e916d22fefbc9ef3b8462f8de25e0b4c13d3cfb",
+      "md5": "c31501b6a385962c457b5a5f13e03d95",
+      "bytes": 17687
+    },
+    {
+      "file": "openalex-50.json",
+      "retrievedUtc": "2026-12-27T21:42:32.139617+00:00",
+      "sha256": "bc0828f2a2a851fb65a28c0006ae964b3ecc8274a5dd6d3dc1a097d976d292f1",
+      "md5": "45a272646eb04f38fdcfe575cffb804e",
+      "bytes": 18173
+    },
+    {
+      "file": "openalex-51.json",
+      "retrievedUtc": "2026-12-27T21:42:32.152364+00:00",
+      "sha256": "7e0ec30186e92a757a9671509d36d467a73cf0fb7dfcf948875d891c400b9b63",
+      "md5": "ab18e1eec0eb16aa2d3dc996970a6816",
+      "bytes": 20007
+    },
+    {
+      "file": "openalex-52.json",
+      "retrievedUtc": "2026-12-27T21:42:32.400643+00:00",
+      "sha256": "fc64fad6d66e58b5e850242614a367c27b365bc69bff504e34298eb7e521f1dc",
+      "md5": "5ffcaee7b185437766878668ed9c1f0f",
+      "bytes": 20211
+    },
+    {
+      "file": "openalex-53.json",
+      "retrievedUtc": "2026-12-27T21:42:32.700636+00:00",
+      "sha256": "d9de11a572b26020a830c78c310c00ec86cee5022b01a5988a5668acef7b99d3",
+      "md5": "21228c883f335dfa0a295d89fcb3196c",
+      "bytes": 19230
+    },
+    {
+      "file": "openalex-54.json",
+      "retrievedUtc": "2026-12-27T21:42:32.735852+00:00",
+      "sha256": "f736eca1b0836a9def0772d84afbf9c0e182c053536dc240077962d16f79388a",
+      "md5": "cbba6750c41d106b19c5bc704630a02a",
+      "bytes": 19418
+    },
+    {
+      "file": "openalex-55.json",
+      "retrievedUtc": "2026-12-27T21:42:32.928432+00:00",
+      "sha256": "cb9559d0e4c39086d9660bd0a066a77bc4d531d655491b8d419eb0d3063855f9",
+      "md5": "13d9e7d4760db6262941dcfea2531151",
+      "bytes": 20199
+    },
+    {
+      "file": "openalex-56.json",
+      "retrievedUtc": "2026-12-27T21:42:33.009869+00:00",
+      "sha256": "0a554c9f5e8e07884239136c76c54125b24bb73d162cefb4c02e63032c51c3d2",
+      "md5": "04ef19f92b12f76c514421ec385016d1",
+      "bytes": 18846
+    },
+    {
+      "file": "openalex-57.json",
+      "retrievedUtc": "2026-12-27T21:42:33.372055+00:00",
+      "sha256": "d117cf16d344395c5fe4cbd6a81efad80e385f5ff0865cc9125bbd402cec0a6f",
+      "md5": "936f4905b5d4f084f987e6f79d5f357e",
+      "bytes": 26541
+    },
+    {
+      "file": "openalex-58.json",
+      "retrievedUtc": "2026-12-27T21:42:33.399725+00:00",
+      "sha256": "235904b028a9e15acbc8cdb405456c8477b705262023be8b1cf6d51053543faa",
+      "md5": "acb693f9f9d0baa79bf2b8f69f2d9c3a",
+      "bytes": 22524
+    },
+    {
+      "file": "openalex-59.json",
+      "retrievedUtc": "2026-12-27T21:42:33.784694+00:00",
+      "sha256": "82856052224d7ebadbcde75725ca29588ba7e9532611a4dba8ff2486bfb89006",
+      "md5": "2189e7440f181269aa0861086382e729",
+      "bytes": 18598
+    },
+    {
+      "file": "openalex-60.json",
+      "retrievedUtc": "2026-12-27T21:42:33.829792+00:00",
+      "sha256": "7391cc32dae807e9f440862201515e1087ba6ce462cfa95a0ec60554a1fef879",
+      "md5": "0a6f3a67552586f3533feaa900ce3961",
+      "bytes": 17785
+    },
+    {
+      "file": "openalex-61.json",
+      "retrievedUtc": "2026-12-27T21:42:34.036006+00:00",
+      "sha256": "19d5eba231bcccca24bb62bcd07161f1835d175726ec8268369caa180cbc07da",
+      "md5": "a63e6c25484cf5564168bc1099e01694",
+      "bytes": 37007
+    },
+    {
+      "file": "openalex-62.json",
+      "retrievedUtc": "2026-12-27T21:42:34.021170+00:00",
+      "sha256": "0fc3d304e39ab9244b41f9cb2c2586b223a52c18a2a8ebae0a6be7b9e46a178f",
+      "md5": "9b699100345d2b3152c9fd7300e0e615",
+      "bytes": 30295
+    },
+    {
+      "file": "openalex-63.json",
+      "retrievedUtc": "2026-12-27T21:42:34.429389+00:00",
+      "sha256": "6e463681bd45794bb70de776dae4276ad829181ec33a2717634d7a5dbb418de6",
+      "md5": "db05164a2e97c2d2d87a88ed35680e57",
+      "bytes": 17737
+    },
+    {
+      "file": "openalex-64.json",
+      "retrievedUtc": "2026-12-27T21:42:34.252402+00:00",
+      "sha256": "48a761a911d0aaba13aacb47d0942b0d0f6882c7446944197644fe4a5d288053",
+      "md5": "ae885c1a7be39d1af32b2a6c6868ce30",
+      "bytes": 19645
+    },
+    {
+      "file": "openalex-65.json",
+      "retrievedUtc": "2026-12-27T21:42:34.477641+00:00",
+      "sha256": "93b73f544dc9b311e33987db2e60793949bd50a5bc9d8f44c12b9204b3601a6d",
+      "md5": "cfec6c42f2eead22256e55986a1467b4",
+      "bytes": 20700
+    },
+    {
+      "file": "openalex-66.json",
+      "retrievedUtc": "2026-12-27T21:42:34.680940+00:00",
+      "sha256": "b65f75985eb9bb3340f43fe087022ae86c1a69b903c6f2127271ea6aba423459",
+      "md5": "44bccbcee7c56c609c388e387c3bbdfb",
+      "bytes": 23080
+    },
+    {
+      "file": "openalex-67.json",
+      "retrievedUtc": "2026-12-27T21:42:34.863493+00:00",
+      "sha256": "381f9f95129ec5471f9871231b0a63d8b3092f66a499ec213e76a10ef39288da",
+      "md5": "45d8752d0c096381ebf8f1c83aa40ef4",
+      "bytes": 20451
+    },
+    {
+      "file": "openalex-68.json",
+      "retrievedUtc": "2026-12-27T21:42:35.035429+00:00",
+      "sha256": "50dc0daf58a6f9728235a84af9ce83ca1d455c286012cafa96461f1c5f5be302",
+      "md5": "df1009abdceacaa31622cc302ce50ad0",
+      "bytes": 20830
+    },
+    {
+      "file": "openalex-69.json",
+      "retrievedUtc": "2026-12-27T21:42:35.119571+00:00",
+      "sha256": "afe19946a87e66ccfcd7c74785bb06e252c19b505ba52e769f46cadf61af40af",
+      "md5": "0c909e85fcb3efd3673d7d9ee58c6646",
+      "bytes": 19867
+    },
+    {
+      "file": "openalex-70.json",
+      "retrievedUtc": "2026-12-27T21:42:35.324283+00:00",
+      "sha256": "79fbdde7aeda2fe5690e9ed44bdf5efbdb78f56b44c5a8f1fa6f06c91fb6b3dc",
+      "md5": "19e77e58d535a10fee6b9e88a6201c83",
+      "bytes": 19178
+    },
+    {
+      "file": "openalex-71.json",
+      "retrievedUtc": "2026-12-27T21:42:35.389300+00:00",
+      "sha256": "452b49c85dc2f3a2f1b090e1e34f57a2badb0b97554ece91673a413b98a786f5",
+      "md5": "89f592fe08bbcb2a52b595e0f1b95a44",
+      "bytes": 18696
+    },
+    {
+      "file": "openalex-72.json",
+      "retrievedUtc": "2026-12-27T21:42:35.679478+00:00",
+      "sha256": "65e9ee030fad3be08eb991164bfb617d7ae643741316f5e0edb3f40041c9d0dd",
+      "md5": "54b04446cafce0bb8f3af105c9725a33",
+      "bytes": 19181
+    },
+    {
+      "file": "openalex-73.json",
+      "retrievedUtc": "2026-12-27T21:42:35.734419+00:00",
+      "sha256": "109ca6bf92f2620652f90cf9d18b46573c35bffd917df39fab45f64481192b97",
+      "md5": "76062552fa547654881bff3768b2f7dc",
+      "bytes": 19428
+    },
+    {
+      "file": "openalex-74.json",
+      "retrievedUtc": "2026-12-27T21:42:35.867904+00:00",
+      "sha256": "3c0391c8ea0f6448b53adf7f8da54e5f5585252a19c23c82783f3a30f5917bdc",
+      "md5": "9f33b47cf93a9959a39660df5d4f37b4",
+      "bytes": 18581
+    },
+    {
+      "file": "openalex-75.json",
+      "retrievedUtc": "2026-12-27T21:42:36.006948+00:00",
+      "sha256": "aaf6eb15fb8620e7e47154ea0378735fc00e52ab11075f809dc55ae1b5baba2a",
+      "md5": "f35dccce67f6be39a8022f9754c2abe3",
+      "bytes": 25672
+    },
+    {
+      "file": "openalex-76.json",
+      "retrievedUtc": "2026-12-27T21:42:36.353510+00:00",
+      "sha256": "9f5b9aca323c879da429b0ec96104ef080a2ce04737ca52e114e6bc9c68d62c7",
+      "md5": "6b6a8e13e603c9d1f7740fee16d083ad",
+      "bytes": 21286
+    },
+    {
+      "file": "openalex-77.json",
+      "retrievedUtc": "2026-12-27T21:42:36.745950+00:00",
+      "sha256": "4d2ba7de85a8c0bd9af89dfa0950e6c07506227b8b13a41f7a057a084a857f38",
+      "md5": "970bca0e38bebd9cfeb17db27a09b8a2",
+      "bytes": 47026
+    },
+    {
+      "file": "openalex-78.json",
+      "retrievedUtc": "2026-12-27T21:42:36.298376+00:00",
+      "sha256": "887c2371f1b77c1cc422ae1ee293284ce6158bd38b6b698101435ab55f11488e",
+      "md5": "6208fd0d22f8e9aebe6965af3b2ff838",
+      "bytes": 20336
+    },
+    {
+      "file": "openalex-79.json",
+      "retrievedUtc": "2026-12-27T21:42:36.638558+00:00",
+      "sha256": "6f5bf169120a0511c964f18629fcdedb44e7214a524853e50ae91ad3549c4998",
+      "md5": "1082c28474cb7a4489017554a650a5c9",
+      "bytes": 20919
+    },
+    {
+      "file": "openalex-80.json",
+      "retrievedUtc": "2026-12-27T21:42:36.845946+00:00",
+      "sha256": "ea80ef9d5eff88a48a250b1ff48bf410e3c4e41dfa6300669e70240c50b35966",
+      "md5": "5756b77adcffef82d7307b904aa8a442",
+      "bytes": 19562
+    },
+    {
+      "file": "openalex-81.json",
+      "retrievedUtc": "2026-12-27T21:42:37.013294+00:00",
+      "sha256": "18d5b65b2cd83caadf4ea72fa876a2a45a8fa79a70eeee90b9d874abd8cefe36",
+      "md5": "9d705bdb44b53a212265a94c20fd24c0",
+      "bytes": 18021
+    },
+    {
+      "file": "openalex-82.json",
+      "retrievedUtc": "2026-12-27T21:42:37.295760+00:00",
+      "sha256": "5a8dee3ce1a784c89cd33c74956aeff2f776b3bcd72621e7159f65f2817e02ba",
+      "md5": "7f7034d77af5cdc038734f612dad2afe",
+      "bytes": 18771
+    },
+    {
+      "file": "openalex-83.json",
+      "retrievedUtc": "2026-12-27T21:42:37.900954+00:00",
+      "sha256": "a03428e205e97ecc528c8763f2c9f7f2c53ad8db9e7734b1758365732ea580aa",
+      "md5": "72718c312149bd89fafd64dffb4462c9",
+      "bytes": 18138
+    },
+    {
+      "file": "openalex-84.json",
+      "retrievedUtc": "2026-12-27T21:42:37.618334+00:00",
+      "sha256": "2154bfca89aad7d3d6be27ac2e5983aa8b0391406eaab1e09b5bcccdb030c3e2",
+      "md5": "a45e59b04a311e8f700581da4f29f7a5",
+      "bytes": 17953
+    },
+    {
+      "file": "openalex-85.json",
+      "retrievedUtc": "2026-12-27T21:42:37.440646+00:00",
+      "sha256": "923af062ba52a78254a7a22a548987d16566fa176a3d3bb6224ce6a454ec781b",
+      "md5": "2e4fdd97d4fd236c7e1107c4ca96cdf5",
+      "bytes": 18560
+    },
+    {
+      "file": "openalex-86.json",
+      "retrievedUtc": "2026-12-27T21:42:37.949393+00:00",
+      "sha256": "3f9cf9dd8bf8f15c91354bbd8169bc2ec340ca3645e9481d263f4045c396d8e9",
+      "md5": "a6bcecfd6302150ddc672fd87c96f4e2",
+      "bytes": 18484
+    },
+    {
+      "file": "openalex-87.json",
+      "retrievedUtc": "2026-12-27T21:42:37.889474+00:00",
+      "sha256": "90b4e6c50e7c0f5f9d42b6ca972991ab96d7b1d189a6c3c6c9bc54dd2a5150e4",
+      "md5": "17bbd7cee1058c28cf78021c6a9d4996",
+      "bytes": 18025
+    },
+    {
+      "file": "openalex-88.json",
+      "retrievedUtc": "2026-12-27T21:42:38.423347+00:00",
+      "sha256": "b425b5c8c6d7bdf6e973fcc2051ab7dc4d32ffaa3d507fbdd6dfe7d852d22a06",
+      "md5": "781420e63aac84910131d5b50b6394a0",
+      "bytes": 18018
+    },
+    {
+      "file": "openalex-89.json",
+      "retrievedUtc": "2026-12-27T21:42:38.689324+00:00",
+      "sha256": "6f8e94271ad9061c799eebf8f1e1a64d55bb5f9e8d4d16288be7ef00335688dc",
+      "md5": "b0aa75bef78de346d886824783e06c4b",
+      "bytes": 18156
+    },
+    {
+      "file": "openalex-90.json",
+      "retrievedUtc": "2026-12-27T21:42:38.759118+00:00",
+      "sha256": "2856c7bd5e0a47d0ae7c3f3de42e872001e448b1b84ae18ea8b74b77717cc233",
+      "md5": "f720b4c3cadb7658bd12a6f291db989c",
+      "bytes": 18113
+    },
+    {
+      "file": "openalex-91.json",
+      "retrievedUtc": "2026-12-27T21:42:38.529788+00:00",
+      "sha256": "e34d82124ccc0256fb084135451f72c7284b3021ee2110dc829c267161936032",
+      "md5": "089a272d7a9882e3973408551316e4aa",
+      "bytes": 18326
+    },
+    {
+      "file": "openalex-92.json",
+      "retrievedUtc": "2026-12-27T21:42:38.835792+00:00",
+      "sha256": "44d1938282da50a5fb784c313e4577ab00d15173feb96ecbca279a7ca303b30d",
+      "md5": "3ea2b1e95696ae6bfb1f8ecd1e1b6547",
+      "bytes": 18273
+    },
+    {
+      "file": "openalex-93.json",
+      "retrievedUtc": "2026-12-27T21:42:39.193381+00:00",
+      "sha256": "fea6a35ffc89e3d3c29dc9f66f8018cc42e19774f5cf15f5c1bf7aad5efe7272",
+      "md5": "b029f63576927d7d7c90a428537a9351",
+      "bytes": 18441
+    },
+    {
+      "file": "openalex-94.json",
+      "retrievedUtc": "2026-12-27T21:42:39.408397+00:00",
+      "sha256": "981780cf8c10912244efa55686321c45d57a0dfb15bbaffb21ebc135b6986a5d",
+      "md5": "1dadc8f023f71c9234dd928c89ae1af9",
+      "bytes": 18412
+    },
+    {
+      "file": "openalex-95.json",
+      "retrievedUtc": "2026-12-27T21:42:39.444901+00:00",
+      "sha256": "acf6e619a7f8551a4d8b6a1e833a390d97fa4ef12bbe11c3a22c965a5533cfa9",
+      "md5": "efe6446215a04b48d670effbbdd9659d",
+      "bytes": 18927
+    },
+    {
+      "file": "openalex-96.json",
+      "retrievedUtc": "2026-12-27T21:42:39.587887+00:00",
+      "sha256": "abf53138f6cfcbed82270e8435d79ecb4411d64000798750eec681e645d838b5",
+      "md5": "d7eb7dd8b7b23ab9b937054a33fe995d",
+      "bytes": 17933
+    },
+    {
+      "file": "openalex-97.json",
+      "retrievedUtc": "2026-12-27T21:42:39.857008+00:00",
+      "sha256": "bafec859450494771ea49a3248622e1f4a2f2da23149de77c588e782670020bd",
+      "md5": "a310cebfe5296c38144d3f12113cc27d",
+      "bytes": 20827
+    },
+    {
+      "file": "openalex-98.json",
+      "retrievedUtc": "2026-12-27T21:42:39.799078+00:00",
+      "sha256": "2d12c14c6f6f1f367aa18a09b86c6e2978f3998be1843bd0cfd6131393c05be4",
+      "md5": "938ad2c48dd6ee4df252e980f97be916",
+      "bytes": 18011
+    },
+    {
+      "file": "openalex-99.json",
+      "retrievedUtc": "2026-12-27T21:42:39.903834+00:00",
+      "sha256": "8fe405e5499f8e76b8b64af56ef602018b6e714143ce4a9cb9e37b6e3b599b07",
+      "md5": "0b5c742aa02e15c66088a243077b8644",
+      "bytes": 21403
+    },
+    {
+      "file": "openalex-100.json",
+      "retrievedUtc": "2026-12-27T21:42:40.021873+00:00",
+      "sha256": "72374d7abe0eca10dd13763efd7d3d1a951cc99c03e01254b36aa5179a07f7c4",
+      "md5": "6b33603f0a2d03f1d1a7ab635bc5e722",
+      "bytes": 18668
+    },
+    {
+      "file": "openalex-101.json",
+      "retrievedUtc": "2026-12-27T21:42:40.330191+00:00",
+      "sha256": "36dee5f4806d8ee6b5a5333fe319969ed6057206e48f44cbf8dc27380c6a4ee6",
+      "md5": "14eccf95a8e9d5e62a81e1a3c835658d",
+      "bytes": 19009
+    },
+    {
+      "file": "openalex-102.json",
+      "retrievedUtc": "2026-12-27T21:42:40.528494+00:00",
+      "sha256": "61affe3e5fdb53d2b6e7f6ac032324e49da3e176617ffcf16d8b7630b2d64977",
+      "md5": "839e9882a9068e3556864a445df95315",
+      "bytes": 18559
+    },
+    {
+      "file": "openalex-103.json",
+      "retrievedUtc": "2026-12-27T21:42:40.428003+00:00",
+      "sha256": "a228bc89503bca6833e2583e3e2631723bb8c17cc5299150df71495cd30f2ec3",
+      "md5": "466ac7e6baea7e318acd2c914cc3d00c",
+      "bytes": 19252
+    },
+    {
+      "file": "openalex-104.json",
+      "retrievedUtc": "2026-12-27T21:42:40.440172+00:00",
+      "sha256": "06404dd8e0b34eb2c5cca7b4187672839e3df18d751ccd2c7c8134cc34def3c6",
+      "md5": "c4294c5f97d935ef2ef1a484fd5c9677",
+      "bytes": 18847
+    },
+    {
+      "file": "openalex-105.json",
+      "retrievedUtc": "2026-12-27T21:42:40.994344+00:00",
+      "sha256": "dc11c52ae2d4f0456c9c161ef3dccf53e916213145c503e694260aaeeb5979b9",
+      "md5": "0c2fbaa6e08a270abcd7c1846cc16d14",
+      "bytes": 19341
+    },
+    {
+      "file": "openalex-106.json",
+      "retrievedUtc": "2026-12-27T21:42:41.797544+00:00",
+      "sha256": "c784a355aaf7506725ba3b44c57e26f533dbe8987739604ce2fb3e1205bc313b",
+      "md5": "3bf975ce09c46727af6178baffe67ae0",
+      "bytes": 20260
+    },
+    {
+      "file": "openalex-107.json",
+      "retrievedUtc": "2026-12-27T21:42:41.364421+00:00",
+      "sha256": "cf030cd7ce3c59073fd3c57f2bbddbeebe378bfb8feeaa167e97c65616a5e86f",
+      "md5": "b7e400c9729060c88bedcbecde5a52cc",
+      "bytes": 19094
+    },
+    {
+      "file": "openalex-108.json",
+      "retrievedUtc": "2026-12-27T21:42:41.430397+00:00",
+      "sha256": "f855c3055ca2320e6dd4509e0c2e35c98addebb74ffea26c2a31af24abfa3e23",
+      "md5": "0b3a160ac3a4a1c22cda55276bee3c20",
+      "bytes": 18573
+    },
+    {
+      "file": "openalex-109.json",
+      "retrievedUtc": "2026-12-27T21:42:42.000891+00:00",
+      "sha256": "1130693a5dc85ce59ca93f66d78fdc0655ecb9b5d99a5811ff349a26ba05c7d0",
+      "md5": "1a6cf6f57ac8b8a1abb747430c462fb3",
+      "bytes": 20334
+    },
+    {
+      "file": "openalex-110.json",
+      "retrievedUtc": "2026-12-27T21:42:42.341215+00:00",
+      "sha256": "7f379134544ab377d17bed8b329400cfd5bf8d2789f2025e5a9e5f62d11f8980",
+      "md5": "32e418cd6ed77d1f38c83880aa03fd97",
+      "bytes": 21636
+    },
+    {
+      "file": "openalex-111.json",
+      "retrievedUtc": "2026-12-27T21:42:42.696966+00:00",
+      "sha256": "4068ffe83193e81fc014824f4af4b7c9393dc6d6f2721a9077adf54fe3226d59",
+      "md5": "fd2a3662b0f444d83d59fe00b0f55371",
+      "bytes": 119945
+    },
+    {
+      "file": "openalex-112.json",
+      "retrievedUtc": "2026-12-27T21:42:43.251248+00:00",
+      "sha256": "949693259ce605b0cc97d3bb2c6b86e2c80f2549e25d31671a0ae5f75ed8fffc",
+      "md5": "0488eadc11e63fdf8962b60f18a7649b",
+      "bytes": 61702
+    },
+    {
+      "file": "openalex-113.json",
+      "retrievedUtc": "2026-12-27T21:42:42.634470+00:00",
+      "sha256": "d178d7c5cf390f3f7f04f3a46662f129c513fc22436e08a355305d386b6e82f9",
+      "md5": "b9bd3a08b0ad7df21faf7263adeda349",
+      "bytes": 30182
+    },
+    {
+      "file": "openalex-114.json",
+      "retrievedUtc": "2026-12-27T21:42:43.060519+00:00",
+      "sha256": "744156e59d0ec71d0c8b6e4c0d22bd969cd27b99edd60fa62fe19e6f7e5046f6",
+      "md5": "84fa9ce26e35d1e438f9c1254f1e5f56",
+      "bytes": 33997
+    },
+    {
+      "file": "openalex-115.json",
+      "retrievedUtc": "2026-12-27T21:42:43.292270+00:00",
+      "sha256": "d85c7c7939ad28713d4be087cf1e1eefb2341741c4a4443f7347b413fd73219e",
+      "md5": "7acbeca930ca3eab31120ceb8285f9b9",
+      "bytes": 32013
+    },
+    {
+      "file": "openalex-116.json",
+      "retrievedUtc": "2026-12-27T21:42:43.280713+00:00",
+      "sha256": "215e5ce6fe3ad56e5775e34c75de5c10663515e894feb5504f11b34bec056e66",
+      "md5": "f48ec214eba0511eea85818233f79834",
+      "bytes": 32540
+    },
+    {
+      "file": "openalex-117.json",
+      "retrievedUtc": "2026-12-27T21:42:43.700936+00:00",
+      "sha256": "0c367a627a55b376a7eab3d08c3829abf46a55f5ef98cdbca19aaa0a89867395",
+      "md5": "3f45ac460f4a24cc6cc1a294988aea6d",
+      "bytes": 34182
+    },
+    {
+      "file": "openalex-118.json",
+      "retrievedUtc": "2026-12-27T21:42:44.157480+00:00",
+      "sha256": "5299a3917369d9e7a3276755a28f16861957c83153708e38d83b439a0d3b42b3",
+      "md5": "f9e2a50f749df4d87dd1c0ee67d93193",
+      "bytes": 90956
+    },
+    {
+      "file": "openalex-119.json",
+      "retrievedUtc": "2026-12-27T21:42:44.417402+00:00",
+      "sha256": "6f9b36dc11ff450bac3905116664765df09a8bdb00a8137c7f59cff8dfcc8884",
+      "md5": "2c4f4d109af4b1ca20f2d4509754a704",
+      "bytes": 125980
+    },
+    {
+      "file": "openalex-120.json",
+      "retrievedUtc": "2026-12-27T21:42:44.468928+00:00",
+      "sha256": "e2afd881eb8151b856186eb248e98566867604d33493d2ca6f9c54b4d09cc0e2",
+      "md5": "4ace9d8e31e362e6afa2f14d238ea5be",
+      "bytes": 123715
+    },
+    {
+      "file": "openalex-121.json",
+      "retrievedUtc": "2026-12-27T21:42:44.853516+00:00",
+      "sha256": "06f1213b089e7c0f55e6d60305e7fc9a5beeab6f5e7fdd0014fa1f1646a9adc1",
+      "md5": "cf5fece8d8be5807f4fb7fd7c93d943a",
+      "bytes": 128273
+    },
+    {
+      "file": "openalex-122.json",
+      "retrievedUtc": "2026-12-27T21:42:45.102492+00:00",
+      "sha256": "a06824914da3330007be854c1eb63c91a63d4a77e237652285c3bfe0041d7fff",
+      "md5": "3c69086e2f5c3276835e0b1feae39b0c",
+      "bytes": 129875
+    },
+    {
+      "file": "openalex-123.json",
+      "retrievedUtc": "2026-12-27T21:42:45.336490+00:00",
+      "sha256": "ac2b0d754dd0a5f1772e5144c745f6e9474e9816c3620955f1efb99f5a1702f4",
+      "md5": "a4791abce4375f6d8033f9f420214095",
+      "bytes": 78753
+    },
+    {
+      "file": "openalex-124.json",
+      "retrievedUtc": "2026-12-27T21:42:45.354506+00:00",
+      "sha256": "f127d98b583780b33cac42c4ee6b8cd7fd6fd7e8372b0fe87c158a2b9f1ac119",
+      "md5": "6761a963de6454a5a8dac46cee9aefbf",
+      "bytes": 48911
+    },
+    {
+      "file": "openalex-125.json",
+      "retrievedUtc": "2026-12-27T21:42:46.135535+00:00",
+      "sha256": "7973d2459ab4b85edaa9476ef43383bb04a004ec84ff35ab158cdce4c7250ee2",
+      "md5": "d88983f8e1b26d86902ec1292c97c905",
+      "bytes": 110337
+    },
+    {
+      "file": "openalex-126.json",
+      "retrievedUtc": "2026-12-27T21:42:45.711462+00:00",
+      "sha256": "f216c9704ef7cc56cb2acdc18c300586f4eb5e116af1d681ad09ae75c49270e7",
+      "md5": "00d91826dedccb0d0e6768d454109f31",
+      "bytes": 101431
+    },
+    {
+      "file": "openalex-127.json",
+      "retrievedUtc": "2026-12-27T21:42:46.484012+00:00",
+      "sha256": "43fb65b57eb30a73aa47db120198571625bfb9b98f8edaf3368cbd79c9262f6a",
+      "md5": "bd7381af723f4ac141f5f99978b661ee",
+      "bytes": 110758
+    },
+    {
+      "file": "openalex-128.json",
+      "retrievedUtc": "2026-12-27T21:42:46.227967+00:00",
+      "sha256": "b8dc7d9551193975eebb84fd0489f9e2df02b1041a744cbcd4fd40121d522f5f",
+      "md5": "db464592c86400f5c54d75ce8f52eb62",
+      "bytes": 47306
+    },
+    {
+      "file": "openalex-129.json",
+      "retrievedUtc": "2026-12-27T21:42:46.720609+00:00",
+      "sha256": "16bb2f3761a07651d796f40534f8a8340d0bb91e9fa0ad42b376165525010a2c",
+      "md5": "bf690010ec4d598d7df057f3b647bb51",
+      "bytes": 70627
+    },
+    {
+      "file": "openalex-130.json",
+      "retrievedUtc": "2026-12-27T21:42:47.010256+00:00",
+      "sha256": "84a9dba49d8ddf7108472c927c704f8371191744b1e236deeeb2cfc09ed9e268",
+      "md5": "7c3226699b4a9512cf22a4d45836b4f7",
+      "bytes": 63425
+    },
+    {
+      "file": "openalex-131.json",
+      "retrievedUtc": "2026-12-27T21:42:46.720969+00:00",
+      "sha256": "a94feb11cddc66fb4d3521bc7579d9b9cb5598dc8aa731db5a265301e0215527",
+      "md5": "6f6c64ecb1e42a465f361a86c4eb0dfa",
+      "bytes": 73138
+    },
+    {
+      "file": "openalex-132.json",
+      "retrievedUtc": "2026-12-27T21:42:46.968652+00:00",
+      "sha256": "29f2d5b1521b948a4d6424e3af22e7d31bf57dc8b82869b259f6f573fc8c3890",
+      "md5": "74c96e4c12baf418eb68ea7885d0807e",
+      "bytes": 78090
+    },
+    {
+      "file": "openalex-133.json",
+      "retrievedUtc": "2026-12-27T21:42:47.647590+00:00",
+      "sha256": "4586556bf6ed1cb7de8280bd5d8e5498642a47ab0e90d07876a20bcabb1292e0",
+      "md5": "e8441e9d0fbfaf4219e8be1f0b57db68",
+      "bytes": 82615
+    },
+    {
+      "file": "openalex-134.json",
+      "retrievedUtc": "2026-12-27T21:42:47.615726+00:00",
+      "sha256": "e2f0c8d3ab3038b9b0f10672b1cefdfa4d4172f603aceb102bfb6e3815c075ff",
+      "md5": "26ae468309a7a9aec71f25d642d6a260",
+      "bytes": 59326
+    },
+    {
+      "file": "openalex-135.json",
+      "retrievedUtc": "2026-12-27T21:42:47.639231+00:00",
+      "sha256": "b3e7d0360b683488c276c3dc3d72598be66e452d021d12d062e4412fa60cd36e",
+      "md5": "f8d153ff05f4249d1c00e3fca3d1b099",
+      "bytes": 29705
+    },
+    {
+      "file": "openalex-136.json",
+      "retrievedUtc": "2026-12-27T21:42:47.591978+00:00",
+      "sha256": "c5bc3d3c1e69e608bd84cf03361c57f266f266d427f3cf506461e50655274e29",
+      "md5": "1a38e0d7fab85750df2a760ffcdd6eaa",
+      "bytes": 22104
+    },
+    {
+      "file": "openalex-137.json",
+      "retrievedUtc": "2026-12-27T21:42:48.299570+00:00",
+      "sha256": "78d9a4d3657e5bbceb897a1f7c1d3ba03c6f7cb91404210016a70e88bd1a3699",
+      "md5": "dddbb28c062ae285b1646a596b945e1d",
+      "bytes": 33827
+    },
+    {
+      "file": "openalex-138.json",
+      "retrievedUtc": "2026-12-27T21:42:48.304507+00:00",
+      "sha256": "8e9abcfc702ea9089a3b7478f0ba53bbf90d8322113fc90b9f2d296841eef885",
+      "md5": "eb9ac713ecd9dabdb78bcc7ab96db409",
+      "bytes": 39330
+    },
+    {
+      "file": "openalex-139.json",
+      "retrievedUtc": "2026-12-27T21:42:48.542332+00:00",
+      "sha256": "609e30279b7609a49fda9b1a65320161bb7ebd6873cc66ef113ea5a2e4c2b643",
+      "md5": "778515d2d4bf57ca8c174095b55b97e7",
+      "bytes": 59442
+    },
+    {
+      "file": "openalex-140.json",
+      "retrievedUtc": "2026-12-27T21:42:48.556220+00:00",
+      "sha256": "1c0812f2e1b68466d9a921819a8d8a53b081e7b249f9ffc943dcfb3662868954",
+      "md5": "550eeb24b53403d60fa748dd3e3cfea7",
+      "bytes": 85502
+    },
+    {
+      "file": "openalex-141.json",
+      "retrievedUtc": "2026-12-27T21:42:49.233619+00:00",
+      "sha256": "5e1152f68842c19cac163bbfc6d4971d42140abf2c262f2b1dd1d60f5d972fc1",
+      "md5": "a29ada4a050d11a3fdf4ae4b3f665a46",
+      "bytes": 67844
+    },
+    {
+      "file": "openalex-142.json",
+      "retrievedUtc": "2026-12-27T21:42:49.170662+00:00",
+      "sha256": "8f32a2412fadab4013f33f8d928bcb5754f117721e26c33612e8df55a984d7ae",
+      "md5": "85c6a3e12e802b3ab566159010a38362",
+      "bytes": 66340
+    },
+    {
+      "file": "openalex-143.json",
+      "retrievedUtc": "2026-12-27T21:42:49.787671+00:00",
+      "sha256": "0a1299c0450d6b6ada1a1feeb1dc673493e89374d74e19d01d5f7b2d1d282d15",
+      "md5": "58d88cd4fb0c57568efa52204f8fa558",
+      "bytes": 61662
+    },
+    {
+      "file": "openalex-144.json",
+      "retrievedUtc": "2026-12-27T21:42:49.440806+00:00",
+      "sha256": "1c32e1fba58d0a0eed37032480f64098430d6a4abf81315f4a82eb2f3aec03eb",
+      "md5": "a60088c020ec8a8ccc3eed9662e34535",
+      "bytes": 72420
+    },
+    {
+      "file": "openalex-145.json",
+      "retrievedUtc": "2026-12-27T21:42:50.269352+00:00",
+      "sha256": "3f56df21c95040226e9691f97088a7449e0137dc71a1dd13126b1d5de5b75e71",
+      "md5": "4c02e6d293271426551ae2ef3ef1afae",
+      "bytes": 79316
+    },
+    {
+      "file": "openalex-146.json",
+      "retrievedUtc": "2026-12-27T21:42:50.228912+00:00",
+      "sha256": "3493b8aed4361f56b3d7e819a22529e06e66e1ae4acd942588943558ed7994c9",
+      "md5": "52f819cd473d03598161b8f2864600b8",
+      "bytes": 52029
+    },
+    {
+      "file": "openalex-147.json",
+      "retrievedUtc": "2026-12-27T21:42:50.621326+00:00",
+      "sha256": "3527bd1ccf1b1a089005a9f3cfff7117f9872f8bb94c3f8f47d2229fc11ea0fd",
+      "md5": "cc0bff8f7854f0132fa99fab1831a7e7",
+      "bytes": 49932
+    },
+    {
+      "file": "openalex-148.json",
+      "retrievedUtc": "2026-12-27T21:42:50.808940+00:00",
+      "sha256": "29f6f01b346924d5687d5fdb3aefa058b58b82d0a6ff0298330c59d7714b89f8",
+      "md5": "069f20415ddaaf4dc5823483157ab3ed",
+      "bytes": 106706
+    },
+    {
+      "file": "openalex-149.json",
+      "retrievedUtc": "2026-12-27T21:42:50.974743+00:00",
+      "sha256": "d2760c286b40d436d8f8d3b0e4a8ee4984bc5f845bef1e45da62371681aae2d4",
+      "md5": "50aa3f0fed86a645b1a328ebc8a6c305",
+      "bytes": 104276
+    },
+    {
+      "file": "openalex-150.json",
+      "retrievedUtc": "2026-12-27T21:42:51.220043+00:00",
+      "sha256": "79c6fe704ca3cb5f7789e215809bcc890f4134c29b0ba8c03c451fef197dcb9b",
+      "md5": "727172a58a1a8d098c9cb7eb1214f61d",
+      "bytes": 79655
+    },
+    {
+      "file": "openalex-151.json",
+      "retrievedUtc": "2026-12-27T21:42:51.469249+00:00",
+      "sha256": "1d1dc33f80dfd617d3cc1c1b21ab10ac2fe8f6d7f3b0ef568350cf74228cbc88",
+      "md5": "5f0aefb010fbfcb42a579239d7864783",
+      "bytes": 102199
+    },
+    {
+      "file": "openalex-152.json",
+      "retrievedUtc": "2026-12-27T21:42:51.942801+00:00",
+      "sha256": "9999b8b9d355a1130560872c366531183e23a744715ed9a39e6beeb420e9998b",
+      "md5": "f5f6d293165852bc53c77b2eeafb633e",
+      "bytes": 89307
+    },
+    {
+      "file": "openalex-153.json",
+      "retrievedUtc": "2026-12-27T21:42:52.082361+00:00",
+      "sha256": "c34f53597cd9a6785caec9e1cd20253558dc12b7af25b240e8802815365409b7",
+      "md5": "5891102fe5feda8ebd939afd14b61582",
+      "bytes": 101698
+    },
+    {
+      "file": "openalex-154.json",
+      "retrievedUtc": "2026-12-27T21:42:52.164545+00:00",
+      "sha256": "cdba9567ff7792f0a9065c00aa13acf0a4e1369d994a68b9460c7213dcd95ffd",
+      "md5": "b1ee0b3d74b15653c80585c3dd87cad9",
+      "bytes": 90139
+    },
+    {
+      "file": "openalex-155.json",
+      "retrievedUtc": "2026-12-27T21:42:52.310789+00:00",
+      "sha256": "16ec52238f794916e659fc11519ddc825be0f857667978a8e8ff9d5fb73e432d",
+      "md5": "f2944dc78dc3353ae2eed82bbc70893a",
+      "bytes": 62793
+    },
+    {
+      "file": "openalex-156.json",
+      "retrievedUtc": "2026-12-27T21:42:52.885450+00:00",
+      "sha256": "37affeaab6be384c4a9709b2f24f9427e833bb0bb864aff55540de0ed24dc10b",
+      "md5": "74b9913640daba9f2a8e5a68057a21db",
+      "bytes": 58718
+    },
+    {
+      "file": "openalex-157.json",
+      "retrievedUtc": "2026-12-27T21:42:52.919676+00:00",
+      "sha256": "9a75b0c3e854a48c578a3a4dd901afff2bd36e19ca95c73ce5497cf8d1ebae06",
+      "md5": "01a4a273c0d06eccdf344430dab4c629",
+      "bytes": 60505
+    },
+    {
+      "file": "openalex-158.json",
+      "retrievedUtc": "2026-12-27T21:42:52.841619+00:00",
+      "sha256": "804dd6419776f43919cec7b49c0c798425ab9fc9ac6a5b05a9f7a411eec2a920",
+      "md5": "09c1dacf061bf5df722fbd5468638c8f",
+      "bytes": 54875
+    },
+    {
+      "file": "openalex-159.json",
+      "retrievedUtc": "2026-12-27T21:42:53.419473+00:00",
+      "sha256": "3e5c38bc84ea11aebf978891d9ba985f274e6e69567592f3a54654adec8d152e",
+      "md5": "71e0b4afd1501473b1423f816c847305",
+      "bytes": 60432
+    },
+    {
+      "file": "openalex-160.json",
+      "retrievedUtc": "2026-12-27T21:42:53.684270+00:00",
+      "sha256": "895a789148708c7d5310e04555badc94b815086aafa72f21b54aca7b4d32e72b",
+      "md5": "12cbd363a67389f3bc6cd8a94654b4dd",
+      "bytes": 62110
+    },
+    {
+      "file": "openalex-161.json",
+      "retrievedUtc": "2026-12-27T21:42:54.525081+00:00",
+      "sha256": "faa2a162e1169f6943493d8726339a5e9c411cf971bfebd1b29d49ee2b12a0bf",
+      "md5": "b6ff9b6d8e8f6c0a69c1b691282841f4",
+      "bytes": 99353
+    },
+    {
+      "file": "openalex-162.json",
+      "retrievedUtc": "2026-12-27T21:42:54.253396+00:00",
+      "sha256": "162ac2814fbb10423bae80a031d2a3140130c6c4755d37fef93e5e245349c615",
+      "md5": "b3246b6d5fe0585665ea5c8221e52f22",
+      "bytes": 104564
+    },
+    {
+      "file": "openalex-163.json",
+      "retrievedUtc": "2026-12-27T21:42:53.909483+00:00",
+      "sha256": "cb653e639476a5a86a4ea980f9535769427035db1eb428039ebcd6df251ef01a",
+      "md5": "9145f03484801c6b502dd93ac252e249",
+      "bytes": 124013
+    },
+    {
+      "file": "openalex-164.json",
+      "retrievedUtc": "2026-12-27T21:42:54.349371+00:00",
+      "sha256": "24fcf56d19e35a67d8b2a1832c7dcbfe54bef5d27159bc533cfb164f8fdd8194",
+      "md5": "02b7cf1eb02ef7f1cb88104a5df66112",
+      "bytes": 46128
+    },
+    {
+      "file": "openalex-165.json",
+      "retrievedUtc": "2026-12-27T21:42:54.550036+00:00",
+      "sha256": "8c640fd2bc0873feba80445040bb513abedd33e7539c3a2d8baf8c9ae2b2519e",
+      "md5": "53b1012034f9308bbe7fddf020549b2f",
+      "bytes": 65760
+    },
+    {
+      "file": "openalex-166.json",
+      "retrievedUtc": "2026-12-27T21:42:55.798977+00:00",
+      "sha256": "bcf798ea184cd88ef382fe67c95ab8ee3d3f83be71ffa9f4902f25673252be66",
+      "md5": "a7d7c80817a21cbf8c6330e1a74cafbd",
+      "bytes": 87675
+    },
+    {
+      "file": "openalex-167.json",
+      "retrievedUtc": "2026-12-27T21:42:55.263930+00:00",
+      "sha256": "eb2c619fdedd0ae71efd0a7968136888fdc94a2fc68f3a2cc69cf7337069335a",
+      "md5": "592ed9c993e190b260c91f944e78b589",
+      "bytes": 94831
+    },
+    {
+      "file": "openalex-168.json",
+      "retrievedUtc": "2026-12-27T21:42:55.564349+00:00",
+      "sha256": "d47e3996b83df9bc96901355c16cc0f6edece24a1071925910ba095a95a88c04",
+      "md5": "4ec4ae9c7168997ebb87b497c3c8411e",
+      "bytes": 67907
+    },
+    {
+      "file": "openalex-169.json",
+      "retrievedUtc": "2026-12-27T21:42:55.488954+00:00",
+      "sha256": "993f6ded1a28e8139ed59aa404af23ad3734384c6eae4918bca1e02733dfdc27",
+      "md5": "2d8545efb0d7cc2e29d25d7988f9e1b9",
+      "bytes": 64334
+    },
+    {
+      "file": "openalex-170.json",
+      "retrievedUtc": "2026-12-27T21:42:56.152868+00:00",
+      "sha256": "29b0d859d363bf3848a6b4d0d4ac08aafdf7f18b6f5cd9331d708248c25daf49",
+      "md5": "5cd2d5655cd3344f64a7ed808b2bee1a",
+      "bytes": 69647
+    },
+    {
+      "file": "openalex-171.json",
+      "retrievedUtc": "2026-12-27T21:42:56.611905+00:00",
+      "sha256": "f719d1bd7d921b1853e81389db5c8c8a16349d14230ab6948be8bcb1d4d508da",
+      "md5": "2ba3aaf8aa4ee5dab35ad45a408a3823",
+      "bytes": 102042
+    },
+    {
+      "file": "openalex-172.json",
+      "retrievedUtc": "2026-12-27T21:42:56.010082+00:00",
+      "sha256": "8e1f960a344f27e71e7dffaed8f80a8309dffe57b888b8c33c06d48421ee9f94",
+      "md5": "32bd3b2a44215392102952619c150271",
+      "bytes": 92647
+    },
+    {
+      "file": "openalex-173.json",
+      "retrievedUtc": "2026-12-27T21:42:57.055755+00:00",
+      "sha256": "a7134a3912c941445361f45aa9ddcc098b0e9bed7cffadd5de97bd394fafe991",
+      "md5": "345c7fd507300fe3be276e1427833927",
+      "bytes": 108709
+    },
+    {
+      "file": "openalex-174.json",
+      "retrievedUtc": "2026-12-27T21:42:57.107220+00:00",
+      "sha256": "6459ce755facf6ce666804ee5ed38718229dca4de73612d7f1cca0ae18bcc644",
+      "md5": "b480db69926c9617c9796d1b5c0f145c",
+      "bytes": 100798
+    },
+    {
+      "file": "openalex-175.json",
+      "retrievedUtc": "2026-12-27T21:42:57.205335+00:00",
+      "sha256": "3b52c4b0b489afc7977d3b2caebb186ba59ff2ed4ae9f13b9e149a88ea659c5c",
+      "md5": "36cd19f656239878b57e7723d20469a8",
+      "bytes": 99899
+    },
+    {
+      "file": "openalex-176.json",
+      "retrievedUtc": "2026-12-27T21:42:58.089210+00:00",
+      "sha256": "438cef2ad9d2d7f24909c963a9631a3eab436dfa2c4c4d9e862243b1a0e81297",
+      "md5": "148c9b46ca47ada969cbab4de36589fc",
+      "bytes": 133693
+    },
+    {
+      "file": "openalex-177.json",
+      "retrievedUtc": "2026-12-27T21:42:58.345459+00:00",
+      "sha256": "b8efc9c7b7c19d987865c097e9ac1b491168b009d5336768af779b417978d5fe",
+      "md5": "999df484da7fb48ffb511c9673066954",
+      "bytes": 138895
+    },
+    {
+      "file": "openalex-178.json",
+      "retrievedUtc": "2026-12-27T21:42:58.133893+00:00",
+      "sha256": "d9b07d5dc09d4a020152243451a2121a3e94822b6ad95a78c286e44088014a9f",
+      "md5": "eeb959be6c7eacb51c80a925c45a2d2d",
+      "bytes": 127270
+    },
+    {
+      "file": "openalex-179.json",
+      "retrievedUtc": "2026-12-27T21:42:57.963970+00:00",
+      "sha256": "93757309bec4ed681dc13e0e7052ba1f3f906b5cd3b06c7e9d3b5a2cb6389974",
+      "md5": "8eff86d5b7ebb06f11ebff8b25f8a629",
+      "bytes": 135412
+    },
+    {
+      "file": "openalex-180.json",
+      "retrievedUtc": "2026-12-27T21:42:58.949127+00:00",
+      "sha256": "c63c31fab0e85d24ef85a7d1ba42d09b20f497adc87ce6b4cb3dbd5c0f5798c6",
+      "md5": "a1a584bebe411a1587d9ce07d803b595",
+      "bytes": 98321
+    },
+    {
+      "file": "openalex-181.json",
+      "retrievedUtc": "2026-12-27T21:42:59.414895+00:00",
+      "sha256": "e6673efc4ceb31aef6242234edde8af2a2bd5c6c2cb71c2c924a3c17b6e6ebb2",
+      "md5": "d243d908737a41949d36a25664daeb02",
+      "bytes": 129850
+    },
+    {
+      "file": "openalex-182.json",
+      "retrievedUtc": "2026-12-27T21:42:59.272295+00:00",
+      "sha256": "abb0e71098f116451509f334a24b2f7518caa1ccb829b2ca86675b040188434a",
+      "md5": "ae020598e58f780c1126c1e4ad11a76b",
+      "bytes": 105868
+    },
+    {
+      "file": "openalex-183.json",
+      "retrievedUtc": "2026-12-27T21:42:59.469730+00:00",
+      "sha256": "2c4651f1f095ad8dfff8f1f401161a7b11ee3f85b65f9df2fbb5fa83ffc6a64f",
+      "md5": "b0768d41be17768a35c5d0a172482bc9",
+      "bytes": 135204
+    },
+    {
+      "file": "openalex-184.json",
+      "retrievedUtc": "2026-12-27T21:42:59.400932+00:00",
+      "sha256": "3f58287fbc85ee97a0155b9c6a8b583ddc047d178c56690d386eeb4daed883ba",
+      "md5": "a4a9885afc0c21f8f9d51b37a4146f0f",
+      "bytes": 78299
+    },
+    {
+      "file": "openalex-185.json",
+      "retrievedUtc": "2026-12-27T21:43:00.424964+00:00",
+      "sha256": "caf03344449d21f505aca335549c883f77e2740b496ee15866df0ab7037b3646",
+      "md5": "fa5c6f4b3dbae196d598178e612ab05f",
+      "bytes": 104075
+    },
+    {
+      "file": "openalex-186.json",
+      "retrievedUtc": "2026-12-27T21:43:00.549218+00:00",
+      "sha256": "5a5726f680512e3434706b722592d933f93c7749c2064f236c7b9f7441095815",
+      "md5": "56786e1bbad2dd9967491843734d3253",
+      "bytes": 118477
+    },
+    {
+      "file": "openalex-187.json",
+      "retrievedUtc": "2026-12-27T21:43:00.351116+00:00",
+      "sha256": "1de523a8cdfbf0d3b85ccae4d71dddf4a6533f8e104555bb082d5612755291ee",
+      "md5": "649425b3aa8af223533558b59bdccbda",
+      "bytes": 168520
+    },
+    {
+      "file": "openalex-188.json",
+      "retrievedUtc": "2026-12-27T21:43:00.128480+00:00",
+      "sha256": "7bd34ba858bb6af1023b5d393314bc9032c182fe90ddd1060c5da54500c556cc",
+      "md5": "0eb4f96b767a1a9d36b4f2bafd575f6f",
+      "bytes": 80463
+    },
+    {
+      "file": "openalex-189.json",
+      "retrievedUtc": "2026-12-27T21:43:00.973693+00:00",
+      "sha256": "a3f3147156a028d1c9fcb59683c6003125e2e560b487f66ca1419de7eefb3c9a",
+      "md5": "cf23ec3407848ce5aabd704e071779ed",
+      "bytes": 55461
+    },
+    {
+      "file": "openalex-190.json",
+      "retrievedUtc": "2026-12-27T21:43:01.550671+00:00",
+      "sha256": "c79358ed3b5cab9a5239df256a1305ff09e8f3cb44827c2fc0ae724182a46307",
+      "md5": "d5fb1ecdbdc8ad5395a13ccfc9017737",
+      "bytes": 100471
+    },
+    {
+      "file": "openalex-191.json",
+      "retrievedUtc": "2026-12-27T21:43:01.382561+00:00",
+      "sha256": "86e82aebcbc3a66215a0fa50c26a0bc5b9f2f706c1a8eac0d1c02f3b9a38d9e6",
+      "md5": "5c4e1b611c73c62c762b67e83e0b9da9",
+      "bytes": 90504
+    },
+    {
+      "file": "openalex-192.json",
+      "retrievedUtc": "2026-12-27T21:43:01.410055+00:00",
+      "sha256": "ed58599078edb8e4243afb1fb48807e5f69f21c5746d46030761b6f89d94e9ed",
+      "md5": "a18fb3f715db110028d55a52bb521fb8",
+      "bytes": 57569
+    },
+    {
+      "file": "openalex-193.json",
+      "retrievedUtc": "2026-12-27T21:43:02.082349+00:00",
+      "sha256": "d384edcdb634fcb953db8735b885f4647777ab80cca40d497bbfe684aac701a6",
+      "md5": "461dda9da361ea6fd42fcd377b34d784",
+      "bytes": 67682
+    },
+    {
+      "file": "openalex-194.json",
+      "retrievedUtc": "2026-12-27T21:43:02.001048+00:00",
+      "sha256": "c5fec5ebfbd7547148f2866b631bb99b9d683a30d367cae91c9568621e996c28",
+      "md5": "3cdf2700e3bf160d86588f834405f10e",
+      "bytes": 64465
+    },
+    {
+      "file": "openalex-195.json",
+      "retrievedUtc": "2026-12-27T21:43:02.062033+00:00",
+      "sha256": "5af5b7d5cb073f5880b2b4d07fdeff271fcc42f3431615f3e275dd73b235c97c",
+      "md5": "f965b7acac8d129ed9e96c0555609cf9",
+      "bytes": 67186
+    },
+    {
+      "file": "openalex-196.json",
+      "retrievedUtc": "2026-12-27T21:43:02.510698+00:00",
+      "sha256": "2ea4387551bada5da85dd4148cc615be557e89c97cedbf68fdc54db06544ad9b",
+      "md5": "8a0fc55e6c3c170cc7a80a0db7bee2b4",
+      "bytes": 65224
+    },
+    {
+      "file": "openalex-197.json",
+      "retrievedUtc": "2026-12-27T21:43:02.466512+00:00",
+      "sha256": "3175344cc370864141261082869661da2405a47b557bb001a8d1da7ef8f208c9",
+      "md5": "ec435643650e9e1360f5f304bad40580",
+      "bytes": 67286
+    },
+    {
+      "file": "openalex-198.json",
+      "retrievedUtc": "2026-12-27T21:43:03.000732+00:00",
+      "sha256": "11aa5a9e5805e54ade1be6e66560b3c4bf35e4f18125bca14e06dd8450ef2bcf",
+      "md5": "880bea2335c5475485e00391637dce74",
+      "bytes": 72278
+    },
+    {
+      "file": "openalex-199.json",
+      "retrievedUtc": "2026-12-27T21:43:02.904564+00:00",
+      "sha256": "adad8e8dd0657f57e296b42e3b85dbdeca4ac5319d317a7e7801ffb94f11828d",
+      "md5": "92fda14c670cbe344da1d8ddb19a109a",
+      "bytes": 68321
+    },
+    {
+      "file": "openalex-200.json",
+      "retrievedUtc": "2026-12-27T21:43:03.452859+00:00",
+      "sha256": "4b16595849a06d870b5d271e1a1fc750deb2b6d44265d07a67fbfccbf78dabb5",
+      "md5": "8d39c0f750f6be5ed9b8d3cb8f2138c7",
+      "bytes": 74637
+    },
+    {
+      "file": "openalex-201.json",
+      "retrievedUtc": "2026-12-27T21:43:03.410307+00:00",
+      "sha256": "f7d446bdbec710f064d86b8bbdedb2d6d9780db323da8457db38a276f1d9f57c",
+      "md5": "c93bfd0c318fad39653936603d899f91",
+      "bytes": 74161
+    },
+    {
+      "file": "openalex-202.json",
+      "retrievedUtc": "2026-12-27T21:43:03.771787+00:00",
+      "sha256": "e417780d911ef06406be20d5a632daae282a2fed134bcb10339c7611b4fc112b",
+      "md5": "c013bdf8de73545bc18635df23f374b5",
+      "bytes": 69380
+    },
+    {
+      "file": "openalex-203.json",
+      "retrievedUtc": "2026-12-27T21:43:03.885952+00:00",
+      "sha256": "e4392bf490498cfd409b018b42c94e76a180ff5ed2354f3551cf6ced8873122b",
+      "md5": "3e2b6ce5f1ef7e9d5dedbc4feb5293b5",
+      "bytes": 75261
+    },
+    {
+      "file": "openalex-204.json",
+      "retrievedUtc": "2026-12-27T21:43:04.280204+00:00",
+      "sha256": "4c0862236a0a8363aae9c9d03f86ddc4b7d3a82ef819e745689766ba05e514ea",
+      "md5": "70156afb8cde96a7cdcfa9f1567e1ee3",
+      "bytes": 68960
+    },
+    {
+      "file": "openalex-205.json",
+      "retrievedUtc": "2026-12-27T21:43:03.943704+00:00",
+      "sha256": "3c919c1949538d10e32917403c8aff16d213ed71d0be6c14e203043dae1cad62",
+      "md5": "fb6476819d5bb32fb134c202432e60b0",
+      "bytes": 81821
+    },
+    {
+      "file": "openalex-206.json",
+      "retrievedUtc": "2026-12-27T21:43:04.636554+00:00",
+      "sha256": "a7f1124fa15a7a912c4f78c33c6119a69f1481aaa536715e003a0c287fec169d",
+      "md5": "d29fc0211c08e0dab0946080172afa92",
+      "bytes": 78802
+    },
+    {
+      "file": "openalex-207.json",
+      "retrievedUtc": "2026-12-27T21:43:04.759089+00:00",
+      "sha256": "1c36db949ca110c20d0e93a51642ce8963108d9528cb9e9a3387dc4be674e96b",
+      "md5": "20812d39e1d516301d807bc855e2ac6a",
+      "bytes": 70575
+    },
+    {
+      "file": "openalex-208.json",
+      "retrievedUtc": "2026-12-27T21:43:04.847940+00:00",
+      "sha256": "0aa985c0764ab1af2dcbf346194cebc9f746bf72bd34915b7f4c1c2fd9b518a2",
+      "md5": "521e9ed291bac6d87864f48f5caaafac",
+      "bytes": 70581
+    },
+    {
+      "file": "openalex-209.json",
+      "retrievedUtc": "2026-12-27T21:43:05.164296+00:00",
+      "sha256": "490b566b6f3a820558ab222d532bbaec00981fdd116f02180a5bef4dfd030948",
+      "md5": "8a36f3deffa29151aaffd05b78ce518b",
+      "bytes": 81072
+    },
+    {
+      "file": "openalex-210.json",
+      "retrievedUtc": "2026-12-27T21:43:05.325092+00:00",
+      "sha256": "51f0452117fd61f27d6573a60228c3ff40dc0c9e2b1a9c1c8bb567884dd49fb3",
+      "md5": "ebf0abcdcadcc610200a884f1134dc51",
+      "bytes": 59859
+    },
+    {
+      "file": "openalex-211.json",
+      "retrievedUtc": "2026-12-27T21:43:05.609922+00:00",
+      "sha256": "0c28c0341d402bcf75cee6c84ddbf9439d6e3e3cd162287e937fe604cb9526ef",
+      "md5": "b82b5563960e2ad171f9989b4dc46fb3",
+      "bytes": 60327
+    },
+    {
+      "file": "openalex-212.json",
+      "retrievedUtc": "2026-12-27T21:43:05.768966+00:00",
+      "sha256": "b18a603e9c0593471294046d96042d1bcf8e7f0bf76a33477a77f98cc1644211",
+      "md5": "a6ef091ba3b40fa579aae6fd7d6fe16c",
+      "bytes": 70911
+    },
+    {
+      "file": "openalex-213.json",
+      "retrievedUtc": "2026-12-27T21:43:06.094059+00:00",
+      "sha256": "d154d2990f0b16a9738617099540078577bd18f933a974bef7a3e07fcd894072",
+      "md5": "c556acca666062c4e687131f989f6c69",
+      "bytes": 90415
+    },
+    {
+      "file": "openalex-214.json",
+      "retrievedUtc": "2026-12-27T21:43:06.252378+00:00",
+      "sha256": "9aca29ac9a2330e6a6d387c7210274ad33035c62564110c0091df38fb5edaa70",
+      "md5": "5f6d943067c6fe2cf5f60cbc6a62199b",
+      "bytes": 81895
+    },
+    {
+      "file": "openalex-215.json",
+      "retrievedUtc": "2026-12-27T21:43:06.676026+00:00",
+      "sha256": "a8b0f4ebc0f0080088b0739089ac8f1ca789c80ddf4cabf0de442e508834e4d7",
+      "md5": "7600ed4de93ed77610aa8f2d34e104f9",
+      "bytes": 75666
+    },
+    {
+      "file": "openalex-216.json",
+      "retrievedUtc": "2026-12-27T21:43:06.726558+00:00",
+      "sha256": "ce24648102ae12559c877b237d6a30171e51cdc02c851c2b4aae0d8f461f7855",
+      "md5": "40cf708aef00efd642b244111c891570",
+      "bytes": 92682
+    },
+    {
+      "file": "openalex-217.json",
+      "retrievedUtc": "2026-12-27T21:43:07.195370+00:00",
+      "sha256": "64460dc719efcadec9546196fd5957433c93dfcc2cff1294f089da777b6f88c9",
+      "md5": "e1da35d4c045de40c3c31e33b3969a97",
+      "bytes": 87319
+    },
+    {
+      "file": "openalex-218.json",
+      "retrievedUtc": "2026-12-27T21:43:07.866124+00:00",
+      "sha256": "e49560e9cd951095b552cf4f499d3146dc9e6b6963bbd293a5496c13db3f7115",
+      "md5": "4b14822e3ba3e1460d9169de7e0bab7c",
+      "bytes": 114766
+    },
+    {
+      "file": "openalex-219.json",
+      "retrievedUtc": "2026-12-27T21:43:07.699350+00:00",
+      "sha256": "dbd7da316375bde6265bcdf9c256e35c014a89dada42f77147c15ebfbeb05135",
+      "md5": "8619a07a6da5f169394a4d3134ed75e5",
+      "bytes": 106231
+    },
+    {
+      "file": "openalex-220.json",
+      "retrievedUtc": "2026-12-27T21:43:07.782354+00:00",
+      "sha256": "672ad60f2b877aebe8a79ed9d7d84d044998032f6c31b6756c4357255700d641",
+      "md5": "3712b3ce20eefeeaf8acdaced27d5e0a",
+      "bytes": 105228
+    },
+    {
+      "file": "openalex-221.json",
+      "retrievedUtc": "2026-12-27T21:43:08.319962+00:00",
+      "sha256": "ab816ddf1329ec58570f91de178c353c968da56c7e97ea9c428bce63c1625f7f",
+      "md5": "3bde6582282dd5e360f362610a3b63f0",
+      "bytes": 112636
+    },
+    {
+      "file": "openalex-222.json",
+      "retrievedUtc": "2026-12-27T21:43:08.783542+00:00",
+      "sha256": "3ccb613571c2bf068ac57db42a8118509fc6d8ad40bd87ce66149b438aa51740",
+      "md5": "852532c73a8e7538bf721363f1a6f135",
+      "bytes": 117994
+    },
+    {
+      "file": "openalex-223.json",
+      "retrievedUtc": "2026-12-27T21:43:08.531175+00:00",
+      "sha256": "68b9048fdba1cc09bbf12c0314e0f10e0f88925ceae2bf86211abae1d13791d7",
+      "md5": "f723892ba086f3ce3fd2bde6ee92fb7c",
+      "bytes": 90810
+    },
+    {
+      "file": "openalex-224.json",
+      "retrievedUtc": "2026-12-27T21:43:08.860336+00:00",
+      "sha256": "15f99a78e448c5d1c402ca73e586244b5226588ef09b46fc6a0ac6e07549fae3",
+      "md5": "0bb49255fc475359f63d521177614a98",
+      "bytes": 78066
+    },
+    {
+      "file": "openalex-225.json",
+      "retrievedUtc": "2026-12-27T21:43:09.610150+00:00",
+      "sha256": "db9db843dcfbc85126bc308df75c325eb189683d16c5aeb0178f053d68545996",
+      "md5": "b793a7d76b3ee82a47419caa93ce8b0a",
+      "bytes": 61468
+    },
+    {
+      "file": "openalex-226.json",
+      "retrievedUtc": "2026-12-27T21:43:09.468395+00:00",
+      "sha256": "6f94d86b7e6b65056a44b0423e046185f0c5d981689d57df8eb1218b964d4766",
+      "md5": "4a8cb6ce9d901aac11003bc260ab7546",
+      "bytes": 51474
+    },
+    {
+      "file": "openalex-227.json",
+      "retrievedUtc": "2026-12-27T21:43:09.664263+00:00",
+      "sha256": "d2834ef81187634160786db15f76649984ea0dc3ebac8de996bd859eedab0ec8",
+      "md5": "61ad30e0e83903d3b0c7eaec94104b78",
+      "bytes": 57154
+    },
+    {
+      "file": "openalex-228.json",
+      "retrievedUtc": "2026-12-27T21:43:09.987330+00:00",
+      "sha256": "a7dade7b3a83761518686cd745e2d50384b5083c335663c902e9e310b7d3f220",
+      "md5": "8f19850b759c446aae543e53d992f25e",
+      "bytes": 104830
+    },
+    {
+      "file": "openalex-229.json",
+      "retrievedUtc": "2026-12-27T21:43:10.060100+00:00",
+      "sha256": "66da24fd2624f14867d511f88e28e017f9b1ad671721b126d82b67480179c530",
+      "md5": "28eb92fa4a1ef1977825e8d7a6a04353",
+      "bytes": 94887
+    },
+    {
+      "file": "openalex-230.json",
+      "retrievedUtc": "2026-12-27T21:43:10.626388+00:00",
+      "sha256": "b756216341baf73aeaab602e8c18e1ea6e3b0ab6735a4064547d751c62460275",
+      "md5": "ddb49c4f7533e4e2e1693959ec2d3c6c",
+      "bytes": 47127
+    }
+  ]
+}

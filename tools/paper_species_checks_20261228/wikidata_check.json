@@ -1,0 +1,15 @@
+{
+  "endpoint": "https://query.wikidata.org/sparql",
+  "seed": 20261228,
+  "retrievedUtc": "2026-12-27T22:03:06.643716+00:00",
+  "own": {
+    "sampled": 100,
+    "cited": 100,
+    "notCited": []
+  },
+  "other": {
+    "sampled": 100,
+    "cited": 100,
+    "notCited": []
+  }
+}

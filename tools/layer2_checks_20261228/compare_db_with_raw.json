@@ -1,0 +1,117 @@
+{
+  "pilotTaxa": 300,
+  "snapshots": [
+    {
+      "key": "2ed6f3d9a5efca1a6e79f1d620f0ba6cc3a18a9d07dd2786c947cedbab6ff54d",
+      "state": "VALIDATED"
+    }
+  ],
+  "labels": {
+    "Assertion": 47267,
+    "Compound": 25840,
+    "Evidence": 76292,
+    "ExternalId": 296,
+    "ImportRun": 2,
+    "ImportSnapshot": 1,
+    "L2Run": 2,
+    "L2Snapshot": 1,
+    "L2Source": 3,
+    "RdfTerm": 1385,
+    "RdfTriple": 2646,
+    "Reference": 11530,
+    "SourceArtifact": 1,
+    "Taxon": 579,
+    "VernacularName": 238,
+    "VhoClass": 71
+  },
+  "relationships": {
+    "ASSERTS": 2646,
+    "CITES": 75118,
+    "EVIDENCE_FOR": 76292,
+    "FROM_SOURCE": 76293,
+    "INCLUDES": 76292,
+    "OBJECT": 49913,
+    "PREDICATE": 2646,
+    "SUBJECT": 49913,
+    "TARGETS": 4
+  },
+  "evidenceDegrees": [
+    {
+      "a": 1,
+      "s": 1,
+      "i": 1,
+      "c": 1,
+      "n": 75118
+    },
+    {
+      "a": 1,
+      "s": 1,
+      "i": 1,
+      "c": 0,
+      "n": 1174
+    }
+  ],
+  "assertionDegrees": [
+    {
+      "s": 1,
+      "o": 1,
+      "n": 47267
+    }
+  ],
+  "foundIn": {
+    "raw": 75118,
+    "database": 75118,
+    "onlyInRaw": 0,
+    "onlyInDatabase": 0,
+    "duplicateRows": 0,
+    "statusDiffers": 0,
+    "validatedInRaw": 18,
+    "rawRows": 75153,
+    "taxa": 300,
+    "taxonNameDiffers": 0,
+    "referenceDoiDiffers": 0,
+    "references": 11530
+  },
+  "hasIdentifier": {
+    "raw": 299,
+    "database": 296,
+    "onlyInRaw": 3,
+    "onlyInDatabase": 0
+  },
+  "hasVernacularName": {
+    "derivedTable": 238,
+    "database": 238,
+    "onlyInDerivedTable": 0,
+    "onlyInDatabase": 0,
+    "notFoundInRawResponses": 0,
+    "languages": [
+      "vi"
+    ]
+  },
+  "sameTaxonAs": {
+    "raw": 285,
+    "database": 285,
+    "onlyInRaw": 0,
+    "onlyInDatabase": 0
+  },
+  "mappedTo": {
+    "raw": 285,
+    "database": 285,
+    "onlyInRaw": 0,
+    "onlyInDatabase": 0,
+    "classesWithoutLayer1Triples": 0
+  },
+  "querySeconds": {
+    "snapshots": 0.06,
+    "labels": 0.1,
+    "relationships": 0.14,
+    "degrees": 0.28,
+    "assertionDegrees": 0.14,
+    "foundIn": 8.64,
+    "dois": 0.23,
+    "identifiers": 0.12,
+    "names": 0.1,
+    "sameTaxon": 0.12,
+    "mappedTo": 0.88
+  }
+}

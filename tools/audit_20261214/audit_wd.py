@@ -11,7 +11,7 @@ import urllib.parse
 import urllib.request
 
 raw_dir, tsv_path, out_path = sys.argv[1], sys.argv[2], sys.argv[3]
-UA = {'User-Agent': 'kgvherb-research-client'}
+UA = {'User-Agent': 'research-data-client'}
 
 
 def fetch_json(url, tries=5):

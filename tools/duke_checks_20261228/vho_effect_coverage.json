@@ -1,0 +1,48 @@
+{
+  "vhoEffectClasses": 165,
+  "usesInDraftTable": 130,
+  "effectClassesReached": 70,
+  "allRows": {
+    "pairs": 5583,
+    "against": 1113,
+    "noClass": 3478,
+    "same": 992,
+    "taxaWithSame": 169,
+    "taxaWithAnyClass": 188
+  },
+  "firstRanks": {
+    "pairs": 1795,
+    "against": 347,
+    "noClass": 1140,
+    "same": 308,
+    "taxaWithSame": 51,
+    "taxaWithAnyClass": 56
+  },
+  "mostFrequentUsesWithoutClass": {
+    "Sore": 75,
+    "Poison": 66,
+    "Rheumatism": 61,
+    "Dysentery": 57,
+    "Skin": 50,
+    "Stimulant": 50,
+    "Astringent": 44,
+    "Wound": 43,
+    "Cold": 42,
+    "Wart": 42,
+    "Dyspepsia": 41,
+    "Purgative": 40,
+    "Emmenagogue": 36,
+    "Colic": 35,
+    "Bite(Snake)": 28,
+    "Boil": 28,
+    "Catarrh": 28,
+    "Depurative": 28,
+    "Piles": 28,
+    "Digestive": 27,
+    "Swelling": 27,
+    "Aphrodisiac": 26,
+    "Refrigerant": 26,
+    "Bronchitis": 25,
+    "Jaundice": 24
+  }
+}

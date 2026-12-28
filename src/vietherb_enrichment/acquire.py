@@ -19,7 +19,7 @@ from vietherb_ontology.pipeline import IntegrityError
 ROOT = Path(__file__).resolve().parents[2]
 RAW = ROOT / 'data' / 'raw'
 MANIFESTS = ROOT / 'data' / 'manifests'
-USER_AGENT = 'kgvherb-research-client'
+USER_AGENT = 'research-data-client'  # generic on purpose: no project or personal name
 CHUNK = 1 << 20
 
 # Pinned artifacts. Publisher checksums copied from the Zenodo records API
@@ -39,6 +39,46 @@ ARTIFACTS = {
             'lotus_exporter.py': ('md5', 'af9209282f5e04586f22ed308cce66d7', 106800),
         },
         'url': 'https://zenodo.org/records/19360665/files/{name}?download=1',
+    },
+    # Earlier releases, only to see how old a record is (checksums copied 2026-12-28).
+    'lotus-frozen-211220': {
+        'source': 'lotus', 'version': '211220',
+        'record': 'https://zenodo.org/records/5794107',
+        'doi': '10.5281/zenodo.5794107',
+        'title': 'The LOTUS Initiative for Open Natural Products Research: '
+                 'frozen dataset union wikidata (with metadata)',
+        'publicationDate': '2021-12-20', 'license': 'CC-BY-4.0',
+        'files': {'211220_frozen.csv.gz': ('md5', 'd24ace51ef80a4f00672321f6ef8d595', 17584085)},
+        'url': 'https://zenodo.org/records/5794107/files/{name}?download=1',
+    },
+    'lotus-frozen-230106': {
+        'source': 'lotus', 'version': '230106',
+        'record': 'https://zenodo.org/records/7534071',
+        'doi': '10.5281/zenodo.7534071',
+        'title': 'The LOTUS Initiative for Open Natural Products Research: '
+                 'frozen dataset union wikidata (with metadata)',
+        'publicationDate': '2023-01-06', 'license': 'CC-BY-4.0',
+        'files': {'230106_frozen.csv.gz': ('md5', '4862ab16a7fe916f8ee6930f9bb95f15', 15206738)},
+        'url': 'https://zenodo.org/records/7534071/files/{name}?download=1',
+    },
+    # Checksums copied from the figshare API record 24660351, version 1 (2026-12-28).
+    'duke-ethnobotany-2016': {
+        'source': 'duke', 'version': '2016',
+        'record': 'https://agdatacommons.nal.usda.gov/articles/dataset/'
+                  'Dr_Duke_s_Phytochemical_and_Ethnobotanical_Databases/24660351',
+        'doi': '10.15482/USDA.ADC/1239279',
+        'title': "Dr. Duke's Phytochemical and Ethnobotanical Databases",
+        'publicationDate': '2016-03-02', 'license': 'CC0-1.0',
+        'files': {
+            'Duke-Source-CSV.zip': ('md5', '45ae44a0544586b8ac22a232beaac344', 6033990),
+            'DrDukesDatabaseDataDictionary-prelim.csv':
+                ('md5', 'ee486f85c5aecd88c1c27d08c47b88be', 20719),
+        },
+        'url': {
+            'Duke-Source-CSV.zip': 'https://ndownloader.figshare.com/files/43363335',
+            'DrDukesDatabaseDataDictionary-prelim.csv':
+                'https://ndownloader.figshare.com/files/43363338',
+        },
     },
 }
 
@@ -82,7 +122,7 @@ def acquire(artifact_id, *, raw=RAW, manifests=MANIFESTS, opener=urllib.request.
     files = []
     for name, (algorithm, expected, size) in spec['files'].items():
         dest = target / name
-        url = spec['url'].format(name=name)
+        url = spec['url'][name] if isinstance(spec['url'], dict) else spec['url'].format(name=name)
         if dest.exists():
             got = verify(dest, algorithm, expected, size)  # never overwrite silently
             retrieved = None

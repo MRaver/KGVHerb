@@ -1,6 +1,6 @@
 # KG Layer 2 — schema assertion-level provenance (P2e) — v1 draft
 
-Cập nhật 2026-12-28. Builder offline (`vietherb_layer2`) đã chạy thử (§5). Writer Neo4j đã viết và test offline, **chưa chạy trên server thật** (§6). Tài liệu này không chứa số liệu thực nghiệm.
+Cập nhật 2026-12-28. Builder (§5) và writer Neo4j (§6) đã chạy trên server thật: plan của 300 loài nằm trong `vietherb-test`, trạng thái `VALIDATED`. Phần mở rộng (tên chất, nhóm chất) đã build và kiểm offline, **chưa import** (§5b). Tài liệu này không chứa số liệu thực nghiệm.
 
 ## 1. Nguyên tắc
 
@@ -25,6 +25,7 @@ Nguyên tắc 2 giống mô hình statement–reference của Wikidata và ý t�
     -[:CITES]->        (:Reference)                      # khi nguồn tự trích dẫn tài liệu
 (:Assertion) -[:SUBJECT]-> (entity)   (:Assertion) -[:OBJECT]-> (entity)
 entity ∈ Taxon | Compound | Reference | VernacularName | ExternalId | VhoClass
+         | CompoundName | ChemicalClass                  # chỉ có trong plan mở rộng
 ```
 
 | Assertion `type` | Subject → Object | Nguồn pilot | Qualifier |
@@ -34,12 +35,17 @@ entity ∈ Taxon | Compound | Reference | VernacularName | ExternalId | VhoClass
 | `HAS_IDENTIFIER` | Taxon → ExternalId (`scheme`, `value`) | LOTUS metadata, GBIF | — |
 | `MAPPED_TO` | Taxon → VhoClass (IRI của tầng 1) | Bước mapping P2d | `matchRank` (genus/family/species) |
 | `SAME_TAXON_AS` | Taxon → Taxon | GBIF backbone (synonym → accepted) | `backboneVersion` |
+| `HAS_COMPOUND_NAME` (mở rộng) | Compound → CompoundName (`text`) | LOTUS metadata | — |
+| `HAS_CHEMICAL_CLASS` (mở rộng) | Compound → ChemicalClass (`level`, `name`) | NPClassifier, do LOTUS phân phối | — |
+| `CLASS_MAPPED_TO` (mở rộng) | ChemicalClass → VhoClass | So tên nhóm với VHO | — |
 
 **Key của entity:** `["l2-entity-v1", kind, id]`. Trong đó:
 - `Taxon` có id `"<scheme>:<value>"`, ví dụ `wikidata:Q36177`, `gbif:3068937` hoặc `book:dtl2004/Q155867` (mục trong sách, xem bên dưới);
 - `Compound` có id là InChIKey đầy đủ;
 - `Reference` có id là QID trên Wikidata;
-- `VernacularName` có id `"<lang>:<text NFC>"`, giữ nguyên hoa thường và dấu. Khi so khớp thì dùng khóa chuẩn hóa riêng.
+- `VernacularName` có id `"<lang>:<text NFC>"`, giữ nguyên hoa thường và dấu. Khi so khớp thì dùng khóa chuẩn hóa riêng;
+- `CompoundName` có id là chính tên đó (NFC). Hai chất trùng tên thì dùng chung một node;
+- `ChemicalClass` có id `npclassifier:<level>:<name>`, với `level` là `pathway`, `superclass` hoặc `class`.
 
 **Mục trong sách** (theo nguyên tắc 3) là một `Taxon` riêng, id `book:<bookId>/<QID>`:
 - `SAME_TAXON_AS` nối mục đó với taxon của LOTUS. Evidence là phán đoán của người ghi: tìm thấy mục bằng tên khoa học. Locator giữ số trang, tên đã tra (`lookedUpName`) và ghi chú của người ghi (`annotatorNote`).
@@ -66,6 +72,7 @@ entity ∈ Taxon | Compound | Reference | VernacularName | ExternalId | VhoClass
 | `reference-book` | Sách tham khảo, do người ghi đọc trực tiếp |
 | `taxonomic-backbone` | GBIF |
 | `derived-mapping` | Do pipeline của mình tạo, kèm `method` |
+| `model-prediction` | Do một mô hình đoán, ví dụ nhóm chất của NPClassifier. Không phải điều bài báo nói |
 
 `status` (mình đã kiểm tra đến mức nào):
 
@@ -84,7 +91,7 @@ entity ∈ Taxon | Compound | Reference | VernacularName | ExternalId | VhoClass
 - `L2Snapshot.key` = hash của `["l2-snapshot-v1", mappingVersion, fingerprint của plan]`. Fingerprint phủ mọi record, kể cả `manifestSha256` của từng nguồn.
 - Thứ tự gate giống tầng 1: build plan offline → validate (từ vựng, ràng buộc tham chiếu, xung đột key) → ghi → export và so sánh strict → `VALIDATED`.
 - Writer chỉ ghi vào `vietherb-test`.
-- Constraint của tầng 2 (11 unique constraint) là DDL, nên **người dùng tự tạo** bằng [layer2_constraints.cypher](../tools/layer2_constraints.cypher).
+- Constraint của tầng 2 (11 unique constraint) là DDL, nên **người dùng tự tạo** bằng [layer2_constraints.cypher](../tools/layer2_constraints.cypher). Plan mở rộng cần thêm 2 constraint ở [layer2_constraints_extended.cypher](../tools/layer2_constraints_extended.cypher).
 - Projection cho GraphRAG (ví dụ cạnh `(:Compound)-[:FOUND_IN]->(:Taxon)` mang `assertionKey`) chỉ được sinh sau validation và luôn có thể tạo lại.
 
 ## 5. Đã implement (offline) và chạy thử
@@ -132,6 +139,29 @@ entity ∈ Taxon | Compound | Reference | VernacularName | ExternalId | VhoClass
 - Fingerprint v2: `7e2b51cf5e5ba737…`; v1: `6db9d86cf32aba58…`. Trước khi đổi key evidence sang `l2-evidence-v2` (cùng ngày), hai giá trị này là `2af694cdcc54786a…` và `10a53f96b97dd164…`. Các số đếm trong bảng không đổi.
 - Lệnh build mặc định dùng v2. Muốn build lại v1 thì thêm `--sheet data/annotation/book-names-sheet-v1.csv --gbif-snapshot gbif-pilot-20261214`.
 
+## 5b. Plan mở rộng (2026-12-28, chưa import)
+
+Thêm cờ `--extended` thì plan có thêm tên chất, nhóm chất và đủ mọi mã GBIF. Benchmark cần phần này để hỏi theo tên chất và theo nhóm chất.
+
+| | Plan đang ở trong database | Plan mở rộng |
+|---|---|---|
+| Entity | 38.554 | 64.032 |
+| `CompoundName` / `ChemicalClass` / `VhoClass` | 0 / 0 / 71 | 24.962 / 486 / 98 |
+| `HAS_COMPOUND_NAME` | 0 | 24.962 |
+| `HAS_CHEMICAL_CLASS` / `CLASS_MAPPED_TO` | 0 / 0 | 77.389 / 36 |
+| `HAS_IDENTIFIER` | 296 | 299 |
+| Assertion / Evidence | 47.267 / 76.292 | 149.657 / 178.682 |
+| Fingerprint | `7e2b51cf5e5ba737…` | `f142415b65fe516c…` |
+
+- **Không ảnh hưởng plan đang có.** Không có cờ thì plan giữ nguyên fingerprint và số đếm của snapshot đã import.
+- **Nhóm chất là kết quả của mô hình.** NPClassifier là mạng nơ-ron đoán nhóm từ cấu trúc, nên evidence mang loại `model-prediction`. 2.677 trong 23.535 chất có nhóm (11,4%) mang từ hai nhãn trở lên ở mức `class`, có nhãn rõ ràng lạ: D-glucose được xếp vào cả *Monosaccharides* lẫn *Flavones*. LOTUS chép đúng: hỏi thẳng dịch vụ NPClassifier 61 chất thì cả 61 trùng khớp. Plan giữ mọi nhãn; câu hỏi benchmark chỉ dùng nhãn duy nhất ở mức của nó.
+- **Nối với VHO theo tên.** Nhánh `phytochemical_classification` của VHO có 93 nhóm và không nhóm nào có định nghĩa, nên chỉ so được tên. 27 nhóm khớp, phủ 19.581 trong 25.840 chất (75,8%). Trạng thái là `heuristic-candidate`.
+- **Hai phân loại không trùng nhau.** VHO đặt isoflavonoid dưới flavonoid, NPClassifier thì không. Câu hỏi theo nhóm phải nói rõ theo phân loại nào.
+- **Thiếu ở nguồn:** 864 chất không có tên và 14 chất không có dòng metadata nào.
+- **Đã kiểm** bằng cách đọc riêng file gốc của LOTUS: 77.389/77.389 cặp chất–nhóm khớp, tên khớp, mã GBIF khớp.
+
+**Muốn import** thì phải chạy file 2 constraint ở §4 rồi chạy `integration_runner` với `--extended --execute-writes`. Việc này ghi thêm một snapshot mới bên cạnh snapshot cũ và **cần người dùng cho phép**.
+
 ## 6. Writer Neo4j
 
 Code: `vietherb_layer2.writer` và `vietherb_layer2.integration_runner`. Quy tắc an toàn giống tầng 1 ([KG_LAYER1_IMPORTER.md](KG_LAYER1_IMPORTER.md)): chỉ `vietherb-test`, mặc định tắt ghi, một writer tại một thời điểm, không DDL, không xóa, không tự phục hồi.
@@ -157,7 +187,14 @@ Người đọc chỉ được dùng snapshot `VALIDATED`. Nếu tiến trình b
 - tạo một quan hệ trùng trong transaction rollback để chắc validator bắt được;
 - so số node và quan hệ của tầng 1 trước và sau.
 
-**Giới hạn của test hiện tại:** test dùng driver giả bằng Python, không chạy Cypher. Cú pháp, query plan và thời gian chạy chỉ biết được khi chạy trên server thật.
+**Kết quả chạy thật (2026-12-28, 04:27–04:29, khoảng 2 phút):** mọi bước ở trên đều đạt.
+- 11 constraint đã tạo. Người dùng cho phép Claude làm thay việc này và lần import này; các lần ghi sau vẫn phải hỏi lại.
+- Snapshot `2ed6f3d9a5efca1a…`, plan `7e2b51cf5e5ba737…`: 38.554 entity, 3 nguồn, 47.267 assertion, 76.292 evidence. Thiếu, thừa, sai khác: 0/0/0.
+- Lần import thứ hai không tạo thêm gì. Số node và quan hệ của tầng 1 giữ nguyên. Không xóa gì.
+- Hai lượt chạy `l2-edac8b28…` và `l2-again-7cac5101…` đều `VALIDATED`.
+- Kiểm tra độc lập với file gốc: [KG_LAYER2_PILOT.md](KG_LAYER2_PILOT.md), mục "Kiểm tra database với file gốc".
+
+Test tự động vẫn dùng driver giả, không chạy Cypher. Khi sửa Cypher phải chạy lại `--execute-writes` trên server thật.
 
 **Lệnh** (PowerShell; credential lấy từ biến môi trường như tầng 1):
 
@@ -171,7 +208,9 @@ $env:PYTHONPATH='src'
 
 ## 7. Chưa làm
 
-- Chạy writer trên server thật.
+- Import plan mở rộng (§5b), chờ người dùng cho phép. Đến lúc đó, snapshot trong database vẫn chỉ giữ mã GBIF đầu tiên của 3 loài có hai mã, và node `Compound` chỉ có InChIKey.
+- Dùng kết quả duyệt 15 loài ở [TAXON_REVIEW_20261228.md](annotation/TAXON_REVIEW_20261228.md) (trạng thái `reviewed-accepted`), sau khi người dùng duyệt.
+- Lưu kết quả kiểm trích dẫn ([PAPER_SPECIES_CHECK.md](PAPER_SPECIES_CHECK.md)) thành chứng cứ dẫn xuất, nếu người dùng muốn.
 - Adapter cho ScienceDB (chờ dữ liệu). Adapter cho sách đã có, chờ người dùng ghi bảng.
 - Projection cho GraphRAG.
 - Review UI.

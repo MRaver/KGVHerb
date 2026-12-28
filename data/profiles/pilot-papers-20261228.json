@@ -1,0 +1,3195 @@
+{
+  "snapshot": "pilot-papers-20261228",
+  "snapshotManifestSha256": "e9a93e0125529d79e2f542dabcaa6f90c7825ba1fdba57374c5c37796b795c77",
+  "synonymSnapshots": {
+    "gbif-pilot-synonyms-20261228": "7f4d8833eac7a2fcf24c421d09fd688421db78f914cae6be79dd28b629ea885d",
+    "ncbi-pilot-taxa-20261228": "f21e7609ef8ec6b59d2f5569b15acd52bd5143dc4f42096adeabd5d8f7de88b3"
+  },
+  "taxa": 300,
+  "papers": 11530,
+  "compoundTaxonPairs": {
+    "pairs": 46163,
+    "withAPaperNamingTheSpecies": 34331,
+    "taxa": 300,
+    "taxaWithSuchAPair": 287
+  },
+  "compoundTaxonPairsFirstRanks": {
+    "ranks": {
+      "A": 48,
+      "B": 32
+    },
+    "pairs": 18617,
+    "withAPaperNamingTheSpecies": 13410,
+    "taxa": 80,
+    "taxaWithSuchAPair": 77
+  },
+  "recordsByOrganismsListedForTheSameCompoundAndPaper": [
+    {
+      "organismsListed": [
+        1,
+        1
+      ],
+      "own": 43121,
+      "other": 871,
+      "none": 11299,
+      "noText": 1214,
+      "total": 56505,
+      "otherOfOwnAndOther": 2.0
+    },
+    {
+      "organismsListed": [
+        2,
+        2
+      ],
+      "own": 4508,
+      "other": 1314,
+      "none": 2788,
+      "noText": 62,
+      "total": 8672,
+      "otherOfOwnAndOther": 22.6
+    },
+    {
+      "organismsListed": [
+        3,
+        3
+      ],
+      "own": 1507,
+      "other": 625,
+      "none": 880,
+      "noText": 141,
+      "total": 3153,
+      "otherOfOwnAndOther": 29.3
+    },
+    {
+      "organismsListed": [
+        4,
+        5
+      ],
+      "own": 646,
+      "other": 707,
+      "none": 1276,
+      "noText": 68,
+      "total": 2697,
+      "otherOfOwnAndOther": 52.3
+    },
+    {
+      "organismsListed": [
+        6,
+        10
+      ],
+      "own": 240,
+      "other": 613,
+      "none": 1308,
+      "noText": 18,
+      "total": 2179,
+      "otherOfOwnAndOther": 71.9
+    },
+    {
+      "organismsListed": [
+        11,
+        20
+      ],
+      "own": 48,
+      "other": 155,
+      "none": 640,
+      "noText": 38,
+      "total": 881,
+      "otherOfOwnAndOther": 76.4
+    },
+    {
+      "organismsListed": [
+        21,
+        null
+      ],
+      "own": 14,
+      "other": 208,
+      "none": 809,
+      "noText": 0,
+      "total": 1031,
+      "otherOfOwnAndOther": 93.7
+    }
+  ],
+  "taxonPaperPairs": {
+    "own": 7856,
+    "other": 1690,
+    "none": 4625,
+    "noText": 233,
+    "total": 14404,
+    "otherOfOwnAndOther": 17.7
+  },
+  "taxonPaperPairsWithAbstract": {
+    "own": 4357,
+    "other": 847,
+    "none": 1785,
+    "noText": 0,
+    "total": 6989,
+    "otherOfOwnAndOther": 16.3
+  },
+  "records": {
+    "own": 50084,
+    "other": 4493,
+    "none": 19000,
+    "noText": 1541,
+    "total": 75118,
+    "otherOfOwnAndOther": 8.2
+  },
+  "pairsByNumberOfPapersOfTheTaxon": [
+    {
+      "papersPerTaxon": [
+        4,
+        8
+      ],
+      "taxa": 75,
+      "own": 245,
+      "other": 73,
+      "none": 83,
+      "noText": 2,
+      "total": 403,
+      "otherOfOwnAndOther": 23.0
+    },
+    {
+      "papersPerTaxon": [
+        8,
+        38
+      ],
+      "taxa": 75,
+      "own": 581,
+      "other": 323,
+      "none": 256,
+      "noText": 7,
+      "total": 1167,
+      "otherOfOwnAndOther": 35.7
+    },
+    {
+      "papersPerTaxon": [
+        50,
+        65
+      ],
+      "taxa": 75,
+      "own": 2418,
+      "other": 558,
+      "none": 1219,
+      "noText": 52,
+      "total": 4247,
+      "otherOfOwnAndOther": 18.8
+    },
+    {
+      "papersPerTaxon": [
+        65,
+        266
+      ],
+      "taxa": 75,
+      "own": 4612,
+      "other": 736,
+      "none": 3067,
+      "noText": 172,
+      "total": 8587,
+      "otherOfOwnAndOther": 13.8
+    }
+  ],
+  "taxaWithEnoughPapers": 289,
+  "taxaMostlyNamingOtherSpecies": 47,
+  "minPapersNamingASpecies": 3,
+  "perTaxon": [
+    {
+      "row": "A-1",
+      "organism_name": "Euphorbia hirta",
+      "papers": 38,
+      "own": 19,
+      "other": 11,
+      "none": 7,
+      "noText": 1,
+      "otherOfOwnAndOther": 36.7
+    },
+    {
+      "row": "A-2",
+      "organism_name": "Euphorbia lathyris",
+      "papers": 37,
+      "own": 22,
+      "other": 8,
+      "none": 7,
+      "noText": 0,
+      "otherOfOwnAndOther": 26.7
+    },
+    {
+      "row": "A-3",
+      "organism_name": "Excoecaria agallocha",
+      "papers": 32,
+      "own": 30,
+      "other": 1,
+      "none": 1,
+      "noText": 0,
+      "otherOfOwnAndOther": 3.2
+    },
+    {
+      "row": "A-4",
+      "organism_name": "Euphorbia helioscopia",
+      "papers": 32,
+      "own": 15,
+      "other": 6,
+      "none": 11,
+      "noText": 0,
+      "otherOfOwnAndOther": 28.6
+    },
+    {
+      "row": "A-5",
+      "organism_name": "Mallotus japonicus",
+      "papers": 32,
+      "own": 28,
+      "other": 1,
+      "none": 2,
+      "noText": 1,
+      "otherOfOwnAndOther": 3.4
+    },
+    {
+      "row": "A-6",
+      "organism_name": "Euphorbia esula",
+      "papers": 29,
+      "own": 11,
+      "other": 12,
+      "none": 6,
+      "noText": 0,
+      "otherOfOwnAndOther": 52.2
+    },
+    {
+      "row": "A-7",
+      "organism_name": "Euphorbia fischeriana",
+      "papers": 29,
+      "own": 15,
+      "other": 11,
+      "none": 3,
+      "noText": 0,
+      "otherOfOwnAndOther": 42.3
+    },
+    {
+      "row": "A-8",
+      "organism_name": "Ricinus communis",
+      "papers": 29,
+      "own": 22,
+      "other": 0,
+      "none": 6,
+      "noText": 1,
+      "otherOfOwnAndOther": 0.0
+    },
+    {
+      "row": "A-9",
+      "organism_name": "Euphorbia tirucalli",
+      "papers": 26,
+      "own": 12,
+      "other": 7,
+      "none": 7,
+      "noText": 0,
+      "otherOfOwnAndOther": 36.8
+    },
+    {
+      "row": "A-10",
+      "organism_name": "Euphorbia kansui",
+      "papers": 25,
+      "own": 19,
+      "other": 3,
+      "none": 3,
+      "noText": 0,
+      "otherOfOwnAndOther": 13.6
+    },
+    {
+      "row": "A-11",
+      "organism_name": "Euphorbia peplus",
+      "papers": 24,
+      "own": 13,
+      "other": 6,
+      "none": 5,
+      "noText": 0,
+      "otherOfOwnAndOther": 31.6
+    },
+    {
+      "row": "A-12",
+      "organism_name": "Euphorbia ebracteolata",
+      "papers": 24,
+      "own": 8,
+      "other": 14,
+      "none": 2,
+      "noText": 0,
+      "otherOfOwnAndOther": 63.6
+    },
+    {
+      "row": "A-13",
+      "organism_name": "Euphorbia maculata",
+      "papers": 22,
+      "own": 15,
+      "other": 4,
+      "none": 3,
+      "noText": 0,
+      "otherOfOwnAndOther": 21.1
+    },
+    {
+      "row": "A-14",
+      "organism_name": "Euphorbia antiquorum",
+      "papers": 21,
+      "own": 6,
+      "other": 9,
+      "none": 6,
+      "noText": 0,
+      "otherOfOwnAndOther": 60.0
+    },
+    {
+      "row": "A-15",
+      "organism_name": "Euphorbia humifusa",
+      "papers": 20,
+      "own": 5,
+      "other": 9,
+      "none": 6,
+      "noText": 0,
+      "otherOfOwnAndOther": 64.3
+    },
+    {
+      "row": "A-16",
+      "organism_name": "Euphorbia micractina",
+      "papers": 19,
+      "own": 9,
+      "other": 7,
+      "none": 3,
+      "noText": 0,
+      "otherOfOwnAndOther": 43.8
+    },
+    {
+      "row": "A-17",
+      "organism_name": "Jatropha curcas",
+      "papers": 19,
+      "own": 13,
+      "other": 3,
+      "none": 3,
+      "noText": 0,
+      "otherOfOwnAndOther": 18.8
+    },
+    {
+      "row": "A-18",
+      "organism_name": "Triadica sebifera",
+      "papers": 19,
+      "own": 12,
+      "other": 0,
+      "none": 5,
+      "noText": 2,
+      "otherOfOwnAndOther": 0.0
+    },
+    {
+      "row": "A-19",
+      "organism_name": "Croton tiglium",
+      "papers": 19,
+      "own": 8,
+      "other": 1,
+      "none": 10,
+      "noText": 0,
+      "otherOfOwnAndOther": 11.1
+    },
+    {
+      "row": "A-20",
+      "organism_name": "Euphorbia guyoniana",
+      "papers": 19,
+      "own": 4,
+      "other": 9,
+      "none": 6,
+      "noText": 0,
+      "otherOfOwnAndOther": 69.2
+    },
+    {
+      "row": "A-21",
+      "organism_name": "Croton cajucara",
+      "papers": 19,
+      "own": 16,
+      "other": 0,
+      "none": 3,
+      "noText": 0,
+      "otherOfOwnAndOther": 0.0
+    },
+    {
+      "row": "A-22",
+      "organism_name": "Jatropha gossypiifolia",
+      "papers": 18,
+      "own": 14,
+      "other": 0,
+      "none": 4,
+      "noText": 0,
+      "otherOfOwnAndOther": 0.0
+    },
+    {
+      "row": "A-23",
+      "organism_name": "Euphorbia segetalis",
+      "papers": 18,
+      "own": 3,
+      "other": 10,
+      "none": 5,
+      "noText": 0,
+      "otherOfOwnAndOther": 76.9
+    },
+    {
+      "row": "A-24",
+      "organism_name": "Euphorbia jolkinii",
+      "papers": 18,
+      "own": 7,
+      "other": 7,
+      "none": 4,
+      "noText": 0,
+      "otherOfOwnAndOther": 50.0
+    },
+    {
+      "row": "A-25",
+      "organism_name": "Euphorbia resinifera",
+      "papers": 18,
+      "own": 3,
+      "other": 10,
+      "none": 4,
+      "noText": 1,
+      "otherOfOwnAndOther": 76.9
+    },
+    {
+      "row": "A-26",
+      "organism_name": "Croton lechleri",
+      "papers": 17,
+      "own": 10,
+      "other": 2,
+      "none": 5,
+      "noText": 0,
+      "otherOfOwnAndOther": 16.7
+    },
+    {
+      "row": "A-27",
+      "organism_name": "Croton kongensis",
+      "papers": 16,
+      "own": 16,
+      "other": 0,
+      "none": 0,
+      "noText": 0,
+      "otherOfOwnAndOther": 0.0
+    },
+    {
+      "row": "A-28",
+      "organism_name": "Trewia nudiflora",
+      "papers": 16,
+      "own": 15,
+      "other": 0,
+      "none": 1,
+      "noText": 0,
+      "otherOfOwnAndOther": 0.0
+    },
+    {
+      "row": "A-29",
+      "organism_name": "Euphorbia paralias",
+      "papers": 16,
+      "own": 6,
+      "other": 5,
+      "none": 5,
+      "noText": 0,
+      "otherOfOwnAndOther": 45.5
+    },
+    {
+      "row": "A-30",
+      "organism_name": "Hevea brasiliensis",
+      "papers": 16,
+      "own": 8,
+      "other": 0,
+      "none": 8,
+      "noText": 0,
+      "otherOfOwnAndOther": 0.0
+    },
+    {
+      "row": "A-31",
+      "organism_name": "Euphorbia wallichii",
+      "papers": 16,
+      "own": 3,
+      "other": 9,
+      "none": 4,
+      "noText": 0,
+      "otherOfOwnAndOther": 75.0
+    },
+    {
+      "row": "A-32",
+      "organism_name": "Manihot esculenta",
+      "papers": 14,
+      "own": 9,
+      "other": 0,
+      "none": 5,
+      "noText": 0,
+      "otherOfOwnAndOther": 0.0
+    },
+    {
+      "row": "A-33",
+      "organism_name": "Euphorbia nicaeensis",
+      "papers": 14,
+      "own": 3,
+      "other": 10,
+      "none": 1,
+      "noText": 0,
+      "otherOfOwnAndOther": 76.9
+    },
+    {
+      "row": "A-34",
+      "organism_name": "Euphorbia rigida",
+      "papers": 14,
+      "own": 4,
+      "other": 7,
+      "none": 3,
+      "noText": 0,
+      "otherOfOwnAndOther": 63.6
+    },
+    {
+      "row": "A-35",
+      "organism_name": "Euphorbia virgata",
+      "papers": 14,
+      "own": 1,
+      "other": 9,
+      "none": 4,
+      "noText": 0,
+      "otherOfOwnAndOther": 90.0
+    },
+    {
+      "row": "A-36",
+      "organism_name": "Macaranga tanarius",
+      "papers": 13,
+      "own": 11,
+      "other": 2,
+      "none": 0,
+      "noText": 0,
+      "otherOfOwnAndOther": 15.4
+    },
+    {
+      "row": "A-37",
+      "organism_name": "Mallotus nudiflorus",
+      "papers": 13,
+      "own": 12,
+      "other": 0,
+      "none": 1,
+      "noText": 0,
+      "otherOfOwnAndOther": 0.0
+    },
+    {
+      "row": "A-38",
+      "organism_name": "Euphorbia pulcherrima",
+      "papers": 13,
+      "own": 5,
+      "other": 3,
+      "none": 5,
+      "noText": 0,
+      "otherOfOwnAndOther": 37.5
+    },
+    {
+      "row": "A-39",
+      "organism_name": "Euphorbia palustris",
+      "papers": 13,
+      "own": 0,
+      "other": 7,
+      "none": 6,
+      "noText": 0,
+      "otherOfOwnAndOther": 100.0
+    },
+    {
+      "row": "A-40",
+      "organism_name": "Croton oblongifolius",
+      "papers": 12,
+      "own": 12,
+      "other": 0,
+      "none": 0,
+      "noText": 0,
+      "otherOfOwnAndOther": 0.0
+    },
+    {
+      "row": "A-41",
+      "organism_name": "Jatropha multifida",
+      "papers": 12,
+      "own": 9,
+      "other": 2,
+      "none": 1,
+      "noText": 0,
+      "otherOfOwnAndOther": 18.2
+    },
+    {
+      "row": "A-42",
+      "organism_name": "Euphorbia pithyusa",
+      "papers": 12,
+      "own": 1,
+      "other": 7,
+      "none": 4,
+      "noText": 0,
+      "otherOfOwnAndOther": 87.5
+    },
+    {
+      "row": "A-43",
+      "organism_name": "Euphorbia cheiradenia",
+      "papers": 12,
+      "own": 0,
+      "other": 8,
+      "none": 4,
+      "noText": 0,
+      "otherOfOwnAndOther": 100.0
+    },
+    {
+      "row": "A-44",
+      "organism_name": "Euphorbia formosana",
+      "papers": 12,
+      "own": 1,
+      "other": 7,
+      "none": 4,
+      "noText": 0,
+      "otherOfOwnAndOther": 87.5
+    },
+    {
+      "row": "A-45",
+      "organism_name": "Euphorbia balsamifera",
+      "papers": 12,
+      "own": 0,
+      "other": 8,
+      "none": 4,
+      "noText": 0,
+      "otherOfOwnAndOther": 100.0
+    },
+    {
+      "row": "A-46",
+      "organism_name": "Suregada multiflora",
+      "papers": 11,
+      "own": 10,
+      "other": 0,
+      "none": 1,
+      "noText": 0,
+      "otherOfOwnAndOther": 0.0
+    },
+    {
+      "row": "A-47",
+      "organism_name": "Chrozophora oblongifolia",
+      "papers": 11,
+      "own": 10,
+      "other": 1,
+      "none": 0,
+      "noText": 0,
+      "otherOfOwnAndOther": 9.1
+    },
+    {
+      "row": "A-48",
+      "organism_name": "Euphorbia decipiens",
+      "papers": 11,
+      "own": 10,
+      "other": 0,
+      "none": 1,
+      "noText": 0,
+      "otherOfOwnAndOther": 0.0
+    },
+    {
+      "row": "A-49",
+      "organism_name": "Euphorbia polycaulis",
+      "papers": 11,
+      "own": 10,
+      "other": 0,
+      "none": 1,
+      "noText": 0,
+      "otherOfOwnAndOther": 0.0
+    },
+    {
+      "row": "A-50",
+      "organism_name": "Euphorbia fischeri",
+      "papers": 11,
+      "own": 0,
+      "other": 11,
+      "none": 0,
+      "noText": 0,
+      "otherOfOwnAndOther": 100.0
+    },
+    {
+      "row": "A-51",
+      "organism_name": "Euphorbia sessiliflora",
+      "papers": 11,
+      "own": 1,
+      "other": 7,
+      "none": 3,
+      "noText": 0,
+      "otherOfOwnAndOther": 87.5
+    },
+    {
+      "row": "A-52",
+      "organism_name": "Euphorbia jaxartica",
+      "papers": 11,
+      "own": 2,
+      "other": 6,
+      "none": 3,
+      "noText": 0,
+      "otherOfOwnAndOther": 75.0
+    },
+    {
+      "row": "A-53",
+      "organism_name": "Euphorbia characias",
+      "papers": 10,
+      "own": 9,
+      "other": 0,
+      "none": 1,
+      "noText": 0,
+      "otherOfOwnAndOther": 0.0
+    },
+    {
+      "row": "A-54",
+      "organism_name": "Croton grewioides",
+      "papers": 10,
+      "own": 3,
+      "other": 1,
+      "none": 6,
+      "noText": 0,
+      "otherOfOwnAndOther": 25.0
+    },
+    {
+      "row": "A-55",
+      "organism_name": "Croton zehntneri",
+      "papers": 10,
+      "own": 3,
+      "other": 1,
+      "none": 6,
+      "noText": 0,
+      "otherOfOwnAndOther": 25.0
+    },
+    {
+      "row": "A-56",
+      "organism_name": "Trigonostemon reidioides",
+      "papers": 10,
+      "own": 7,
+      "other": 1,
+      "none": 2,
+      "noText": 0,
+      "otherOfOwnAndOther": 12.5
+    },
+    {
+      "row": "A-57",
+      "organism_name": "Euphorbia indica",
+      "papers": 10,
+      "own": 1,
+      "other": 5,
+      "none": 4,
+      "noText": 0,
+      "otherOfOwnAndOther": 83.3
+    },
+    {
+      "row": "A-58",
+      "organism_name": "Euphorbia polygonifolia",
+      "papers": 10,
+      "own": 1,
+      "other": 6,
+      "none": 3,
+      "noText": 0,
+      "otherOfOwnAndOther": 85.7
+    },
+    {
+      "row": "A-59",
+      "organism_name": "Euphorbia ampliphylla",
+      "papers": 10,
+      "own": 0,
+      "other": 7,
+      "none": 3,
+      "noText": 0,
+      "otherOfOwnAndOther": 100.0
+    },
+    {
+      "row": "A-60",
+      "organism_name": "Euphorbia lamprocarpa",
+      "papers": 10,
+      "own": 0,
+      "other": 7,
+      "none": 3,
+      "noText": 0,
+      "otherOfOwnAndOther": 100.0
+    },
+    {
+      "row": "A-61",
+      "organism_name": "Croton gratissimus",
+      "papers": 9,
+      "own": 5,
+      "other": 1,
+      "none": 3,
+      "noText": 0,
+      "otherOfOwnAndOther": 16.7
+    },
+    {
+      "row": "A-62",
+      "organism_name": "Euphorbia sulcata",
+      "papers": 9,
+      "own": 0,
+      "other": 6,
+      "none": 3,
+      "noText": 0,
+      "otherOfOwnAndOther": 100.0
+    },
+    {
+      "row": "A-63",
+      "organism_name": "Euphorbia retusa",
+      "papers": 9,
+      "own": 2,
+      "other": 4,
+      "none": 3,
+      "noText": 0,
+      "otherOfOwnAndOther": 66.7
+    },
+    {
+      "row": "A-64",
+      "organism_name": "Euphorbia prostrata",
+      "papers": 9,
+      "own": 4,
+      "other": 3,
+      "none": 2,
+      "noText": 0,
+      "otherOfOwnAndOther": 42.9
+    },
+    {
+      "row": "A-65",
+      "organism_name": "Euphorbia chamaesyce",
+      "papers": 9,
+      "own": 6,
+      "other": 2,
+      "none": 1,
+      "noText": 0,
+      "otherOfOwnAndOther": 25.0
+    },
+    {
+      "row": "A-66",
+      "organism_name": "Croton cascarilloides",
+      "papers": 9,
+      "own": 2,
+      "other": 2,
+      "none": 5,
+      "noText": 0,
+      "otherOfOwnAndOther": 50.0
+    },
+    {
+      "row": "A-67",
+      "organism_name": "Euphorbia cattimandoo",
+      "papers": 9,
+      "own": 0,
+      "other": 6,
+      "none": 3,
+      "noText": 0,
+      "otherOfOwnAndOther": 100.0
+    },
+    {
+      "row": "A-68",
+      "organism_name": "Chrozophora plicata",
+      "papers": 8,
+      "own": 5,
+      "other": 1,
+      "none": 2,
+      "noText": 0,
+      "otherOfOwnAndOther": 16.7
+    },
+    {
+      "row": "A-69",
+      "organism_name": "Croton sonderianus",
+      "papers": 8,
+      "own": 6,
+      "other": 0,
+      "none": 2,
+      "noText": 0,
+      "otherOfOwnAndOther": 0.0
+    },
+    {
+      "row": "A-70",
+      "organism_name": "Mallotus repandus",
+      "papers": 8,
+      "own": 8,
+      "other": 0,
+      "none": 0,
+      "noText": 0,
+      "otherOfOwnAndOther": 0.0
+    },
+    {
+      "row": "A-71",
+      "organism_name": "Croton insularis",
+      "papers": 8,
+      "own": 6,
+      "other": 1,
+      "none": 1,
+      "noText": 0,
+      "otherOfOwnAndOther": 14.3
+    },
+    {
+      "row": "A-72",
+      "organism_name": "Vernicia fordii",
+      "papers": 8,
+      "own": 7,
+      "other": 1,
+      "none": 0,
+      "noText": 0,
+      "otherOfOwnAndOther": 12.5
+    },
+    {
+      "row": "A-73",
+      "organism_name": "Euphorbia petiolata",
+      "papers": 8,
+      "own": 2,
+      "other": 5,
+      "none": 1,
+      "noText": 0,
+      "otherOfOwnAndOther": 71.4
+    },
+    {
+      "row": "A-74",
+      "organism_name": "Croton bonplandianus",
+      "papers": 8,
+      "own": 7,
+      "other": 0,
+      "none": 1,
+      "noText": 0,
+      "otherOfOwnAndOther": 0.0
+    },
+    {
+      "row": "A-75",
+      "organism_name": "Euphorbia neriifolia",
+      "papers": 8,
+      "own": 4,
+      "other": 3,
+      "none": 1,
+      "noText": 0,
+      "otherOfOwnAndOther": 42.9
+    },
+    {
+      "row": "A-76",
+      "organism_name": "Euphorbia iberica",
+      "papers": 8,
+      "own": 1,
+      "other": 3,
+      "none": 4,
+      "noText": 0,
+      "otherOfOwnAndOther": 75.0
+    },
+    {
+      "row": "A-77",
+      "organism_name": "Croton sublyratus",
+      "papers": 8,
+      "own": 7,
+      "other": 0,
+      "none": 0,
+      "noText": 1,
+      "otherOfOwnAndOther": 0.0
+    },
+    {
+      "row": "A-78",
+      "organism_name": "Croton ruizianus",
+      "papers": 8,
+      "own": 2,
+      "other": 3,
+      "none": 3,
+      "noText": 0,
+      "otherOfOwnAndOther": 60.0
+    },
+    {
+      "row": "A-79",
+      "organism_name": "Jatropha elliptica",
+      "papers": 8,
+      "own": 5,
+      "other": 2,
+      "none": 1,
+      "noText": 0,
+      "otherOfOwnAndOther": 28.6
+    },
+    {
+      "row": "A-80",
+      "organism_name": "Croton eluteria",
+      "papers": 7,
+      "own": 6,
+      "other": 0,
+      "none": 1,
+      "noText": 0,
+      "otherOfOwnAndOther": 0.0
+    },
+    {
+      "row": "A-81",
+      "organism_name": "Euphorbia cornigera",
+      "papers": 7,
+      "own": 5,
+      "other": 1,
+      "none": 1,
+      "noText": 0,
+      "otherOfOwnAndOther": 16.7
+    },
+    {
+      "row": "A-82",
+      "organism_name": "Euphorbia royleana",
+      "papers": 7,
+      "own": 2,
+      "other": 4,
+      "none": 1,
+      "noText": 0,
+      "otherOfOwnAndOther": 66.7
+    },
+    {
+      "row": "A-83",
+      "organism_name": "Mallotus philippinensis",
+      "papers": 7,
+      "own": 5,
+      "other": 0,
+      "none": 2,
+      "noText": 0,
+      "otherOfOwnAndOther": 0.0
+    },
+    {
+      "row": "A-84",
+      "organism_name": "Mallotus philippensis",
+      "papers": 7,
+      "own": 5,
+      "other": 2,
+      "none": 0,
+      "noText": 0,
+      "otherOfOwnAndOther": 28.6
+    },
+    {
+      "row": "A-85",
+      "organism_name": "Euphorbia myrsinites",
+      "papers": 7,
+      "own": 1,
+      "other": 4,
+      "none": 2,
+      "noText": 0,
+      "otherOfOwnAndOther": 80.0
+    },
+    {
+      "row": "A-86",
+      "organism_name": "Euphorbia macroclada",
+      "papers": 7,
+      "own": 2,
+      "other": 2,
+      "none": 3,
+      "noText": 0,
+      "otherOfOwnAndOther": 50.0
+    },
+    {
+      "row": "A-87",
+      "organism_name": "Spirostachys africana",
+      "papers": 7,
+      "own": 5,
+      "other": 0,
+      "none": 2,
+      "noText": 0,
+      "otherOfOwnAndOther": 0.0
+    },
+    {
+      "row": "A-88",
+      "organism_name": "Aleurites moluccanus",
+      "papers": 7,
+      "own": 7,
+      "other": 0,
+      "none": 0,
+      "noText": 0,
+      "otherOfOwnAndOther": 0.0
+    },
+    {
+      "row": "A-89",
+      "organism_name": "Croton pulegiodorus",
+      "papers": 7,
+      "own": 3,
+      "other": 1,
+      "none": 3,
+      "noText": 0,
+      "otherOfOwnAndOther": 25.0
+    },
+    {
+      "row": "A-90",
+      "organism_name": "Croton tetradenius",
+      "papers": 7,
+      "own": 0,
+      "other": 4,
+      "none": 3,
+      "noText": 0,
+      "otherOfOwnAndOther": 100.0
+    },
+    {
+      "row": "A-91",
+      "organism_name": "Croton urucurana",
+      "papers": 7,
+      "own": 3,
+      "other": 2,
+      "none": 2,
+      "noText": 0,
+      "otherOfOwnAndOther": 40.0
+    },
+    {
+      "row": "A-92",
+      "organism_name": "Croton steenkampianus",
+      "papers": 7,
+      "own": 1,
+      "other": 1,
+      "none": 5,
+      "noText": 0,
+      "otherOfOwnAndOther": 50.0
+    },
+    {
+      "row": "A-93",
+      "organism_name": "Euphorbia dendroides",
+      "papers": 6,
+      "own": 2,
+      "other": 2,
+      "none": 2,
+      "noText": 0,
+      "otherOfOwnAndOther": 50.0
+    },
+    {
+      "row": "A-94",
+      "organism_name": "Croton hieronymi",
+      "papers": 6,
+      "own": 1,
+      "other": 2,
+      "none": 3,
+      "noText": 0,
+      "otherOfOwnAndOther": 66.7
+    },
+    {
+      "row": "A-95",
+      "organism_name": "Euphorbia terracina",
+      "papers": 6,
+      "own": 6,
+      "other": 0,
+      "none": 0,
+      "noText": 0,
+      "otherOfOwnAndOther": 0.0
+    },
+    {
+      "row": "A-96",
+      "organism_name": "Mallotus apelta",
+      "papers": 6,
+      "own": 6,
+      "other": 0,
+      "none": 0,
+      "noText": 0,
+      "otherOfOwnAndOther": 0.0
+    },
+    {
+      "row": "A-97",
+      "organism_name": "Euphorbia stygiana",
+      "papers": 6,
+      "own": 1,
+      "other": 4,
+      "none": 1,
+      "noText": 0,
+      "otherOfOwnAndOther": 80.0
+    },
+    {
+      "row": "A-98",
+      "organism_name": "Euphorbia lagascae",
+      "papers": 6,
+      "own": 6,
+      "other": 0,
+      "none": 0,
+      "noText": 0,
+      "otherOfOwnAndOther": 0.0
+    },
+    {
+      "row": "A-99",
+      "organism_name": "Euphorbia nivulia",
+      "papers": 6,
+      "own": 5,
+      "other": 1,
+      "none": 0,
+      "noText": 0,
+      "otherOfOwnAndOther": 16.7
+    },
+    {
+      "row": "A-100",
+      "organism_name": "Euphorbia ferganensis",
+      "papers": 6,
+      "own": 4,
+      "other": 0,
+      "none": 2,
+      "noText": 0,
+      "otherOfOwnAndOther": 0.0
+    },
+    {
+      "row": "A-101",
+      "organism_name": "Croton regelianus",
+      "papers": 6,
+      "own": 2,
+      "other": 1,
+      "none": 3,
+      "noText": 0,
+      "otherOfOwnAndOther": 33.3
+    },
+    {
+      "row": "A-102",
+      "organism_name": "Euphorbia caducifolia",
+      "papers": 6,
+      "own": 4,
+      "other": 2,
+      "none": 0,
+      "noText": 0,
+      "otherOfOwnAndOther": 33.3
+    },
+    {
+      "row": "A-103",
+      "organism_name": "Maprounea africana",
+      "papers": 6,
+      "own": 6,
+      "other": 0,
+      "none": 0,
+      "noText": 0,
+      "otherOfOwnAndOther": 0.0
+    },
+    {
+      "row": "A-104",
+      "organism_name": "Croton cumingii",
+      "papers": 6,
+      "own": 0,
+      "other": 2,
+      "none": 4,
+      "noText": 0,
+      "otherOfOwnAndOther": 100.0
+    },
+    {
+      "row": "A-105",
+      "organism_name": "Chrozophora obliqua",
+      "papers": 5,
+      "own": 3,
+      "other": 1,
+      "none": 1,
+      "noText": 0,
+      "otherOfOwnAndOther": 25.0
+    },
+    {
+      "row": "A-106",
+      "organism_name": "Euphorbia tithymaloides",
+      "papers": 5,
+      "own": 3,
+      "other": 0,
+      "none": 2,
+      "noText": 0,
+      "otherOfOwnAndOther": 0.0
+    },
+    {
+      "row": "A-107",
+      "organism_name": "Euphorbia prolifera",
+      "papers": 5,
+      "own": 5,
+      "other": 0,
+      "none": 0,
+      "noText": 0,
+      "otherOfOwnAndOther": 0.0
+    },
+    {
+      "row": "A-108",
+      "organism_name": "Croton nepetifolius",
+      "papers": 5,
+      "own": 3,
+      "other": 0,
+      "none": 2,
+      "noText": 0,
+      "otherOfOwnAndOther": 0.0
+    },
+    {
+      "row": "A-109",
+      "organism_name": "Acalypha indica",
+      "papers": 5,
+      "own": 4,
+      "other": 0,
+      "none": 0,
+      "noText": 1,
+      "otherOfOwnAndOther": 0.0
+    },
+    {
+      "row": "A-110",
+      "organism_name": "Jatropha integerrima",
+      "papers": 5,
+      "own": 4,
+      "other": 1,
+      "none": 0,
+      "noText": 0,
+      "otherOfOwnAndOther": 20.0
+    },
+    {
+      "row": "A-111",
+      "organism_name": "Falconeria insignis",
+      "papers": 5,
+      "own": 5,
+      "other": 0,
+      "none": 0,
+      "noText": 0,
+      "otherOfOwnAndOther": 0.0
+    },
+    {
+      "row": "A-112",
+      "organism_name": "Euphorbia hyssopifolia",
+      "papers": 5,
+      "own": 5,
+      "other": 0,
+      "none": 0,
+      "noText": 0,
+      "otherOfOwnAndOther": 0.0
+    },
+    {
+      "row": "A-113",
+      "organism_name": "Croton argyrophyllus",
+      "papers": 5,
+      "own": 2,
+      "other": 0,
+      "none": 3,
+      "noText": 0,
+      "otherOfOwnAndOther": 0.0
+    },
+    {
+      "row": "A-114",
+      "organism_name": "Euphorbia larica",
+      "papers": 5,
+      "own": 1,
+      "other": 3,
+      "none": 1,
+      "noText": 0,
+      "otherOfOwnAndOther": 75.0
+    },
+    {
+      "row": "A-115",
+      "organism_name": "Euphorbia trigona",
+      "papers": 5,
+      "own": 2,
+      "other": 1,
+      "none": 1,
+      "noText": 1,
+      "otherOfOwnAndOther": 33.3
+    },
+    {
+      "row": "A-116",
+      "organism_name": "Euphorbia burmanni",
+      "papers": 5,
+      "own": 4,
+      "other": 1,
+      "none": 0,
+      "noText": 0,
+      "otherOfOwnAndOther": 20.0
+    },
+    {
+      "row": "A-117",
+      "organism_name": "Croton flavens",
+      "papers": 5,
+      "own": 4,
+      "other": 1,
+      "none": 0,
+      "noText": 0,
+      "otherOfOwnAndOther": 20.0
+    },
+    {
+      "row": "A-118",
+      "organism_name": "Croton aromaticus",
+      "papers": 5,
+      "own": 4,
+      "other": 1,
+      "none": 0,
+      "noText": 0,
+      "otherOfOwnAndOther": 20.0
+    },
+    {
+      "row": "A-119",
+      "organism_name": "Croton caudatus",
+      "papers": 5,
+      "own": 1,
+      "other": 1,
+      "none": 3,
+      "noText": 0,
+      "otherOfOwnAndOther": 50.0
+    },
+    {
+      "row": "A-120",
+      "organism_name": "Croton schiedeanus",
+      "papers": 5,
+      "own": 5,
+      "other": 0,
+      "none": 0,
+      "noText": 0,
+      "otherOfOwnAndOther": 0.0
+    },
+    {
+      "row": "A-121",
+      "organism_name": "Jatropha podagrica",
+      "papers": 5,
+      "own": 3,
+      "other": 0,
+      "none": 2,
+      "noText": 0,
+      "otherOfOwnAndOther": 0.0
+    },
+    {
+      "row": "A-122",
+      "organism_name": "Croton crassifolius",
+      "papers": 5,
+      "own": 5,
+      "other": 0,
+      "none": 0,
+      "noText": 0,
+      "otherOfOwnAndOther": 0.0
+    },
+    {
+      "row": "A-123",
+      "organism_name": "Euphorbia falcata",
+      "papers": 5,
+      "own": 1,
+      "other": 1,
+      "none": 3,
+      "noText": 0,
+      "otherOfOwnAndOther": 50.0
+    },
+    {
+      "row": "A-124",
+      "organism_name": "Cnidoscolus quercifolius",
+      "papers": 5,
+      "own": 4,
+      "other": 0,
+      "none": 1,
+      "noText": 0,
+      "otherOfOwnAndOther": 0.0
+    },
+    {
+      "row": "A-125",
+      "organism_name": "Croton jatrophoides",
+      "papers": 5,
+      "own": 3,
+      "other": 0,
+      "none": 2,
+      "noText": 0,
+      "otherOfOwnAndOther": 0.0
+    },
+    {
+      "row": "A-126",
+      "organism_name": "Croton penduliflorus",
+      "papers": 5,
+      "own": 4,
+      "other": 1,
+      "none": 0,
+      "noText": 0,
+      "otherOfOwnAndOther": 20.0
+    },
+    {
+      "row": "A-127",
+      "organism_name": "Croton linearis",
+      "papers": 5,
+      "own": 4,
+      "other": 1,
+      "none": 0,
+      "noText": 0,
+      "otherOfOwnAndOther": 20.0
+    },
+    {
+      "row": "A-128",
+      "organism_name": "Croton montevidensis",
+      "papers": 5,
+      "own": 0,
+      "other": 2,
+      "none": 3,
+      "noText": 0,
+      "otherOfOwnAndOther": 100.0
+    },
+    {
+      "row": "A-129",
+      "organism_name": "Euphorbia amygdaloides",
+      "papers": 4,
+      "own": 2,
+      "other": 1,
+      "none": 1,
+      "noText": 0,
+      "otherOfOwnAndOther": 33.3
+    },
+    {
+      "row": "A-130",
+      "organism_name": "Euphorbia lunulata",
+      "papers": 4,
+      "own": 2,
+      "other": 0,
+      "none": 2,
+      "noText": 0,
+      "otherOfOwnAndOther": 0.0
+    },
+    {
+      "row": "A-131",
+      "organism_name": "Croton nitens",
+      "papers": 4,
+      "own": 4,
+      "other": 0,
+      "none": 0,
+      "noText": 0,
+      "otherOfOwnAndOther": 0.0
+    },
+    {
+      "row": "A-132",
+      "organism_name": "Euphorbia portlandica",
+      "papers": 4,
+      "own": 2,
+      "other": 1,
+      "none": 1,
+      "noText": 0,
+      "otherOfOwnAndOther": 33.3
+    },
+    {
+      "row": "A-133",
+      "organism_name": "Croton megalocarpus",
+      "papers": 4,
+      "own": 2,
+      "other": 0,
+      "none": 2,
+      "noText": 0,
+      "otherOfOwnAndOther": 0.0
+    },
+    {
+      "row": "A-134",
+      "organism_name": "Trigonostemon flavidus",
+      "papers": 4,
+      "own": 2,
+      "other": 0,
+      "none": 2,
+      "noText": 0,
+      "otherOfOwnAndOther": 0.0
+    },
+    {
+      "row": "A-135",
+      "organism_name": "Croton hemiargyreus",
+      "papers": 4,
+      "own": 3,
+      "other": 1,
+      "none": 0,
+      "noText": 0,
+      "otherOfOwnAndOther": 25.0
+    },
+    {
+      "row": "A-136",
+      "organism_name": "Euphorbia milii",
+      "papers": 4,
+      "own": 2,
+      "other": 1,
+      "none": 1,
+      "noText": 0,
+      "otherOfOwnAndOther": 33.3
+    },
+    {
+      "row": "A-137",
+      "organism_name": "Euphorbia stricta",
+      "papers": 4,
+      "own": 4,
+      "other": 0,
+      "none": 0,
+      "noText": 0,
+      "otherOfOwnAndOther": 0.0
+    },
+    {
+      "row": "A-138",
+      "organism_name": "Euphorbia bifida",
+      "papers": 4,
+      "own": 4,
+      "other": 0,
+      "none": 0,
+      "noText": 0,
+      "otherOfOwnAndOther": 0.0
+    },
+    {
+      "row": "A-139",
+      "organism_name": "Codiaeum variegatum",
+      "papers": 4,
+      "own": 2,
+      "other": 0,
+      "none": 2,
+      "noText": 0,
+      "otherOfOwnAndOther": 0.0
+    },
+    {
+      "row": "A-140",
+      "organism_name": "Croton laevigatus",
+      "papers": 4,
+      "own": 2,
+      "other": 2,
+      "none": 0,
+      "noText": 0,
+      "otherOfOwnAndOther": 50.0
+    },
+    {
+      "row": "A-141",
+      "organism_name": "Shirakiopsis indica",
+      "papers": 4,
+      "own": 4,
+      "other": 0,
+      "none": 0,
+      "noText": 0,
+      "otherOfOwnAndOther": 0.0
+    },
+    {
+      "row": "A-142",
+      "organism_name": "Euphorbia boetica",
+      "papers": 4,
+      "own": 2,
+      "other": 1,
+      "none": 1,
+      "noText": 0,
+      "otherOfOwnAndOther": 33.3
+    },
+    {
+      "row": "A-143",
+      "organism_name": "Euphorbia granulata",
+      "papers": 4,
+      "own": 1,
+      "other": 2,
+      "none": 1,
+      "noText": 0,
+      "otherOfOwnAndOther": 66.7
+    },
+    {
+      "row": "A-144",
+      "organism_name": "Euphorbia serrula",
+      "papers": 4,
+      "own": 0,
+      "other": 4,
+      "none": 0,
+      "noText": 0,
+      "otherOfOwnAndOther": 100.0
+    },
+    {
+      "row": "A-145",
+      "organism_name": "Euphorbia pekinensis",
+      "papers": 4,
+      "own": 3,
+      "other": 0,
+      "none": 1,
+      "noText": 0,
+      "otherOfOwnAndOther": 0.0
+    },
+    {
+      "row": "A-146",
+      "organism_name": "Excoecaria cochinchinensis",
+      "papers": 4,
+      "own": 4,
+      "other": 0,
+      "none": 0,
+      "noText": 0,
+      "otherOfOwnAndOther": 0.0
+    },
+    {
+      "row": "A-147",
+      "organism_name": "Euphorbia glareosa",
+      "papers": 4,
+      "own": 3,
+      "other": 1,
+      "none": 0,
+      "noText": 0,
+      "otherOfOwnAndOther": 25.0
+    },
+    {
+      "row": "A-148",
+      "organism_name": "Croton celtidifolius",
+      "papers": 4,
+      "own": 2,
+      "other": 1,
+      "none": 1,
+      "noText": 0,
+      "otherOfOwnAndOther": 33.3
+    },
+    {
+      "row": "A-149",
+      "organism_name": "Macaranga schweinfurthii",
+      "papers": 4,
+      "own": 4,
+      "other": 0,
+      "none": 0,
+      "noText": 0,
+      "otherOfOwnAndOther": 0.0
+    },
+    {
+      "row": "A-150",
+      "organism_name": "Euphorbia calyptrata",
+      "papers": 4,
+      "own": 4,
+      "other": 0,
+      "none": 0,
+      "noText": 0,
+      "otherOfOwnAndOther": 0.0
+    },
+    {
+      "row": "B-1",
+      "organism_name": "Catharanthus roseus",
+      "papers": 266,
+      "own": 218,
+      "other": 5,
+      "none": 38,
+      "noText": 5,
+      "otherOfOwnAndOther": 2.2
+    },
+    {
+      "row": "B-2",
+      "organism_name": "Arabidopsis thaliana",
+      "papers": 256,
+      "own": 173,
+      "other": 0,
+      "none": 73,
+      "noText": 10,
+      "otherOfOwnAndOther": 0.0
+    },
+    {
+      "row": "B-3",
+      "organism_name": "Vitis vinifera",
+      "papers": 233,
+      "own": 82,
+      "other": 5,
+      "none": 142,
+      "noText": 4,
+      "otherOfOwnAndOther": 5.7
+    },
+    {
+      "row": "B-4",
+      "organism_name": "Camellia sinensis",
+      "papers": 224,
+      "own": 86,
+      "other": 3,
+      "none": 121,
+      "noText": 14,
+      "otherOfOwnAndOther": 3.4
+    },
+    {
+      "row": "B-5",
+      "organism_name": "Panax ginseng",
+      "papers": 213,
+      "own": 141,
+      "other": 12,
+      "none": 58,
+      "noText": 2,
+      "otherOfOwnAndOther": 7.8
+    },
+    {
+      "row": "B-6",
+      "organism_name": "Solanum lycopersicum",
+      "papers": 179,
+      "own": 44,
+      "other": 17,
+      "none": 118,
+      "noText": 0,
+      "otherOfOwnAndOther": 27.9
+    },
+    {
+      "row": "B-7",
+      "organism_name": "Zea mays",
+      "papers": 176,
+      "own": 74,
+      "other": 0,
+      "none": 98,
+      "noText": 4,
+      "otherOfOwnAndOther": 0.0
+    },
+    {
+      "row": "B-8",
+      "organism_name": "Nicotiana tabacum",
+      "papers": 161,
+      "own": 78,
+      "other": 6,
+      "none": 62,
+      "noText": 15,
+      "otherOfOwnAndOther": 7.1
+    },
+    {
+      "row": "B-9",
+      "organism_name": "Morus alba",
+      "papers": 160,
+      "own": 113,
+      "other": 17,
+      "none": 25,
+      "noText": 5,
+      "otherOfOwnAndOther": 13.1
+    },
+    {
+      "row": "B-10",
+      "organism_name": "Glycine max",
+      "papers": 159,
+      "own": 50,
+      "other": 1,
+      "none": 99,
+      "noText": 9,
+      "otherOfOwnAndOther": 2.0
+    },
+    {
+      "row": "B-11",
+      "organism_name": "Citrus reticulata",
+      "papers": 157,
+      "own": 62,
+      "other": 18,
+      "none": 71,
+      "noText": 6,
+      "otherOfOwnAndOther": 22.5
+    },
+    {
+      "row": "B-12",
+      "organism_name": "Citrus deliciosa",
+      "papers": 157,
+      "own": 1,
+      "other": 79,
+      "none": 71,
+      "noText": 6,
+      "otherOfOwnAndOther": 98.8
+    },
+    {
+      "row": "B-13",
+      "organism_name": "Salvia officinalis",
+      "papers": 156,
+      "own": 68,
+      "other": 32,
+      "none": 56,
+      "noText": 0,
+      "otherOfOwnAndOther": 32.0
+    },
+    {
+      "row": "B-14",
+      "organism_name": "Artemisia annua",
+      "papers": 155,
+      "own": 116,
+      "other": 20,
+      "none": 19,
+      "noText": 0,
+      "otherOfOwnAndOther": 14.7
+    },
+    {
+      "row": "B-15",
+      "organism_name": "Phaseolus vulgaris",
+      "papers": 154,
+      "own": 99,
+      "other": 4,
+      "none": 45,
+      "noText": 6,
+      "otherOfOwnAndOther": 3.9
+    },
+    {
+      "row": "B-16",
+      "organism_name": "Hypericum perforatum",
+      "papers": 154,
+      "own": 106,
+      "other": 7,
+      "none": 40,
+      "noText": 1,
+      "otherOfOwnAndOther": 6.2
+    },
+    {
+      "row": "B-17",
+      "organism_name": "Azadirachta indica",
+      "papers": 153,
+      "own": 124,
+      "other": 5,
+      "none": 24,
+      "noText": 0,
+      "otherOfOwnAndOther": 3.9
+    },
+    {
+      "row": "B-18",
+      "organism_name": "Capsicum annuum",
+      "papers": 146,
+      "own": 88,
+      "other": 1,
+      "none": 56,
+      "noText": 1,
+      "otherOfOwnAndOther": 1.1
+    },
+    {
+      "row": "B-19",
+      "organism_name": "Pisum sativum",
+      "papers": 145,
+      "own": 92,
+      "other": 3,
+      "none": 49,
+      "noText": 1,
+      "otherOfOwnAndOther": 3.2
+    },
+    {
+      "row": "B-20",
+      "organism_name": "Salvia miltiorrhiza",
+      "papers": 144,
+      "own": 100,
+      "other": 16,
+      "none": 28,
+      "noText": 0,
+      "otherOfOwnAndOther": 13.8
+    },
+    {
+      "row": "B-21",
+      "organism_name": "Olea europaea",
+      "papers": 133,
+      "own": 58,
+      "other": 1,
+      "none": 74,
+      "noText": 0,
+      "otherOfOwnAndOther": 1.7
+    },
+    {
+      "row": "B-22",
+      "organism_name": "Tripterygium wilfordii",
+      "papers": 132,
+      "own": 114,
+      "other": 2,
+      "none": 16,
+      "noText": 0,
+      "otherOfOwnAndOther": 1.7
+    },
+    {
+      "row": "B-23",
+      "organism_name": "Glycyrrhiza glabra",
+      "papers": 131,
+      "own": 70,
+      "other": 18,
+      "none": 43,
+      "noText": 0,
+      "otherOfOwnAndOther": 20.5
+    },
+    {
+      "row": "B-24",
+      "organism_name": "Humulus lupulus",
+      "papers": 128,
+      "own": 92,
+      "other": 1,
+      "none": 30,
+      "noText": 5,
+      "otherOfOwnAndOther": 1.1
+    },
+    {
+      "row": "B-25",
+      "organism_name": "Allium sativum",
+      "papers": 128,
+      "own": 51,
+      "other": 9,
+      "none": 66,
+      "noText": 2,
+      "otherOfOwnAndOther": 15.0
+    },
+    {
+      "row": "B-26",
+      "organism_name": "Solanum tuberosum",
+      "papers": 127,
+      "own": 48,
+      "other": 6,
+      "none": 71,
+      "noText": 2,
+      "otherOfOwnAndOther": 11.1
+    },
+    {
+      "row": "B-27",
+      "organism_name": "Sophora flavescens",
+      "papers": 125,
+      "own": 79,
+      "other": 19,
+      "none": 25,
+      "noText": 2,
+      "otherOfOwnAndOther": 19.4
+    },
+    {
+      "row": "B-28",
+      "organism_name": "Zingiber officinale",
+      "papers": 121,
+      "own": 75,
+      "other": 5,
+      "none": 39,
+      "noText": 2,
+      "otherOfOwnAndOther": 6.2
+    },
+    {
+      "row": "B-29",
+      "organism_name": "Piper nigrum",
+      "papers": 120,
+      "own": 48,
+      "other": 26,
+      "none": 43,
+      "noText": 3,
+      "otherOfOwnAndOther": 35.1
+    },
+    {
+      "row": "B-30",
+      "organism_name": "Brassica oleracea",
+      "papers": 119,
+      "own": 44,
+      "other": 10,
+      "none": 64,
+      "noText": 1,
+      "otherOfOwnAndOther": 18.5
+    },
+    {
+      "row": "B-31",
+      "organism_name": "Daucus carota",
+      "papers": 118,
+      "own": 61,
+      "other": 0,
+      "none": 56,
+      "noText": 1,
+      "otherOfOwnAndOther": 0.0
+    },
+    {
+      "row": "B-32",
+      "organism_name": "Papaver somniferum",
+      "papers": 118,
+      "own": 60,
+      "other": 8,
+      "none": 48,
+      "noText": 2,
+      "otherOfOwnAndOther": 11.8
+    },
+    {
+      "row": "B-33",
+      "organism_name": "Oryza sativa",
+      "papers": 116,
+      "own": 44,
+      "other": 0,
+      "none": 62,
+      "noText": 10,
+      "otherOfOwnAndOther": 0.0
+    },
+    {
+      "row": "B-34",
+      "organism_name": "Medicago sativa",
+      "papers": 109,
+      "own": 52,
+      "other": 4,
+      "none": 50,
+      "noText": 3,
+      "otherOfOwnAndOther": 7.1
+    },
+    {
+      "row": "B-35",
+      "organism_name": "Citrus maxima",
+      "papers": 109,
+      "own": 23,
+      "other": 16,
+      "none": 68,
+      "noText": 2,
+      "otherOfOwnAndOther": 41.0
+    },
+    {
+      "row": "B-36",
+      "organism_name": "Citrus grandis",
+      "papers": 109,
+      "own": 18,
+      "other": 21,
+      "none": 68,
+      "noText": 2,
+      "otherOfOwnAndOther": 53.8
+    },
+    {
+      "row": "B-37",
+      "organism_name": "Allium cepa",
+      "papers": 107,
+      "own": 59,
+      "other": 8,
+      "none": 40,
+      "noText": 0,
+      "otherOfOwnAndOther": 11.9
+    },
+    {
+      "row": "B-38",
+      "organism_name": "Curcuma longa",
+      "papers": 107,
+      "own": 71,
+      "other": 14,
+      "none": 20,
+      "noText": 2,
+      "otherOfOwnAndOther": 16.5
+    },
+    {
+      "row": "B-39",
+      "organism_name": "Scutellaria baicalensis",
+      "papers": 102,
+      "own": 64,
+      "other": 11,
+      "none": 26,
+      "noText": 1,
+      "otherOfOwnAndOther": 14.7
+    },
+    {
+      "row": "B-40",
+      "organism_name": "Glycyrrhiza uralensis",
+      "papers": 99,
+      "own": 52,
+      "other": 23,
+      "none": 24,
+      "noText": 0,
+      "otherOfOwnAndOther": 30.7
+    },
+    {
+      "row": "B-41",
+      "organism_name": "Melia azedarach",
+      "papers": 98,
+      "own": 84,
+      "other": 2,
+      "none": 12,
+      "noText": 0,
+      "otherOfOwnAndOther": 2.3
+    },
+    {
+      "row": "B-42",
+      "organism_name": "Helianthus annuus",
+      "papers": 94,
+      "own": 49,
+      "other": 3,
+      "none": 39,
+      "noText": 3,
+      "otherOfOwnAndOther": 5.8
+    },
+    {
+      "row": "B-43",
+      "organism_name": "Brassica rapa",
+      "papers": 91,
+      "own": 38,
+      "other": 15,
+      "none": 34,
+      "noText": 4,
+      "otherOfOwnAndOther": 28.3
+    },
+    {
+      "row": "B-44",
+      "organism_name": "Perilla frutescens",
+      "papers": 90,
+      "own": 69,
+      "other": 0,
+      "none": 15,
+      "noText": 6,
+      "otherOfOwnAndOther": 0.0
+    },
+    {
+      "row": "B-45",
+      "organism_name": "Annona squamosa",
+      "papers": 90,
+      "own": 55,
+      "other": 18,
+      "none": 16,
+      "noText": 1,
+      "otherOfOwnAndOther": 24.7
+    },
+    {
+      "row": "B-46",
+      "organism_name": "Citrus medica",
+      "papers": 90,
+      "own": 36,
+      "other": 9,
+      "none": 41,
+      "noText": 4,
+      "otherOfOwnAndOther": 20.0
+    },
+    {
+      "row": "B-47",
+      "organism_name": "Punica granatum",
+      "papers": 87,
+      "own": 60,
+      "other": 0,
+      "none": 26,
+      "noText": 1,
+      "otherOfOwnAndOther": 0.0
+    },
+    {
+      "row": "B-48",
+      "organism_name": "Piper longum",
+      "papers": 87,
+      "own": 30,
+      "other": 25,
+      "none": 30,
+      "noText": 2,
+      "otherOfOwnAndOther": 45.5
+    },
+    {
+      "row": "B-49",
+      "organism_name": "Cannabis sativa",
+      "papers": 86,
+      "own": 58,
+      "other": 0,
+      "none": 27,
+      "noText": 1,
+      "otherOfOwnAndOther": 0.0
+    },
+    {
+      "row": "B-50",
+      "organism_name": "Murraya paniculata",
+      "papers": 85,
+      "own": 63,
+      "other": 6,
+      "none": 16,
+      "noText": 0,
+      "otherOfOwnAndOther": 8.7
+    },
+    {
+      "row": "B-51",
+      "organism_name": "Rosmarinus officinalis",
+      "papers": 84,
+      "own": 47,
+      "other": 10,
+      "none": 26,
+      "noText": 1,
+      "otherOfOwnAndOther": 17.5
+    },
+    {
+      "row": "B-52",
+      "organism_name": "Prunus avium",
+      "papers": 80,
+      "own": 32,
+      "other": 18,
+      "none": 30,
+      "noText": 0,
+      "otherOfOwnAndOther": 36.0
+    },
+    {
+      "row": "B-53",
+      "organism_name": "Triticum aestivum",
+      "papers": 79,
+      "own": 28,
+      "other": 0,
+      "none": 51,
+      "noText": 0,
+      "otherOfOwnAndOther": 0.0
+    },
+    {
+      "row": "B-54",
+      "organism_name": "Valeriana officinalis",
+      "papers": 78,
+      "own": 50,
+      "other": 11,
+      "none": 17,
+      "noText": 0,
+      "otherOfOwnAndOther": 18.0
+    },
+    {
+      "row": "B-55",
+      "organism_name": "Annona muricata",
+      "papers": 78,
+      "own": 50,
+      "other": 13,
+      "none": 14,
+      "noText": 1,
+      "otherOfOwnAndOther": 20.6
+    },
+    {
+      "row": "B-56",
+      "organism_name": "Ruta graveolens",
+      "papers": 76,
+      "own": 65,
+      "other": 0,
+      "none": 10,
+      "noText": 1,
+      "otherOfOwnAndOther": 0.0
+    },
+    {
+      "row": "B-57",
+      "organism_name": "Schisandra chinensis",
+      "papers": 76,
+      "own": 47,
+      "other": 12,
+      "none": 17,
+      "noText": 0,
+      "otherOfOwnAndOther": 20.3
+    },
+    {
+      "row": "B-58",
+      "organism_name": "Gossypium hirsutum",
+      "papers": 74,
+      "own": 21,
+      "other": 3,
+      "none": 50,
+      "noText": 0,
+      "otherOfOwnAndOther": 12.5
+    },
+    {
+      "row": "B-59",
+      "organism_name": "Garcinia mangostana",
+      "papers": 74,
+      "own": 56,
+      "other": 11,
+      "none": 7,
+      "noText": 0,
+      "otherOfOwnAndOther": 16.4
+    },
+    {
+      "row": "B-60",
+      "organism_name": "Annona cherimola",
+      "papers": 73,
+      "own": 37,
+      "other": 18,
+      "none": 18,
+      "noText": 0,
+      "otherOfOwnAndOther": 32.7
+    },
+    {
+      "row": "B-61",
+      "organism_name": "Poncirus trifoliata",
+      "papers": 73,
+      "own": 19,
+      "other": 14,
+      "none": 40,
+      "noText": 0,
+      "otherOfOwnAndOther": 42.4
+    },
+    {
+      "row": "B-62",
+      "organism_name": "Coffea arabica",
+      "papers": 72,
+      "own": 19,
+      "other": 0,
+      "none": 51,
+      "noText": 2,
+      "otherOfOwnAndOther": 0.0
+    },
+    {
+      "row": "B-63",
+      "organism_name": "Andrographis paniculata",
+      "papers": 69,
+      "own": 62,
+      "other": 1,
+      "none": 5,
+      "noText": 1,
+      "otherOfOwnAndOther": 1.6
+    },
+    {
+      "row": "B-64",
+      "organism_name": "Rauvolfia serpentina",
+      "papers": 69,
+      "own": 47,
+      "other": 3,
+      "none": 18,
+      "noText": 1,
+      "otherOfOwnAndOther": 6.0
+    },
+    {
+      "row": "B-65",
+      "organism_name": "Eucalyptus globulus",
+      "papers": 68,
+      "own": 46,
+      "other": 6,
+      "none": 15,
+      "noText": 1,
+      "otherOfOwnAndOther": 11.5
+    },
+    {
+      "row": "B-66",
+      "organism_name": "Citrus unshiu",
+      "papers": 68,
+      "own": 25,
+      "other": 9,
+      "none": 29,
+      "noText": 5,
+      "otherOfOwnAndOther": 26.5
+    },
+    {
+      "row": "B-67",
+      "organism_name": "Hordeum vulgare",
+      "papers": 68,
+      "own": 23,
+      "other": 1,
+      "none": 41,
+      "noText": 3,
+      "otherOfOwnAndOther": 4.2
+    },
+    {
+      "row": "B-68",
+      "organism_name": "Foeniculum vulgare",
+      "papers": 66,
+      "own": 47,
+      "other": 0,
+      "none": 18,
+      "noText": 1,
+      "otherOfOwnAndOther": 0.0
+    },
+    {
+      "row": "B-69",
+      "organism_name": "Withania somnifera",
+      "papers": 66,
+      "own": 62,
+      "other": 0,
+      "none": 4,
+      "noText": 0,
+      "otherOfOwnAndOther": 0.0
+    },
+    {
+      "row": "B-70",
+      "organism_name": "Cassia fistula",
+      "papers": 66,
+      "own": 28,
+      "other": 8,
+      "none": 30,
+      "noText": 0,
+      "otherOfOwnAndOther": 22.2
+    },
+    {
+      "row": "B-71",
+      "organism_name": "Thalictrum minus",
+      "papers": 66,
+      "own": 43,
+      "other": 11,
+      "none": 12,
+      "noText": 0,
+      "otherOfOwnAndOther": 20.4
+    },
+    {
+      "row": "B-72",
+      "organism_name": "Vicia faba",
+      "papers": 65,
+      "own": 39,
+      "other": 1,
+      "none": 22,
+      "noText": 3,
+      "otherOfOwnAndOther": 2.5
+    },
+    {
+      "row": "B-73",
+      "organism_name": "Isodon rubescens",
+      "papers": 65,
+      "own": 44,
+      "other": 11,
+      "none": 10,
+      "noText": 0,
+      "otherOfOwnAndOther": 20.0
+    },
+    {
+      "row": "B-74",
+      "organism_name": "Brassica napus",
+      "papers": 65,
+      "own": 33,
+      "other": 8,
+      "none": 22,
+      "noText": 2,
+      "otherOfOwnAndOther": 19.5
+    },
+    {
+      "row": "B-75",
+      "organism_name": "Solanum melongena",
+      "papers": 65,
+      "own": 21,
+      "other": 14,
+      "none": 28,
+      "noText": 2,
+      "otherOfOwnAndOther": 40.0
+    },
+    {
+      "row": "B-76",
+      "organism_name": "Aconitum carmichaelii",
+      "papers": 65,
+      "own": 20,
+      "other": 23,
+      "none": 22,
+      "noText": 0,
+      "otherOfOwnAndOther": 53.5
+    },
+    {
+      "row": "B-77",
+      "organism_name": "Matricaria chamomilla",
+      "papers": 64,
+      "own": 41,
+      "other": 0,
+      "none": 23,
+      "noText": 0,
+      "otherOfOwnAndOther": 0.0
+    },
+    {
+      "row": "B-78",
+      "organism_name": "Chamomilla recutita",
+      "papers": 64,
+      "own": 41,
+      "other": 0,
+      "none": 23,
+      "noText": 0,
+      "otherOfOwnAndOther": 0.0
+    },
+    {
+      "row": "B-79",
+      "organism_name": "Glycyrrhiza inflata",
+      "papers": 64,
+      "own": 23,
+      "other": 32,
+      "none": 9,
+      "noText": 0,
+      "otherOfOwnAndOther": 58.2
+    },
+    {
+      "row": "B-80",
+      "organism_name": "Lupinus albus",
+      "papers": 64,
+      "own": 35,
+      "other": 12,
+      "none": 16,
+      "noText": 1,
+      "otherOfOwnAndOther": 25.5
+    },
+    {
+      "row": "B-81",
+      "organism_name": "Malus pumila",
+      "papers": 64,
+      "own": 1,
+      "other": 8,
+      "none": 55,
+      "noText": 0,
+      "otherOfOwnAndOther": 88.9
+    },
+    {
+      "row": "B-82",
+      "organism_name": "Malus domestica",
+      "papers": 64,
+      "own": 10,
+      "other": 0,
+      "none": 54,
+      "noText": 0,
+      "otherOfOwnAndOther": 0.0
+    },
+    {
+      "row": "B-83",
+      "organism_name": "Tabernaemontana divaricata",
+      "papers": 64,
+      "own": 44,
+      "other": 8,
+      "none": 12,
+      "noText": 0,
+      "otherOfOwnAndOther": 15.4
+    },
+    {
+      "row": "B-84",
+      "organism_name": "Gardenia jasminoides",
+      "papers": 64,
+      "own": 42,
+      "other": 1,
+      "none": 19,
+      "noText": 2,
+      "otherOfOwnAndOther": 2.3
+    },
+    {
+      "row": "B-85",
+      "organism_name": "Digitalis lanata",
+      "papers": 64,
+      "own": 48,
+      "other": 3,
+      "none": 13,
+      "noText": 0,
+      "otherOfOwnAndOther": 5.9
+    },
+    {
+      "row": "B-86",
+      "organism_name": "Mangifera indica",
+      "papers": 63,
+      "own": 37,
+      "other": 0,
+      "none": 26,
+      "noText": 0,
+      "otherOfOwnAndOther": 0.0
+    },
+    {
+      "row": "B-87",
+      "organism_name": "Lupinus luteus",
+      "papers": 63,
+      "own": 20,
+      "other": 19,
+      "none": 23,
+      "noText": 1,
+      "otherOfOwnAndOther": 48.7
+    },
+    {
+      "row": "B-88",
+      "organism_name": "Prunus persica",
+      "papers": 62,
+      "own": 20,
+      "other": 10,
+      "none": 28,
+      "noText": 4,
+      "otherOfOwnAndOther": 33.3
+    },
+    {
+      "row": "B-89",
+      "organism_name": "Artemisia capillaris",
+      "papers": 62,
+      "own": 33,
+      "other": 18,
+      "none": 9,
+      "noText": 2,
+      "otherOfOwnAndOther": 35.3
+    },
+    {
+      "row": "B-90",
+      "organism_name": "Astragalus mongholicus",
+      "papers": 62,
+      "own": 44,
+      "other": 13,
+      "none": 5,
+      "noText": 0,
+      "otherOfOwnAndOther": 22.8
+    },
+    {
+      "row": "B-91",
+      "organism_name": "Echinacea purpurea",
+      "papers": 62,
+      "own": 41,
+      "other": 4,
+      "none": 17,
+      "noText": 0,
+      "otherOfOwnAndOther": 8.9
+    },
+    {
+      "row": "B-92",
+      "organism_name": "Brucea javanica",
+      "papers": 61,
+      "own": 54,
+      "other": 1,
+      "none": 6,
+      "noText": 0,
+      "otherOfOwnAndOther": 1.8
+    },
+    {
+      "row": "B-93",
+      "organism_name": "Raphanus sativus",
+      "papers": 61,
+      "own": 37,
+      "other": 0,
+      "none": 20,
+      "noText": 4,
+      "otherOfOwnAndOther": 0.0
+    },
+    {
+      "row": "B-94",
+      "organism_name": "Tanacetum parthenium",
+      "papers": 61,
+      "own": 40,
+      "other": 9,
+      "none": 12,
+      "noText": 0,
+      "otherOfOwnAndOther": 18.4
+    },
+    {
+      "row": "B-95",
+      "organism_name": "Trifolium pratense",
+      "papers": 61,
+      "own": 23,
+      "other": 10,
+      "none": 27,
+      "noText": 1,
+      "otherOfOwnAndOther": 30.3
+    },
+    {
+      "row": "B-96",
+      "organism_name": "Erythrina variegata",
+      "papers": 61,
+      "own": 28,
+      "other": 22,
+      "none": 11,
+      "noText": 0,
+      "otherOfOwnAndOther": 44.0
+    },
+    {
+      "row": "B-97",
+      "organism_name": "Datura inoxia",
+      "papers": 61,
+      "own": 19,
+      "other": 19,
+      "none": 23,
+      "noText": 0,
+      "otherOfOwnAndOther": 50.0
+    },
+    {
+      "row": "B-98",
+      "organism_name": "Lithospermum erythrorhizon",
+      "papers": 61,
+      "own": 43,
+      "other": 0,
+      "none": 17,
+      "noText": 1,
+      "otherOfOwnAndOther": 0.0
+    },
+    {
+      "row": "B-99",
+      "organism_name": "Senna alexandrina",
+      "papers": 61,
+      "own": 15,
+      "other": 9,
+      "none": 37,
+      "noText": 0,
+      "otherOfOwnAndOther": 37.5
+    },
+    {
+      "row": "B-100",
+      "organism_name": "Crocus sativus",
+      "papers": 60,
+      "own": 41,
+      "other": 0,
+      "none": 18,
+      "noText": 1,
+      "otherOfOwnAndOther": 0.0
+    },
+    {
+      "row": "B-101",
+      "organism_name": "Cullen corylifolium",
+      "papers": 60,
+      "own": 50,
+      "other": 1,
+      "none": 9,
+      "noText": 0,
+      "otherOfOwnAndOther": 2.0
+    },
+    {
+      "row": "B-102",
+      "organism_name": "Apium graveolens",
+      "papers": 59,
+      "own": 30,
+      "other": 1,
+      "none": 27,
+      "noText": 1,
+      "otherOfOwnAndOther": 3.2
+    },
+    {
+      "row": "B-103",
+      "organism_name": "Digitalis purpurea",
+      "papers": 59,
+      "own": 41,
+      "other": 5,
+      "none": 13,
+      "noText": 0,
+      "otherOfOwnAndOther": 10.9
+    },
+    {
+      "row": "B-104",
+      "organism_name": "Achillea millefolium",
+      "papers": 58,
+      "own": 31,
+      "other": 6,
+      "none": 21,
+      "noText": 0,
+      "otherOfOwnAndOther": 16.2
+    },
+    {
+      "row": "B-105",
+      "organism_name": "Eleutherococcus senticosus",
+      "papers": 58,
+      "own": 40,
+      "other": 0,
+      "none": 17,
+      "noText": 1,
+      "otherOfOwnAndOther": 0.0
+    },
+    {
+      "row": "B-106",
+      "organism_name": "Ailanthus altissima",
+      "papers": 58,
+      "own": 52,
+      "other": 1,
+      "none": 5,
+      "noText": 0,
+      "otherOfOwnAndOther": 1.9
+    },
+    {
+      "row": "B-107",
+      "organism_name": "Carthamus tinctorius",
+      "papers": 57,
+      "own": 40,
+      "other": 1,
+      "none": 12,
+      "noText": 4,
+      "otherOfOwnAndOther": 2.4
+    },
+    {
+      "row": "B-108",
+      "organism_name": "Tabernaemontana corymbosa",
+      "papers": 57,
+      "own": 26,
+      "other": 14,
+      "none": 17,
+      "noText": 0,
+      "otherOfOwnAndOther": 35.0
+    },
+    {
+      "row": "B-109",
+      "organism_name": "Cullen corylifolia",
+      "papers": 57,
+      "own": 0,
+      "other": 0,
+      "none": 57,
+      "noText": 0,
+      "otherOfOwnAndOther": null
+    },
+    {
+      "row": "B-110",
+      "organism_name": "Psidium guajava",
+      "papers": 56,
+      "own": 45,
+      "other": 0,
+      "none": 11,
+      "noText": 0,
+      "otherOfOwnAndOther": 0.0
+    },
+    {
+      "row": "B-111",
+      "organism_name": "Buxus sempervirens",
+      "papers": 56,
+      "own": 41,
+      "other": 2,
+      "none": 13,
+      "noText": 0,
+      "otherOfOwnAndOther": 4.7
+    },
+    {
+      "row": "B-112",
+      "organism_name": "Panax quinquefolius",
+      "papers": 56,
+      "own": 37,
+      "other": 9,
+      "none": 9,
+      "noText": 1,
+      "otherOfOwnAndOther": 19.6
+    },
+    {
+      "row": "B-113",
+      "organism_name": "Echinacea angustifolia",
+      "papers": 56,
+      "own": 23,
+      "other": 6,
+      "none": 27,
+      "noText": 0,
+      "otherOfOwnAndOther": 20.7
+    },
+    {
+      "row": "B-114",
+      "organism_name": "Paeonia lactiflora",
+      "papers": 55,
+      "own": 28,
+      "other": 1,
+      "none": 25,
+      "noText": 1,
+      "otherOfOwnAndOther": 3.4
+    },
+    {
+      "row": "B-115",
+      "organism_name": "Lantana camara",
+      "papers": 55,
+      "own": 45,
+      "other": 1,
+      "none": 9,
+      "noText": 0,
+      "otherOfOwnAndOther": 2.2
+    },
+    {
+      "row": "B-116",
+      "organism_name": "Trigonella foenum-graecum",
+      "papers": 55,
+      "own": 39,
+      "other": 3,
+      "none": 12,
+      "noText": 1,
+      "otherOfOwnAndOther": 7.1
+    },
+    {
+      "row": "B-117",
+      "organism_name": "Tanacetum vulgare",
+      "papers": 55,
+      "own": 30,
+      "other": 4,
+      "none": 20,
+      "noText": 1,
+      "otherOfOwnAndOther": 11.8
+    },
+    {
+      "row": "B-118",
+      "organism_name": "Garcinia dulcis",
+      "papers": 54,
+      "own": 17,
+      "other": 27,
+      "none": 10,
+      "noText": 0,
+      "otherOfOwnAndOther": 61.4
+    },
+    {
+      "row": "B-119",
+      "organism_name": "Momordica charantia",
+      "papers": 54,
+      "own": 43,
+      "other": 4,
+      "none": 5,
+      "noText": 2,
+      "otherOfOwnAndOther": 8.5
+    },
+    {
+      "row": "B-120",
+      "organism_name": "Pongamia pinnata",
+      "papers": 54,
+      "own": 44,
+      "other": 5,
+      "none": 4,
+      "noText": 1,
+      "otherOfOwnAndOther": 10.2
+    },
+    {
+      "row": "B-121",
+      "organism_name": "Murraya koenigii",
+      "papers": 54,
+      "own": 40,
+      "other": 7,
+      "none": 7,
+      "noText": 0,
+      "otherOfOwnAndOther": 14.9
+    },
+    {
+      "row": "B-122",
+      "organism_name": "Stephania cephalantha",
+      "papers": 54,
+      "own": 25,
+      "other": 24,
+      "none": 4,
+      "noText": 1,
+      "otherOfOwnAndOther": 49.0
+    },
+    {
+      "row": "B-123",
+      "organism_name": "Stevia rebaudiana",
+      "papers": 54,
+      "own": 33,
+      "other": 0,
+      "none": 17,
+      "noText": 4,
+      "otherOfOwnAndOther": 0.0
+    },
+    {
+      "row": "B-124",
+      "organism_name": "Astragalus trimestris",
+      "papers": 54,
+      "own": 35,
+      "other": 14,
+      "none": 5,
+      "noText": 0,
+      "otherOfOwnAndOther": 28.6
+    },
+    {
+      "row": "B-125",
+      "organism_name": "Astragalus membranaceus",
+      "papers": 54,
+      "own": 35,
+      "other": 14,
+      "none": 5,
+      "noText": 0,
+      "otherOfOwnAndOther": 28.6
+    },
+    {
+      "row": "B-126",
+      "organism_name": "Sophora tonkinensis",
+      "papers": 54,
+      "own": 12,
+      "other": 20,
+      "none": 21,
+      "noText": 1,
+      "otherOfOwnAndOther": 62.5
+    },
+    {
+      "row": "B-127",
+      "organism_name": "Senna sophera",
+      "papers": 54,
+      "own": 22,
+      "other": 4,
+      "none": 28,
+      "noText": 0,
+      "otherOfOwnAndOther": 15.4
+    },
+    {
+      "row": "B-128",
+      "organism_name": "Lonicera japonica",
+      "papers": 53,
+      "own": 32,
+      "other": 6,
+      "none": 15,
+      "noText": 0,
+      "otherOfOwnAndOther": 15.8
+    },
+    {
+      "row": "B-129",
+      "organism_name": "Glycosmis pentaphylla",
+      "papers": 53,
+      "own": 36,
+      "other": 14,
+      "none": 3,
+      "noText": 0,
+      "otherOfOwnAndOther": 28.0
+    },
+    {
+      "row": "B-130",
+      "organism_name": "Artemisia dracunculus",
+      "papers": 53,
+      "own": 23,
+      "other": 11,
+      "none": 18,
+      "noText": 1,
+      "otherOfOwnAndOther": 32.4
+    },
+    {
+      "row": "B-131",
+      "organism_name": "Ocimum basilicum",
+      "papers": 52,
+      "own": 35,
+      "other": 2,
+      "none": 15,
+      "noText": 0,
+      "otherOfOwnAndOther": 5.4
+    },
+    {
+      "row": "B-132",
+      "organism_name": "Tribulus terrestris",
+      "papers": 52,
+      "own": 44,
+      "other": 1,
+      "none": 7,
+      "noText": 0,
+      "otherOfOwnAndOther": 2.2
+    },
+    {
+      "row": "B-133",
+      "organism_name": "Annona reticulata",
+      "papers": 52,
+      "own": 13,
+      "other": 19,
+      "none": 20,
+      "noText": 0,
+      "otherOfOwnAndOther": 59.4
+    },
+    {
+      "row": "B-134",
+      "organism_name": "Curcuma aromatica",
+      "papers": 52,
+      "own": 28,
+      "other": 13,
+      "none": 11,
+      "noText": 0,
+      "otherOfOwnAndOther": 31.7
+    },
+    {
+      "row": "B-135",
+      "organism_name": "Cinnamomum burmanni",
+      "papers": 52,
+      "own": 32,
+      "other": 5,
+      "none": 14,
+      "noText": 1,
+      "otherOfOwnAndOther": 13.5
+    },
+    {
+      "row": "B-136",
+      "organism_name": "Datura metel",
+      "papers": 52,
+      "own": 25,
+      "other": 7,
+      "none": 20,
+      "noText": 0,
+      "otherOfOwnAndOther": 21.9
+    },
+    {
+      "row": "B-137",
+      "organism_name": "Silybum marianum",
+      "papers": 52,
+      "own": 46,
+      "other": 0,
+      "none": 6,
+      "noText": 0,
+      "otherOfOwnAndOther": 0.0
+    },
+    {
+      "row": "B-138",
+      "organism_name": "Picrasma quassioides",
+      "papers": 51,
+      "own": 48,
+      "other": 0,
+      "none": 3,
+      "noText": 0,
+      "otherOfOwnAndOther": 0.0
+    },
+    {
+      "row": "B-139",
+      "organism_name": "Scutellaria barbata",
+      "papers": 51,
+      "own": 33,
+      "other": 14,
+      "none": 4,
+      "noText": 0,
+      "otherOfOwnAndOther": 29.8
+    },
+    {
+      "row": "B-140",
+      "organism_name": "Chelidonium majus",
+      "papers": 51,
+      "own": 41,
+      "other": 0,
+      "none": 9,
+      "noText": 1,
+      "otherOfOwnAndOther": 0.0
+    },
+    {
+      "row": "B-141",
+      "organism_name": "Senna alata",
+      "papers": 51,
+      "own": 14,
+      "other": 9,
+      "none": 28,
+      "noText": 0,
+      "otherOfOwnAndOther": 39.1
+    },
+    {
+      "row": "B-142",
+      "organism_name": "Morinda citrifolia",
+      "papers": 50,
+      "own": 40,
+      "other": 4,
+      "none": 6,
+      "noText": 0,
+      "otherOfOwnAndOther": 9.1
+    },
+    {
+      "row": "B-143",
+      "organism_name": "Ipomoea batatas",
+      "papers": 50,
+      "own": 34,
+      "other": 4,
+      "none": 7,
+      "noText": 5,
+      "otherOfOwnAndOther": 10.5
+    },
+    {
+      "row": "B-144",
+      "organism_name": "Piper retrofractum",
+      "papers": 50,
+      "own": 21,
+      "other": 10,
+      "none": 19,
+      "noText": 0,
+      "otherOfOwnAndOther": 32.3
+    },
+    {
+      "row": "B-145",
+      "organism_name": "Erythrina abyssinica",
+      "papers": 50,
+      "own": 14,
+      "other": 28,
+      "none": 8,
+      "noText": 0,
+      "otherOfOwnAndOther": 66.7
+    },
+    {
+      "row": "B-146",
+      "organism_name": "Mentha piperita",
+      "papers": 50,
+      "own": 30,
+      "other": 5,
+      "none": 14,
+      "noText": 1,
+      "otherOfOwnAndOther": 14.3
+    },
+    {
+      "row": "B-147",
+      "organism_name": "Datura stramonium",
+      "papers": 50,
+      "own": 33,
+      "other": 1,
+      "none": 16,
+      "noText": 0,
+      "otherOfOwnAndOther": 2.9
+    },
+    {
+      "row": "B-148",
+      "organism_name": "Murraya exotica",
+      "papers": 50,
+      "own": 19,
+      "other": 23,
+      "none": 8,
+      "noText": 0,
+      "otherOfOwnAndOther": 54.8
+    },
+    {
+      "row": "B-149",
+      "organism_name": "Sesamum indicum",
+      "papers": 50,
+      "own": 26,
+      "other": 0,
+      "none": 20,
+      "noText": 4,
+      "otherOfOwnAndOther": 0.0
+    },
+    {
+      "row": "B-150",
+      "organism_name": "Strychnos nux-vomica",
+      "papers": 50,
+      "own": 28,
+      "other": 9,
+      "none": 13,
+      "noText": 0,
+      "otherOfOwnAndOther": 24.3
+    }
+  ]
+}

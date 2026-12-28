@@ -4,7 +4,7 @@ Các script dùng cho [docs/AUDIT_2026-12-14.md](../../docs/AUDIT_2026-12-14.md)
 
 - Script **không import code của dự án**. Chúng đọc thẳng file gốc hoặc API gốc, để kết quả độc lập với phần code đang được kiểm.
 - Chạy từ thư mục gốc repo bằng `venv\Scripts\python.exe -I -B tools/audit_20261214/<script> …`.
-- Script gọi API dùng User-Agent chung `kgvherb-research-client` và không gửi thông tin cá nhân.
+- Script gọi API dùng User-Agent chung `research-data-client` và không gửi thông tin cá nhân. (Trước 2026-12-28 là `kgvherb-research-client`, có tên dự án nên đã đổi.)
 
 | Script | Đầu vào | Mạng | Kiểm cho mục |
 |---|---|---|---|

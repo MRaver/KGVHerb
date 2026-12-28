@@ -1,0 +1,47 @@
+{
+  "service": "https://npclassifier.gnps2.org/classify?",
+  "retrievedUtc": "2026-12-28T02:21:55.120515+00:00",
+  "seed": 20261228,
+  "pilotCompounds": 25840,
+  "withAClass": 23535,
+  "withSeveralClasses": 2677,
+  "asked": 61,
+  "identical": 61,
+  "glucose": {
+    "name": "D-Glucose",
+    "smiles": "C([C@@H]1[C@H]([C@@H]([C@H](C(O1)O)O)O)O)O",
+    "lotus": {
+      "pathway": [
+        "Carbohydrates",
+        "Shikimates and Phenylpropanoids"
+      ],
+      "superclass": [
+        "Flavonoids",
+        "Saccharides"
+      ],
+      "class": [
+        "Disaccharides",
+        "Flavones",
+        "Monosaccharides",
+        "Polysaccharides"
+      ]
+    },
+    "service": {
+      "pathway": [
+        "Carbohydrates",
+        "Shikimates and Phenylpropanoids"
+      ],
+      "superclass": [
+        "Flavonoids",
+        "Saccharides"
+      ],
+      "class": [
+        "Disaccharides",
+        "Flavones",
+        "Monosaccharides",
+        "Polysaccharides"
+      ]
+    }
+  },
+  "different": {}
+}

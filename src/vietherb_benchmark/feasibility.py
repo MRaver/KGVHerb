@@ -15,6 +15,7 @@ import collections
 import csv
 import hashlib
 import html
+import http.client
 import json
 import math
 import random
@@ -37,8 +38,10 @@ RAW_ROOT = ROOT / 'data/raw/textprobe'
 LOTUS_MANIFEST = ROOT / 'data/manifests/lotus-frozen-260413.json'
 WIKIDATA_NAMES = ROOT / 'data/derived/wikidata-vi-names-20261214.tsv'
 SHORT_NAME = 30         # characters; longer names are systematic names nobody would type
+DATABASE_CODE = re.compile(r'(CID|NPC|EINECS|CMNPD)[ -]?[\d-]+', re.IGNORECASE)    # not a name
 SAMPLE_SIZE, SEED = 300, 20261228
 MIN_ABSTRACT = 100      # characters
+MAX_ATTEMPTS = 5        # downloads of one URL
 OPENALEX = 'https://api.openalex.org/works'
 EUROPE_PMC = 'https://www.ebi.ac.uk/europepmc/webservices/rest/search'
 GREEK = {'α': 'alpha', 'β': 'beta', 'ß': 'beta', 'γ': 'gamma', 'δ': 'delta', 'ε': 'epsilon',
@@ -46,6 +49,11 @@ GREEK = {'α': 'alpha', 'β': 'beta', 'ß': 'beta', 'γ': 'gamma', 'δ': 'delta'
 
 
 # --- counts ------------------------------------------------------------------
+
+def short_name(name):
+    """A name a person might type: not a systematic name, and not 'CID 335652'."""
+    return 0 < len(name) <= SHORT_NAME and not DATABASE_CODE.fullmatch(name)
+
 
 def binned(sizes, edges):
     """{'1-10': n, ..., '>50': n} for upper edges (10, 50); a size of 0 gets its own bin."""
@@ -105,7 +113,7 @@ def vho_families(plan, vho_taxa):
 def question_counts(plan, names, classes, vho_taxa):
     entity, of_taxon, of_compound, papers = occurrences(plan)
     ident = {key: e['id'] for key, e in entity.items()}
-    short = {c for c in of_compound if 0 < len(names[ident[c]]) <= SHORT_NAME}
+    short = {c for c in of_compound if short_name(names[ident[c]])}
 
     skeleton = collections.defaultdict(set)     # first InChIKey block: same connectivity
     for c in of_compound:
@@ -168,6 +176,32 @@ def question_counts(plan, names, classes, vho_taxa):
             'shortNamedCompoundsThatGainTaxaIfVariantsAreMerged': grows}}
 
 
+def record_twins(plan, min_overlap=0.9, min_papers=3):
+    """Pilot taxa whose (compound, paper) records are nearly the same set.
+
+    Overlap is |A & B| / |A | B|. min_papers keeps out taxa that merely appear together
+    in one or two surveys. Such taxa are probably one plant under two names, but this
+    says nothing about taxonomy: it only shows that their records are not independent."""
+    entity, _, _, papers = occurrences(plan)
+    records = collections.defaultdict(set)
+    for (compound, taxon), cited in papers.items():
+        records[taxon].update((compound, paper) for paper in cited)
+    pairs, group = [], {}
+    for a, b in combinations(sorted(records, key=lambda k: entity[k]['scientificName']), 2):
+        shared = records[a] & records[b]
+        overlap = len(shared) / len(records[a] | records[b])
+        if overlap < min_overlap or len({paper for _, paper in shared}) < min_papers:
+            continue
+        pairs.append({'taxa': [entity[k]['scientificName'] for k in (a, b)],
+                      'records': [len(records[a]), len(records[b])], 'shared': len(shared),
+                      'papers': len({paper for _, paper in shared}), 'overlap': round(overlap, 2)})
+        merged = group.get(a, {a}) | group.get(b, {b})
+        group.update(dict.fromkeys(merged, merged))
+    groups = {frozenset(g) for g in group.values()}
+    return {'minOverlap': min_overlap, 'minPapers': min_papers, 'taxaInThem': len(group),
+            'groups': len(groups), 'pairs': sorted(pairs, key=lambda x: -x['shared'])}
+
+
 def shared_names(name_rows, pilot):
     """Vietnamese names that Wikidata gives to several LOTUS organisms. Counts only.
 
@@ -227,20 +261,21 @@ def probe_requests(dois):
 
 def download(url, opener=urllib.request.urlopen, sleep=time.sleep):
     request = urllib.request.Request(url, headers={'User-Agent': USER_AGENT})
-    for attempt in range(3):
+    for attempt in range(MAX_ATTEMPTS):
         try:
             with opener(request, timeout=60) as response:
                 return response.read()
         except urllib.error.HTTPError as exc:
             if exc.code == 404:
                 return b'{}'
-            if exc.code not in (429, 500, 502, 503, 504) or attempt == 2:
+            if exc.code not in (429, 500, 502, 503, 504) or attempt == MAX_ATTEMPTS - 1:
                 raise
             exc.close()
-        except (ConnectionError, TimeoutError):
-            if attempt == 2:
+        # a reset while connecting comes wrapped in URLError, one while reading does not
+        except (urllib.error.URLError, http.client.IncompleteRead, ConnectionError, TimeoutError):
+            if attempt == MAX_ATTEMPTS - 1:
                 raise
-        sleep(5 * (attempt + 1))
+        sleep(5 * 2 ** attempt)
 
 
 def from_inverted_index(index):
@@ -419,7 +454,8 @@ def main(argv=None):
             shared = shared_names(csv.DictReader(fh, delimiter='\t'), pilot)
         inputs['wikidataNamesSha256'] = _hashes(WIKIDATA_NAMES)['sha256']
         result = {'inputs': inputs, **question_counts(plan, names, classes, load_plant_taxa()),
-                  'vietnameseNamesSharedAcrossLotus': shared}
+                  'vietnameseNamesSharedAcrossLotus': shared,
+                  'taxaWithTheSameRecords': record_twins(plan)}
         _dump(profile, result)
         print(json.dumps(result, ensure_ascii=False, indent=2))
         return

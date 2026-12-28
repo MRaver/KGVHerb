@@ -1,0 +1,29 @@
+{
+  "ownPairs": {
+    "lotusName": 6889,
+    "thisSpeciesOnly": 541,
+    "alsoAnotherSpecies": 389,
+    "unknown": 36,
+    "anotherSpeciesOnly": 1
+  },
+  "ownRecords": {
+    "lotusName": 44770,
+    "thisSpeciesOnly": 3205,
+    "alsoAnotherSpecies": 2008,
+    "unknown": 100,
+    "anotherSpeciesOnly": 1
+  },
+  "synonymsLookedUp": 151,
+  "compoundTaxonPairsWithoutAmbiguousNames": {
+    "pairs": 46163,
+    "withAPaperNamingTheSpecies": 32910,
+    "taxa": 300,
+    "taxaWithSuchAPair": 280
+  },
+  "sameForTheFirstRanks": {
+    "pairs": 18617,
+    "withAPaperNamingTheSpecies": 13006,
+    "taxa": 80,
+    "taxaWithSuchAPair": 74
+  }
+}

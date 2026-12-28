@@ -146,7 +146,7 @@ class FetchTests(unittest.TestCase):
         self.assertEqual(len(calls), 2)
         self.assertIn(7, self.sleeps)
 
-    def test_truncated_stream_is_retried(self):
+    def test_truncated_stream_and_lost_connection_are_retried(self):
         import http.client
         calls = []
         good = self.opener(calls)
@@ -155,10 +155,13 @@ class FetchTests(unittest.TestCase):
             if not calls:
                 calls.append('truncated')
                 raise http.client.IncompleteRead(b'{"head"')
+            if len(calls) == 1:
+                calls.append('reset while connecting')
+                raise urllib.error.URLError(ConnectionResetError())
             return good(request, timeout)
         m = wn.fetch('snap-1', ['Q1'], raw_root=self.raw, manifest_dir=self.man,
                      input_info={}, opener=flaky, now=NOW, sleep=self.sleeps.append, pause=0)
-        self.assertEqual(len(calls), 2)
+        self.assertEqual(len(calls), 3)
         self.assertEqual(m['batches'][0]['qids'], 1)
 
     def test_malformed_response_is_not_kept(self):

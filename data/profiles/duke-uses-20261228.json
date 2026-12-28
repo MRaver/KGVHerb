@@ -1,0 +1,173 @@
+{
+  "inputs": {
+    "duke-ethnobotany-2016.json": "9be8d80f3b973c8b9bbe12adcef376087768bc9bb4f9027c554412d955562dd2",
+    "gbif-pilot-20261220.tsv": "134783f5c3236e39ed703d0673fdab6f39ca40a908540464c2b3ab5692a54269",
+    "pilot-synonyms-20261228.tsv": "f5943ec4177858e538c3e4cb7d73d702b03e6db4dfb878d1e648f11bb8e104b2",
+    "gbif-duke-names-20261228.json": "8a9329d2ec469d027e5fd7ef3adca19a45bab35eb7c3ab6b3a41c90f6399a420"
+  },
+  "recordsInSource": 82873,
+  "allRows": {
+    "rowsOfSheet": 300,
+    "sheetNameOnly": {
+      "taxa": 189,
+      "taxaWith5Uses": 153,
+      "records": 7525,
+      "pairs": 5144,
+      "pairsWith2References": 1246
+    },
+    "withUnsharedSynonyms": {
+      "taxa": 204,
+      "taxaWith5Uses": 166,
+      "records": 8259,
+      "pairs": 5583,
+      "pairsWith2References": 1383
+    },
+    "withEveryName": {
+      "taxa": 215,
+      "taxaWith5Uses": 179,
+      "records": 9200,
+      "pairs": 6172,
+      "pairsWith2References": 1545
+    },
+    "recordsByNameBasis": {
+      "sheetName": 7525,
+      "synonym": 734,
+      "sharedName": 779,
+      "unchecked": 162
+    },
+    "recordsByReferenceStatus": {
+      "economicBotany": 1274,
+      "listed": 5410,
+      "unresolved": 1005,
+      "woiVolume": 570
+    },
+    "recordsByRegionKind": {
+      "language": 76,
+      "place": 6551,
+      "unspecified": 1632
+    }
+  },
+  "firstRanks": {
+    "rowsOfSheet": 80,
+    "sheetNameOnly": {
+      "taxa": 57,
+      "taxaWith5Uses": 47,
+      "records": 2596,
+      "pairs": 1759,
+      "pairsWith2References": 424
+    },
+    "withUnsharedSynonyms": {
+      "taxa": 61,
+      "taxaWith5Uses": 48,
+      "records": 2654,
+      "pairs": 1795,
+      "pairsWith2References": 433
+    },
+    "withEveryName": {
+      "taxa": 64,
+      "taxaWith5Uses": 51,
+      "records": 2937,
+      "pairs": 1949,
+      "pairsWith2References": 475
+    },
+    "recordsByNameBasis": {
+      "sheetName": 2596,
+      "synonym": 58,
+      "sharedName": 197,
+      "unchecked": 86
+    },
+    "recordsByReferenceStatus": {
+      "economicBotany": 425,
+      "listed": 1791,
+      "unresolved": 263,
+      "woiVolume": 175
+    },
+    "recordsByRegionKind": {
+      "language": 22,
+      "place": 2176,
+      "unspecified": 456
+    }
+  },
+  "poolA": {
+    "rowsOfSheet": 150,
+    "sheetNameOnly": {
+      "taxa": 58,
+      "taxaWith5Uses": 32,
+      "records": 1102,
+      "pairs": 754,
+      "pairsWith2References": 175
+    },
+    "withUnsharedSynonyms": {
+      "taxa": 64,
+      "taxaWith5Uses": 37,
+      "records": 1212,
+      "pairs": 829,
+      "pairsWith2References": 193
+    },
+    "withEveryName": {
+      "taxa": 73,
+      "taxaWith5Uses": 43,
+      "records": 1475,
+      "pairs": 999,
+      "pairsWith2References": 233
+    },
+    "recordsByNameBasis": {
+      "sheetName": 1102,
+      "synonym": 110,
+      "sharedName": 148,
+      "unchecked": 115
+    },
+    "recordsByReferenceStatus": {
+      "economicBotany": 237,
+      "listed": 746,
+      "unresolved": 74,
+      "woiVolume": 155
+    },
+    "recordsByRegionKind": {
+      "language": 20,
+      "place": 1002,
+      "unspecified": 190
+    }
+  },
+  "poolB": {
+    "rowsOfSheet": 150,
+    "sheetNameOnly": {
+      "taxa": 131,
+      "taxaWith5Uses": 121,
+      "records": 6423,
+      "pairs": 4390,
+      "pairsWith2References": 1071
+    },
+    "withUnsharedSynonyms": {
+      "taxa": 140,
+      "taxaWith5Uses": 129,
+      "records": 7047,
+      "pairs": 4754,
+      "pairsWith2References": 1190
+    },
+    "withEveryName": {
+      "taxa": 142,
+      "taxaWith5Uses": 136,
+      "records": 7725,
+      "pairs": 5173,
+      "pairsWith2References": 1312
+    },
+    "recordsByNameBasis": {
+      "sheetName": 6423,
+      "synonym": 624,
+      "sharedName": 631,
+      "unchecked": 47
+    },
+    "recordsByReferenceStatus": {
+      "economicBotany": 1037,
+      "listed": 4664,
+      "unresolved": 931,
+      "woiVolume": 415
+    },
+    "recordsByRegionKind": {
+      "language": 56,
+      "place": 5549,
+      "unspecified": 1442
+    }
+  }
+}

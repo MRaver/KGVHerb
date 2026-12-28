@@ -1,5 +1,7 @@
+import io
 import json
 import unittest
+from urllib.error import HTTPError, URLError
 from urllib.parse import parse_qs, urlparse
 
 from vietherb_benchmark import feasibility as f
@@ -91,6 +93,25 @@ class CountTests(unittest.TestCase):
         self.assertEqual(c['noRecord'],
                          {'pairsOfAShortNamedCompoundInTwoOrMoreTaxaWithATaxonThatLacksIt': 0})
         self.assertEqual(c['compoundNames']['withAName'], 3)
+
+    def test_taxa_with_the_same_records_are_grouped(self):
+        b = Builder()
+        src = b.source('lotus', '1', 'CC-BY-4.0', 'a' * 64)
+        papers = [b.entity('Reference', f'wikidata:Q{i}') for i in range(10, 14)]
+        rutin = b.entity('Compound', RUTIN)
+        # Q1 and Q2: same three papers. Q3: same compound, one shared paper. Q4: two papers only.
+        cited = {('Q1', 'Citrus maxima'): (0, 1, 2), ('Q2', 'Citrus grandis'): (0, 1, 2),
+                 ('Q3', 'Croton tiglium'): (2, 3), ('Q4', 'Ricinus communis'): (0, 1)}
+        for (qid, name), which in cited.items():
+            a = b.assertion('FOUND_IN', rutin, b.taxon('wikidata', qid, scientificName=name))
+            for i in which:
+                b.evidence(a, src, {'taxon': qid, 'paper': i}, 'database-aggregation',
+                           'source-asserted', cites_key=papers[i])
+        twins = f.record_twins(b.build())
+        self.assertEqual((twins['groups'], twins['taxaInThem']), (1, 2))
+        self.assertEqual(twins['pairs'], [{'taxa': ['Citrus grandis', 'Citrus maxima'],
+                                           'records': [3, 3], 'shared': 3, 'papers': 3,
+                                           'overlap': 1.0}])
 
     def test_first_ranks_of_each_pool(self):
         rows = [{'pool': p, 'rank': str(r), 'qid': q} for p, r, q in (
@@ -205,6 +226,25 @@ class ProbeTests(unittest.TestCase):
         self.assertEqual([(r['congeners_listed'], r['only_congener_in_text']) for r in rows],
                          [('Citrus depressa', 'Citrus depressa'), ('Citrus deliciosa', '')])
         self.assertEqual(f.summarize(rows)['textNamesOnlySuchACongener']['hits'], 1)
+
+    def test_download_tries_again_after_a_lost_connection(self):
+        waits, reset = [], ConnectionResetError()
+        replies = [URLError(reset), reset, HTTPError('', 503, '', {}, None), b'{}']
+
+        def opener(request, timeout):
+            reply = replies.pop(0)
+            if isinstance(reply, Exception):
+                raise reply
+            return io.BytesIO(reply)
+        self.assertEqual(f.download('https://example.org', opener, waits.append), b'{}')
+        self.assertEqual(waits, [5, 10, 20])
+        replies = [URLError(reset)] * 9
+        with self.assertRaises(URLError):
+            f.download('https://example.org', opener, waits.append)
+        self.assertEqual(len(replies), 9 - f.MAX_ATTEMPTS)
+        replies = [HTTPError('', 403, '', {}, None)]
+        with self.assertRaises(HTTPError):
+            f.download('https://example.org', opener, waits.append)
 
     def test_incomplete_page_is_refused(self):
         with self.assertRaises(IntegrityError):

@@ -1,5 +1,7 @@
 # KGVHerb C1 — Medicinal Plant Data Feasibility Audit
 
+> **Cập nhật 2026-12-28:** bản audit này không xét bảng dân tộc học của Dr. Duke (USDA, CC0). Bảng đó phủ 204 trong 300 loài của bảng ghi sách và có trích dẫn tài liệu; xem [USES_DATA.md](USES_DATA.md). Nguồn công dụng **tiếng Việt** vẫn chưa có. Phần dưới giữ nguyên như lúc viết.
+
 Ngày kiểm tra: **2026-11-23**. Kết luận: **CONDITIONAL** cho một pilot KG lấy cây thuốc làm trung tâm, có truy nguyên nguồn. Có thể bắt đầu từ định danh thực vật và các ghi nhận thành phần hóa học; chưa đủ cơ sở coi các nguồn này là một benchmark hỏi đáp công dụng thuốc tiếng Việt đã mở và có chứng cứ đầy đủ.
 
 **Nhãn chứng cứ:** VERIFIED = quan sát trực tiếp metadata, giấy phép, source hoặc HTTP HEAD; DOCUMENTED = mô tả của tác giả; UNKNOWN = chưa thể xác minh; BLOCKED = chưa thể sử dụng trong phạm vi truy cập hiện tại. “Có nguồn trích dẫn” không đồng nghĩa với chứng minh hiệu quả điều trị.

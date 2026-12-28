@@ -48,6 +48,10 @@ class ModelTests(unittest.TestCase):
                lambda: self.b.taxon('wikidata', 'P31'),
                lambda: self.b.entity('Reference', 'doi:10.1/x'),
                lambda: self.b.entity('Unknown', 'x'),
+               lambda: self.b.entity('CompoundName', 'Rutin', text='rutin'),
+               lambda: self.b.entity('CompoundName', ' Rutin', text=' Rutin'),
+               lambda: self.b.chemical_class('kingdom', 'Flavonoids'),
+               lambda: self.b.entity('ChemicalClass', 'Flavonoids', level='class', name='Flavonoids'),
                lambda: self.b.entity('VhoClass', VHO, termKey='0' * 64),
                lambda: self.b.source('x', 'v', 'CC0', 'short'),
                lambda: self.b.taxon('wikidata', 'Q1', scientificName=None)]
@@ -146,6 +150,62 @@ class AdapterTests(unittest.TestCase):
         statuses = sorted(e['status'] for e in plan.evidences)
         self.assertEqual(statuses, ['source-asserted', 'source-asserted', 'source-validated'])
         self.assertTrue(all(e['citesKey'] for e in plan.evidences))
+
+    def compound_row(self, key=IK1, name='Quercetin', levels=('NA', 'NA', 'NA'), org='Q1',
+                     gbif='NA'):
+        return {'structure_inchikey': key, adapters.COMPOUND_NAME_FIELD: name,
+                **dict(zip(adapters.CLASS_FIELDS.values(), levels)),
+                'organism_wikidata': E + org, 'organism_taxonomy_gbifid': gbif}
+
+    def test_metadata_is_read_once_and_must_agree(self):
+        self.assertEqual(adapters.CLASS_FIELDS['superclass'],
+                         'structure_taxonomy_npclassifier_02superclass')
+        rows = [self.compound_row(gbif='11'), self.compound_row(gbif='12'),
+                self.compound_row(key=IK2, org='Q9', gbif='13')]
+        compounds, gbif_ids = adapters.lotus_metadata(rows, {IK1}, {'Q1', 'Q2'})
+        self.assertEqual(set(compounds), {IK1})
+        self.assertEqual(compounds[IK1][adapters.CLASS_FIELDS['class']], '')
+        self.assertEqual(gbif_ids, {'Q1': {'11', '12'}})
+        filled = self.compound_row(name='NA', levels=('Terpenoids', 'NA', 'NA'))
+        for order in ([rows[0], filled], [filled, rows[0]]):
+            merged = adapters.lotus_metadata(order, {IK1}, set())[0][IK1]
+            self.assertEqual((merged[adapters.COMPOUND_NAME_FIELD],
+                              merged[adapters.CLASS_FIELDS['pathway']]), ('Quercetin', 'Terpenoids'))
+        with self.assertRaises(IntegrityError):
+            adapters.lotus_metadata([rows[0], self.compound_row(name='Rutin')], {IK1}, {'Q1'})
+
+    def test_compound_names_classes_and_the_vho_class_of_the_same_name(self):
+        rows = [self.compound_row(levels=('Shikimates $ Polyketides', 'Phenylpropanoids (C6-C3)',
+                                          'Cinnamic acids')),
+                self.compound_row(key=IK2, name='NA')]
+        compounds, _ = adapters.lotus_metadata(rows, {IK1, IK2}, set())
+        a = self.b.assertion('FOUND_IN', self.b.entity('Compound', IK2), self.b.taxon('wikidata', 'Q1'))
+        self.b.evidence(a, self.src, {'row': 1}, 'database-aggregation', 'source-asserted')
+        core = self.b.build().counts()
+        self.assertFalse([k for k in core if 'Compound' in k and k != 'entity:Compound'])
+        stats = adapters.lotus_compounds(self.b, compounds, self.src, {'phenylpropanoids': VHO})
+        plan = self.b.build()
+        self.assertEqual(stats, {'withName': 1, 'withoutName': 1, 'pathwayAssertions': 2,
+                                 'superclassAssertions': 1, 'classAssertions': 1,
+                                 'reachingVhoClass': 1, 'classesMapped': 1, 'vhoClassesReached': 1})
+        counts = plan.counts()
+        self.assertEqual((counts['entity:CompoundName'], counts['entity:ChemicalClass'],
+                          counts['assertion:CLASS_MAPPED_TO']), (1, 4, 1))
+        self.assertEqual({k: counts[k] for k in core if k.startswith('assertion:')},
+                         {k: v for k, v in core.items() if k.startswith('assertion:')})
+        predicted = [e for e in plan.evidences if e['evidenceType'] == 'model-prediction']
+        self.assertEqual((len(predicted), {e['method'] for e in predicted}),
+                         (4, {adapters.CLASS_METHOD}))
+
+    def test_every_gbif_id_is_kept_and_a_known_one_adds_nothing(self):
+        names = {'Q1': 'Euphorbia lathyris'}
+        adapters.lotus_identifiers(self.b, {'Q1': {'11'}}, names, self.src)
+        first = self.b.build()
+        stats = adapters.lotus_identifiers(self.b, {'Q1': {'11', '12'}}, names, self.src)
+        plan = self.b.build()
+        self.assertEqual(stats, {'organisms': 1, 'identifiers': 2, 'organismsWithSeveral': 1})
+        self.assertEqual((len(first.evidences), len(plan.evidences)), (1, 2))
+        self.assertTrue(set(e['key'] for e in first.evidences) < set(e['key'] for e in plan.evidences))
 
     def test_wikidata_names_keep_only_vietnamese_candidates(self):
         self.b = Builder()  # without the unused LOTUS source

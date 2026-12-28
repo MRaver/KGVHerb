@@ -1,0 +1,47 @@
+{
+  "thePlant": {
+    "pairs": 3777,
+    "read": 48,
+    "labels": {
+      "có": 37,
+      "không rõ": 8,
+      "không": 3
+    },
+    "notStatedPercent": 6,
+    "interval95": [
+      2.1,
+      16.8
+    ],
+    "estimatedPairsNotStated": 236
+  },
+  "anotherSpecies": {
+    "pairs": 275,
+    "read": 59,
+    "labels": {
+      "không": 56,
+      "không rõ": 3
+    },
+    "notStatedPercent": 95,
+    "interval95": [
+      86.1,
+      98.3
+    ],
+    "estimatedPairsNotStated": 261
+  },
+  "noSpecies": {
+    "pairs": 962,
+    "read": 45,
+    "labels": {
+      "có": 13,
+      "không": 7,
+      "không rõ": 25
+    },
+    "notStatedPercent": 16,
+    "interval95": [
+      7.7,
+      28.8
+    ],
+    "estimatedPairsNotStated": 150
+  },
+  "shareFoundByTheRulePercent": 40
+}

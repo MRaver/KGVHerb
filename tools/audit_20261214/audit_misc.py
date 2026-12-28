@@ -27,7 +27,7 @@ NS = 'http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#'
 LOTUS = 'data/raw/lotus/260413/'
 GBIF_RAW = 'data/raw/gbif/gbif-pilot-20261214/'
 BACKBONE = 'd7dddbf4-2cf0-4f39-9b2a-bb099caae36c'
-UA = {'User-Agent': 'kgvherb-research-client'}
+UA = {'User-Agent': 'research-data-client'}
 EXAMPLES = {'Ricinus communis', 'Jatropha curcas', 'Croton tiglium', 'Euphorbia hirta'}
 
 # 1 + 4

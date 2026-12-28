@@ -1,0 +1,22 @@
+{
+  "source": "lotus",
+  "version": "230106",
+  "record": "https://zenodo.org/records/7534071",
+  "doi": "10.5281/zenodo.7534071",
+  "title": "The LOTUS Initiative for Open Natural Products Research: frozen dataset union wikidata (with metadata)",
+  "publicationDate": "2023-01-06",
+  "license": "CC-BY-4.0",
+  "artifact": "lotus-frozen-230106",
+  "files": [
+    {
+      "name": "230106_frozen.csv.gz",
+      "url": "https://zenodo.org/records/7534071/files/230106_frozen.csv.gz?download=1",
+      "rawPath": "data/raw/lotus/230106/230106_frozen.csv.gz",
+      "publisherChecksum": "md5:4862ab16a7fe916f8ee6930f9bb95f15",
+      "retrievedUtc": "2026-12-27T21:58:40.001865+00:00",
+      "sha256": "f492bb0a850f149e7bb15df64087b1e1d57077057d7fa8ebca247d6d6520b59d",
+      "md5": "4862ab16a7fe916f8ee6930f9bb95f15",
+      "bytes": 15206738
+    }
+  ]
+}

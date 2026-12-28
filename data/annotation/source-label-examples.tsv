@@ -1,0 +1,21 @@
+organism_name	compound	doi	answer	why	words_in_text
+Azadirachta indica	Germacrene B	10.1080/0972060x.2010.10643835	có	Đo được trong tinh dầu của cây	germacrene-B (20.3%)
+Salvia officinalis	Carnosic Acid	10.1016/0021-9673(94)80582-2	có	Chỉ có tiêu đề, nhưng tiêu đề nói rõ	determination of carnosic acid and carnosol in
+Zingiber officinale	1,8-Cineole	10.1016/j.phytochem.2009.03.012	có	Câu có "respectively": nhóm chất thứ hai là của cây thứ hai	1,8-cineole, neral and geranial
+Morus alba	Kuwanon C	10.1021/jf200423g	có	Tóm tắt gọi cây bằng tên đồng nghĩa Morus lhou	isolated from the root bark of Morus lhou
+Catharanthus roseus	2,3-Dihydroxybenzoic Acid	10.1007/bf00233788	có	Tế bào nuôi cấy của chính cây đó tự tạo ra	isolated and identified as 2,3-dihydroxybenzoic acid
+Allium sativum	Abts	10.1515/pjfns-2017-0005	không	Thuốc thử của phép đo chống oxy hóa	free radical scavenging (DPPH
+Hypericum perforatum	Gallic Acid	10.1021/jf010697n	không	Chỉ là đơn vị quy đổi kết quả	gallic acid equivalents (GAE)
+Panax ginseng	Mannitol	10.1055/s-2006-959438	không	Đường trong môi trường nuôi cấy, do người thí nghiệm cho vào	mannitol did not show this effect
+Catharanthus roseus	Nicotine	10.1104/pp.87.2.402	không	Cho vào tế bào; tóm tắt nói rõ không phải chất của cây	not endogenous to Catharanthus
+Salvia miltiorrhiza	Horminone	10.1248/cpb.46.107	không	Là chất của cây khác trong cùng bài (Salvia deserta)	These differed from the constituents of roots of S. miltiorhiza
+Glycyrrhiza glabra	(-)-Kanzonol F	10.3987/com-93-6486	không	Cả bài chỉ nói về loài khác cùng chi (Glycyrrhiza uralensis)	were isolated from Glycyrrhiza uralensis
+Euphorbia lathyris	Ingenol	10.1002/pca.592	không	Cây có este của ingenol, không nói có chính ingenol	They are esters of several polyols
+Sophora flavescens	(+-)-Naringenin	10.1055/s-2004-815545	không	Chất mang ra so sánh hoạt tính	flavonoids without side chains (hesperetin, naringenin
+Salvia officinalis	(-)-cis-Sabinol	10.1016/0003-9861(87)90346-8	không rõ	Chỉ nói enzym của cây biến đổi chất này	oxidations of (+)-borneol to (+)-camphor, and of (+)-cis-sabinol
+Tripterygium wilfordii	Isoquercitrin	10.1080/10286020.2019.1642330	không rõ	Enzym của cây tạo ra chất này trong vi khuẩn	heterologous expression in E. coli
+Azadirachta indica	Esculin	10.1080/15287398409530517	không rõ	Tám chất từ ba cây, không nói chất nào của cây nào	isolated from three Nigerian medicinal plants
+Camellia sinensis	Xanthine	10.1016/s0304-4165(97)00045-7	không rõ	Chỉ thấy sau khi cho lá cây hấp thụ một chất khác	converted [8-(14)C]theophylline into
+Nicotiana tabacum	Pterostilbene	10.1007/s00709-011-0335-9	không rõ	Chỉ có ở cây được chuyển gen của cây khác	in tobacco plants and its effects on the accumulation of pterostilbene
+Humulus lupulus	Isocohumulone	10.1002/pca.991	không rõ	Có trong sản phẩm đã qua chế biến	from isomerised extracts of Humulus lupulus
+Mallotus japonicus	Acetophenone	10.1248/cpb.38.1624	không rõ	Tên chất được dùng như tên nhóm chất	an isolated new acetophenone

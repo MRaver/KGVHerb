@@ -25,7 +25,7 @@ from vietherb_ontology.pipeline import IntegrityError, canonical, digest
 from vietherb_ontology.target import inspect_target, require_target
 from vietherb_ontology.writer import utc_now
 
-from .model import ASSERTION_TYPES, ENTITY_KINDS, verify_plan
+from .model import ALL_KINDS, ALL_TYPES, ENTITY_KINDS, EXTENDED_KINDS, verify_plan
 
 MAPPING_VERSION = 'layer2-writer-v1'
 MAX_ROWS = 500
@@ -37,13 +37,21 @@ FINISH_TIMEOUT_SECONDS = 600.0
 REQUIRED = {'l2_run_id': ('L2Run', 'id'), **{
     f'l2_{label.lower()}_key': (label, 'key')
     for label in (*ENTITY_KINDS, 'Assertion', 'Evidence', 'L2Source', 'L2Snapshot')}}
+EXTENDED_REQUIRED = {f'l2_{label.lower()}_key': (label, 'key') for label in EXTENDED_KINDS}
 
 
-def constraints_script():
+def required_for(plan):
+    """The constraints this plan needs: the extended ones only for kinds it holds."""
+    kinds = {e['kind'] for e in plan.entities}
+    return {**REQUIRED, **{name: (label, prop) for name, (label, prop) in EXTENDED_REQUIRED.items()
+                           if label in kinds}}
+
+
+def constraints_script(required=REQUIRED):
     """DDL for the user to run; this package never executes it."""
     return ''.join(f'CREATE CONSTRAINT {name} IF NOT EXISTS FOR (n:{label}) '
                    f'REQUIRE n.{prop} IS UNIQUE;\n'
-                   for name, (label, prop) in sorted(REQUIRED.items()))
+                   for name, (label, prop) in sorted(required.items()))
 
 
 # Slotted runtime and index hints for every MERGE: see neo4j_io.TRIPLES (the
@@ -52,14 +60,14 @@ SLOTTED = 'CYPHER runtime=slotted\n'
 # Labels below come from constants in model.py, never from data.
 NODES = {label: SLOTTED + f'''UNWIND $rows AS row
 MERGE (n:{label} {{key:row.key}}) ON CREATE SET n += row
-RETURN properties(n) AS payload''' for label in (*ENTITY_KINDS, 'L2Source')}
+RETURN properties(n) AS payload''' for label in (*ALL_KINDS, 'L2Source')}
 ASSERTIONS = {t: SLOTTED + f'''UNWIND $rows AS row
 MATCH (s:{s} {{key:row.subjectKey}}) USING INDEX s:{s}(key)
 MATCH (o:{o} {{key:row.objectKey}}) USING INDEX o:{o}(key)
 MERGE (a:Assertion {{key:row.key}}) ON CREATE SET a += row
 MERGE (a)-[:SUBJECT]->(s)
 MERGE (a)-[:OBJECT]->(o)
-RETURN properties(a) AS payload''' for t, (s, o, _) in ASSERTION_TYPES.items()}
+RETURN properties(a) AS payload''' for t, (s, o, _) in ALL_TYPES.items()}
 EVIDENCES = SLOTTED + '''MATCH (snap:L2Snapshot {key:$key})
 UNWIND $rows AS row
 MATCH (a:Assertion {key:row.assertionKey}) USING INDEX a:Assertion(key)
@@ -146,9 +154,9 @@ def batches(records, max_rows=MAX_ROWS, max_bytes=MAX_BYTES):
 def write_steps(plan):
     """Ordered (query, rows) pairs: nodes first, then what points at them."""
     entities, sources, assertions, evidences = to_rows(plan)
-    groups = [(NODES[k], [e for e in entities if e['kind'] == k]) for k in ENTITY_KINDS]
+    groups = [(NODES[k], [e for e in entities if e['kind'] == k]) for k in ALL_KINDS]
     groups.append((NODES['L2Source'], sources))
-    groups += [(ASSERTIONS[t], [a for a in assertions if a['type'] == t]) for t in ASSERTION_TYPES]
+    groups += [(ASSERTIONS[t], [a for a in assertions if a['type'] == t]) for t in ALL_TYPES]
     groups.append((EVIDENCES, evidences))
     groups.append((CITES, [e for e in evidences if 'citesKey' in e]))
     return [(query, batch) for query, records in groups for batch in batches(records)]
@@ -278,8 +286,8 @@ class Layer2Writer:
         if not self.enabled:
             raise IntegrityError('Database writes disabled')
         verify_plan(plan)
-        params = self._params(plan, run_id, inspect_target(self.driver, self.database, REQUIRED),
-                              context or {})
+        target = inspect_target(self.driver, self.database, required_for(plan))
+        params = self._params(plan, run_id, target, context or {})
         with self.driver.session(database=self.database) as session:
             with session.begin_transaction(timeout=TX_TIMEOUT_SECONDS) as tx:
                 try:
@@ -303,7 +311,7 @@ class Layer2Writer:
             raise IntegrityError('Run ID must be a non-secret ASCII identifier')
         verify_plan(plan)
         steps = write_steps(plan)
-        target = inspect_target(self.driver, self.database, REQUIRED)
+        target = inspect_target(self.driver, self.database, required_for(plan))
         params = self._params(plan, run_id, target, context or {})
         key, manifest, identity, _ = params
 

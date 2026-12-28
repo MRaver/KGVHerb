@@ -1,0 +1,76 @@
+{
+  "openAlexOnly": {
+    "taxonPaperPairs": {
+      "own": 7856,
+      "other": 1690,
+      "none": 4625,
+      "noText": 233,
+      "total": 14404,
+      "otherOfOwnAndOther": 17.7
+    },
+    "taxonPaperPairsWithAbstract": {
+      "own": 4357,
+      "other": 847,
+      "none": 1785,
+      "noText": 0,
+      "total": 6989,
+      "otherOfOwnAndOther": 16.3
+    },
+    "records": {
+      "own": 50084,
+      "other": 4493,
+      "none": 19000,
+      "noText": 1541,
+      "total": 75118,
+      "otherOfOwnAndOther": 8.2
+    }
+  },
+  "bothSources": {
+    "taxonPaperPairs": {
+      "own": 8134,
+      "other": 1722,
+      "none": 4341,
+      "noText": 207,
+      "total": 14404,
+      "otherOfOwnAndOther": 17.5
+    },
+    "taxonPaperPairsWithAbstract": {
+      "own": 5830,
+      "other": 1159,
+      "none": 2577,
+      "noText": 0,
+      "total": 9566,
+      "otherOfOwnAndOther": 16.6
+    },
+    "records": {
+      "own": 51602,
+      "other": 4566,
+      "none": 17857,
+      "noText": 1093,
+      "total": 75118,
+      "otherOfOwnAndOther": 8.1
+    }
+  },
+  "moved": {
+    "none -> own": {
+      "pairs": 258,
+      "records": 1443
+    },
+    "none -> other": {
+      "pairs": 36,
+      "records": 81
+    },
+    "noText -> own": {
+      "pairs": 16,
+      "records": 67
+    },
+    "noText -> none": {
+      "pairs": 10,
+      "records": 381
+    },
+    "other -> own": {
+      "pairs": 4,
+      "records": 8
+    }
+  }
+}

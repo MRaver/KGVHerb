@@ -1,0 +1,1015 @@
+{
+  "snapshot": "gbif-duke-names-20261228",
+  "source": "gbif",
+  "api": "https://api.gbif.org/v1",
+  "userAgent": "research-data-client",
+  "backbone": {
+    "datasetKey": "d7dddbf4-2cf0-4f39-9b2a-bb099caae36c",
+    "title": "GBIF Backbone Taxonomy",
+    "doi": "10.48580/d477p",
+    "pubDate": "2023-08-28T00:00:00.000+00:00",
+    "modified": "2026-12-25T08:59:40.645+00:00"
+  },
+  "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+  "input": {
+    "duke-ethnobotany-2016.json": "9be8d80f3b973c8b9bbe12adcef376087768bc9bb4f9027c554412d955562dd2",
+    "gbif-pilot-20261220.tsv": "134783f5c3236e39ed703d0673fdab6f39ca40a908540464c2b3ab5692a54269",
+    "pilot-synonyms-20261228.tsv": "f5943ec4177858e538c3e4cb7d73d702b03e6db4dfb878d1e648f11bb8e104b2"
+  },
+  "requestListSha256": "103da6f8b91b87aedc8a324381ee37e624c3ba07734fc08349cef1e3cd757455",
+  "rawDir": "data/raw/gbif/gbif-duke-names-20261228",
+  "responses": [
+    {
+      "file": "backbone-dataset.json",
+      "path": "/dataset/d7dddbf4-2cf0-4f39-9b2a-bb099caae36c",
+      "retrievedUtc": "2026-12-28T01:39:09.041967+00:00",
+      "sha256": "7f44f926499f197a7516485fb5f79ab2a9b939bd72e7080d4bd29855c7bb87c8",
+      "md5": "ed6efa9d876b87c4296686d0f4be6d62",
+      "bytes": 12383
+    },
+    {
+      "file": "name-aconitum-carmichaeli.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Aconitum%20carmichaeli",
+      "retrievedUtc": "2026-12-28T01:39:09.978962+00:00",
+      "sha256": "436aa8986fb9903be9efb42bc404ccde7b99bb92ac4a5871a6c5f35be325326b",
+      "md5": "cec493da212797f9c9c5e9b0680c29d5",
+      "bytes": 57
+    },
+    {
+      "file": "name-aconitum-wilsonii.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Aconitum%20wilsonii",
+      "retrievedUtc": "2026-12-28T01:39:10.867721+00:00",
+      "sha256": "3d8af123d0a5c7e6990663459cb62ad8ba54e6de65822031bb7fc3a62ce300ba",
+      "md5": "5bf7e864e5a5eb3c1a66ebfc5b6bded6",
+      "bytes": 3055
+    },
+    {
+      "file": "name-aegle-sepiaria.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Aegle%20sepiaria",
+      "retrievedUtc": "2026-12-28T01:39:11.854137+00:00",
+      "sha256": "94cf705ec56b780248518a0e84a6cd51c7547129404d132a869a9645f561e79d",
+      "md5": "de83e2326a85b01f75fdf95559d7b9c5",
+      "bytes": 1000
+    },
+    {
+      "file": "name-aleurites-fordii.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Aleurites%20fordii",
+      "retrievedUtc": "2026-12-28T01:39:12.805886+00:00",
+      "sha256": "bf721b9eac3104e0573ea0c820fc80d8b09d08fe81838298a8296b176241c196",
+      "md5": "4c2b672aa7c4c32cbafc78d16d17f8a6",
+      "bytes": 1044
+    },
+    {
+      "file": "name-aleurites-moluccana.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Aleurites%20moluccana",
+      "retrievedUtc": "2026-12-28T01:39:13.669224+00:00",
+      "sha256": "436aa8986fb9903be9efb42bc404ccde7b99bb92ac4a5871a6c5f35be325326b",
+      "md5": "cec493da212797f9c9c5e9b0680c29d5",
+      "bytes": 57
+    },
+    {
+      "file": "name-annona-glabra.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Annona%20glabra",
+      "retrievedUtc": "2026-12-28T01:39:14.664988+00:00",
+      "sha256": "3762e4dbd2c281e830823e4ee26b27af81dbae77f5f9479f0d3c32db756ebd0e",
+      "md5": "f09913f156806c3cb97bd2183304d097",
+      "bytes": 2168
+    },
+    {
+      "file": "name-astragalus-membranaceus.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Astragalus%20membranaceus",
+      "retrievedUtc": "2026-12-28T01:39:15.629824+00:00",
+      "sha256": "48306b99de41884055a28211718ff3f9e5753e8d39904799a74057e52c83bd12",
+      "md5": "f93ff201233ee54c8a3d1513d098db53",
+      "bytes": 3063
+    },
+    {
+      "file": "name-brassica-campestris.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Brassica%20campestris",
+      "retrievedUtc": "2026-12-28T01:39:16.582075+00:00",
+      "sha256": "bf79042562ff357bb193a9c07fd6f9594e17786a381475640c1063f482463d73",
+      "md5": "81ccb3083ce1dc08d6e1d5f4c5b7d7b1",
+      "bytes": 3039
+    },
+    {
+      "file": "name-brassica-chinensis.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Brassica%20chinensis",
+      "retrievedUtc": "2026-12-28T01:39:17.448357+00:00",
+      "sha256": "88eacd852d3e1dd994f2409861d7edea0c6021333e8d1a770e225bad993c863a",
+      "md5": "508cbcd1260fa80ac699cab84485bcf6",
+      "bytes": 1059
+    },
+    {
+      "file": "name-brassica-napobrassica.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Brassica%20napobrassica",
+      "retrievedUtc": "2026-12-28T01:39:18.459645+00:00",
+      "sha256": "244e3966a73701284b02a75c600b9733238e6783c77285cdc4c0639b66fb400d",
+      "md5": "202839166690a8ca6a96e7b0860d2421",
+      "bytes": 5040
+    },
+    {
+      "file": "name-brassica-rugosa.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Brassica%20rugosa",
+      "retrievedUtc": "2026-12-28T01:39:19.350017+00:00",
+      "sha256": "adf32232ed4570b58a8f197a33ac194f12d7281e436bfbd34c92b096ca52bb13",
+      "md5": "d4f390fb0bb345f2b7afce403f7e6eb8",
+      "bytes": 2216
+    },
+    {
+      "file": "name-brucea-amarissima.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Brucea%20amarissima",
+      "retrievedUtc": "2026-12-28T01:39:20.235504+00:00",
+      "sha256": "e47cae713ce749a9ab3471d25a1268c1ea197e966496a7ff72f2762216ecefca",
+      "md5": "d6097928d2b0a25e761e69143d862ea6",
+      "bytes": 5163
+    },
+    {
+      "file": "name-brucea-sumatrana.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Brucea%20sumatrana",
+      "retrievedUtc": "2026-12-28T01:39:21.117902+00:00",
+      "sha256": "b8558af1ef5aa139b2975179927bd8f48a4f9ce8d97d51f839d49bd733641933",
+      "md5": "b535fcf3443ef991d1d18232a09251e0",
+      "bytes": 1106
+    },
+    {
+      "file": "name-capsicum-baccatum.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Capsicum%20baccatum",
+      "retrievedUtc": "2026-12-28T01:39:22.094440+00:00",
+      "sha256": "f22af56ad2dd2864e97196cec58586867aacd35e3900eb1403397b49b34d543d",
+      "md5": "338ee322821ea26ee841b967cfe78dad",
+      "bytes": 6906
+    },
+    {
+      "file": "name-cassia-acutifolia.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Cassia%20acutifolia",
+      "retrievedUtc": "2026-12-28T01:39:23.002397+00:00",
+      "sha256": "52a1d73594ce2f0a1ac032dcea8268a985d22863d20010123951af1fee1a0e8a",
+      "md5": "eab121e4aeb80db229e0345e84d666fd",
+      "bytes": 1031
+    },
+    {
+      "file": "name-cassia-alata.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Cassia%20alata",
+      "retrievedUtc": "2026-12-28T01:39:23.921948+00:00",
+      "sha256": "3178f6b6c33ad7550b32812cb89e02b3734a25810c488454ef33fdd4f02e2cc8",
+      "md5": "11a38cc94779e602255b04efe6602d8f",
+      "bytes": 976
+    },
+    {
+      "file": "name-cassia-angustifolia.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Cassia%20angustifolia",
+      "retrievedUtc": "2026-12-28T01:39:24.818263+00:00",
+      "sha256": "c90c0803ff7ac675d30c79338c9b73b51846663ad7dfc1d8afc3d4ce7261e106",
+      "md5": "bb1703fc359affd04ee657cca7f66fdc",
+      "bytes": 1027
+    },
+    {
+      "file": "name-cassia-senna.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Cassia%20senna",
+      "retrievedUtc": "2026-12-28T01:39:25.828119+00:00",
+      "sha256": "f3b58b7f0659fca19437d60621ea961dca23b827bb2eb6038b9732e023535c19",
+      "md5": "63f5c922d6249e4cddab9f0c025d7a5e",
+      "bytes": 983
+    },
+    {
+      "file": "name-cassia-sophera.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Cassia%20sophera",
+      "retrievedUtc": "2026-12-28T01:39:26.713961+00:00",
+      "sha256": "0c81a1ed0accfe6fbd35741947ff3ed99d553855f06539426f2d4f59c84714af",
+      "md5": "a9d76593368d7944eb225f55e5e4edc1",
+      "bytes": 1919
+    },
+    {
+      "file": "name-cassia-torosa.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Cassia%20torosa",
+      "retrievedUtc": "2026-12-28T01:39:27.668551+00:00",
+      "sha256": "394b3d8392c1579b3e9eaa401ea48d503ad201820081cd439f9b4f1e932b0899",
+      "md5": "0644599d3192cf8eb4f9786f86c7702e",
+      "bytes": 989
+    },
+    {
+      "file": "name-chamaesyce-hirta.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Chamaesyce%20hirta",
+      "retrievedUtc": "2026-12-28T01:39:28.565842+00:00",
+      "sha256": "07739d77c90131a0dc2949066d8a96fa431ad78e6556b91744eddb1d4b3d0992",
+      "md5": "c6470dce4c1fbe6a0480b164e6fe9a02",
+      "bytes": 1154
+    },
+    {
+      "file": "name-chamaesyce-hyssopifolia.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Chamaesyce%20hyssopifolia",
+      "retrievedUtc": "2026-12-28T01:39:29.461952+00:00",
+      "sha256": "ecdb2acb9978b7fa146910b8e665c36ed63d3345bae9f9794499b01a84d8fdb7",
+      "md5": "fb13efc8ee050f11faa48f83d4d33b3b",
+      "bytes": 1172
+    },
+    {
+      "file": "name-chamaesyce-prostrata.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Chamaesyce%20prostrata",
+      "retrievedUtc": "2026-12-28T01:39:30.425003+00:00",
+      "sha256": "586a409dcc509c8657a33d82dc799a4edb8430cb52ef3260014b0cf1c1129efd",
+      "md5": "fe181a893443b3f4f213c806d895fb7e",
+      "bytes": 1151
+    },
+    {
+      "file": "name-chelidonium-laciniatum.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Chelidonium%20laciniatum",
+      "retrievedUtc": "2026-12-28T01:39:31.398157+00:00",
+      "sha256": "d443c22355ab781d88e04d0fc1a98c43c925bb71c8439edcabf8db17db7cee2c",
+      "md5": "fffbc5e5eabc75581ce744e44bbbcb0a",
+      "bytes": 1060
+    },
+    {
+      "file": "name-chrysanthemum-parthenium.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Chrysanthemum%20parthenium",
+      "retrievedUtc": "2026-12-28T01:39:32.337143+00:00",
+      "sha256": "a1c371609705431d938f79ded5a2ab884499c18dd92add2ab83e34efc5ef8bb6",
+      "md5": "d05caf6ba82d85d250cbadb3d02551b2",
+      "bytes": 3457
+    },
+    {
+      "file": "name-cinnamomum-burmannii.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Cinnamomum%20burmannii",
+      "retrievedUtc": "2026-12-28T01:39:33.239329+00:00",
+      "sha256": "436aa8986fb9903be9efb42bc404ccde7b99bb92ac4a5871a6c5f35be325326b",
+      "md5": "cec493da212797f9c9c5e9b0680c29d5",
+      "bytes": 57
+    },
+    {
+      "file": "name-cinnamomum-cassia.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Cinnamomum%20cassia",
+      "retrievedUtc": "2026-12-28T01:39:34.147649+00:00",
+      "sha256": "4c0707a7e12d1c753c60111deaf6a272256890c95100389473956516e4bc1d13",
+      "md5": "0d354383932e5c401e4a08eb4e369246",
+      "bytes": 5124
+    },
+    {
+      "file": "name-cinnamomum-sieboldii.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Cinnamomum%20sieboldii",
+      "retrievedUtc": "2026-12-28T01:39:35.013099+00:00",
+      "sha256": "8d67d300a84cbf14a108d153f21c4b376cf5279e6036422fbb91f4dfb6fcfad4",
+      "md5": "bda57e4735cb9678e80ef348c921039c",
+      "bytes": 2023
+    },
+    {
+      "file": "name-citrus-acida.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Citrus%20acida",
+      "retrievedUtc": "2026-12-28T01:39:35.976472+00:00",
+      "sha256": "e8ea9791be58db2a45e72370cfaa28b61039a7a9c7622bb2a7b27a5aadd83566",
+      "md5": "c4810fd124c008d3d9abea85b4e4f448",
+      "bytes": 2009
+    },
+    {
+      "file": "name-citrus-grandis.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Citrus%20grandis",
+      "retrievedUtc": "2026-12-28T01:39:36.868806+00:00",
+      "sha256": "40cdea9123dd2aa31aaf33f35b23dc091c3fc46bb7b511bc9b4992bf845b93cc",
+      "md5": "f96b264293bf1d0f521aa487e841d3f0",
+      "bytes": 2036
+    },
+    {
+      "file": "name-citrus-nobilis.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Citrus%20nobilis",
+      "retrievedUtc": "2026-12-28T01:39:37.760363+00:00",
+      "sha256": "c434bdceff358368330e54ab4487b966cba4ca06f00b222d9e395489927b78ae",
+      "md5": "3bdf5f3d338f307e203c7595d184310d",
+      "bytes": 2044
+    },
+    {
+      "file": "name-croton-eluteria.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Croton%20eluteria",
+      "retrievedUtc": "2026-12-28T01:39:38.699078+00:00",
+      "sha256": "9d018fe82eeaddad9b062a12393738cbdc4619f79a7b460a140ec9eafa5b0098",
+      "md5": "f27947712faf70d7453f545a0a3252bd",
+      "bytes": 2992
+    },
+    {
+      "file": "name-croton-flocculosus.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Croton%20flocculosus",
+      "retrievedUtc": "2026-12-28T01:39:39.590074+00:00",
+      "sha256": "feab343ec6f73c82243807469f231599c03c5e580ff2466d2f3741b87c3daea4",
+      "md5": "ae6f97d087d17296f873f1de9ab34c36",
+      "bytes": 2026
+    },
+    {
+      "file": "name-croton-oblongifolius.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Croton%20oblongifolius",
+      "retrievedUtc": "2026-12-28T01:39:40.538497+00:00",
+      "sha256": "dcd714302b36a806ec958bb95062dd2666d0cb843faa0251c5172e392c732a1e",
+      "md5": "70b4bcf77a77d6c00c9fa78dbef54c3f",
+      "bytes": 6060
+    },
+    {
+      "file": "name-croton-ovalifolius.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Croton%20ovalifolius",
+      "retrievedUtc": "2026-12-28T01:39:41.473320+00:00",
+      "sha256": "f2d02c69998ac82e4ac463cf019971a00e70b64cb0c81e26dcba8d740a2f0c99",
+      "md5": "9e6ec218b894a71025b3fd14876c6a64",
+      "bytes": 3017
+    },
+    {
+      "file": "name-curcuma-domestica.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Curcuma%20domestica",
+      "retrievedUtc": "2026-12-28T01:39:42.391428+00:00",
+      "sha256": "9e2cadbbe1505b7ee834b58556ea00741129ed21f49dd72ea6d42dc450518071",
+      "md5": "cc409c9667e640787e23be8358cb7597",
+      "bytes": 1961
+    },
+    {
+      "file": "name-curcuma-zedoaria.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Curcuma%20zedoaria",
+      "retrievedUtc": "2026-12-28T01:39:43.311100+00:00",
+      "sha256": "8fd27f8fd8e1259fa49f23fd2783361e7b3bfea7f56d0490e2f78177d61027b8",
+      "md5": "338ffe68315892eaa8f0c9489a07527b",
+      "bytes": 2022
+    },
+    {
+      "file": "name-datura-alba.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Datura%20alba",
+      "retrievedUtc": "2026-12-28T01:39:44.249555+00:00",
+      "sha256": "0d6e606ec00f17f9f585632a30075f95b2e8bacd1b149b282b723205e01e53d6",
+      "md5": "56b4628bd5cbcfbcd9ede14136fd11fb",
+      "bytes": 3887
+    },
+    {
+      "file": "name-datura-fastuosa.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Datura%20fastuosa",
+      "retrievedUtc": "2026-12-28T01:39:45.192246+00:00",
+      "sha256": "aafcf0eced0c2eb2653d4904c11f7dd06a84c7f98f2dcb83cf7e988b943004f0",
+      "md5": "02b2074737213aef6fd515b953ffe0c1",
+      "bytes": 1004
+    },
+    {
+      "file": "name-datura-inermis.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Datura%20inermis",
+      "retrievedUtc": "2026-12-28T01:39:46.061345+00:00",
+      "sha256": "eb6aa94ec13b50c8864c11c140e08818a59a2fa8915c1b425b47e3f3abfb2241",
+      "md5": "978b6debb5171f4cd89cd06a769a1177",
+      "bytes": 2203
+    },
+    {
+      "file": "name-datura-innoxia.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Datura%20innoxia",
+      "retrievedUtc": "2026-12-28T01:39:46.933054+00:00",
+      "sha256": "879a22086cb2d20e7c0d0306c819a165efa6a74972af11f26958eef0489dd192",
+      "md5": "4fafe166cf1caffc0ea5673ab7757fa7",
+      "bytes": 1034
+    },
+    {
+      "file": "name-ervatamia-coronaria.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Ervatamia%20coronaria",
+      "retrievedUtc": "2026-12-28T01:39:47.826039+00:00",
+      "sha256": "d2d1a39efde97104e8aeff658a2ae5d143a3dec50ac7fef203d63c66efcc16ef",
+      "md5": "0a443a728f4caeeef31208dba5557b9d",
+      "bytes": 1192
+    },
+    {
+      "file": "name-ervatamia-corymbosa.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Ervatamia%20corymbosa",
+      "retrievedUtc": "2026-12-28T01:39:48.720674+00:00",
+      "sha256": "bfabca5f8727dbcc49d3bcb86dc7d2f490443dfde66bbbf86d93f1d25bd7f252",
+      "md5": "bb820804d7948666c0758bcc4c0e00a3",
+      "bytes": 1241
+    },
+    {
+      "file": "name-ervatamia-hirta.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Ervatamia%20hirta",
+      "retrievedUtc": "2026-12-28T01:39:49.591278+00:00",
+      "sha256": "9bdb0a4d971ba2ef5df7780f8e7ce30ffe640962c9bf8f0bb17b2bd064e8dcc2",
+      "md5": "345fca954295fcacdd1554888b3ce211",
+      "bytes": 1215
+    },
+    {
+      "file": "name-erythrina-corallodendron.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Erythrina%20corallodendron",
+      "retrievedUtc": "2026-12-28T01:39:50.495472+00:00",
+      "sha256": "020e4c6c13704646c63341b1488c318c7b04537e3b13169fdbbf0394beafcc3b",
+      "md5": "88fbc6a1a04c5810e256d7780325c416",
+      "bytes": 6054
+    },
+    {
+      "file": "name-erythrina-indica.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Erythrina%20indica",
+      "retrievedUtc": "2026-12-28T01:39:51.385605+00:00",
+      "sha256": "633fbe10f0a3f0521d5eeb4b1ba1d3c94322d613c5619110d5179362c1c134db",
+      "md5": "8e86e65c184e9ace703a946b1d6fc1c3",
+      "bytes": 2906
+    },
+    {
+      "file": "name-erythrina-suberosa.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Erythrina%20suberosa",
+      "retrievedUtc": "2026-12-28T01:39:52.307658+00:00",
+      "sha256": "7df9d076dc1a845e1fe386eb4f2456024769d6dc3f7c6941e397ef2816f4c89c",
+      "md5": "44d3e95a9ef8d1bebf7af543fed17622",
+      "bytes": 1959
+    },
+    {
+      "file": "name-euphorbia-brasiliensis.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Euphorbia%20brasiliensis",
+      "retrievedUtc": "2026-12-28T01:39:53.201690+00:00",
+      "sha256": "8da2e7b3f4a1ddd32193634581f2fe0a461da85f14927637c57cce75e191b48b",
+      "md5": "0876678c5c0786b111a0a6cb23440406",
+      "bytes": 1036
+    },
+    {
+      "file": "name-euphorbia-esula.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Euphorbia%20esula",
+      "retrievedUtc": "2026-12-28T01:39:54.077162+00:00",
+      "sha256": "f281ae61fa3cfb441349f3850ce32d8e05aa277d6e37ec07f40da6db9201d5fb",
+      "md5": "6ee78cad7d8ee2f9badbc3f026c2112b",
+      "bytes": 7099
+    },
+    {
+      "file": "name-euphorbia-hermentiana.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Euphorbia%20hermentiana",
+      "retrievedUtc": "2026-12-28T01:39:54.982666+00:00",
+      "sha256": "58c0ededbd6d72cbad7775226e0bf63ceb754ce992e2699df6c594b966b2ed56",
+      "md5": "3a419fbbfc35928f1076c7410a36274d",
+      "bytes": 1036
+    },
+    {
+      "file": "name-euphorbia-heterophylla.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Euphorbia%20heterophylla",
+      "retrievedUtc": "2026-12-28T01:39:55.962376+00:00",
+      "sha256": "8a8dc833776b236dea49ac9835bc102bf219f124419dcf0fd1f0b4d93bd21a7b",
+      "md5": "d9c4cf8748dfd569889bda11deeff7b5",
+      "bytes": 1999
+    },
+    {
+      "file": "name-euphorbia-kerrii.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Euphorbia%20kerrii",
+      "retrievedUtc": "2026-12-28T01:39:56.842609+00:00",
+      "sha256": "3dc4035b72af2458642e9c8c05810dfdc3b5c0a66cc900cb5dedd0eac7c580db",
+      "md5": "4fb05827a9d4c6bae9326e8b38475133",
+      "bytes": 1048
+    },
+    {
+      "file": "name-euphorbia-lathyris.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Euphorbia%20lathyris",
+      "retrievedUtc": "2026-12-28T01:39:57.753610+00:00",
+      "sha256": "81b8fab8f7d25c52621bd1ef746260017f9801a66666ea599d393b4325923df7",
+      "md5": "e5364ce99edfa8214bbe4a0d1243f400",
+      "bytes": 1996
+    },
+    {
+      "file": "name-euphorbia-ligularia.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Euphorbia%20ligularia",
+      "retrievedUtc": "2026-12-28T01:39:58.636711+00:00",
+      "sha256": "4363fad62dd39fa80852540cc8cbf0969140305c9427071e7c88b5edacb4f661",
+      "md5": "9377c1834502eb80e0de45d3a7367c21",
+      "bytes": 2048
+    },
+    {
+      "file": "name-euphorbia-neriifolia.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Euphorbia%20neriifolia",
+      "retrievedUtc": "2026-12-28T01:39:59.549561+00:00",
+      "sha256": "8f1415cbb849098170c26aad1d5318b98407054dd47a41b2e733ecba974bc9e1",
+      "md5": "5c679c9a1794fece9c77bf8e0c9b4c59",
+      "bytes": 2000
+    },
+    {
+      "file": "name-euphorbia-ovalifolia.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Euphorbia%20ovalifolia",
+      "retrievedUtc": "2026-12-28T01:40:00.495041+00:00",
+      "sha256": "9bad0de808b7fa8a44072f3239e1acd98e5e291d0056d116aa75dd25f4a183c5",
+      "md5": "6b70e8a79f446404ca979719ae8185b9",
+      "bytes": 5445
+    },
+    {
+      "file": "name-euphorbia-pilulifera.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Euphorbia%20pilulifera",
+      "retrievedUtc": "2026-12-28T01:40:01.416331+00:00",
+      "sha256": "4909cc549b39c2fc68b8b25397d5dd7985a7bdb466dd319bf4626b3bf85d2b1b",
+      "md5": "8308bc8e21b50b57e9f5eb4c014d736c",
+      "bytes": 2031
+    },
+    {
+      "file": "name-euphorbia-prostrata.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Euphorbia%20prostrata",
+      "retrievedUtc": "2026-12-28T01:40:02.355151+00:00",
+      "sha256": "f51b8852dfd32fad6770a639b16daae5f4f152a302a23d1c93c02e7274804dd6",
+      "md5": "2ef6da59020a97322ee52a069410e481",
+      "bytes": 3999
+    },
+    {
+      "file": "name-euphorbia-tinctoria.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Euphorbia%20tinctoria",
+      "retrievedUtc": "2026-12-28T01:40:03.302680+00:00",
+      "sha256": "f1fdd72126441cb72ca2f8e2055e79c311ad4de189d2a1ee8fd23824dee1fde8",
+      "md5": "1017b41c73240d6ec1c76e13598159c1",
+      "bytes": 1072
+    },
+    {
+      "file": "name-gardenia-augusta.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Gardenia%20augusta",
+      "retrievedUtc": "2026-12-28T01:40:04.207438+00:00",
+      "sha256": "553df91b13a08c16cfa04362980c9570e528f4be945843556d0fc5d80311fd78",
+      "md5": "fcf71f49d18cca934d7b6f1590b58aa9",
+      "bytes": 1030
+    },
+    {
+      "file": "name-gardenia-florida.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Gardenia%20florida",
+      "retrievedUtc": "2026-12-28T01:40:05.166563+00:00",
+      "sha256": "fbc1aaf786b6c9bf08d4c3923c79e306a7e967ec2982a99f5226ff83ef9013fa",
+      "md5": "8274586ca95aa31b2a1960d13a23e0cb",
+      "bytes": 1965
+    },
+    {
+      "file": "name-gelonium-multiflorum.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Gelonium%20multiflorum",
+      "retrievedUtc": "2026-12-28T01:40:06.069462+00:00",
+      "sha256": "71c61514f6be474b0473e38e0044b9d98f93cfef88ff2738d62481acba9cc6d9",
+      "md5": "24e21e5c70875a1741699cde6a5e02ea",
+      "bytes": 1046
+    },
+    {
+      "file": "name-glycyrrhiza-echinata.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Glycyrrhiza%20echinata",
+      "retrievedUtc": "2026-12-28T01:40:06.972771+00:00",
+      "sha256": "d075dbe3c20942597b61099dec62b816d2c601d1d84bfed9fafe9ff6e87cc256",
+      "md5": "1a936fa7e328be929d0c7fa0f3ebff98",
+      "bytes": 1994
+    },
+    {
+      "file": "name-gossypium-schottii.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Gossypium%20schottii",
+      "retrievedUtc": "2026-12-28T01:40:07.889643+00:00",
+      "sha256": "033e2bf5f0ffa16dfb99fd4b6fb714d79f51d04c6dc9b1ea05c411d114baf16e",
+      "md5": "d90aa19bc0de9cb568abad8c45181c8e",
+      "bytes": 1036
+    },
+    {
+      "file": "name-jatropha-gossypifolia.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Jatropha%20gossypifolia",
+      "retrievedUtc": "2026-12-28T01:40:08.756222+00:00",
+      "sha256": "436aa8986fb9903be9efb42bc404ccde7b99bb92ac4a5871a6c5f35be325326b",
+      "md5": "cec493da212797f9c9c5e9b0680c29d5",
+      "bytes": 57
+    },
+    {
+      "file": "name-lithospermum-arvense.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Lithospermum%20arvense",
+      "retrievedUtc": "2026-12-28T01:40:09.750115+00:00",
+      "sha256": "49ac4d599893c24edee88813e6c747429f726870ba47d7d7e6b4d93934774075",
+      "md5": "6dc49fec503944710449c5924ad4a969",
+      "bytes": 5120
+    },
+    {
+      "file": "name-lupinus-hirsutus.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Lupinus%20hirsutus",
+      "retrievedUtc": "2026-12-28T01:40:10.648664+00:00",
+      "sha256": "185b69f694a1c5133e5f8838c8d7136cb08190ab8fd9610c5b6f9ef237379c46",
+      "md5": "2b97cbdd768beff626ebc15f250036e7",
+      "bytes": 3825
+    },
+    {
+      "file": "name-lupinus-termis.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Lupinus%20termis",
+      "retrievedUtc": "2026-12-28T01:40:11.561114+00:00",
+      "sha256": "7d1c879526345b3691ef49b32d0f09aeb10d9bb6e57c6a9d1376fe17be6492e8",
+      "md5": "20f4ce68922d89dcf306396fc3ac9120",
+      "bytes": 1016
+    },
+    {
+      "file": "name-lycopersicon-cerasiforme.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Lycopersicon%20cerasiforme",
+      "retrievedUtc": "2026-12-28T01:40:12.533156+00:00",
+      "sha256": "713384fd81b540c1838666de54dbb093930e7c7a99035a7bcc473df965f612e5",
+      "md5": "20f4f058ab99327694adc7b4aeaed549",
+      "bytes": 1055
+    },
+    {
+      "file": "name-lycopersicon-esculentum.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Lycopersicon%20esculentum",
+      "retrievedUtc": "2026-12-28T01:40:13.416810+00:00",
+      "sha256": "09bcad14bb798ff5e978a8b497dc8cd4c15ed8a85fc3c9aa663419ddf4c45ec5",
+      "md5": "e6d20cbc97e9868f607441b6554ec24c",
+      "bytes": 2100
+    },
+    {
+      "file": "name-malus-sylvestris.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Malus%20sylvestris",
+      "retrievedUtc": "2026-12-28T01:40:14.316534+00:00",
+      "sha256": "66f6579794781f3929b5bae719f9d7d0c183697ff591ed5f61a8314337d57238",
+      "md5": "71552c0c3f3381f0e166fe892bba52f3",
+      "bytes": 2063
+    },
+    {
+      "file": "name-matricaria-chamomilla.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Matricaria%20chamomilla",
+      "retrievedUtc": "2026-12-28T01:40:15.230908+00:00",
+      "sha256": "afec6bebbde00af677491e6c78518c13b1ef332c44bb086e911749bda85c10e4",
+      "md5": "5a8a5aed328efafc22e17d3fa6cece35",
+      "bytes": 2037
+    },
+    {
+      "file": "name-melia-dubia.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Melia%20dubia",
+      "retrievedUtc": "2026-12-28T01:40:16.150411+00:00",
+      "sha256": "45d08754a18bb74d6173e52ab8c1b4388d0f2d5ecbe310a16dfeb10ab8fb7199",
+      "md5": "4da245ada5fd08facc99af4b4f8bcec2",
+      "bytes": 1948
+    },
+    {
+      "file": "name-melia-indica.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Melia%20indica",
+      "retrievedUtc": "2026-12-28T01:40:17.060498+00:00",
+      "sha256": "3add4724c0ec3725561f334ff938c763c255fb86d03fa1f34aa08279f317a597",
+      "md5": "f08f9d86081dceaf4ec8413913837d3f",
+      "bytes": 1122
+    },
+    {
+      "file": "name-melia-toosendan.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Melia%20toosendan",
+      "retrievedUtc": "2026-12-28T01:40:17.973281+00:00",
+      "sha256": "52b92200227260fd3e50da02d815460e440a4a8a32f9d55b726b8ef0ebb45829",
+      "md5": "36c814d30b0130ebb5247f2ee458fec4",
+      "bytes": 1050
+    },
+    {
+      "file": "name-melothria-pendula.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Melothria%20pendula",
+      "retrievedUtc": "2026-12-28T01:40:18.877433+00:00",
+      "sha256": "a93092c40527832ca096bf54150a673a3d22506c02848f72f6424e221215ae54",
+      "md5": "185e0de0a10d3f43c0e379036c7260b6",
+      "bytes": 5109
+    },
+    {
+      "file": "name-morinda-tinctoria.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Morinda%20tinctoria",
+      "retrievedUtc": "2026-12-28T01:40:19.751272+00:00",
+      "sha256": "39d47c91f9cfa72b4ef8bd89f8bcd5ca8e0f0b6a5fd24e91f0848d1fbb9313e5",
+      "md5": "26b143d3eca4c3491ece771eb64e6b88",
+      "bytes": 2015
+    },
+    {
+      "file": "name-morus-rubra.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Morus%20rubra",
+      "retrievedUtc": "2026-12-28T01:40:20.675016+00:00",
+      "sha256": "aa31e67eac1b68bcde37a45867b36247e181ff8c3c69612700459af82a86c4ee",
+      "md5": "fc2dc545390daf45cca58dbfa2b34afa",
+      "bytes": 1860
+    },
+    {
+      "file": "name-morus-tatarica.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Morus%20tatarica",
+      "retrievedUtc": "2026-12-28T01:40:21.575119+00:00",
+      "sha256": "62ec7817c1b17e730583aae4a4d7827a5ce8b6570187e0c3fb62b5e3e05fb00a",
+      "md5": "993845b230f67865c215a00136803aab",
+      "bytes": 1976
+    },
+    {
+      "file": "name-murraya-exotica.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Murraya%20exotica",
+      "retrievedUtc": "2026-12-28T01:40:22.463048+00:00",
+      "sha256": "256c001dfd8af96d1eca1198f7059bc20d21c8712b3ac13f337c2591025a356a",
+      "md5": "f64feedad97cebcc0fc6aa0ffcdce078",
+      "bytes": 4949
+    },
+    {
+      "file": "name-nicotiana-attenuata.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Nicotiana%20attenuata",
+      "retrievedUtc": "2026-12-28T01:40:23.346077+00:00",
+      "sha256": "d85076bcdcdf1e7856e4a16bf33c0688c4fd41a8a5fbeea4b0dc5750d144046d",
+      "md5": "35dadc160b952ab9c4a20a485ee24e9a",
+      "bytes": 3035
+    },
+    {
+      "file": "name-paeonia-albiflora.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Paeonia%20albiflora",
+      "retrievedUtc": "2026-12-28T01:40:24.250014+00:00",
+      "sha256": "7c2b83beec7b58dc52712ea10f4af5d42c12adc88f0862b9ca2c747bdc3aca14",
+      "md5": "74ba0d84b364acea2d6ec2729041f448",
+      "bytes": 1038
+    },
+    {
+      "file": "name-paeonia-officinalis.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Paeonia%20officinalis",
+      "retrievedUtc": "2026-12-28T01:40:25.178400+00:00",
+      "sha256": "23e723645603a64cc1439388d89392cb16a46e5a569b8caebf4c147286fefffb",
+      "md5": "ac423c761ce57bf1875812c7e02d084a",
+      "bytes": 6066
+    },
+    {
+      "file": "name-panax-quinquefolium.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Panax%20quinquefolium",
+      "retrievedUtc": "2026-12-28T01:40:26.093691+00:00",
+      "sha256": "436aa8986fb9903be9efb42bc404ccde7b99bb92ac4a5871a6c5f35be325326b",
+      "md5": "cec493da212797f9c9c5e9b0680c29d5",
+      "bytes": 57
+    },
+    {
+      "file": "name-parmentiera-edulis.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Parmentiera%20edulis",
+      "retrievedUtc": "2026-12-28T01:40:26.969806+00:00",
+      "sha256": "e51ef02cee68767d11b94202c21a7dbcd57d63eaa7285be6785e1956ee67c82a",
+      "md5": "60a884583e55a4ea5216014818681402",
+      "bytes": 2158
+    },
+    {
+      "file": "name-pedilanthus-tithymaloides.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Pedilanthus%20tithymaloides",
+      "retrievedUtc": "2026-12-28T01:40:27.876402+00:00",
+      "sha256": "811ea6c851208e9783d0242c9ec4424733137bbba156eb3dcb2872a1f0346940",
+      "md5": "ebe6447f14d76a00e40f4d03ec62bba0",
+      "bytes": 1166
+    },
+    {
+      "file": "name-perilla-ocymoides.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Perilla%20ocymoides",
+      "retrievedUtc": "2026-12-28T01:40:28.761475+00:00",
+      "sha256": "b93760c6c12061cc35d5a3aeaaadef00232c6e5d5585aff0f3451d556c866bb9",
+      "md5": "dca92388f62a2217dcf15110111a053c",
+      "bytes": 1015
+    },
+    {
+      "file": "name-phaseolus-multiflorus.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Phaseolus%20multiflorus",
+      "retrievedUtc": "2026-12-28T01:40:29.695216+00:00",
+      "sha256": "d974f1d1df50ac919d64abd4d30f4639e18298fcf4f5ed020abf2663b8edfc13",
+      "md5": "526b3ac993b327f636133de3d062b408",
+      "bytes": 2009
+    },
+    {
+      "file": "name-picrasma-ailanthoides.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Picrasma%20ailanthoides",
+      "retrievedUtc": "2026-12-28T01:40:30.596592+00:00",
+      "sha256": "3e9d32da083aea108a1d7b0f9612c743c8434556e5d7678538dc09c116b99fd9",
+      "md5": "153b624db38e82563360837147cc8c68",
+      "bytes": 1141
+    },
+    {
+      "file": "name-piper-baccatum.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Piper%20baccatum",
+      "retrievedUtc": "2026-12-28T01:40:31.476844+00:00",
+      "sha256": "554ec786d1ee07bd03b6650c62227956972e17867e0d79875cb3524595bbc399",
+      "md5": "d674bc043a6eb1bc33e74b6387330152",
+      "bytes": 1918
+    },
+    {
+      "file": "name-piper-chaba.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Piper%20chaba",
+      "retrievedUtc": "2026-12-28T01:40:32.366833+00:00",
+      "sha256": "3862beadc100d715dfb4ac6866242e43ed433f63df325c727ac4dd74f6e4be7f",
+      "md5": "04566e73d1e19e4f42df1ca79a521cc6",
+      "bytes": 1944
+    },
+    {
+      "file": "name-piper-latifolium.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Piper%20latifolium",
+      "retrievedUtc": "2026-12-28T01:40:33.286094+00:00",
+      "sha256": "50daca18ccd32c1545594adc0058a6d89ceecc88788faa0ca4021ad7918349d0",
+      "md5": "d2c92a78d30fb42445b4ec397ae0d04c",
+      "bytes": 5950
+    },
+    {
+      "file": "name-piper-longum.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Piper%20longum",
+      "retrievedUtc": "2026-12-28T01:40:34.180737+00:00",
+      "sha256": "f0ae90afc15509f75bd942625445d91b2ff59d95d3e93194576434b159fbce5b",
+      "md5": "914e7f0e02277cd627541b6866521ad7",
+      "bytes": 1939
+    },
+    {
+      "file": "name-piper-pseudonigrum.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Piper%20pseudonigrum",
+      "retrievedUtc": "2026-12-28T01:40:35.073846+00:00",
+      "sha256": "46e3cd4ed5b021f74dc08bdce9af9019536280f75d0a9db9255e419674b8e559",
+      "md5": "0a50a9a54719aedbcfd0935498eeb15b",
+      "bytes": 2015
+    },
+    {
+      "file": "name-piper-sarmentosum.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Piper%20sarmentosum",
+      "retrievedUtc": "2026-12-28T01:40:35.940658+00:00",
+      "sha256": "3a0dcbe37cd24213936ecad92fb7660d7c92a99fbf4c0f39e9e538faf6691755",
+      "md5": "b0ff5d7d5fa91a0f3523b90b1a561dbc",
+      "bytes": 1949
+    },
+    {
+      "file": "name-pisum-arvense.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Pisum%20arvense",
+      "retrievedUtc": "2026-12-28T01:40:36.861957+00:00",
+      "sha256": "b354286d51faf0fd1d1de9582db00312491c6a148e0a773197454fa0794e6cba",
+      "md5": "755fffe7f1fafe8dc3da2332117e979d",
+      "bytes": 994
+    },
+    {
+      "file": "name-pongamia-glabra.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Pongamia%20glabra",
+      "retrievedUtc": "2026-12-28T01:40:37.728266+00:00",
+      "sha256": "3e67e7a70e95f82ae48f11def5a21ddea05f551eedc43de261a970e169177ca0",
+      "md5": "a19cf52b5a40ddf6677f8a09e89e64f6",
+      "bytes": 1907
+    },
+    {
+      "file": "name-prunus-dulcis.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Prunus%20dulcis",
+      "retrievedUtc": "2026-12-28T01:40:38.623037+00:00",
+      "sha256": "46b6d5fd94dbab4056f7165b3107bdbf6243e28a6878e0828e4d8ef910434f46",
+      "md5": "0a2f42533f277ad2cb4a55e3e1548ab8",
+      "bytes": 3980
+    },
+    {
+      "file": "name-psoralea-corylifolia.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Psoralea%20corylifolia",
+      "retrievedUtc": "2026-12-28T01:40:39.519718+00:00",
+      "sha256": "08bdaa95a2c73826a761f9161857d3af22553022401c9a88c0bad8c4ebe8ea40",
+      "md5": "1e50d7899cbc7ffbc55cdb52c77f0320",
+      "bytes": 1011
+    },
+    {
+      "file": "name-rhus-javanica.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Rhus%20javanica",
+      "retrievedUtc": "2026-12-28T01:40:40.416384+00:00",
+      "sha256": "6310ee92a5b8b481a0ede5178dc0ec1af947fa81ffa24cd9a664b8ea80f4a2e6",
+      "md5": "404842f3ad0da755e2ec4fca93da0054",
+      "bytes": 1003
+    },
+    {
+      "file": "name-ruta-chalepensis.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Ruta%20chalepensis",
+      "retrievedUtc": "2026-12-28T01:40:41.339928+00:00",
+      "sha256": "54638f58abdddc013d137242b791d2f37fbc6594ab9a704ada55a9da3303163a",
+      "md5": "14588de5526088ad7bcf151c1f9ab715",
+      "bytes": 2828
+    },
+    {
+      "file": "name-sapium-indicum.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Sapium%20indicum",
+      "retrievedUtc": "2026-12-28T01:40:42.241937+00:00",
+      "sha256": "f8653298a55a510582f7c68010908114337a48e602ed7685240f95db8dc46042",
+      "md5": "3ed9ea40f514cd3aaa8bcbbcc6a8521f",
+      "bytes": 1042
+    },
+    {
+      "file": "name-sapium-sebiferum.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Sapium%20sebiferum",
+      "retrievedUtc": "2026-12-28T01:40:43.156556+00:00",
+      "sha256": "44e60a1d78c129ebe20edf5d04ab727d1a71465a1fa6344edb7077ae03e10eb4",
+      "md5": "b5a0ac1da662a2e6ec8c3a37b437d7f4",
+      "bytes": 2264
+    },
+    {
+      "file": "name-scutellaria-macrantha.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Scutellaria%20macrantha",
+      "retrievedUtc": "2026-12-28T01:40:45.035308+00:00",
+      "sha256": "9e7ffd759a2315a74a928f038cc52a76c5d450121f92b7a8a03de4963e244607",
+      "md5": "a727f59ef08febe7cb7f10fd6d000a4d",
+      "bytes": 2094
+    },
+    {
+      "file": "name-sisymbrium-thalianum.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Sisymbrium%20thalianum",
+      "retrievedUtc": "2026-12-28T01:40:45.990070+00:00",
+      "sha256": "67a087c130e6bdeb424edcf92f9ddbbfe1714f8988626610037ab1f3b54db457",
+      "md5": "af6e26bacef559d45fb3af031b1791c8",
+      "bytes": 3253
+    },
+    {
+      "file": "name-solanum-dubium.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Solanum%20dubium",
+      "retrievedUtc": "2026-12-28T01:40:46.873903+00:00",
+      "sha256": "c69f1c043e5ab7b371d00073d70bb5689393e90af32aaf031978b9116a5844b3",
+      "md5": "ea4c383fffee4b1ac1e6030b4e15e482",
+      "bytes": 3043
+    },
+    {
+      "file": "name-solanum-indicum.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Solanum%20indicum",
+      "retrievedUtc": "2026-12-28T01:40:47.827289+00:00",
+      "sha256": "abf6358b960da3a09be61319220578cd116b03eac4e27d80412e5fbe7ec240ff",
+      "md5": "df3052a29a52733480c50a1f439a6135",
+      "bytes": 2047
+    },
+    {
+      "file": "name-solanum-tomentosum.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Solanum%20tomentosum",
+      "retrievedUtc": "2026-12-28T01:40:48.730606+00:00",
+      "sha256": "9e7bd2490ee867a6e50faa546d0b6c088a58e406409dbe9bb2d984adbd908055",
+      "md5": "4cfff40e1272e673182fca76c2a17b54",
+      "bytes": 5004
+    },
+    {
+      "file": "name-solanum-trilobatum.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Solanum%20trilobatum",
+      "retrievedUtc": "2026-12-28T01:40:49.621908+00:00",
+      "sha256": "f13e3d25c2540d6a562f2809ab484c34e87ad5eba64ef9ff02a570c688f762dd",
+      "md5": "3050e096b6303a5a2f6a35c44e8b60b0",
+      "bytes": 1990
+    },
+    {
+      "file": "name-stillingia-sebifera.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Stillingia%20sebifera",
+      "retrievedUtc": "2026-12-28T01:40:50.543453+00:00",
+      "sha256": "2c526881348656c9aeccc95a0af99ac15ff478622d91003d3a2622b62a44313f",
+      "md5": "7a948368c90a26d3562788d7525d0ad5",
+      "bytes": 2151
+    },
+    {
+      "file": "name-strychnos-colubrina.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Strychnos%20colubrina",
+      "retrievedUtc": "2026-12-28T01:40:51.477923+00:00",
+      "sha256": "7989c61a5b5b72f825f5a57a65e572abdc5a270a6f8f911303a1f553debefe08",
+      "md5": "cdf4047196770eef7d76711ceabedd24",
+      "bytes": 4865
+    },
+    {
+      "file": "name-strychnos-ovalifolia.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Strychnos%20ovalifolia",
+      "retrievedUtc": "2026-12-28T01:40:52.379475+00:00",
+      "sha256": "cd93943ab875e7dea4a03d98cb247932a467bfade37e0f3a5082422b4ce8a17d",
+      "md5": "fcc1581bdd25101faba15e49af946cb9",
+      "bytes": 3042
+    },
+    {
+      "file": "name-strychnos-wallichiana.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Strychnos%20wallichiana",
+      "retrievedUtc": "2026-12-28T01:40:53.294935+00:00",
+      "sha256": "5bf9c3db8087d8465b1ab8eee04253818d9e01e6c823839cb88194f3f721dd9d",
+      "md5": "7e32af4f2575c08385ac6601beb0b327",
+      "bytes": 3042
+    },
+    {
+      "file": "name-tabernaemontana-citrifolia.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Tabernaemontana%20citrifolia",
+      "retrievedUtc": "2026-12-28T01:40:54.192725+00:00",
+      "sha256": "df189d1c931033eba7ff51cff3f9a668047f96948980f1edde7f0e5fddce4d74",
+      "md5": "8ab3ad92fc967d62f974d180a0e2c76d",
+      "bytes": 4323
+    },
+    {
+      "file": "name-tabernaemontana-coronaria.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Tabernaemontana%20coronaria",
+      "retrievedUtc": "2026-12-28T01:40:55.072640+00:00",
+      "sha256": "80a15b1e94d40e031808babfec53441d80cb1ac36300bf874ab6be9ac1c49694",
+      "md5": "d89da59be8c986c4a6a410e220ffe878",
+      "bytes": 2528
+    },
+    {
+      "file": "name-tabernaemontana-hirta.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Tabernaemontana%20hirta",
+      "retrievedUtc": "2026-12-28T01:40:55.956321+00:00",
+      "sha256": "bc1e94816f14d054952172a15018e953bd16109201adf86830dfaeba77cdc886",
+      "md5": "a9dd8ee9259789a82493d622bed6b0ff",
+      "bytes": 1094
+    },
+    {
+      "file": "name-trewia-nudiflora.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Trewia%20nudiflora",
+      "retrievedUtc": "2026-12-28T01:40:56.833724+00:00",
+      "sha256": "cffdf77a6b5a440e7515e0fe1ab98e0204e5a61da59263e7bb330572c48e9f86",
+      "md5": "cc27130bd9bdf4c333dcae3c05e46821",
+      "bytes": 2023
+    },
+    {
+      "file": "name-trigonella-foenumgraecum.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Trigonella%20foenumgraecum",
+      "retrievedUtc": "2026-12-28T01:40:57.707463+00:00",
+      "sha256": "436aa8986fb9903be9efb42bc404ccde7b99bb92ac4a5871a6c5f35be325326b",
+      "md5": "cec493da212797f9c9c5e9b0680c29d5",
+      "bytes": 57
+    },
+    {
+      "file": "name-trigonella-graeca.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Trigonella%20graeca",
+      "retrievedUtc": "2026-12-28T01:40:58.587073+00:00",
+      "sha256": "aa1cdd25588cde9d2a99a805e4096ea077f131ad2d09b3712345b82c462b8b4a",
+      "md5": "9b58d6c12c3810831fde7deb1287bcb0",
+      "bytes": 2062
+    },
+    {
+      "file": "name-triticum-sativum.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Triticum%20sativum",
+      "retrievedUtc": "2026-12-28T01:40:59.477682+00:00",
+      "sha256": "6e895317185ba667938e8812a481d637bea4552d7086e76d76db33080be37dff",
+      "md5": "c9b88b8c90fd7f5c82d7fd56fa246b1e",
+      "bytes": 1000
+    },
+    {
+      "file": "name-vitis-labrusca.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Vitis%20labrusca",
+      "retrievedUtc": "2026-12-28T01:41:00.382597+00:00",
+      "sha256": "af146097ff0af3b081e63d7b3ea50d064de4fee3fd50033a64e85bad63503170",
+      "md5": "6463460988082b7d4c4716f39cfe4c4a",
+      "bytes": 4793
+    },
+    {
+      "file": "name-xylopia-frutescens.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Xylopia%20frutescens",
+      "retrievedUtc": "2026-12-28T01:41:01.287345+00:00",
+      "sha256": "afabe5e362172667889864d03279c93fe446befbe8e8d7c5f42f700b4fece764",
+      "md5": "82fc3170683b62c1b680e07f8c98a841",
+      "bytes": 4039
+    },
+    {
+      "file": "name-zingiber-aromaticum.json",
+      "path": "/species?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&limit=100&name=Zingiber%20aromaticum",
+      "retrievedUtc": "2026-12-28T01:41:02.182077+00:00",
+      "sha256": "8cab89a4238fefcc1e5abb452a7b0b90258ce871cb6d71862ba659c0bbe7c89b",
+      "md5": "63d10dfc8e90c492da14a55169388978",
+      "bytes": 2093
+    }
+  ]
+}

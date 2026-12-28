@@ -46,10 +46,11 @@ def layer1_counts(tx):
 
 def integration_suite(driver, plan, database, *, run_id, context, progress):
     """No teardown or deletes: a successful import stays in the database."""
-    target = inspect_target(driver, database, writer.REQUIRED)
+    required = writer.required_for(plan)
+    target = inspect_target(driver, database, required)
     with driver.session(database=database) as session:
         before = session.execute_read(layer1_counts)
-    probes = rollback_probes(driver, database, writer.REQUIRED)
+    probes = rollback_probes(driver, database, required)
     w = writer.Layer2Writer(driver, database=database, enabled=True)
     smoke = w.smoke_test(subset(plan, SMOKE_PER_TYPE), run_id=f'smoke-{uuid4().hex}',
                          context=context)
@@ -96,6 +97,7 @@ def run(argv=None, *, driver_factory=None, plan_factory=build.build_plan):
                         default=build.ROOT / 'data/annotation/book-names-sheet-v2.csv')
     parser.add_argument('--gbif-snapshot', default=build.GBIF_SNAPSHOT)
     parser.add_argument('--book-snapshot', help='frozen book annotation; its pilot replaces --sheet')
+    parser.add_argument('--extended', action='store_true', help=build.EXTENDED_HELP)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--read-only', action='store_true')
     mode.add_argument('--execute-writes', action='store_true')
@@ -111,10 +113,12 @@ def run(argv=None, *, driver_factory=None, plan_factory=build.build_plan):
     if connect and (not username or not password):
         raise IntegrityError('Neo4j environment credentials required; never pass them on CLI')
     qids, books, pilot_source = build.select_pilot(args.sheet, args.book_snapshot)
-    plan, _ = plan_factory(qids, gbif_snapshot=args.gbif_snapshot, books=books)
+    # Passed only when asked for, so that the default call stays what it was.
+    options = {'extended': True} if args.extended else {}
+    plan, _ = plan_factory(qids, gbif_snapshot=args.gbif_snapshot, books=books, **options)
     verify_plan(plan)
     context = {'pilotSheet': pilot_source, 'pilotTaxa': len(qids),
-               'gbifSnapshot': args.gbif_snapshot}
+               'gbifSnapshot': args.gbif_snapshot, **options}
     offline = {'fingerprint': plan.fingerprint, 'snapshotKey': writer.snapshot_key(plan),
                'counts': plan.counts(), 'batches': len(writer.write_steps(plan)), **context}
     if not connect:
@@ -127,7 +131,7 @@ def run(argv=None, *, driver_factory=None, plan_factory=build.build_plan):
     with driver_factory('bolt://127.0.0.1:7687', auth=(username, password),
                         connection_timeout=5) as driver:
         if args.read_only:
-            target = inspect_target(driver, args.database, writer.REQUIRED)
+            target = inspect_target(driver, args.database, writer.required_for(plan))
             with driver.session(database=args.database) as session:
                 session.execute_read(bounded(writer.check_layer1), plan)
                 counts = session.execute_read(layer1_counts)
