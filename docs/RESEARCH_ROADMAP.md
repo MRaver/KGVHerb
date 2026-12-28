@@ -23,14 +23,14 @@ Bài thuộc mảng NLP/IR, không phải y sinh lâm sàng. Câu hỏi nghiên 
 - Tầng 2: dữ liệu làm giàu. Mỗi assertion ghi nguồn, phiên bản, hash, locator, license và loại chứng cứ. Nguồn ứng viên lấy từ [HERBAL_DATA_FEASIBILITY](HERBAL_DATA_FEASIBILITY.md):
   - ScienceDB: tên Việt ↔ taxon GBIF (CC BY);
   - LOTUS/Wikidata: compound ↔ taxon ↔ reference (CC BY/CC0);
-  - công dụng truyền thống: đã có một nguồn CC0 (bảng của Dr. Duke, tiếng Anh), chờ người dùng và thầy quyết ([USES_DATA.md](USES_DATA.md)). Chỉ ghi là "được ghi nhận dùng", không phải bằng chứng hiệu quả.
+  - công dụng truyền thống: đã có một nguồn CC0 (bảng của Dr. Duke, tiếng Anh). Đây là phần phụ, không bắt buộc ([USES_DATA.md](USES_DATA.md)). Chỉ ghi là "được ghi nhận dùng", không phải bằng chứng hiệu quả.
 
 **C2 — Benchmark**
 - Gán chứng cứ cho từng câu hỏi.
 - Gồm các loại: 1-hop và 2-hop đi trên đồ thị thật, câu nhiều đáp án, tên Việt mơ hồ, câu không đủ chứng cứ (đáp án đúng là từ chối).
 - Chia tập có chống leakage.
-- Gán nhãn kiểu *source-entailment* (đoạn nguồn có nói đúng claim không), 2 người gán, báo cáo Cohen's κ.
-- **Bản nháp thiết kế và số liệu khả thi:** [BENCHMARK_DESIGN.md](BENCHMARK_DESIGN.md) (2026-12-28). Có 10 điểm cần người dùng và thầy quyết trước khi bắt đầu P3.
+- Gán nhãn kiểu *source-entailment* (đoạn nguồn có nói đúng claim không). Hiện chỉ có một người gán: đọc lại 20% sau ít nhất 14 ngày và báo cáo κ của cùng một người; LLM đọc phụ thì báo cáo riêng. Bản gửi tạp chí nên có thêm người thứ hai để có κ giữa hai người.
+- **Bản nháp thiết kế và số liệu khả thi:** [BENCHMARK_DESIGN.md](BENCHMARK_DESIGN.md) (2026-12-28). 10 điểm thiết kế đã quyết tạm theo đề xuất, người dùng có thể đổi (mục 6).
 
 **C3 — Method**
 - Entity linking theo alias tiếng Việt.
@@ -44,7 +44,7 @@ Bài thuộc mảng NLP/IR, không phải y sinh lâm sàng. Câu hỏi nghiên 
 
 ## 3. Ràng buộc
 
-- **Nhân sự:** chỉ có thầy hướng dẫn chuyên NLP/LLM, chưa có chuyên gia Dược/YHCT. Vì vậy không đưa ra claim lâm sàng. Ở giai đoạn B nên tìm thêm đồng tác giả bên Dược.
+- **Nhân sự:** chỉ có thầy hướng dẫn chuyên NLP/LLM, chưa có chuyên gia Dược/YHCT. Vì vậy không đưa ra claim lâm sàng. Ở giai đoạn B nên tìm thêm đồng tác giả bên Dược. Chỉ có một người gán nhãn. Các điểm thiết kế do người dùng tự quyết, không chờ duyệt.
 - **Tài nguyên:** GPU local ≥16GB, Colab/Kaggle, API trả phí; có thể xin dùng DGX A100/H200 của lab UIT. Máy đang chứa repo này chỉ có GPU 4 GB (RTX 2050, xem ngày 2026-12-28), nên phần chạy LLM của P4 cần một trong các nguồn trên.
 - **Thời hạn:** báo cáo NCKH xong trước Tết 2027 (~06/02/2027).
 
@@ -56,7 +56,7 @@ Bài thuộc mảng NLP/IR, không phải y sinh lâm sàng. Câu hỏi nghiên 
 | 1 | P1a | Ổn định snapshot identity | ✅ 2026-12-09 |
 | 1 | P1b | Import VHO vào `vietherb-test`, chạy integration suite | ✅ 2026-12-10 |
 | 2–3 | P2 | Dữ liệu pilot 50–100 loài: tên Việt ↔ taxon, compound ↔ taxon ↔ reference, có provenance | Kiểm tra license, round-trip provenance |
-| 3–4 | P3 | Benchmark pilot (bản nháp đề xuất 420 câu), guideline gán nhãn, IAA | κ được báo cáo, không tự tạo gold |
+| 3–4 | P3 | Benchmark pilot (bản nháp đề xuất 420 câu), guideline gán nhãn, đọc lại 20% sau 14 ngày | κ của cùng một người được báo cáo và không gọi là IAA; không tự tạo gold |
 | 5–6 | P4 | Baseline và phương pháp đề xuất | Pipeline tái lập được, log đầy đủ |
 | 7 | P5 | Thực nghiệm và ablation | Chỉ báo cáo kết quả thật |
 | 8 | P6 | Viết báo cáo NCKH | — |
@@ -83,13 +83,13 @@ Người dùng làm trong lúc chờ các bước kỹ thuật, ví dụ khi đa
 - Ưu tiên paper từ 2023 trở đi cho cụm (b) và (c), vì lĩnh vực thay đổi nhanh. Cụm (a) cần cả các resource kinh điển.
 
 ## 5. Giai đoạn B — bài báo journal (sau Tết, ~3–4 tháng)
-Mở rộng KG và benchmark, chạy model lớn hơn (DGX), kiểm định với chuyên gia trên một tập con, viết bài. Venue ứng viên (kiểm tra quartile trên SCImago khi chốt): J. Biomedical Informatics, BMC Med. Inform. Decis. Mak., Database (Oxford), J. Biomedical Semantics, ACM TALLIP, Scientific Data.
+Mở rộng KG và benchmark, chạy model lớn hơn (DGX), thêm người gán nhãn thứ hai, kiểm định với chuyên gia trên một tập con, viết bài. Venue ứng viên (kiểm tra quartile trên SCImago khi chốt): J. Biomedical Informatics, BMC Med. Inform. Decis. Mak., Database (Oxford), J. Biomedical Semantics, ACM TALLIP, Scientific Data.
 
 ## 6. Rủi ro chính
 1. Chưa có nguồn công dụng **tiếng Việt** vừa có quyền sử dụng vừa có provenance → giai đoạn A tập trung vào định danh và occurrence. Có thể bù một phần bằng nguồn tiếng Anh ([USES_DATA.md](USES_DATA.md)); nguồn này gần như không có dữ liệu về Việt Nam.
 2. Tên Việt bị đồng âm/đồng nghĩa với nhiều loài → nối nhầm thực thể.
-3. Citation không đồng nghĩa với entailment: có trích dẫn chưa chắc nguồn nói đúng claim. Đã đo một phần (2026-12-28): ở khoảng 5–6% bản ghi LOTUS của 300 loài, tiêu đề và tóm tắt của bài được dẫn chỉ nêu loài khác cùng chi ([PAPER_SPECIES_CHECK.md](PAPER_SPECIES_CHECK.md)). Đây cũng có thể thành một đóng góp phụ, cần hỏi thầy.
+3. Citation không đồng nghĩa với entailment: có trích dẫn chưa chắc nguồn nói đúng claim. Đã đo một phần (2026-12-28): ở khoảng 5–6% bản ghi LOTUS của 300 loài, tiêu đề và tóm tắt của bài được dẫn chỉ nêu loài khác cùng chi ([PAPER_SPECIES_CHECK.md](PAPER_SPECIES_CHECK.md)). Đây cũng có thể thành một đóng góp phụ ([METHOD_DESIGN.md](METHOD_DESIGN.md), mục 8).
 4. Thiếu chuyên gia lĩnh vực.
 5. Deadline ngắn → giữ phạm vi pilot.
-6. Họ Thầu dầu có thể không đủ 48 loài trong sách: chỉ 53 trong 150 loài của bảng thấy ghi nhận ở Việt Nam → quyết cách bù trước khi ghi xong ([QUOTA_CHECK_20261228.md](annotation/QUOTA_CHECK_20261228.md)).
+6. Họ Thầu dầu có thể không đủ 48 loài trong sách: chỉ 53 trong 150 loài của bảng thấy ghi nhận ở Việt Nam → đã chọn cách bù trước khi ghi dòng nào: ghi hết pool A, rồi ghi tiếp pool B cho đủ 80 loài ([QUOTA_CHECK_20261228.md](annotation/QUOTA_CHECK_20261228.md)).
 7. Câu hỏi có thể quá dễ mà không ai nhận ra → đo các mốc không dùng LLM cho từng loại câu trước khi chốt, và báo cáo kèm. Đã gặp hai lần trong bản nháp ([BENCHMARK_DESIGN.md](BENCHMARK_DESIGN.md), mục 4).

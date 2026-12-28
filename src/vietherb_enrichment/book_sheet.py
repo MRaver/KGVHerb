@@ -194,14 +194,22 @@ def check_rows(rows, book_ids, quotas=QUOTAS):
     return errors, warnings
 
 
-def progress(rows, quotas=QUOTAS):
+def quotas_of(rows):
+    """Pool A ends at 48 rows with in_book = y or with its last row; what it lacks is added to
+    the 32 of pool B, so that both give 80. None for B while A is unfinished: not known yet."""
+    marks = [r['in_book'] for r in rows if r['pool'] == 'A']
+    lacking = max(QUOTAS['A'] - marks.count('y'), 0)
+    return {'A': QUOTAS['A'], 'B': None if lacking and not all(marks) else QUOTAS['B'] + lacking}
+
+
+def progress(rows, quotas=None):
     """Per pool: counts, whether to stop, and the next row to annotate."""
-    out = {}
+    out, quotas = {}, quotas or quotas_of(rows)
     for pool, quota in quotas.items():
         pool_rows = [r for r in rows if r['pool'] == pool]
         marks = collections.Counter(r['in_book'] for r in pool_rows if r['in_book'])
         nxt = next((r for r in pool_rows if not r['in_book']), None)
-        reached = marks['y'] >= quota
+        reached = quota is not None and marks['y'] >= quota
         out[pool] = {'rows': len(pool_rows), 'annotated': sum(marks.values()), 'y': marks['y'],
                      'n': marks['n'], '?': marks['?'], 'quota': quota,
                      'finished': reached or nxt is None, 'quotaReached': reached,
@@ -210,9 +218,9 @@ def progress(rows, quotas=QUOTAS):
     return out
 
 
-def select_pilot(rows, quotas=QUOTAS):
+def select_pilot(rows, quotas=None):
     """The first quota rows with in_book = y of each pool, by rank."""
-    out = []
+    out, quotas = [], quotas or quotas_of(rows)
     for pool, quota in quotas.items():
         out += [r for r in rows if r['pool'] == pool and r['in_book'] == 'y'][:quota]
     return out
@@ -253,7 +261,7 @@ def freeze(snapshot_id, sheet=SHEET, books=BOOKS, manifest_dir=ROOT / 'data/mani
         'license': 'not stated by this project; only names and page numbers were recorded',
         'files': {Path(p).name: _hashes(p)['sha256'] for p in (sheet, books)},
         'annotators': 1, 'selectionRule': ' '.join(select_pilot.__doc__.split()),
-        'quotas': QUOTAS, 'progress': state, 'warnings': len(warnings),
+        'quotaRule': ' '.join(quotas_of.__doc__.split()), 'quotas': quotas_of(rows), 'progress': state, 'warnings': len(warnings),
         'books': [b for b in book_rows if b['book_id'] in used],
         'pilotQids': [r['qid'] for r in pilot]}
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -328,8 +336,10 @@ def main(argv=None):
             for pool, p in progress(rows).items():
                 todo = (f'ghi tiếp {p["next"]}' if p['next'] else
                         'đủ số, dừng' if p['quotaReached'] else 'hết pool')
+                need = (f'cần {p["quota"]} dòng y' if p['quota'] else
+                        'ghi xong pool A mới biết cần bao nhiêu dòng y')
                 print(f'Pool {pool}: đã ghi {p["annotated"]}/{p["rows"]} dòng '
-                      f'(y {p["y"]}, n {p["n"]}, ? {p["?"]}); cần {p["quota"]} dòng y; {todo}')
+                      f'(y {p["y"]}, n {p["n"]}, ? {p["?"]}); {need}; {todo}')
             return 1 if errors else 0
         if not args.snapshot:
             parser.error('--snapshot is required')

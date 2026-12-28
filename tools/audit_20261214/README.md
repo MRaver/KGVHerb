@@ -1,6 +1,6 @@
 # Script audit 2026-12-14
 
-Các script dùng cho [docs/AUDIT_2026-12-14.md](../../docs/AUDIT_2026-12-14.md). Đây là script kiểm tra dùng một lần, không thuộc pipeline, nên không có unit test.
+Các script của lần kiểm lại kết luận ngày 2026-12-14. Báo cáo đã gỡ khỏi repo; mã mục trong bảng dưới (A1, B4…) tra bằng `git show 17e0b52:docs/AUDIT_2026-12-14.md`. Đây là script kiểm tra dùng một lần, không thuộc pipeline, nên không có unit test.
 
 - Script **không import code của dự án**. Chúng đọc thẳng file gốc hoặc API gốc, để kết quả độc lập với phần code đang được kiểm.
 - Chạy từ thư mục gốc repo bằng `venv\Scripts\python.exe -I -B tools/audit_20261214/<script> …`.

@@ -131,6 +131,9 @@ class SystemTests(unittest.TestCase):
         self.assertEqual(answer['records'], {'10.1/other': 'otherSpecies', '10.1/plant': 'rightPlant', 'wikidata:Q9': 'open'})
         answer, rounds = self.ask('proposed-llm', model)
         self.assertEqual((len(rounds[0]), answer['records']['10.1/other']), (4, 'unclear'))
+        self.assertTrue(self.ask('proposed', lambda p: 'I do not know')[0]['unreadable'])
+        one_bad = self.ask('proposed', lambda p: model(p) if 'isolated from Croton tiglium' in p else '')[0]
+        self.assertTrue(one_bad['answer'] and 'unreadable' not in one_bad)
 
     def test_a_yes_needs_words_that_are_in_the_text(self):
         text = {'title': 'β-Crotin', 'abstract': 'The oil had (−)-crotin (3%).'}

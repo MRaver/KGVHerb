@@ -1,6 +1,6 @@
 # Dữ liệu về công dụng cây thuốc: có nguồn dùng được
 
-Cập nhật: 2026-12-28. **Bản đề xuất, chờ bạn và thầy quyết (mục 6).** Chưa có gì được đưa vào Neo4j hay vào benchmark.
+Cập nhật: 2026-12-28. **Phần phụ, chỉ làm khi phần chính đã xong** (quyết tạm, người dùng có thể đổi). Chưa có gì được đưa vào Neo4j hay vào benchmark.
 
 ## 1. Kết luận
 
@@ -87,12 +87,12 @@ Câu trả lời của hệ thống luôn theo mẫu: "Theo [tài liệu], cây 
 
 Phần này nếu làm sẽ là một tùy chọn bật thêm. Plan tầng 2 đang nằm trong database không đổi.
 
-## 6. Cần quyết
+## 6. Khi làm thì quyết theo đề xuất này
 
 | # | Câu hỏi | Mình đề xuất |
 |---|---|---|
 | 1 | Có đưa công dụng vào KG và benchmark không? | Có. Không có công dụng thì hệ thống hỏi đáp về cây thuốc chỉ trả lời được về hóa học |
-| 2 | Ai duyệt bảng nối 130 công dụng với VHO? | Bạn duyệt, rồi nhờ thầy hoặc một người học Dược xem các dòng còn ngờ |
+| 2 | Ai duyệt bảng nối 130 công dụng với VHO? | Bạn duyệt; dòng nào còn ngờ thì bỏ, trừ khi nhờ được một người học Dược xem |
 | 3 | Có ghi thêm công dụng từ sách tiếng Việt không? | Chưa. Bảng ghi sách đã có số trang, nên sau này quay lại đúng trang được. Nếu muốn thì thử 5 loài để biết tốn bao lâu |
 | 4 | Có dùng tiếng Việt cho tên công dụng không? | Cần bảng dịch 130 mục, duyệt cùng lúc với câu 2 |
 

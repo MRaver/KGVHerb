@@ -156,6 +156,8 @@ def proposed(pack, by_name=True):
     read = {t['doi']: reading(output, t) for t, output in zip(texts, outputs)}
     yes = [doi for doi, label in read.items() if label == 'yes']
     out = {'answer': True, 'citations': {'yes': yes}} if yes else {'answer': None}
+    if not yes and 'unreadable' in read.values():
+        out['unreadable'] = True
     return {**out, 'records': {r['paper']: read.get(r['paper'], r['level']) for r in pack['records']}, 'read': read}
 
 

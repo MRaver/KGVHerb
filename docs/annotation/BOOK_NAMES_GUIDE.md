@@ -1,4 +1,4 @@
-# Hướng dẫn ghi tên Việt từ sách (P2c-2) — v2.1 (2026-12-28)
+# Hướng dẫn ghi tên Việt từ sách (P2c-2) — v2.2 (2026-12-28)
 
 **Mục đích:** tạo một bộ tên Việt cho các loài pilot mà chính mình kiểm chứng được, có nguồn và số trang. Bộ này dùng để:
 1. đo xem tên Việt trên Wikidata (và ScienceDB) đúng bao nhiêu, thiếu bao nhiêu;
@@ -17,9 +17,26 @@ Gợi ý sách, ưu tiên cuốn bạn có sẵn hoặc mượn được ở th�
 - Võ Văn Chi, *Từ điển cây thuốc Việt Nam*;
 - *Danh lục các loài thực vật Việt Nam* (Nguyễn Tiến Bân chủ biên). Đây là danh lục thực vật, cho biết tên Việt và việc loài có ở Việt Nam, nhưng không phải sách cây thuốc.
 
-Một cuốn là đủ. `book_id` chỉ gồm chữ thường không dấu, số và dấu `-`.
+**Dùng một cuốn cho cả bảng.** Đề xuất: Võ Văn Chi, bản 1999. Bản này chỉ có một tập nên tra được cả hai pool. `book_id` chỉ gồm chữ thường không dấu, số và dấu `-`, ví dụ `vvc1999`.
 
-Nếu dùng hai cuốn, trên cùng một dòng ghi như sau:
+### Mượn sách ở đâu
+
+Tra mục lục Hệ thống Thư viện ĐHQG-HCM (`opac.vnulib.edu.vn`) ngày 2026-12-28. Tình trạng có thể đổi, nên tra lại trước khi đi. Theo [chính sách chung](https://www.vnulib.edu.vn/index.php/chinh-sach-pv-chung), sinh viên ĐHQG-HCM dùng thẻ sinh viên để đọc tại chỗ ở mọi thư viện trong hệ thống. Sách loại "mượn về" được [mượn 21 ngày, tối đa 5 cuốn](https://www.vnulib.edu.vn/index.php/muon-lien-thu-vien), miễn phí nếu nhận tại nơi giữ sách.
+
+| Sách | Ở đâu | Ký hiệu | Đọc hay mượn |
+|---|---|---|---|
+| **Võ Văn Chi, *Từ điển cây thuốc Việt Nam*, 1999 (một tập)** | Trường ĐH KHXH&NV, phòng đọc Linh Xuân và phòng đọc Sài Gòn | 615 T550Đ 1999 | Đọc tại chỗ, đang sẵn |
+| Võ Văn Chi, bộ mới, 2012, tập 1 và 2 | Trường ĐH Khoa học Tự nhiên, cơ sở Nguyễn Văn Cừ | 581.63403 VO- C TK | Đọc tại chỗ |
+| Như trên, riêng tập 2 | Trường ĐH KHXH&NV Linh Xuân; Thư viện Trung tâm, kho sách KTX | 615.103 T550Đ T.2-2012; 615.321 V8721C 2012 | KHXH&NV: đọc tại chỗ. Kho KTX: hỏi thư viện |
+| Đỗ Tất Lợi, *Những cây thuốc và vị thuốc Việt Nam*, 2009 và 2005 | Trường ĐH Khoa học Tự nhiên, cơ sở Nguyễn Văn Cừ | 581.634 ĐO- L | Đọc tại chỗ |
+| Phạm Hoàng Hộ, *Cây cỏ Việt Nam*, tập II và III, 2000 | Như trên | 581.9597 PH- H | Có bản mượn về |
+| Phạm Hoàng Hộ, *Cây cỏ Việt Nam*, quyển I, 1999 | Như trên | 581.9597 PH- H TK | Đọc tại chỗ |
+
+Không dùng các bản PDF quét đăng trên mạng mà không có phép của nhà xuất bản.
+
+### Nếu buộc phải dùng hai cuốn
+
+Trên cùng một dòng ghi như sau:
 
 | `vietnamese_names` | `book_id` | `page` |
 |---|---|---|
@@ -69,11 +86,15 @@ Lệnh báo:
 
 ## 4. Khi nào dừng
 
-- Pool A: dừng khi đã có **48 dòng `in_book = y`**.
-- Pool B: dừng khi đã có **32 dòng `in_book = y`**.
-- Tổng pilot khoảng 80 loài (khoảng 60% Thầu dầu, 40% họ khác), đúng phạm vi đã chốt.
-- Hết pool mà chưa đủ số thì cứ dừng và báo lại. Đó cũng là một kết quả cần ghi nhận.
-- Các dòng phía sau điểm dừng để trống. Quy tắc chọn pilot là "k dòng `y` đầu tiên theo rank", nên tái lập được.
+Quy tắc này chốt ngày 2026-12-28, khi bảng còn trống. Lý do: pool A khó đủ 48 loài ([QUOTA_CHECK_20261228.md](QUOTA_CHECK_20261228.md), phương án 1).
+
+1. **Pool A:** ghi hết 150 dòng. Chỉ dừng sớm nếu đã có **48 dòng `in_book = y`**.
+2. **Pool B:** ghi cho đến khi **cả hai pool cộng lại có 80 dòng `y`**. Pool A có 48 thì B cần 32; pool A chỉ có 30 thì B cần 50.
+3. Hết pool B mà chưa đủ 80 thì cứ dừng và báo lại. Đó cũng là một kết quả cần ghi nhận.
+
+- Nên ghi xong pool A trước, vì khi đó mới biết pool B cần bao nhiêu. Lệnh `check` cho biết con số này.
+- Các dòng phía sau điểm dừng để trống. Pilot gồm các dòng `y` của pool A (tối đa 48), rồi các dòng `y` đầu tiên của pool B theo rank cho đủ 80, nên tái lập được.
+- Tỷ lệ 60% Thầu dầu, 40% họ khác có thể giảm. Báo cáo tỷ lệ thật.
 
 Ghi xong và `check` không còn lỗi thì **khóa dữ liệu** (hoặc nhắn mình làm):
 
@@ -86,13 +107,15 @@ Lệnh ghi lại SHA-256 của hai file và danh sách loài pilot. Từ đó s�
 ## 5. Giới hạn cần ghi trong bài
 
 - Chỉ có một người ghi, chưa có độ đồng thuận giữa nhiều người (IAA).
-  - Nếu được, nhờ một bạn thứ hai ghi độc lập khoảng 20% số dòng, chọn ngẫu nhiên có seed. Khi đó có thể tính độ đồng thuận.
+  - Thay vào đó, bạn tự ghi lại 20% số dòng, chọn ngẫu nhiên có seed, ít nhất 14 ngày sau và không xem bản cũ. Báo cáo là độ nhất quán của **cùng một người** (*intra-annotator*), không gọi là IAA.
+  - Sau này có người thứ hai thì nhờ người đó ghi độc lập 20% số dòng. Bản gửi tạp chí nên có số này.
 - Sách là nguồn thứ cấp, có năm xuất bản. Tên khoa học trong sách có thể đã cũ so với GBIF.
 
 Mọi thay đổi hướng dẫn thì tăng số phiên bản và ghi ngày.
 
 ## Lịch sử phiên bản
 
+- **v2.2 (2026-12-28):** đổi quy tắc dừng sang phương án 1 của QUOTA_CHECK: ghi hết pool A, rồi ghi pool B cho đủ 80 loài. Thêm chỗ mượn sách, đề xuất dùng một cuốn, và cách kiểm khi chỉ có một người ghi. Quy tắc ghi mù và cách ghi từng dòng không đổi. Lúc sửa, bảng v2 chưa có dòng nào được ghi.
 - **v2.1 (2026-12-28):** quy tắc ghi và quy tắc chọn không đổi. Thêm cách ghi khi dùng hai cuốn sách, hai lưu ý cho Excel, lệnh `check` và `freeze`. Lúc sửa, bảng v2 chưa có dòng nào được ghi.
 - **v2 (2026-12-20):** chuyển sang `book-names-sheet-v2.csv`. Pool B của v1 thiếu hẳn họ Cúc (Asteraceae) và họ Đậu (Fabaceae) vì code so tên họ y hệt. Pool A và cách ghi không đổi. Lúc chuyển, v1 chưa có dòng nào được ghi.
 - **v1 (2026-12-14):** bản đầu.

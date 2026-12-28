@@ -1,6 +1,6 @@
 # Phương pháp hỏi đáp (đóng góp C3): bản nháp thiết kế
 
-Cập nhật: 2026-12-28. **Bản nháp, chờ bạn và thầy quyết (mục 8).** Chưa chạy LLM nào nên chưa có kết quả nào. Số về dữ liệu là số đã đo; chỗ nào là dự đoán thì ghi rõ.
+Cập nhật: 2026-12-28. **Bản nháp.** Các điểm ở mục 8 đã quyết tạm theo đề xuất, người dùng có thể đổi. Chưa có kết quả nào của LLM. Số về dữ liệu là số đã đo; chỗ nào là dự đoán thì ghi rõ.
 
 ## 1. Ý chính
 
@@ -28,6 +28,7 @@ Cả hai nơi đều không có chứng cứ thì trả lời "không tìm thấ
 
 - Ba hệ cuối dùng cùng chứng cứ và cùng cách tra đồ thị, chỉ khác bước kiểm.
 - Mọi hệ có đọc tóm tắt đều dùng chung một phép tìm: lấy trước các tóm tắt nêu cả cây lẫn chất (so tên, có dùng tên đồng nghĩa), rồi thêm kết quả BM25 cho đủ 10. Lý do ở mục 5.
+- **Mọi hệ có đọc tài liệu dùng chung một định nghĩa "có":** tiêu đề hoặc tóm tắt nói chất được phân lập, tìm thấy hoặc đo được trong chính cây đó. Không tính thuốc thử, chất được cho thêm vào, chất của cây khác kể cả loài cùng chi, dẫn xuất khi bài không báo cáo chính chất đó, hay gen và enzyme. Nếu chỉ hệ đề xuất có định nghĩa này thì nó thắng nhờ lời dặn, không phải nhờ bước kiểm.
 - Kèm theo luôn có các mốc không dùng LLM ([BENCHMARK_DESIGN.md](BENCHMARK_DESIGN.md), mục 4).
 
 ## 3. Hệ đề xuất làm gì
@@ -75,14 +76,22 @@ Vì sao là 8 điểm: nếu hai hệ thật sự ngang nhau, và mỗi hệ đ�
 - **Câu V1 cũng được chọn bằng phép so tên**, nên tìm theo tên luôn thấy đúng tóm tắt, còn BM25 thì trượt 11% cặp có bản ghi và 25% cặp không có bản ghi. Vì vậy mọi hệ dùng chung phép tìm. V1 đo khả năng đọc, không cho biết hệ nào tìm giỏi hơn.
 - **Các phép tra ở bước 2 do mình soạn khi đã biết các loại câu nhóm G.** Vì vậy hơn text-to-Cypher ở nhóm G chỉ nói về cách tra, không nói về bước kiểm.
 
-**Chấm riêng bước kiểm.** Khoảng 200 cặp V1 có nhãn "có", "không", "không rõ" của hai người đọc. So nhãn đó với kết luận của bước đọc, dùng cả các cặp "không rõ".
+**Chấm riêng bước kiểm.** Lấy các cặp V1 đã gán nhãn "có", "không", "không rõ", so nhãn với kết luận của bước đọc, dùng cả các cặp "không rõ".
+
+**Nhãn do một người gán.** Dự án chưa có người gán nhãn thứ hai. Vì vậy chỉ báo cáo được độ nhất quán của một người với chính mình khi gán lại một phần (*intra-annotator agreement*), không phải độ đồng thuận giữa hai người, và phải ghi là giới hạn. Nếu dùng một LLM làm người đọc thứ hai thì báo cáo riêng, và LLM đó không được là model đang chạy các hệ. Cách làm ở [SOURCE_LABEL_GUIDE.md](annotation/SOURCE_LABEL_GUIDE.md).
 
 **Mọi hệ dùng chung** LLM, bước nhận tên, kho tóm tắt, phép tìm và mẫu câu trả lời. Trong [một bài KG-RAG y sinh](https://doi.org/10.1093/bioinformatics/btae560), text-to-Cypher tụt từ 75% xuống 0% chỉ vì tên bệnh bị viết thường. Thắng một baseline hỏng như vậy thì không chứng minh được gì. Text-to-Cypher cũng được cho một bản đồ thị phẳng (cây nối thẳng với chất, DOI ghi trên cạnh).
 
-**Tái lập:** nhiệt độ 0, chỉnh prompt chỉ trên các loài để thử, lưu mọi prompt, chứng cứ và câu trả lời thô.
+**Tái lập**
+- Chỉnh prompt chỉ trên các loài để thử. Lưu gói chứng cứ, SHA-256 của từng prompt và mọi câu trả lời thô.
+- **Model mở** dễ tái lập hơn: ghim phiên bản llama.cpp và file model bằng SHA-256, nhiệt độ 0, seed cố định. Chạy nhiều câu cùng lúc trên GPU vẫn có thể lệch chút ít, nên chạy lại một phần để đo.
+- **Model trả phí:** các model Claude hiện nay không nhận tham số nhiệt độ, và nhà cung cấp có thể ngừng một model. Vì vậy phải chạy lại một phần số câu và báo cáo độ dao động, kèm mã model và ngày chạy.
+- **Câu trả lời không đọc được** (sai định dạng, bị cắt giữa chừng, model từ chối) được đếm và báo cáo riêng cho từng hệ. Khung chấm tính chúng là **sai** ở mọi câu, kể cả câu bẫy, để không lẫn với "không tìm thấy". Với hệ đề xuất, câu trả lời bị coi là không đọc được khi có lượt đọc hỏng mà không lượt nào ra "có".
 
 **Bỏ hoặc thay từng phần để xem phần nào có tác dụng:**
-- chỉ so tên, không cho LLM đọc tóm tắt;
+- chỉ so tên, không cho LLM đọc tóm tắt (`names-only`);
+- LLM đọc hết các tóm tắt nêu tên chất, không cho phép so tên loại trước bài nào (`proposed-llm`). Hệ này không dính cái bẫy V2 ở trên, nên nó cho biết riêng bước đọc bắt được bao nhiêu bản ghi sai loài;
+- hệ ghép không có định nghĩa "có" trong prompt (`joint-plain`), để biết phần lợi nào đến từ lời dặn;
 - thay bước kiểm bằng cách đếm số nguồn nói giống nhau (cách của BioWeave, mục 7);
 - không tìm thêm trong tóm tắt;
 - không dùng tên đồng nghĩa;
@@ -92,9 +101,38 @@ Vì sao là 8 điểm: nếu hai hệ thật sự ngang nhau, và mỗi hệ đ�
 
 ## 6. Khối lượng chạy
 
-Ước lượng thô: khoảng 25–30 triệu token đầu vào cho mỗi LLM, chưa kể chạy thử. Cách tính: 420 câu, khoảng 310 câu có thêm bản tên Việt; sáu hệ dùng tổng cộng khoảng 23.000 token cho một câu (mỗi tóm tắt trung bình 980 ký tự); cộng các lượt bỏ từng phần, chỉ với bản tên khoa học.
+**Đã đo** trên 97 câu thử của nhóm V. Đây là độ dài prompt, chưa phải kết quả của LLM:
 
-Máy đang chứa repo chỉ có GPU 4 GB và chưa cài phần mềm chạy LLM. Cần một máy có GPU từ 16 GB, Colab/Kaggle, hoặc API.
+| Hệ | Số prompt | Số ký tự |
+|---|---|---|
+| `closed`: LLM không có dữ liệu | 97 | 38.731 |
+| `text`: RAG văn bản | 97 | 511.853 |
+| `joint`: ghép | 97 | 559.274 |
+| `joint-checked`: ghép, tự kiểm | 194 | 1.141.246 |
+| `proposed`: đề xuất | 177 | 286.199 |
+| `proposed-llm`: bỏ phép so tên | 204 | 326.905 |
+| `joint-plain`: bỏ định nghĩa | 97 | 513.490 |
+
+- Năm hệ đầu cộng lại khoảng 26.200 ký tự cho một câu, tức **khoảng 7.500 token** nếu coi một token là 3,5 ký tự (giả định, chưa đo bằng tokenizer thật). Bản trước ghi 23.000 token, cao gấp ba, vì lấy tóm tắt dài 980 ký tự. Trong 97 gói này, tóm tắt trung bình chỉ 583 ký tự, và 41% số bài chỉ có tiêu đề.
+- Prompt dài nhất là 15.028 ký tự.
+- Hệ đề xuất đọc ít nhất trong các hệ có đọc tài liệu, dù gọi LLM nhiều lần hơn hệ ghép.
+
+**Ước lượng cho cả benchmark: khoảng 8–11 triệu token đầu vào cho mỗi LLM.**
+- 420 câu và khoảng 310 bản tên Việt, mỗi bản 7.500 token: 5,5 triệu.
+- Các lượt bỏ từng phần, chỉ với bản tên khoa học: tối đa thêm khoảng 5,5 triệu.
+- Ước lượng này coi câu nhóm G và K dài như nhóm V, và chưa tính text-to-Cypher. Cả hai đều chưa đo.
+
+**Nếu dùng API trả phí** (giá Anthropic xem ngày 2026-12-28, chạy một lần, tính theo mức cao 11 triệu token rồi cộng 30% vì tokenizer mới của họ tạo nhiều token hơn):
+
+| Model | Đầu vào, giá thường | Đầu vào, giá batch |
+|---|---|---|
+| Haiku 5.5 | khoảng 1,4 USD | khoảng 0,7 USD |
+| Sonnet 5.6 | khoảng 29 USD | khoảng 14 USD |
+| Opus 5.6 | khoảng 57 USD | khoảng 29 USD |
+
+Đây là ước lượng và **chưa gồm đầu ra**. Token suy nghĩ cũng tính tiền như đầu ra, và giá mỗi token đầu ra gấp năm lần đầu vào, nên phần này có thể bằng hoặc hơn phần đầu vào. Phải đo trên vài chục câu trước khi chạy hết.
+
+**Máy để chạy.** Máy chứa repo có GPU 4 GB, và Windows đang chặn llama.cpp vì bản này không có chữ ký số. Không tắt lớp bảo vệ đó. Model mở vì vậy chạy trên Kaggle hoặc Colab.
 
 ## 7. Công trình gần nhất
 
@@ -115,20 +153,29 @@ Máy đang chứa repo chỉ có GPU 4 GB và chưa cài phần mềm chạy LLM
 
 **Chưa được viết "đầu tiên".** Mình mới tìm bằng 7 truy vấn web và mở bản arXiv của các bài trên. Đợt đọc L3 phải tìm có hệ thống.
 
-## 8. Cần quyết
+## 8. Đã quyết tạm
 
-| # | Câu hỏi | Mình đề xuất |
+Các điểm này quyết tạm theo đề xuất để làm tiếp. Người dùng có thể đổi bất cứ lúc nào, trừ điểm 5: tiêu chí không đổi sau khi đã thấy kết quả trên tập test.
+
+| # | Câu hỏi | Quyết tạm |
 |---|---|---|
-| 1 | "Kiểm bản ghi với bài được dẫn" có là trọng tâm của C3 không? | Có, với điều kiện thử sớm rủi ro ở mục 4 |
-| 2 | Dùng LLM nào? | Một model mở chạy được trên GPU 16 GB và một model trả phí mạnh hơn, để biết kết luận có phụ thuộc model không |
+| 1 | Trọng tâm của C3 là gì? | Kiểm bản ghi với chính bài mà nó dẫn. Phải thử sớm rủi ro ở mục 4; nếu nó xảy ra thì chuyển trọng tâm như đã ghi ở đó |
+| 2 | Dùng LLM nào? | Model mở trước: Qwen3.5-9B, gpt-oss-20b, Qwen3.8-27B, Qwen4-35B-A3B, chạy trên Kaggle. Phiên bản và SHA-256 ghim trong `tools/graphrag_checks_20261228/make_notebook.py`. Model trả phí là tùy chọn, để biết kết luận có phụ thuộc model không |
 | 3 | Hệ đề xuất dùng kế hoạch gồm các phép cơ bản hay Cypher tự do? | Kế hoạch (mục 3). Text-to-Cypher vẫn có mặt làm baseline |
 | 4 | Có thử phép tìm bằng embedding không? | Chỉ khi kịp. Nó chỉ cho biết thêm về khâu tìm |
-| 5 | Tiêu chí ở mục 5 đã hợp lý chưa? | Chốt trước khi chạy, không sửa sau khi thấy kết quả |
+| 5 | Tiêu chí ở mục 5 | Giữ nguyên |
 
-## 9. Làm được ngay, không cần chờ quyết
+## 9. Tình trạng
 
-- Gói chứng cứ: từ một cặp cây–chất ra bản ghi, bài được dẫn, tóm tắt, và mức kiểm theo luật so tên.
-- Các phép tra cơ bản, chạy trên file offline.
-- Prompt nháp cho các hệ, ghi ra file để chạy bằng LLM bất kỳ, rồi đọc câu trả lời về để chấm.
+| Việc | Tình trạng (2026-12-28) |
+|---|---|
+| Gói chứng cứ cho một cặp cây–chất: bản ghi, bài được dẫn, tóm tắt, mức kiểm theo luật so tên | Xong: `vietherb_graphrag.evidence` |
+| Prompt nháp và cách đọc câu trả lời của các hệ nhóm V | Xong: `vietherb_graphrag.systems` |
+| Ghi prompt ra file, đọc câu trả lời về để chấm, chạy bằng LLM bất kỳ | Xong: `vietherb_graphrag.run` |
+| Gửi prompt tới một máy chủ LLM, chạy tiếp được khi bị ngắt | Xong: `vietherb_graphrag.ask` |
+| Notebook chạy bốn model mở trên Kaggle hoặc Colab | Xong: `make_notebook.py`. Mới diễn tập bằng một model giả |
+| 97 câu thử về các loài để thử | Có. Nhãn do agent đọc, nên chỉ dùng để thử, không phải kết quả cho bài báo |
+| Chạy LLM thật | **Chưa có kết quả** |
+| Nhóm G: các phép tra cơ bản, prompt lập kế hoạch, text-to-Cypher | Chưa làm |
 
 Hai việc phải xin phép vì có ghi vào Neo4j: import tên và nhóm hợp chất ([KG_LAYER2_SCHEMA.md](KG_LAYER2_SCHEMA.md), mục 5b), và tạo bản đồ thị phẳng cho text-to-Cypher.

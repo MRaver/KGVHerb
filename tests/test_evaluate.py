@@ -101,10 +101,12 @@ class ScoreTests(unittest.TestCase):
         with self.assertRaises(IntegrityError):
             ev.compare_systems(never, always[::-1])
 
-    def test_a_reply_that_cannot_be_read_is_counted(self):
-        q = question(True, 'yes')
-        scores = [ev.score_one(q, {'id': 'q1', 'answer': None, 'unreadable': True}, names())]
-        self.assertEqual(ev.summarize(scores, [q])['all']['unreadable'], 1)
+    def test_a_reply_that_cannot_be_read_is_counted_and_never_right(self):
+        for gold in (True, None):
+            q = question(gold, 'yes')
+            scores = [ev.score_one(q, {'id': 'q1', 'answer': None, 'unreadable': True}, names())]
+            self.assertEqual(ev.summarize(scores, [q])['all']['unreadable'], 1)
+            self.assertEqual((scores[0]['outcome'], ev.points(scores[0])), ('wrong', 0.0))
 
     def test_summary(self):
         qs = [question(True, 'yes', id_='a', type_='V1'), question(None, 'yes', id_='b', type_='K1'),

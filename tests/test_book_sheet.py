@@ -149,6 +149,24 @@ class RowTests(unittest.TestCase):
         short = bs.progress(sheet(yes(), no, no, no, no, no), QUOTAS)  # pool used up below quota
         self.assertTrue(short['A']['finished'] and not short['A']['quotaReached'])
 
+    def test_pool_b_makes_up_for_what_pool_a_lacks(self):
+        no = {'in_book': 'n'}
+        for a, b in (([yes()] * 48, 32), ([no] * 5 + [yes()] * 48 + [{}], 32), ([yes()] * 30 + [no], 50),
+                     ([no], 80), ([yes()] * 47 + [{}], None), ([{}], None)):
+            rows = [row('A', i, f'Q{i}', 'Aa bb', **x) for i, x in enumerate(a, start=1)]
+            self.assertEqual(bs.quotas_of(rows), {'A': 48, 'B': b})
+        state = bs.progress(sheet(yes(), {}, {}, {}, yes()))
+        self.assertEqual((state['B']['quota'], state['B']['quotaReached'], state['B']['next']), (None, False, 'B-2 Kk ll'))
+
+    def test_check_does_not_say_stop_in_pool_b_while_pool_a_is_unfinished(self):
+        from unittest import mock
+        out = io.StringIO()
+        with mock.patch.object(bs, 'load', lambda: (sheet(yes(), {}, {}, {}, yes()), [], [], [])), \
+                contextlib.redirect_stdout(out):
+            self.assertEqual(bs.main(['check']), 0)
+        self.assertIn('Pool B: đã ghi 1/2 dòng (y 1, n 0, ? 0); ghi xong pool A mới biết cần bao nhiêu dòng y; '
+                      'ghi tiếp B-2', out.getvalue())
+
 
 class FreezeTests(unittest.TestCase):
     """Uses the real quotas (48 + 32) on an invented sheet."""
@@ -199,6 +217,15 @@ class FreezeTests(unittest.TestCase):
         self.books.write_bytes(self.books.read_bytes() + b'\r\n')
         with self.assertRaises(IntegrityError):  # the frozen bytes are gone
             bs.load_frozen(path, self.annotation)
+
+    def test_freeze_records_the_quotas_when_pool_a_falls_short(self):
+        self.rows[1] = row('A', 2, 'Q102', 'Aa bax', in_book='n')
+        self.write(self.rows)
+        m = self.freeze()       # 47 of pool A, then all 32 rows of pool B: one too few
+        self.assertEqual((m['quotas'], len(m['pilotQids'])), ({'A': 48, 'B': 33}, 79))
+        self.assertIn('so that both give 80', m['quotaRule'])
+        _, pilot = bs.load_frozen(self.root / 'data/manifests/book-names-20270101.json', self.annotation)
+        self.assertEqual(len(pilot), 79)
 
     def test_freeze_is_refused_while_unfinished_wrong_or_tampered(self):
         blank = dict.fromkeys(('in_book', 'vietnamese_names', 'book_id', 'page',

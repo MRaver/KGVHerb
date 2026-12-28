@@ -1,17 +1,17 @@
 # Trong sách có đủ 48 loài Thầu dầu không?
 
-Cập nhật: 2026-12-28. **Cần bạn quyết một điểm** (mục 2). Chưa có gì bị sửa: bảng ghi, hướng dẫn và code vẫn như cũ.
+Cập nhật: 2026-12-28. **Đã quyết tạm: phương án 1** (mục 2), người dùng có thể đổi. Quyết khi bảng còn trống cả 300 dòng. Hướng dẫn ghi sách đã sửa theo (v2.2).
 
 ## 1. Kết luận
 
 - **Khó đủ.** Bảng có 150 loài họ Thầu dầu (pool A), nhưng chỉ **53 loài** thấy được ghi nhận ở Việt Nam. Muốn có 48 loài trong sách thì gần như loài nào có ở Việt Nam cũng phải có trong sách.
-- **Pool B không lo:** 111 trong 150 loài có ở Việt Nam, chỉ cần 32.
-- **Bạn bắt đầu ghi được ngay**, từ dòng A-1. Phương án nào thì thứ tự các dòng cũng không đổi, chỉ khác chỗ dừng ở pool B.
+- **Pool B không lo:** 111 trong 150 loài có ở Việt Nam, cần 32 loài cộng thêm phần pool A thiếu.
+- **Bạn bắt đầu ghi được ngay**, từ dòng A-1. Thứ tự các dòng không đổi, chỉ chỗ dừng ở pool B khác trước.
 
 | | Pool A (Thầu dầu) | Pool B (họ khác) |
 |---|---|---|
 | Số dòng | 150 | 150 |
-| Cần có trong sách | 48 | 32 |
+| Cần có trong sách | 48 | 32, hoặc hơn nếu pool A thiếu |
 | Thấy ghi nhận ở Việt Nam | **53** | 111 |
 | Không thấy | 91 | 30 |
 | Chưa rõ, vì chưa chốt được loài | 6 | 9 |
@@ -19,17 +19,17 @@ Cập nhật: 2026-12-28. **Cần bạn quyết một điểm** (mục 2). Chưa
 
 Lý do: pool A xếp theo số bài báo trên toàn thế giới. Nhiều loài *Euphorbia* và *Croton* đứng đầu bảng mọc ở châu Âu, châu Phi, Trung Á hoặc Brazil.
 
-## 2. Cần quyết: thiếu thì bù thế nào?
+## 2. Thiếu thì bù thế nào?
 
 | | Cách làm | Được | Mất |
 |---|---|---|---|
-| **1 (đề xuất)** | Ghi hết 150 dòng pool A, lấy mọi loài có trong sách (tối đa 48). Sau đó ghi tiếp pool B cho đến khi **tổng cộng 80 loài** | Vẫn đủ 80 loài, thứ tự không đổi | Tỷ lệ 60% Thầu dầu giảm. Phải ghi thêm vài chục dòng ở pool B |
+| **1 (đang dùng)** | Ghi hết 150 dòng pool A, lấy mọi loài có trong sách (tối đa 48). Sau đó ghi tiếp pool B cho đến khi **tổng cộng 80 loài** | Vẫn đủ 80 loài, thứ tự không đổi | Tỷ lệ 60% Thầu dầu giảm. Phải ghi thêm vài chục dòng ở pool B |
 | 2 | Giữ nguyên quy tắc: hết pool A thì dừng, pool B dừng ở 32 | Không đổi gì | Pilot dưới 80 loài, có thể dưới nhiều |
 | 3 | Nối dài pool A | Giữ được tỷ lệ 60/40 | Cả LOTUS chỉ có 470 loài Thầu dầu. Ngoài 150 dòng này, 41 loài có bản ghi GBIF ở Việt Nam, nhưng mỗi loài chỉ có 1–3 bài báo |
 
-Nên quyết **trước khi** biết pool A ra bao nhiêu loài. Đổi quy tắc sau khi đã thấy kết quả thì khó giải thích trong bài.
+Quy tắc được chọn **trước khi** biết pool A ra bao nhiêu loài. Muốn đổi thì đổi trước khi ghi dòng đầu tiên: đổi sau khi đã thấy kết quả thì khó giải thích trong bài.
 
-Nếu chọn phương án 1, mình sửa điểm dừng trong code và nâng hướng dẫn lên v2.2.
+Lệnh `check` và `freeze` của `book_sheet` đã theo quy tắc này. Bản khóa ghi cả quy tắc lẫn số loài cần ở mỗi pool.
 
 ## 3. Đọc các con số này thế nào
 

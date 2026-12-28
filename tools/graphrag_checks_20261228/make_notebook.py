@@ -75,7 +75,7 @@ def table(answers):
         for r in rows:
             type_, gold = GOLD[r['id']]
             k = 'yes' if gold else f'{type_} no'
-            n[k][0] += bool(r['answer']) == bool(gold); n[k][1] += 1
+            n[k][0] += bool(r['answer']) == bool(gold) and not r.get('unreadable'); n[k][1] += 1
         print(f'{s:14}' + ''.join(f"{a:>5}/{b:<2}" for a, b in n.values()), sum(bool(r.get('unreadable')) for r in rows))
 
 def test(name, systems, files, parallel, settings, context=10240):

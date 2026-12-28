@@ -16,7 +16,8 @@ references that state it}). asksFor is 'compounds', 'taxa', 'number' or 'yes'; g
 the right answer is "no record found". For 'yes' the only entity in papers and citations is 'yes'.
 An answer has: id, answer (names or ids, a number, true, or null for "no record found") and, if
 the system cites, citations ({item as written in the answer: DOIs or Wikidata ids}). `unreadable`
-marks a reply of a model that had no answer in the form asked for.
+marks a reply of a model that had no answer in the form asked for. Such a reply is wrong on every
+question: it must not pass for "no record found".
 """
 import argparse
 import collections
@@ -197,6 +198,8 @@ def score_one(question, reply, names):
     out = dict.fromkeys(('precision', 'recall', 'citationPrecision', 'citationRecall'))
     out.update(id=question['id'], type=question['type'], subject=question['subject'], f1=0.0, unknown=0,
                unreadable=bool(reply.get('unreadable')))
+    if out['unreadable']:
+        return {**out, 'outcome': 'wrong', 'f1': None if gold is None else 0.0}
     if answer is None or answer == []:
         return {**out, 'outcome': 'abstained', 'f1': None if gold is None else 0.0}
     if kind in ('number', 'yes'):

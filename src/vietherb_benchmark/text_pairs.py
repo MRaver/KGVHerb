@@ -32,10 +32,14 @@ classes are left out. Stereoisomers count as one compound.
             --part trial takes plants that will hardly be in the pilot, so that trying out the
             guide and the method uses up no question of the test. --part benchmark takes the
             other plants; the pilot is not chosen yet, so for now it only shows what would fit.
-    agree   compares the sheets of two readers: kappa, where they differ, what is kept
-    questions  the pairs that both readers answered "có" or both "không", as a question file for
-            vietherb_benchmark.evaluate and vietherb_graphrag. Without sheets: every otherSpecies pair
-            of --part, unread, taken as "no": only to try out a method, never to report a result.
+    reread  a seeded fifth of a finished sheet, blank again and in another order, in .tmp: for
+            the same reader to answer at least 14 days later
+    agree   compares two sheets, of two readers or of one reader twice: kappa, where they
+            differ, what is kept. The second may hold only a part of the first
+    questions  the pairs that one finished sheet, or both sheets, answer "có" or "không", as a
+            question file for vietherb_benchmark.evaluate and vietherb_graphrag. Without sheets:
+            every otherSpecies pair of --part, unread, taken as "no": only to try out a method,
+            never to report a result.
 """
 import argparse
 import collections
@@ -290,14 +294,27 @@ def draw(pairs, sizes, seed=SEED):
     return out
 
 
+def finished(rows):
+    """The rows, if every item has one of the labels."""
+    if odd := {r['item']: r['answer'] for r in rows if r['answer'].casefold() not in LABELS}:
+        raise IntegrityError(f"Mục nào cũng phải có nhãn {' / '.join(LABELS)}. Còn thiếu hoặc ghi khác: {odd}")
+    return rows
+
+
+def reread(rows, seed=SEED):
+    """A fifth of a finished sheet, without its answers and in another order."""
+    rows = sorted(finished(rows), key=lambda r: r['item'])
+    return [{**r, 'answer': '', 'note': ''} for r in random.Random(seed).sample(rows, -(-len(rows) // 5))]
+
+
 def agreement(first, second, kinds):
-    """Two readers of one list. first, second: sheet rows; kinds: {item: kind}. A pair is kept
-    when both gave the same answer; items that one of them left blank do not count."""
+    """Two readings of one list. first, second: sheet rows, the second may lack items; kinds:
+    {item: kind}. A pair is kept when both gave the same answer; blank items do not count."""
     a, b = ({r['item']: r for r in rows} for rows in (first, second))
-    if any(len(x) != len(rows) for x, rows in ((a, first), (b, second))) or a.keys() != b.keys() or any(
-            a[i][c] != b[i][c] for i in a for c in ('compound', 'plant', 'doi')) or not a.keys() <= kinds.keys():
+    if any(len(x) != len(rows) for x, rows in ((a, first), (b, second))) or not b.keys() <= a.keys() or any(
+            a[i][c] != b[i][c] for i in b for c in ('compound', 'plant', 'doi')) or not a.keys() <= kinds.keys():
         raise IntegrityError('The sheets and the key do not hold the same list of pairs')
-    given = {i: (a[i]['answer'].casefold(), b[i]['answer'].casefold()) for i in a}
+    given = {i: (a[i]['answer'].casefold(), b[i]['answer'].casefold()) for i in b}
     odd = {i: x for i, x in given.items() if not set(x) <= {'', *LABELS}}
     if odd:
         raise IntegrityError(f"Nhãn phải là {' / '.join(LABELS)}. Các mục ghi khác: {odd}")
@@ -306,7 +323,8 @@ def agreement(first, second, kinds):
     for i, (x, y) in both.items():
         if x == y:
             kept[x][kinds[i]] += 1
-    return {**cohen_kappa(both.values()), 'blank': [i for i in given if i not in both],
+    return {**cohen_kappa(both.values()), 'notInSecond': len(a) - len(b),
+            'blank': [i for i in given if i not in both],
             'differ': {i: list(x) for i, x in both.items() if x[0] != x[1]},
             'kept': {answer: dict(n) for answer, n in sorted(kept.items())}}
 
@@ -327,7 +345,10 @@ def as_questions(pairs, plant_name, twins):
 
 
 def read_alike(first, second, key):
-    """The input of as_questions, from the sheets of two readers and the key."""
+    """The input of as_questions, from the sheets of two readers and the key. With one reader,
+    first and second are the same sheet."""
+    if len(first) != len(second):
+        raise IntegrityError('Both readers must have read the whole list')
     key = {r['item']: r for r in key}
     agreement(first, second, {i: r['kind'] for i, r in key.items()})        # refuses odd sheets
     other = {r['item']: r['answer'].casefold() for r in second}
@@ -440,29 +461,31 @@ def _pool(limits):
 def main(argv=None):
     from concurrent.futures import ProcessPoolExecutor
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument('command', choices=('counts', 'sample', 'agree', 'questions'))
-    parser.add_argument('--id', help='for counts and sample, e.g. text-pairs-20261228')
+    parser.add_argument('command', choices=('counts', 'sample', 'reread', 'agree', 'questions'))
+    parser.add_argument('--id', help='for counts, sample and reread, e.g. text-pairs-20261228')
     parser.add_argument('--sizes', nargs=3, type=int, default=(10, 34, 6),
                         metavar=('RECORDED', 'UNRECORDED', 'OTHER_SPECIES'), help='for sample')
     parser.add_argument('--part', choices=('trial', 'benchmark'), default='trial',
                         help='for sample, and for questions without sheets: which plants')
-    parser.add_argument('--seed', type=int, default=SEED, help='for sample')
-    parser.add_argument('--sheets', nargs=2, type=Path, metavar='CSV', help='for agree and questions: one per reader')
+    parser.add_argument('--seed', type=int, default=SEED, help='for sample and reread')
+    parser.add_argument('--sheets', nargs='+', type=Path, metavar='CSV', default=[],
+                        help='two for agree, one or two for questions, one for reread')
     parser.add_argument('--key', type=Path, help='for agree and questions')
     parser.add_argument('--questions', type=Path, help='for questions: the file to write, JSON Lines')
     args = parser.parse_args(argv)
+    sheets = [read_table(p, SHEET) for p in args.sheets]
     if args.command == 'agree':
-        if not (args.sheets and args.key):
-            parser.error('agree needs --sheets and --key')
+        if len(sheets) != 2 or not args.key:
+            parser.error('agree needs two --sheets and --key')
         kinds = {r['item']: r['kind'] for r in read_table(args.key, KEY)}
-        print(json.dumps(agreement(*(read_table(p, SHEET) for p in args.sheets), kinds),
-                         ensure_ascii=False, indent=2))
+        print(json.dumps(agreement(*sheets, kinds), ensure_ascii=False, indent=2))
         return
     if args.command == 'questions':
-        if not args.questions or bool(args.sheets) != bool(args.key):
-            parser.error('questions needs --questions, and --sheets and --key together')
-        pairs = read_alike(*(read_table(p, SHEET) for p in args.sheets),
-                           read_table(args.key, KEY)) if args.sheets else None
+        if not args.questions or bool(sheets) != bool(args.key) or len(sheets) > 2:
+            parser.error('questions needs --questions, and one or two --sheets and --key together')
+        if len(sheets) == 1:
+            sheets.append(finished(sheets[0]))
+        pairs = read_alike(*sheets, read_table(args.key, KEY)) if sheets else None
         pool = _pool(None)
         if pairs is None:
             pairs = [(c, t, name, doi, 'otherSpecies', False)
@@ -474,6 +497,16 @@ def main(argv=None):
         return
     if not re.fullmatch('[a-z0-9-]+', args.id or ''):
         raise IntegrityError('Id must be lowercase letters, digits and dashes')
+    if args.command == 'reread':
+        if len(sheets) != 1:
+            parser.error('reread needs one sheet in --sheets')
+        rows = reread(sheets[0], args.seed)
+        with (ROOT / '.tmp' / f'{args.id}-sheet.csv').open('x', encoding='utf-8-sig', newline='') as fh:
+            w = csv.DictWriter(fh, SHEET)
+            w.writeheader()
+            w.writerows(rows)
+        print(f'{len(rows)} of {len(sheets[0])} items in {args.id}-sheet.csv')
+        return
     if args.command == 'counts':
         with ProcessPoolExecutor(2) as pool:
             every, first = pool.map(_pool, (None, FIRST))

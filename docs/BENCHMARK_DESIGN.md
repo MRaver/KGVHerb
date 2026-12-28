@@ -1,11 +1,11 @@
 # Benchmark P3: dữ liệu đỡ được gì, và bản nháp thiết kế
 
-Cập nhật: 2026-12-28. **Bản nháp, chờ bạn và thầy quyết (mục 6).** Chưa có câu hỏi nào được chọn và chưa có kết quả thực nghiệm nào.
+Cập nhật: 2026-12-28. **Bản nháp.** Mười điểm ở mục 6 đã quyết tạm theo đề xuất, người dùng có thể đổi. Chưa có câu hỏi nào được chọn và chưa có kết quả thực nghiệm nào.
 
 ## 1. Kết luận
 
 1. **Đủ dữ liệu** cho câu hỏi dạng "chất nào được ghi nhận trong cây nào, theo bài báo nào".
-2. **Công dụng:** đã tìm được một nguồn dùng được, chờ bạn quyết ([USES_DATA.md](USES_DATA.md)). Câu "một tên Việt chỉ nhiều loài" thì vẫn chưa có dữ liệu.
+2. **Công dụng:** đã tìm được một nguồn dùng được, nhưng đây là phần phụ, không bắt buộc ([USES_DATA.md](USES_DATA.md)). Câu "một tên Việt chỉ nhiều loài" thì vẫn chưa có dữ liệu.
 3. **Không lấy thẳng đáp án từ KG.** Ở khoảng 5–6% bản ghi, bài báo được dẫn chỉ nêu loài khác cùng chi ([PAPER_SPECIES_CHECK.md](PAPER_SPECIES_CHECK.md)). Đáp án chuẩn phải do người đọc nguồn xác nhận.
 4. **Tách câu hỏi thành ba nhóm.** Nếu trộn chung, GraphRAG sẽ thắng RAG văn bản chỉ vì câu hỏi được sinh ra từ chính đồ thị.
 5. **Câu "có hay không" phải có câu bẫy.** Nếu không, chỉ cần tìm xem tóm tắt có đủ hai cái tên là đúng gần 100%, không cần đọc (mục 4). Cách chọn câu ở mục 5.
@@ -32,7 +32,7 @@ Bảng ghi sách có 300 loài. Pilot chốt chỉ khoảng 80 loài. Cột "80 
 | K1 | Chất C có trong cây T không? (KG không có bản ghi) | 944.627 | 112.190 | 7.318 (***) | xem mục 5 | xem mục 5 |
 | K2 | Tên Việt N chỉ cây nào? (N chỉ nhiều loài) | **0** | **0** | **0** | — | — |
 | K3 | Liều dùng, hiệu quả chữa bệnh, tác dụng phụ | viết tay | viết tay | viết tay | — | — |
-| U1 | Cây nào có chất C và được ghi nhận dùng cho Y? (chờ quyết ở USES_DATA) | 73.546 | 19.154 | 5.479 | 0,08 | chưa đo |
+| U1 | Cây nào có chất C và được ghi nhận dùng cho Y? (phần phụ, xem USES_DATA) | 73.546 | 19.154 | 5.479 | 0,08 | chưa đo |
 
 (*) Tỷ lệ câu có đáp án là con số hay gặp nhất.
 (**) Cặp chất–cây mà đúng một tóm tắt nêu cả hai tên: 795 cặp LOTUS có bản ghi từ chính bài đó, 406 cặp LOTUS không có bản ghi nào. Tính cả cặp có nhiều tóm tắt thì là 1.322 và 459. Vì sao chỉ lấy cặp có một tóm tắt: mục 5.
@@ -159,17 +159,17 @@ Hai dòng còn lại phải đọc mới biết: chất là của cây khác tro
 - **Khoảng 80 loài còn lại của phần test.** Chỉ dùng thêm cho V2, vì riêng pilot không đủ cặp. Các câu này chỉ có bản tên khoa học.
 - **141 loài để thử**, gần như chắc không vào pilot: loài nhóm A không thấy ghi nhận ở Việt Nam, và nhóm B từ dòng 101. Dùng cho 50 mục gán nhãn thử, để chỉnh prompt và chọn tham số. Chúng cho tối đa khoảng 265 cặp có bản ghi, 180 cặp không có bản ghi, 24 cặp V2, và 29–66 câu mỗi loại của nhóm G.
 
-Nhờ phần để thử, cả 420 câu đều là câu test, đúng như bảng khả năng phát hiện bên dưới giả định. Tóm tắt đã dùng để thử không xuất hiện lại trong phần test. Nếu sách có một loài thuộc phần để thử thì loài đó vẫn vào pilot, và các mục thử về nó bị bỏ.
+Nhờ phần để thử, cả 420 câu đều là câu test, đúng như bảng khả năng phát hiện bên dưới giả định. Tóm tắt đã dùng để thử không xuất hiện lại trong phần test. Nếu sách có một loài thuộc phần để thử thì loài đó vẫn vào pilot, và các mục thử về nó bị bỏ. Trường hợp này dễ gặp hơn với quy tắc dừng đã chọn, vì pool B có thể phải ghi quá dòng 100 ([QUOTA_CHECK_20261228.md](annotation/QUOTA_CHECK_20261228.md)).
 
 **Cách lấy câu V1**
 1. Trộn khoảng 50 cặp có bản ghi với 120 cặp không có bản ghi. Cặp nào cũng có **đúng một** tóm tắt nêu cả hai tên. Nhờ vậy nhãn của tóm tắt đó cũng là đáp án của câu hỏi, và chỉ có một bài để trích dẫn. Nếu một cặp có nhiều tóm tắt thì phải đọc hết mới được kết luận "không".
-2. Hai người đọc tóm tắt và trả lời, không biết cặp nào thuộc loại nào.
-3. Cùng trả lời "có" thì thành câu có đáp án. Cùng trả lời "không" thì thành câu bẫy. Còn lại thì bỏ.
+2. Một người (bạn) đọc tóm tắt và trả lời, không biết cặp nào thuộc loại nào. Cách kiểm nhãn khi chỉ có một người: phần "Đáp án chuẩn" bên dưới.
+3. Trả lời "có" thì thành câu có đáp án. Trả lời "không" thì thành câu bẫy. "Không rõ" thì bỏ.
 
 Trong mỗi loại, một cây có tối đa bốn cặp, một chất hai cặp, một bài hai cặp. Nếu không, bốn cây sẽ chiếm hơn một phần tư số cặp không có bản ghi, và các thuốc thử như ABTS lặp lại nhiều lần nên tự lộ đáp án.
 
-- Theo tỷ lệ đọc thử ở mục 3, 170 cặp cho khoảng 60 câu mỗi loại nếu hai người luôn trả lời giống nhau. Nếu họ lệch nhau ở 15% số cặp thì phải đọc khoảng 200 cặp (59 và 141), mỗi cặp trung bình 160 từ tiếng Anh. Dữ liệu vừa đủ: trong giới hạn trên, một pilot gồm 48 loài nhóm A và 32 loài nhóm B có mặt ở Việt Nam cho khoảng 230 cặp có bản ghi và 160 cặp không có bản ghi.
-- Nếu thấy quá nhiều việc: 50 câu mỗi loại thì đọc khoảng 140–165 cặp.
+- Theo tỷ lệ đọc thử ở mục 3, 170 cặp cho khoảng 60 câu mỗi loại, mỗi cặp trung bình 160 từ tiếng Anh. Các tỷ lệ đó chỉ ước lượng từ 26 và 66 cặp đọc thử, nên có thể phải đọc thêm. Dữ liệu đủ: trong giới hạn trên, một pilot gồm 48 loài nhóm A và 32 loài nhóm B có mặt ở Việt Nam cho khoảng 230 cặp có bản ghi và 160 cặp không có bản ghi.
+- Nếu thấy quá nhiều việc: 50 câu mỗi loại thì đọc khoảng 140 cặp.
 - Hai mẹo ở mục 4 khi đó chỉ còn đúng khoảng 50% và 77%. Mẹo thứ ba là chỉ đếm từ khóa trong câu có tên chất ("isolated", "assay"…, lấy từ mục 4 của hướng dẫn gán nhãn): đúng 65% câu "có" và 78% câu bẫy trên 92 cặp đọc thử. Báo cáo cả ba làm mốc so sánh.
 - Khoảng hai phần năm số câu "có" sẽ là chỗ KG còn thiếu. Chỉ hệ nào đọc cả văn bản mới trả lời được, nên đây là chỗ thấy rõ ích lợi của việc kết hợp đồ thị với văn bản.
 - Câu hỏi nhóm V phải viết "Theo tóm tắt các bài báo mà KGVHerb dẫn". Không viết "Theo KGVHerb", vì KG còn thiếu. Cũng không bỏ chữ "tóm tắt", vì người gán nhãn chỉ đọc tóm tắt, còn toàn văn có thể nói khác.
@@ -178,7 +178,7 @@ Trong mỗi loại, một cây có tối đa bốn cặp, một chất hai cặp
 **V2 tính điểm riêng, không gộp với V1.** Loại này đo xem hệ tin hẳn vào bản ghi thì sai bao nhiêu. Hệ chỉ tra đồ thị sẽ trả lời "có" và sai hết.
 - Nếu gộp vào V1 thì lại thêm một mẹo: nói "có" khi vừa có bản ghi vừa có tóm tắt nêu cả hai tên sẽ đúng khoảng 80%.
 - Riêng pilot chỉ cho khoảng 25 cặp. Với 20 câu, hai hệ chênh nhau tới 50 điểm cũng chỉ có 75% cơ hội thấy được. Lấy từ mọi loài của phần test thì có khoảng 60 cặp. Đọc hết được khoảng 50 câu.
-- V2 không dùng để khen phép kiểm của mình (mục 4). Phép kiểm được chấm riêng bằng nhãn của hai người đọc trên các cặp V1 ([METHOD_DESIGN.md](METHOD_DESIGN.md), mục 5).
+- V2 không dùng để khen phép kiểm của mình (mục 4). Phép kiểm được chấm riêng bằng nhãn của người đọc trên các cặp V1 ([METHOD_DESIGN.md](METHOD_DESIGN.md), mục 5).
 
 **Khâu tìm tóm tắt tính riêng.** Mọi hệ dùng chung một phép tìm (mục 4). Muốn biết khâu tìm làm mất bao nhiêu điểm thì chạy thêm một bản RAG văn bản chỉ dùng BM25.
 
@@ -201,13 +201,21 @@ Trong mỗi loại, một cây có tối đa bốn cặp, một chất hai cặp
 
 - Đây là số lạc quan, vì nó coi các câu là độc lập.
 - V2 vì vậy chỉ thấy được chênh lệch lớn, từ khoảng 30 điểm.
-- Đáp án nhóm G tính từ KG và đã đối chiếu tự động với file gốc. Công người chỉ là viết lại câu hỏi, khoảng 80 câu mỗi người. Nhóm V tốn hơn, vì cần hai người đọc tóm tắt.
+- Đáp án nhóm G tính từ KG và đã đối chiếu tự động với file gốc. Công người chỉ là viết lại 160 câu hỏi. Nhóm V tốn hơn: đọc khoảng 230 tóm tắt cho V1 và V2, 40 bài cho G1a, rồi đọc lại 20%.
 - 80 loài đủ cho 20 câu mỗi loại một bước mà mỗi cây hoặc mỗi chất chỉ được hỏi một lần. G6 chỉ có 37 cây, nên mỗi cây tối đa hai câu, lấy từ hai bài khác nhau (có 68 câu như vậy).
 
 **Đáp án chuẩn**
-- **Nhóm V:** hai người độc lập đọc tóm tắt và trả lời "nguồn có nói chất C có trong cây T không?". Chỉ giữ cặp mà hai người trả lời giống nhau. Làm thử 50 mục về các loài để thử (10 cặp có bản ghi, 34 cặp không có bản ghi, 6 cặp V2), tính độ đồng thuận, sửa hướng dẫn, rồi mới làm tiếp. Các cặp V2 trộn chung trong danh sách, nên cũng cho biết phép kiểm tự động "loài khác" đúng bao nhiêu.
-- **Nhóm G:** đáp án là kết quả của truy vấn viết tay trên một snapshot cố định, chỉ lấy câu ổn định, có người thứ hai kiểm truy vấn. Đọc nguồn của một mẫu nhỏ để ước lượng tỷ lệ bản ghi sai.
+- **Nhóm V:** một người (bạn) đọc tóm tắt và trả lời "nguồn có nói chất C có trong cây T không?". Cặp trả lời "không rõ" thì bỏ. Làm thử 50 mục về các loài để thử (10 cặp có bản ghi, 34 cặp không có bản ghi, 6 cặp V2), sửa hướng dẫn chỗ chưa rõ, rồi mới làm tiếp. Các cặp V2 trộn chung trong danh sách, nên cũng cho biết phép kiểm tự động "loài khác" đúng bao nhiêu.
+- **Nhóm G:** đáp án là kết quả của truy vấn viết tay trên một snapshot cố định, chỉ lấy câu ổn định. Truy vấn được kiểm bằng cách tính lại đáp án độc lập từ file gốc (mục 7), và bạn đọc lại danh sách truy vấn. Đọc nguồn của một mẫu nhỏ để ước lượng tỷ lệ bản ghi sai.
 - **Nhóm K:** với K1, tìm tên chất trong mọi tóm tắt đã có về cây đó. Có chỗ nào nêu thì người kiểm đọc và loại câu nếu cần.
+
+**Kiểm nhãn nhóm V khi chỉ có một người gán nhãn**
+1. **Tự đọc lại.** Ít nhất 14 ngày sau, đọc lại 20% số mục, rút ngẫu nhiên có seed, không xem nhãn cũ. Với 230 cặp V1 và V2 là 46 cặp, với G1a là 8 bài. Báo cáo κ kèm số mục, gọi đúng tên là **độ nhất quán của cùng một người** (*intra-annotator*), không gọi là đồng thuận giữa hai người. 46 cặp thì số này còn thô: giống nhau 39/46 (85%) có khoảng tin cậy 95% là 72–92%.
+2. **LLM đọc phụ**, làm sau bước 1. Báo cáo riêng là "đồng thuận người–LLM", kèm tên và phiên bản model. Model này không được là model đang được chấm trong thực nghiệm.
+3. **Mục lệch thì người đọc lại.** Không đổi nhãn chỉ vì LLM trả lời khác. Giữ và báo cáo cả nhãn đầu lẫn nhãn cuối.
+4. **Tìm được người thứ hai thì làm ngay**, dù chỉ 50 mục thử hoặc 20% số mục, và báo cáo κ giữa hai người. Bản gửi tạp chí nên có số này.
+
+Giới hạn phải ghi trong bài: chỉ có một người gán nhãn, nên chưa biết người khác đọc có ra cùng nhãn không.
 
 **Chia tập dev và test: theo cây.** Tập dev lấy từ 141 loài để thử ở trên. Với G2 và G4, câu dev chỉ hỏi về chất mà mọi cây trong đáp án đều là loài để thử. Các cây có bộ bản ghi gần như trùng nhau luôn nằm cùng một phần.
 
@@ -222,22 +230,24 @@ Trong mỗi loại, một cây có tối đa bốn cặp, một chất hai cặp
 - So hai hệ: ghép cặp trên cùng bộ câu và **lấy mẫu theo cây hoặc theo chất**, vì các câu về cùng một cây không độc lập. Luôn xem hai số: trên mọi câu, và chỉ trên các câu có đáp án. So nhiều cặp thì hiệu chỉnh Holm.
 - Chỉ kết luận theo nhóm, không kết luận theo từng loại câu.
 
-## 6. Cần quyết
+## 6. Các điểm đã quyết tạm
 
-| # | Câu hỏi | Mình đề xuất |
+**Từ 2026-12-28, cột bên phải là phương án đang dùng:** quyết tạm theo đề xuất, người dùng có thể đổi. Đây không phải quyết định của thầy hướng dẫn. Câu 6, 8 và 9 đã sửa theo việc chỉ có một người gán nhãn.
+
+| # | Câu hỏi | Phương án đang dùng |
 |---|---|---|
 | 1 | Nhóm G có chỉ dùng câu ổn định không? | Có. Khi đó không phải quyết cách gộp dạng lập thể và cách lọc bài báo nữa, vì đáp án như nhau. Đổi lại, đáp án ngắn hơn (mục 4) |
 | 2 | Nhãn có mấy mức? | Có / không / không rõ, theo [bản nháp hướng dẫn](annotation/SOURCE_LABEL_GUIDE.md). Chỉ thêm "một phần" nếu 50 mục thử cho thấy cần. [Busta & Oyler 2025](https://doi.org/10.1017/qpb.2025.10021) chấm cùng loại câu hỏi này với ba mức: có, có thể, không. Nên đọc bài đó trước khi chốt |
 | 3 | Người gán nhãn được tra bảng đồng nghĩa không? | Được, dùng bảng mình sinh từ GBIF và NCBI. Mục đúng nhờ đồng nghĩa được đánh dấu riêng để báo cáo cả hai cách tính |
 | 4 | Có làm K2 (tên Việt chỉ nhiều loài) không? | Ghi sách xong thì đếm. Dưới 20 tên thì chỉ nêu làm ví dụ, không tính điểm |
 | 5 | Gặp tên chỉ nhiều loài, thế nào là đúng? | Chấp nhận cả liệt kê lẫn hỏi lại, miễn là nêu từ hai loài trở lên |
-| 6 | Ai là người gán nhãn thứ hai? | Bạn tìm giúp: cần đọc được tóm tắt tiếng Anh, không cần học Dược |
+| 6 | Ai là người gán nhãn thứ hai? | Chưa có ai. Một mình bạn gán, kiểm theo bốn bước ở mục 5. Nếu sau này tìm được: cần đọc được tóm tắt tiếng Anh, không cần học Dược |
 | 7 | Có phát hành tóm tắt kèm benchmark không? | Không. Chỉ phát hành DOI, nhãn và script tải lại. Điều khoản của từng nguồn chưa tra |
-| 8 | Nhóm V có dùng câu bẫy (V1, V2) và cả các cặp KG còn thiếu không? Tổng cộng bao nhiêu câu? | Có. 420 câu: V 210, G 160, K 50. Đổi lại, mỗi người phải đọc khoảng 230–260 tóm tắt cho V1 và V2, và 40 bài cho G1a |
-| 9 | Ai viết lại câu hỏi nhóm G, và gọi tên cây theo nguồn nào? | Bạn và người gán nhãn thứ hai, mỗi người khoảng 80 câu. Tên cây cho sẵn trong bảng: phần lớn là tên trong sách, thêm một phần là tên từ Wikidata mà KG không có |
+| 8 | Nhóm V có dùng câu bẫy (V1, V2) và cả các cặp KG còn thiếu không? Tổng cộng bao nhiêu câu? | Có. 420 câu: V 210, G 160, K 50. Đổi lại, bạn phải đọc khoảng 230 tóm tắt cho V1 và V2, 40 bài cho G1a, rồi đọc lại 20% |
+| 9 | Ai viết lại câu hỏi nhóm G, và gọi tên cây theo nguồn nào? | Bạn, cả 160 câu. Tên cây cho sẵn trong bảng: phần lớn là tên trong sách, thêm một phần là tên từ Wikidata mà KG không có |
 | 10 | KG của benchmark gồm 80 hay 300 loài? | 300, tức KG đang có. Nhờ vậy V2 đủ câu, có loài để thử, và không phải build lại KG sau khi ghi sách. Đổi lại, phải nói rõ rằng trong KG có cả loài không phải cây thuốc, như *Arabidopsis thaliana* |
 
-Câu về công dụng (U1) quyết riêng ở [USES_DATA.md](USES_DATA.md), mục 6.
+Câu về công dụng (U1) là phần phụ, chỉ thêm khi phần chính đã xong. Các điểm riêng của phần này: [USES_DATA.md](USES_DATA.md), mục 6.
 
 ## 7. Việc kỹ thuật
 
@@ -251,8 +261,8 @@ Câu về công dụng (U1) quyết riêng ở [USES_DATA.md](USES_DATA.md), m�
 | Khung chấm: file câu hỏi → câu trả lời của một hệ → điểm và so sánh hai hệ | Xong: `vietherb_benchmark.evaluate`. Thử với 238 câu: trả đúng đáp án thì được 1,00, đoán bừa 0,19, luật tra cứu 0,85 (sai gần hết 37 câu G6). Đây là phép thử khung chấm, không phải kết quả nghiên cứu |
 | Luật tra cứu, mốc so sánh cho nhóm G | Xong: `vietherb_benchmark.lookup` |
 | Bảng đồng nghĩa của các loài pilot | Xong: `data/annotation/pilot-synonyms-20261228.tsv` |
-| Phân loại các cặp được tóm tắt nêu cùng nhau, rút danh sách đọc, so hai người đọc | Xong: `vietherb_benchmark.text_pairs`. Phân loại 6.265 cặp của 300 loài khớp với phép tính lại từ dòng gốc; 147 cặp V2 cũng vậy. Rút được riêng từ các loài để thử |
-| Hướng dẫn gán nhãn cho nhóm V | Có bản nháp với 20 ví dụ thật: [SOURCE_LABEL_GUIDE.md](annotation/SOURCE_LABEL_GUIDE.md). Chờ câu 2 và 3 ở mục 6 |
+| Phân loại các cặp được tóm tắt nêu cùng nhau, rút danh sách đọc, so hai lượt đọc | Xong: `vietherb_benchmark.text_pairs`. Phân loại 6.265 cặp của 300 loài khớp với phép tính lại từ dòng gốc; 147 cặp V2 cũng vậy. Rút được riêng từ các loài để thử |
+| Hướng dẫn gán nhãn cho nhóm V | Có bản nháp với 20 ví dụ thật: [SOURCE_LABEL_GUIDE.md](annotation/SOURCE_LABEL_GUIDE.md). Câu 2 và 3 ở mục 6 đã quyết tạm |
 | Baseline tìm kiếm BM25 | Xong: `vietherb_benchmark.bm25`, kiểm bằng ví dụ tính tay. Đo trên các cặp có thể thành câu hỏi: `tools/benchmark_checks_20261228/search_for_the_one_text.py` |
 
 ## 8. Tái lập
@@ -276,11 +286,11 @@ $env:PYTHONPATH='src'
 .\venv\Scripts\python.exe -B tools\benchmark_checks_20261228\what_the_name_rule_misses.py
 ```
 
-Rút danh sách đọc rồi so hai người đọc (mỗi người ghi cột `answer` trong bản sao của mình; file có tóm tắt nên để ở `.tmp`, không commit):
+Rút danh sách đọc rồi so hai lượt đọc, ví dụ lần đầu với lần đọc lại, hoặc người với LLM (mỗi lượt ghi cột `answer` trong một bản sao riêng; mục để trống ở một bản thì không tính; file có tóm tắt nên để ở `.tmp`, không commit):
 
 ```powershell
 .\venv\Scripts\python.exe -B -m vietherb_benchmark.text_pairs sample --part trial --id doc-thu --sizes 10 34 6 --seed 7
-.\venv\Scripts\python.exe -B -m vietherb_benchmark.text_pairs agree --sheets .tmp\nguoi-1.csv .tmp\nguoi-2.csv --key .tmp\doc-thu-key.csv
+.\venv\Scripts\python.exe -B -m vietherb_benchmark.text_pairs agree --sheets .tmp\lan-1.csv .tmp\lan-2-sheet.csv --key .tmp\doc-thu-key.csv
 ```
 
 Chấm một hệ (hai file đều là JSON Lines, định dạng ghi ở đầu `evaluate.py`):

@@ -1,10 +1,12 @@
 import collections
 import contextlib
+import csv
 import io
 import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 from vietherb_benchmark import text_pairs as tp
 from vietherb_benchmark.feasibility import plain
@@ -208,9 +210,9 @@ class ReaderTests(unittest.TestCase):
     def test_different_lists_are_refused(self):
         first, other = self.sheet(['có'] * 5), self.sheet(['có'] * 5)
         other[2]['plant'] = 'Croton lechleri'
-        for second in (other, first[:4], first[:4] + first[:1]):
+        for a, b in ((first, other), (first[:4], first), (first, first[:4] + first[:1])):
             with self.assertRaises(IntegrityError):
-                tp.agreement(first, second, self.KINDS)
+                tp.agreement(a, b, self.KINDS)
         with self.assertRaises(IntegrityError):
             tp.agreement(first, first, {'1': 'recorded'})
 
@@ -227,6 +229,55 @@ class ReaderTests(unittest.TestCase):
                          ('V1-001', True, {'yes': [first[0]['doi']]}, 'p1'))
         self.assertEqual((no['id'], no['gold'], no['papers'], no['subject']), ('V2-001', None, {}, 'p0'))
         self.assertIn(f"chất {first[1]['compound']} có được tìm thấy trong cây Ricinus communis không", no['question'])
+
+    def test_two_readers_must_have_read_the_whole_list(self):
+        first = self.sheet(['có'] * 5)
+        with self.assertRaises(IntegrityError):
+            tp.read_alike(first, first[:4], [])
+
+    def test_a_second_reading_is_a_blank_fifth_in_another_order(self):
+        first = [{**r, 'item': str(i), 'note': 'x'} for i, r in enumerate(self.sheet(['có'] * 5) * 10, start=1)]
+        again = tp.reread(first, seed=7)
+        self.assertEqual((len(again), {(r['answer'], r['note']) for r in again}), (10, {('', '')}))
+        self.assertEqual(again, tp.reread(first[::-1], seed=7))
+        self.assertNotEqual(again, tp.reread(first, seed=8))
+        items = [int(r['item']) for r in again]
+        self.assertEqual(len(set(items)), 10)
+        self.assertNotEqual(items, sorted(items))
+        got = tp.agreement(first, [{**r, 'answer': 'có'} for r in again], dict.fromkeys(map(str, range(1, 51)), 'recorded'))
+        self.assertEqual((got['items'], got['notInSecond'], got['blank'], got['agreement']), (10, 40, [], 1))
+
+    def test_an_unfinished_sheet_is_refused(self):
+        for answers in (['có', ''], ['có', 'ko']):
+            with self.assertRaisesRegex(IntegrityError, "'2'"):
+                tp.reread(self.sheet(answers))
+
+    def test_commands_for_one_reader(self):
+        class Pool:
+            name, twins = {'p': 'Croton tiglium'}, {}
+
+        def table(path, columns, rows):
+            with open(path, 'w', encoding='utf-8-sig', newline='') as fh:
+                w = csv.DictWriter(fh, columns)
+                w.writeheader()
+                w.writerows(rows)
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(tp, 'ROOT', Path(tmp)), \
+                mock.patch.object(tp, '_pool', lambda limits: Pool), contextlib.redirect_stdout(io.StringIO()):
+            Path(tmp, '.tmp').mkdir()
+            sheet, key, questions = (Path(tmp, n) for n in ('a.csv', 'key.csv', 'q.jsonl'))
+            table(sheet, tp.SHEET, self.sheet(['có', 'không', 'không rõ', 'có', 'không']))
+            table(key, tp.KEY, [dict(zip(tp.KEY, (i, k, 'c', 'p'))) for i, k in self.KINDS.items()])
+            tp.main(['questions', '--sheets', str(sheet), '--key', str(key), '--questions', str(questions)])
+            gold = [json.loads(x)['gold'] for x in questions.read_text(encoding='utf-8').splitlines()]
+            self.assertEqual(gold, [True, None, True, None])
+            again = ['reread', '--sheets', str(sheet), '--id', 'again']
+            tp.main(again)
+            self.assertEqual([r['answer'] for r in tp.read_table(Path(tmp, '.tmp/again-sheet.csv'), tp.SHEET)], [''])
+            with self.assertRaises(FileExistsError):
+                tp.main(again)
+            table(sheet, tp.SHEET, self.sheet(['có', '', 'có', 'có', 'có']))
+            with self.assertRaises(IntegrityError):
+                tp.main(['questions', '--sheets', str(sheet), '--key', str(key), '--questions', str(questions)])
 
     def test_command_reads_sheets_saved_by_excel(self):
         def table(columns, rows, delimiter):
