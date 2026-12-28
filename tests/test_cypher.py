@@ -88,15 +88,27 @@ class QueryTests(unittest.TestCase):
                       'MATCH (n) CALL `db`.labels() YIELD label RETURN label', 'USE system MATCH (n) RETURN n',
                       "RETURN apoc.cypher.runFirstColumnMany('MATCH (n) RETURN n', {})",
                       "RETURN `apoc`.cypher.runFirstColumnMany('MATCH (n) RETURN n', {})",
-                      'MATCH (n) /* only a \' quote */ REMOVE n.name', 'FOREACH (x IN [1] | CREATE (:Plant))'):
+                      'MATCH (n) /* only a \' quote */ REMOVE n.name', 'FOREACH (x IN [1] | CREATE (:Plant))',
+                      r"L\u004fAD CSV FROM 'file:///x' AS row RETURN row",       # Neo4j reads it as LOAD
+                      r"RETURN '\u0027 AS a, 1 AS b", 'RETURN apoc/* */.version()', "RETURN genai.vector.encode('x')"):
             self.assertIsNotNone(cypher.refused(query), query)
 
     def test_a_reading_query_passes(self):
         for query in ("MATCH (c:Compound {name: 'Set'}) RETURN c.name // CREATE",
                       'MATCH (p:Plant) CALL { WITH p MATCH (p)-->(c) RETURN c } RETURN c.name',
                       'MATCH (p:Plant) CALL (p) { MATCH (p)-->(c) RETURN c } RETURN c.name',
-                      'MATCH (c:Compound) RETURN c.name AS dataset', "MATCH (c {name: 'load \\' it'}) RETURN c.name"):
+                      'MATCH (c:Compound) RETURN c.name AS dataset', 'MATCH (db:Plant) WHERE db.name IN ("a") RETURN db.name',
+                      "MATCH (c {name: 'load \\' it'}) RETURN c.name"):
             self.assertIsNone(cypher.refused(query), query)
+
+    def test_comments_are_dropped_and_text_in_quotes_stays(self):
+        self.assertEqual(cypher.without_comments("RETURN '// a', 1 // b\rLOAD CSV\n, `/* c */` /* d */ , 2"),
+                         "RETURN '// a', 1  \n, `/* c */`   , 2")
+
+    def test_the_query_that_runs_is_the_one_that_was_checked(self):
+        run = mock.Mock(return_value=[['Rutin']])
+        cypher.finish({'id': 'a', 'query': 'MATCH (c) // x\rLOAD CSV\nRETURN c.name'}, lambda q: q, run)
+        run.assert_called_once_with('MATCH (c)  \nRETURN c.name')
 
     def test_names_are_written_as_in_the_graph(self):
         spell = cypher.Speller(small_facts(), {Q1: ['Tiglium officinale']})

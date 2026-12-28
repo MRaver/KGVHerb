@@ -40,7 +40,7 @@ SETUP = [f'CREATE DATABASE `{DATABASE}` IF NOT EXISTS WAIT;',
 
 QUOTED = re.compile(r"'(?:\\.|[^'\\])*'|\"(?:\\.|[^\"\\])*\"|`[^`]*`|//[^\n]*|/\*.*?\*/", re.DOTALL)
 REFUSED = re.compile(r'\b(?:CREATE|INSERT|MERGE|DELETE|DETACH|SET|REMOVE|DROP|ALTER|LOAD|FOREACH|USE|SHOW|'
-                     r'TERMINATE|GRANT|DENY|REVOKE|CALL(?!\s*[({])|(?:apoc|dbms|db)\s*\.)', re.IGNORECASE)
+                     r'TERMINATE|GRANT|DENY|REVOKE|CALL(?!\s*[({])|\w+(?:\s*\.\s*\w+)+\s*\()', re.IGNORECASE)
 
 # The slotted runtime: see vietherb_ontology.neo4j_io.
 WRITE = {label: f'CYPHER runtime=slotted UNWIND $rows AS row CREATE (n:{label}) SET n = row'
@@ -153,10 +153,18 @@ def check(facts, run, chosen):
 
 # --- queries of a model ------------------------------------------------------
 
+def without_comments(query):
+    return QUOTED.sub(lambda m: ' ' if m[0][0] == '/' else m[0], query)
+
+
 def refused(query):
-    """The first word that may do more than read the graph, or None. Names in backticks count,
-    text in quotes and comments do not."""
-    bare = QUOTED.sub(lambda m: m[0][1:-1] if m[0][0] == '`' else "''", query)
+    """The first word that may do more than read the graph, or None. Names in backticks count, text
+    in quotes and comments do not. Neo4j replaces \\uXXXX before it reads a query, so that a keyword
+    or the end of a string can hide in one: such a query is refused too. So is every function with
+    a dot in its name (apoc, genai): this graph needs none."""
+    if '\\u' in query:
+        return '\\u'
+    bare = QUOTED.sub(lambda m: {'`': m[0][1:-1], '/': ' '}.get(m[0][0], "''"), query)
     found = REFUSED.search(bare)
     return found and found[0]
 
@@ -201,7 +209,7 @@ def finish(reply, spell, run):
     from neo4j.exceptions import Neo4jError
     if reply.get('unreadable'):
         return reply
-    query = spell(reply['query'])
+    query = spell(without_comments(reply['query']))      # checked and run without them
     try:
         if word := refused(query):
             raise BadQuery(f'refused: {word}')

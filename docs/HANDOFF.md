@@ -13,7 +13,7 @@ Cập nhật: **2026-12-29**. File này chỉ giữ trạng thái hiện tại. 
 | Tên Việt từ sách | 0/80 loài. Nơi mượn sách ở [BOOK_NAMES_GUIDE.md](annotation/BOOK_NAMES_GUIDE.md) |
 | Benchmark | Bản thiết kế, câu mẫu, code rút câu và chấm điểm. Danh sách đọc của nhóm V đã rút và dịch: 230 mục (V1, V2) và 40 bài (V3), chưa mục nào có nhãn. Nhóm G đã rút 160 câu mẫu, chưa viết lại. Nhóm K đã có 30 câu K1, chưa có K2 và K3 ([BENCHMARK_DESIGN.md](BENCHMARK_DESIGN.md)) |
 | Phương pháp GraphRAG | Tám hệ trong `vietherb_graphrag`, notebook chạy model mở trên Kaggle ([METHOD_DESIGN.md](METHOD_DESIGN.md)). Đã chạy thử 4 model mở trên câu về các loài để thử: 97 câu nhóm V (mục 10) và 72 câu nhóm G (mục 11). Trên nhóm V chưa thấy hệ đề xuất hơn RAG văn bản, và ba trong bốn model tự nhận ra bài nói về loài khác nên bước kiểm không thêm gì (mục 10). Text-to-Cypher: có prompt và code, chưa nạp đồ thị phẳng. Có một đề xuất thêm, chờ người dùng quyết: đo bản ghi trích dẫn nhầm ở câu liệt kê (mục 12). Chưa có kết quả nào trên tập chính thức |
-| Test offline | **444 passed**, 39 module, 0 lỗi (2026-12-29; mỗi module một tiến trình) |
+| Test offline | **446 passed**, 39 module, 0 lỗi (2026-12-29; mỗi module một tiến trình) |
 
 **Nhớ khi dùng dữ liệu:** ở khoảng 5–6% bản ghi LOTUS của 300 loài, bài được dẫn chỉ nêu loài khác cùng chi ([PAPER_SPECIES_CHECK.md](PAPER_SPECIES_CHECK.md)). Nhóm hợp chất là do mô hình NPClassifier đoán.
 

@@ -189,7 +189,7 @@ Tên và nhóm hợp chất đã có trong Neo4j từ 2026-12-29 ([KG_LAYER2_SCH
 **Đồ thị phẳng cho text-to-Cypher**
 - Dạng: `(:Plant {name, family})-[:HAS_COMPOUND {doi}]->(:Compound {name})-[:IN_CLASS]->(:Class {name})`. Cùng bản ghi với `list-graph`, chỉ bỏ các node ghi nguồn. Gồm 26.658 node và 227.392 quan hệ.
 - Nằm trong database riêng `vietherb-flat`, không đụng tới `vietherb-test`. Lệnh `cypher plan` in ra ba câu mà quản trị phải chạy trước; `cypher load --write` ghi vào database còn trống; `cypher check` đọc lại toàn bộ và so 8 loại câu với đáp án tính bằng Python.
-- Câu Cypher do LLM viết không đáng tin: câu có từ khóa ghi, gọi procedure hay nạp file thì bị từ chối, câu còn lại chạy bằng tài khoản chỉ đọc, tối đa 30 giây. Phải chặn trong code vì tài khoản chỉ đọc vẫn có quyền `LOAD CSV` (Neo4j cấp mặc định cho mọi tài khoản).
+- Câu Cypher do LLM viết không đáng tin: câu có từ khóa ghi, gọi procedure, nạp file, gọi hàm có dấu chấm (như `apoc.…`) hoặc có mã `\u` thì bị từ chối. Phải chặn cả mã `\u` vì Neo4j đọc `L\u004fAD` thành `LOAD` (đã thử bằng `EXPLAIN`). Câu còn lại chạy bằng tài khoản chỉ đọc, tối đa 30 giây. Phải chặn trong code vì tài khoản chỉ đọc vẫn có quyền `LOAD CSV` (Neo4j cấp mặc định cho mọi tài khoản).
 - Tên trong câu Cypher được nối với tên trong đồ thị bằng cùng một phép như `list-graph`, để không hệ nào mất điểm vì viết hoa hay tên đồng nghĩa.
 
 ## 10. Lượt thử đầu tiên, nhóm V (2026-12-28 và 29)
