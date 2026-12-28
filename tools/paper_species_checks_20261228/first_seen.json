@@ -1,0 +1,47 @@
+{
+  "recordsOf260413ByOldestRelease": {
+    "211220": {
+      "own": 35383,
+      "other": 3096,
+      "none": 14181,
+      "noText": 967,
+      "total": 53627,
+      "otherOfOwnAndOther": 8.0
+    },
+    "230106": {
+      "own": 11742,
+      "other": 1122,
+      "none": 4095,
+      "noText": 490,
+      "total": 17449,
+      "otherOfOwnAndOther": 8.7
+    },
+    "260413": {
+      "own": 2959,
+      "other": 275,
+      "none": 724,
+      "noText": 84,
+      "total": 4042,
+      "otherOfOwnAndOther": 8.5
+    }
+  },
+  "recordsOf211220": {
+    "kept": {
+      "own": 35383,
+      "other": 3096,
+      "none": 14181,
+      "noText": 967,
+      "total": 53627,
+      "otherOfOwnAndOther": 8.0
+    },
+    "gone": {
+      "own": 16327,
+      "other": 1169,
+      "none": 2939,
+      "noText": 219,
+      "pairNotIn260413": 2091,
+      "total": 22745,
+      "otherOfOwnAndOther": 6.7
+    }
+  }
+}

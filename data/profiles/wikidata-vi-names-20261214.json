@@ -1,0 +1,2352 @@
+{
+  "snapshot": "wikidata-vi-names-20261214",
+  "snapshotManifestSha256": "6e8762c0d7888034ae462a42f078c12953f52368ae28797a3f61381f6b5c66e0",
+  "license": "CC0-1.0",
+  "lotusInput": {
+    "artifact": "lotus-frozen-260413",
+    "doi": "10.5281/zenodo.19360665",
+    "license": "CC-BY-4.0",
+    "files": {
+      "260413_frozen.csv.gz": "c0744fb4d4395a638739078601836d9472612c1ed6db6c8e4f0b5e8a972ced70",
+      "260413_frozen_metadata.csv.gz": "09885dcfb3bc0e6d700fefcd5778e91446a1f9d5d2fbbcbf00eb5d2e83b68844"
+    }
+  },
+  "excludedOrganismsByKingdom": {
+    "NO_METADATA_KINGDOM": 3069,
+    "Metazoa": 2566,
+    "Fungi": 3905
+  },
+  "definitions": {
+    "vietnameseTaggedKinds": [
+      "label@vi",
+      "altLabel@vi",
+      "P1843@vi",
+      "viwiki"
+    ],
+    "normalization": "NFC, whitespace collapsed, casefold, trailing parenthetical removed",
+    "latinCopy": "equals a P225 taxon name or the LOTUS organism name",
+    "rankPrefixed": "starts with a Vietnamese rank word (chi, họ, tông, ...): names a higher taxon, not the item itself when the item is a species",
+    "asciiReview": "ASCII-only: Latin synonym/misspelling, English name, or Vietnamese without diacritics; needs review",
+    "vietnameseCandidate": "remaining values; heuristic, NOT reviewed",
+    "ambiguousName": "vietnameseCandidate value attached to more than one candidate QID",
+    "ambiguityType": "rankCollision: one item is the genus or family of another; distinctTaxa: otherwise (true homonyms or synonyms; needs review)",
+    "higherRankName": "LOTUS organism name has no space (genus/family-level organism)"
+  },
+  "candidates": {
+    "items": 27946,
+    "anyTagged:P1843@vi": 245,
+    "anyTagged:altLabel@vi": 999,
+    "anyTagged:label@vi": 27878,
+    "anyTagged:viwiki": 21188,
+    "anyVietnameseTagged": 27930,
+    "has:asciiReview": 679,
+    "has:latinCopy": 27080,
+    "has:rankPrefixed": 380,
+    "has:vietnameseCandidate": 1709,
+    "higherRankName": 958,
+    "noRecords": 0,
+    "onlyLatinCopies": 25382,
+    "redirected": 5,
+    "vietnameseCandidate:P1843@vi": 164,
+    "vietnameseCandidate:altLabel@vi": 355,
+    "vietnameseCandidate:label@vi": 1042,
+    "vietnameseCandidate:viwiki": 1570,
+    "withTaxonName": 27941
+  },
+  "focusFamily": {
+    "name": "Euphorbiaceae",
+    "items": 486,
+    "anyTagged:P1843@vi": 6,
+    "anyTagged:altLabel@vi": 22,
+    "anyTagged:label@vi": 483,
+    "anyTagged:viwiki": 448,
+    "anyVietnameseTagged": 486,
+    "has:asciiReview": 16,
+    "has:latinCopy": 467,
+    "has:rankPrefixed": 6,
+    "has:vietnameseCandidate": 36,
+    "higherRankName": 15,
+    "noRecords": 0,
+    "onlyLatinCopies": 435,
+    "redirected": 0,
+    "vietnameseCandidate:P1843@vi": 4,
+    "vietnameseCandidate:altLabel@vi": 9,
+    "vietnameseCandidate:label@vi": 20,
+    "vietnameseCandidate:viwiki": 34,
+    "withTaxonName": 486
+  },
+  "otherFamilies": {
+    "items": 27460,
+    "anyTagged:P1843@vi": 239,
+    "anyTagged:altLabel@vi": 977,
+    "anyTagged:label@vi": 27395,
+    "anyTagged:viwiki": 20740,
+    "anyVietnameseTagged": 27444,
+    "has:asciiReview": 663,
+    "has:latinCopy": 26613,
+    "has:rankPrefixed": 374,
+    "has:vietnameseCandidate": 1673,
+    "higherRankName": 943,
+    "noRecords": 0,
+    "onlyLatinCopies": 24947,
+    "redirected": 5,
+    "vietnameseCandidate:P1843@vi": 160,
+    "vietnameseCandidate:altLabel@vi": 346,
+    "vietnameseCandidate:label@vi": 1022,
+    "vietnameseCandidate:viwiki": 1536,
+    "withTaxonName": 27455
+  },
+  "vhoMatchedFamilies": {
+    "items": 18361,
+    "anyTagged:P1843@vi": 204,
+    "anyTagged:altLabel@vi": 778,
+    "anyTagged:label@vi": 18301,
+    "anyTagged:viwiki": 13659,
+    "anyVietnameseTagged": 18349,
+    "has:asciiReview": 496,
+    "has:latinCopy": 17719,
+    "has:rankPrefixed": 287,
+    "has:vietnameseCandidate": 1301,
+    "higherRankName": 676,
+    "noRecords": 0,
+    "onlyLatinCopies": 16439,
+    "redirected": 4,
+    "vietnameseCandidate:P1843@vi": 136,
+    "vietnameseCandidate:altLabel@vi": 287,
+    "vietnameseCandidate:label@vi": 792,
+    "vietnameseCandidate:viwiki": 1188,
+    "withTaxonName": 18357
+  },
+  "vhoMatchedGenera": {
+    "items": 483,
+    "anyTagged:P1843@vi": 5,
+    "anyTagged:altLabel@vi": 21,
+    "anyTagged:label@vi": 480,
+    "anyTagged:viwiki": 445,
+    "anyVietnameseTagged": 483,
+    "has:asciiReview": 16,
+    "has:latinCopy": 465,
+    "has:rankPrefixed": 5,
+    "has:vietnameseCandidate": 36,
+    "higherRankName": 14,
+    "noRecords": 0,
+    "onlyLatinCopies": 433,
+    "redirected": 0,
+    "vietnameseCandidate:P1843@vi": 4,
+    "vietnameseCandidate:altLabel@vi": 9,
+    "vietnameseCandidate:label@vi": 20,
+    "vietnameseCandidate:viwiki": 34,
+    "withTaxonName": 483
+  },
+  "nameValues": {
+    "total": 51144,
+    "byCategory": {
+      "latinCopy": 45876,
+      "rankPrefixed": 842,
+      "asciiReview": 986,
+      "vietnameseCandidate": 3440
+    },
+    "distinctByCategory": {
+      "latinCopy": 27083,
+      "rankPrefixed": 469,
+      "asciiReview": 789,
+      "vietnameseCandidate": 2323
+    },
+    "asciiReviewSample": [
+      "abroma augusta",
+      "abrotanella forsterioides",
+      "abutilon abutilon",
+      "acacia constricta",
+      "acacia horrida",
+      "acacia oerfota",
+      "acacia pennatula",
+      "acacia schweinfurthii",
+      "acacia sieberiana",
+      "acai",
+      "acanthospermum humile",
+      "acer mandshuricum subsp. mandshruicum",
+      "achras caimito",
+      "ackee",
+      "acmella oleraceae",
+      "aconitum carmichaeli",
+      "aconitum chinense",
+      "aconitum delphinifolium",
+      "aconitum glandulosum",
+      "actinidia deliciosa",
+      "actites",
+      "adenanthera triphysa",
+      "adonis dentata",
+      "adonis tianschanica ex",
+      "aethusa",
+      "ageratina scordonioides",
+      "aglaia archiboldiana",
+      "ailanthus malabarica",
+      "ajuga incisia",
+      "aleurites moluccana"
+    ],
+    "rankPrefixedSample": [
+      "bộ dây gắm",
+      "bộ mộc tặc",
+      "chi anh thảo",
+      "chi anh đào",
+      "chi atisô",
+      "chi ba gạc",
+      "chi ba đậu",
+      "chi ban",
+      "chi biến hoa",
+      "chi bàng",
+      "chi bách bộ",
+      "chi bách lí hương",
+      "chi bách xù",
+      "chi báo xuân",
+      "chi bân bấn",
+      "chi bình linh",
+      "chi bông",
+      "chi bông gòn",
+      "chi bông tai",
+      "chi bùi",
+      "chi bưởi bung",
+      "chi bạc hà",
+      "chi bạch chỉ",
+      "chi bạch dương",
+      "chi bạch hạc",
+      "chi bạch quả",
+      "chi bầu",
+      "chi bằng lăng",
+      "chi bọt ếch",
+      "chi bối mẫu"
+    ]
+  },
+  "ambiguity": {
+    "namesOnMultipleItems": 38,
+    "itemsSharingAName": 72,
+    "byType": {
+      "distinctTaxa": 23,
+      "rankCollision": 15
+    },
+    "top": [
+      {
+        "name": "vạn thọ",
+        "type": "rankCollision",
+        "items": [
+          "Q147552",
+          "Q644934",
+          "Q759876"
+        ],
+        "organismNames": [
+          "Tagetes",
+          "Tagetes patula",
+          "Tagetes erecta"
+        ]
+      },
+      {
+        "name": "bách hợp",
+        "type": "distinctTaxa",
+        "items": [
+          "Q147386",
+          "Q311806"
+        ],
+        "organismNames": [
+          "Lilium brownii",
+          "Lilium pumilum"
+        ]
+      },
+      {
+        "name": "bèo tây",
+        "type": "distinctTaxa",
+        "items": [
+          "Q690645",
+          "Q39600979"
+        ],
+        "organismNames": [
+          "Eichhornia crassipes",
+          "Pontederia crassipes"
+        ]
+      },
+      {
+        "name": "bạch chỉ",
+        "type": "rankCollision",
+        "items": [
+          "Q219666",
+          "Q847098"
+        ],
+        "organismNames": [
+          "Angelica",
+          "Angelica dahurica"
+        ]
+      },
+      {
+        "name": "bạch quả",
+        "type": "rankCollision",
+        "items": [
+          "Q43284",
+          "Q149461"
+        ],
+        "organismNames": [
+          "Ginkgo biloba",
+          "Ginkgo"
+        ]
+      },
+      {
+        "name": "bời lời đỏ",
+        "type": "distinctTaxa",
+        "items": [
+          "Q10743709",
+          "Q15247991"
+        ],
+        "organismNames": [
+          "Litsea glutinosa",
+          "Litsea garciae"
+        ]
+      },
+      {
+        "name": "cà pháo",
+        "type": "distinctTaxa",
+        "items": [
+          "Q1483086",
+          "Q7479565"
+        ],
+        "organismNames": [
+          "Solanum virginianum",
+          "Solanum macrocarpon"
+        ]
+      },
+      {
+        "name": "cà phê",
+        "type": "rankCollision",
+        "items": [
+          "Q156354",
+          "Q156569"
+        ],
+        "organismNames": [
+          "Coffea",
+          "Rubiaceae"
+        ]
+      },
+      {
+        "name": "cây dâu tằm",
+        "type": "rankCollision",
+        "items": [
+          "Q44789",
+          "Q157307"
+        ],
+        "organismNames": [
+          "Morus",
+          "Morus alba"
+        ]
+      },
+      {
+        "name": "cúc vạn thọ",
+        "type": "distinctTaxa",
+        "items": [
+          "Q644934",
+          "Q759876"
+        ],
+        "organismNames": [
+          "Tagetes patula",
+          "Tagetes erecta"
+        ]
+      },
+      {
+        "name": "cỏ ba lá",
+        "type": "distinctTaxa",
+        "items": [
+          "Q101538",
+          "Q159549"
+        ],
+        "organismNames": [
+          "Trifolium",
+          "Medicago"
+        ]
+      },
+      {
+        "name": "dâu",
+        "type": "distinctTaxa",
+        "items": [
+          "Q745",
+          "Q44789"
+        ],
+        "organismNames": [
+          "Fragaria",
+          "Morus"
+        ]
+      },
+      {
+        "name": "dâu tằm",
+        "type": "rankCollision",
+        "items": [
+          "Q44789",
+          "Q157307"
+        ],
+        "organismNames": [
+          "Morus",
+          "Morus alba"
+        ]
+      },
+      {
+        "name": "dưa gang",
+        "type": "rankCollision",
+        "items": [
+          "Q81602",
+          "Q148758"
+        ],
+        "organismNames": [
+          "Cucumis melo",
+          "Cucumis"
+        ]
+      },
+      {
+        "name": "hoa hồng",
+        "type": "rankCollision",
+        "items": [
+          "Q34687",
+          "Q344900"
+        ],
+        "organismNames": [
+          "Rosa",
+          "Rosa chinensis"
+        ]
+      },
+      {
+        "name": "hoa quỳ",
+        "type": "distinctTaxa",
+        "items": [
+          "Q171497",
+          "Q1642155"
+        ],
+        "organismNames": [
+          "Helianthus annuus",
+          "Tithonia diversifolia"
+        ]
+      },
+      {
+        "name": "hoàng lan",
+        "type": "distinctTaxa",
+        "items": [
+          "Q220963",
+          "Q500608"
+        ],
+        "organismNames": [
+          "Cananga odorata",
+          "Cymbidium iridioides"
+        ]
+      },
+      {
+        "name": "hoàng liên ô rô lá dày",
+        "type": "distinctTaxa",
+        "items": [
+          "Q812922",
+          "Q17791319"
+        ],
+        "organismNames": [
+          "Mahonia bealei",
+          "Berberis bealei"
+        ]
+      },
+      {
+        "name": "hạnh đào",
+        "type": "distinctTaxa",
+        "items": [
+          "Q39918",
+          "Q15545507"
+        ],
+        "organismNames": [
+          "Prunus dulcis",
+          "Prunus amygdalus"
+        ]
+      },
+      {
+        "name": "kim tước",
+        "type": "distinctTaxa",
+        "items": [
+          "Q147939",
+          "Q161794"
+        ],
+        "organismNames": [
+          "Laburnum anagyroides",
+          "Ulex europaeus"
+        ]
+      },
+      {
+        "name": "lá lốt",
+        "type": "distinctTaxa",
+        "items": [
+          "Q2035606",
+          "Q15295912"
+        ],
+        "organismNames": [
+          "Piper sarmentosum",
+          "Piper lolot"
+        ]
+      },
+      {
+        "name": "lúa",
+        "type": "rankCollision",
+        "items": [
+          "Q43238",
+          "Q161426"
+        ],
+        "organismNames": [
+          "Poaceae",
+          "Oryza sativa"
+        ]
+      },
+      {
+        "name": "lưỡi cọp",
+        "type": "distinctTaxa",
+        "items": [
+          "Q310109",
+          "Q5859273"
+        ],
+        "organismNames": [
+          "Sansevieria hyacinthoides",
+          "Sansevieria trifasciata"
+        ]
+      },
+      {
+        "name": "nghể",
+        "type": "distinctTaxa",
+        "items": [
+          "Q160113",
+          "Q10879741"
+        ],
+        "organismNames": [
+          "Persicaria hydropiper",
+          "Polygonum plebeium"
+        ]
+      },
+      {
+        "name": "sả",
+        "type": "rankCollision",
+        "items": [
+          "Q691698",
+          "Q5727732"
+        ],
+        "organismNames": [
+          "Cymbopogon nardus",
+          "Cymbopogon"
+        ]
+      },
+      {
+        "name": "thanh cúc",
+        "type": "rankCollision",
+        "items": [
+          "Q156414",
+          "Q156921"
+        ],
+        "organismNames": [
+          "Centaurea",
+          "Centaurea cyanus"
+        ]
+      },
+      {
+        "name": "thành ngạnh",
+        "type": "distinctTaxa",
+        "items": [
+          "Q706080",
+          "Q4345808"
+        ],
+        "organismNames": [
+          "Cratoxylum cochinchinense",
+          "Cratoxylum maingayi"
+        ]
+      },
+      {
+        "name": "thóc lép",
+        "type": "distinctTaxa",
+        "items": [
+          "Q3595474",
+          "Q65945782"
+        ],
+        "organismNames": [
+          "Desmodium gangeticum",
+          "Pleurolobus gangeticus"
+        ]
+      },
+      {
+        "name": "thông thiên",
+        "type": "distinctTaxa",
+        "items": [
+          "Q312147",
+          "Q10694475"
+        ],
+        "organismNames": [
+          "Thevetia peruviana",
+          "Cascabela thevetia"
+        ]
+      },
+      {
+        "name": "thảo quả",
+        "type": "distinctTaxa",
+        "items": [
+          "Q1369048",
+          "Q25674130"
+        ],
+        "organismNames": [
+          "Amomum subulatum",
+          "Lanxangia tsao-ko"
+        ]
+      },
+      {
+        "name": "tiểu hồi hương",
+        "type": "distinctTaxa",
+        "items": [
+          "Q28692",
+          "Q43511"
+        ],
+        "organismNames": [
+          "Pimpinella anisum",
+          "Foeniculum vulgare"
+        ]
+      },
+      {
+        "name": "vàng anh lá bé",
+        "type": "distinctTaxa",
+        "items": [
+          "Q757356",
+          "Q17484568"
+        ],
+        "organismNames": [
+          "Saraca asoca",
+          "Saraca indica"
+        ]
+      },
+      {
+        "name": "vàng nghệ",
+        "type": "distinctTaxa",
+        "items": [
+          "Q767747",
+          "Q15386300"
+        ],
+        "organismNames": [
+          "Garcinia hanburyi",
+          "Garcinia gaudichaudii"
+        ]
+      },
+      {
+        "name": "vừng",
+        "type": "distinctTaxa",
+        "items": [
+          "Q2718249",
+          "Q2763698"
+        ],
+        "organismNames": [
+          "Careya arborea",
+          "Sesamum indicum"
+        ]
+      },
+      {
+        "name": "óc chó",
+        "type": "rankCollision",
+        "items": [
+          "Q46871",
+          "Q2453469"
+        ],
+        "organismNames": [
+          "Juglans regia",
+          "Juglans"
+        ]
+      },
+      {
+        "name": "đại",
+        "type": "rankCollision",
+        "items": [
+          "Q218123",
+          "Q1097328"
+        ],
+        "organismNames": [
+          "Plumeria",
+          "Plumeria rubra"
+        ]
+      },
+      {
+        "name": "đại bi",
+        "type": "rankCollision",
+        "items": [
+          "Q2267837",
+          "Q2704178"
+        ],
+        "organismNames": [
+          "Blumea",
+          "Blumea balsamifera"
+        ]
+      },
+      {
+        "name": "đỗ quyên",
+        "type": "rankCollision",
+        "items": [
+          "Q189393",
+          "Q5914721"
+        ],
+        "organismNames": [
+          "Rhododendron",
+          "Rhododendron simsii"
+        ]
+      }
+    ]
+  },
+  "focusTopWithVietnameseCandidate": [
+    {
+      "qid": "Q164223",
+      "organismName": "Euphorbia lathyris",
+      "family": "Euphorbiaceae",
+      "genus": "Euphorbia",
+      "references": 37,
+      "structures": 80,
+      "vietnameseCandidate": [
+        "tục tùy"
+      ],
+      "asciiReview": [
+        "euphorbia lathyrus"
+      ],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q5419710",
+      "organismName": "Excoecaria agallocha",
+      "family": "Euphorbiaceae",
+      "genus": "Excoecaria",
+      "references": 32,
+      "structures": 174,
+      "vietnameseCandidate": [
+        "trà mủ"
+      ],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q148882",
+      "organismName": "Euphorbia esula",
+      "family": "Euphorbiaceae",
+      "genus": "Euphorbia",
+      "references": 29,
+      "structures": 94,
+      "vietnameseCandidate": [
+        "đại kích esula"
+      ],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q155867",
+      "organismName": "Ricinus communis",
+      "family": "Euphorbiaceae",
+      "genus": "Ricinus",
+      "references": 29,
+      "structures": 35,
+      "vietnameseCandidate": [
+        "thầu dầu"
+      ],
+      "asciiReview": [
+        "ricininae"
+      ],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q883685",
+      "organismName": "Euphorbia tirucalli",
+      "family": "Euphorbiaceae",
+      "genus": "Euphorbia",
+      "references": 26,
+      "structures": 41,
+      "vietnameseCandidate": [
+        "cây xương khô"
+      ],
+      "asciiReview": [
+        "giao"
+      ],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q15232469",
+      "organismName": "Euphorbia kansui",
+      "family": "Euphorbiaceae",
+      "genus": "Euphorbia",
+      "references": 25,
+      "structures": 106,
+      "vietnameseCandidate": [
+        "cam toại"
+      ],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q419654",
+      "organismName": "Euphorbia antiquorum",
+      "family": "Euphorbiaceae",
+      "genus": "Euphorbia",
+      "references": 21,
+      "structures": 43,
+      "vietnameseCandidate": [
+        "xương rồng"
+      ],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q74644",
+      "organismName": "Jatropha curcas",
+      "family": "Euphorbiaceae",
+      "genus": "Jatropha",
+      "references": 19,
+      "structures": 75,
+      "vietnameseCandidate": [
+        "cây cọc giậu",
+        "cây cọc rào",
+        "cây dầu mè",
+        "cọc giậu",
+        "cọc rào",
+        "dầu lai",
+        "dầu mè"
+      ],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q2089847",
+      "organismName": "Croton tiglium",
+      "family": "Euphorbiaceae",
+      "genus": "Croton",
+      "references": 19,
+      "structures": 45,
+      "vietnameseCandidate": [
+        "ba đậu",
+        "cây ba đậu"
+      ],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q3004556",
+      "organismName": "Croton kongensis",
+      "family": "Euphorbiaceae",
+      "genus": "Croton",
+      "references": 16,
+      "structures": 87,
+      "vietnameseCandidate": [
+        "cù đèn cửu long"
+      ],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q156538",
+      "organismName": "Hevea brasiliensis",
+      "family": "Euphorbiaceae",
+      "genus": "Hevea",
+      "references": 16,
+      "structures": 20,
+      "vietnameseCandidate": [
+        "cây cao su"
+      ],
+      "asciiReview": [
+        "cao su"
+      ],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q83124",
+      "organismName": "Manihot esculenta",
+      "family": "Euphorbiaceae",
+      "genus": "Manihot",
+      "references": 14,
+      "structures": 47,
+      "vietnameseCandidate": [
+        "củ sắn",
+        "khoai mì",
+        "khoai mỳ",
+        "sắn"
+      ],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q208253",
+      "organismName": "Euphorbia pulcherrima",
+      "family": "Euphorbiaceae",
+      "genus": "Euphorbia",
+      "references": 13,
+      "structures": 23,
+      "vietnameseCandidate": [
+        "hoa trạng nguyên",
+        "nhất phẩm hồng",
+        "trạng nguyên"
+      ],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q2859740",
+      "organismName": "Jatropha multifida",
+      "family": "Euphorbiaceae",
+      "genus": "Jatropha",
+      "references": 12,
+      "structures": 55,
+      "vietnameseCandidate": [
+        "bạch phụ tử"
+      ],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q3004097",
+      "organismName": "Croton cascarilloides",
+      "family": "Euphorbiaceae",
+      "genus": "Croton",
+      "references": 9,
+      "structures": 14,
+      "vietnameseCandidate": [
+        "ba đậu lá nhót"
+      ],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q1422363",
+      "organismName": "Vernicia fordii",
+      "family": "Euphorbiaceae",
+      "genus": "Vernicia",
+      "references": 8,
+      "structures": 26,
+      "vietnameseCandidate": [
+        "du đồng",
+        "trẩu lùn",
+        "trẩu trung quốc",
+        "trẩu trơn"
+      ],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q2510557",
+      "organismName": "Mallotus philippensis",
+      "family": "Euphorbiaceae",
+      "genus": "Mallotus",
+      "references": 7,
+      "structures": 24,
+      "vietnameseCandidate": [
+        "rùm nao"
+      ],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q3338078",
+      "organismName": "Euphorbia tithymaloides",
+      "family": "Euphorbiaceae",
+      "genus": "Euphorbia",
+      "references": 5,
+      "structures": 54,
+      "vietnameseCandidate": [
+        "cây thuốc dấu",
+        "cây thuốc giấu"
+      ],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q3339634",
+      "organismName": "Acalypha indica",
+      "family": "Euphorbiaceae",
+      "genus": "Acalypha",
+      "references": 5,
+      "structures": 38,
+      "vietnameseCandidate": [
+        "tai tượng ấn"
+      ],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q1930222",
+      "organismName": "Jatropha integerrima",
+      "family": "Euphorbiaceae",
+      "genus": "Jatropha",
+      "references": 5,
+      "structures": 30,
+      "vietnameseCandidate": [
+        "dầu lai lá đơn",
+        "dầu lai lá đờn"
+      ],
+      "asciiReview": [
+        "jatropha panduraefolia"
+      ],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q3004099",
+      "organismName": "Croton caudatus",
+      "family": "Euphorbiaceae",
+      "genus": "Croton",
+      "references": 5,
+      "structures": 12,
+      "vietnameseCandidate": [
+        "ba đậu leo"
+      ],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q5240151",
+      "organismName": "Jatropha podagrica",
+      "family": "Euphorbiaceae",
+      "genus": "Jatropha",
+      "references": 5,
+      "structures": 12,
+      "vietnameseCandidate": [
+        "dầu lai có củ",
+        "dầu lai lá sen",
+        "ngô đồng cảnh"
+      ],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q3004200",
+      "organismName": "Croton crassifolius",
+      "family": "Euphorbiaceae",
+      "genus": "Croton",
+      "references": 5,
+      "structures": 11,
+      "vietnameseCandidate": [
+        "ba đậu lá dày"
+      ],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q148829",
+      "organismName": "Euphorbia milii",
+      "family": "Euphorbiaceae",
+      "genus": "Euphorbia",
+      "references": 4,
+      "structures": 17,
+      "vietnameseCandidate": [
+        "cây xương rắn",
+        "xương rắn",
+        "xương rồng bát tiên"
+      ],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q3004581",
+      "organismName": "Croton laevigatus",
+      "family": "Euphorbiaceae",
+      "genus": "Croton",
+      "references": 4,
+      "structures": 16,
+      "vietnameseCandidate": [
+        "ba đậu lá bóng"
+      ],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q1153181",
+      "organismName": "Euphorbia pekinensis",
+      "family": "Euphorbiaceae",
+      "genus": "Euphorbia",
+      "references": 4,
+      "structures": 14,
+      "vietnameseCandidate": [
+        "đại kích"
+      ],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q3336409",
+      "organismName": "Excoecaria cochinchinensis",
+      "family": "Euphorbiaceae",
+      "genus": "Excoecaria",
+      "references": 4,
+      "structures": 14,
+      "vietnameseCandidate": [
+        "đơn mặt trời"
+      ],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q163528",
+      "organismName": "Acalypha hispida",
+      "family": "Euphorbiaceae",
+      "genus": "Acalypha",
+      "references": 3,
+      "structures": 20,
+      "vietnameseCandidate": [
+        "tai tượng đuôi chồn"
+      ],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q15361963",
+      "organismName": "Mallotus peltatus",
+      "family": "Euphorbiaceae",
+      "genus": "Mallotus",
+      "references": 3,
+      "structures": 12,
+      "vietnameseCandidate": [
+        "chóc móc"
+      ],
+      "asciiReview": [
+        "mallotus oblongifolius"
+      ],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q1377693",
+      "organismName": "Acalypha wilkesiana",
+      "family": "Euphorbiaceae",
+      "genus": "Acalypha",
+      "references": 3,
+      "structures": 5,
+      "vietnameseCandidate": [
+        "tai tượng đỏ"
+      ],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q3004960",
+      "organismName": "Croton poilanei",
+      "family": "Euphorbiaceae",
+      "genus": "Croton",
+      "references": 3,
+      "structures": 5,
+      "vietnameseCandidate": [
+        "ba đậu mập"
+      ],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q3016642",
+      "organismName": "Vernicia montana",
+      "family": "Euphorbiaceae",
+      "genus": "Vernicia",
+      "references": 3,
+      "structures": 5,
+      "vietnameseCandidate": [
+        "trẩu",
+        "trẩu nhăn"
+      ],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q10904925",
+      "organismName": "Euphorbia thymifolia",
+      "family": "Euphorbiaceae",
+      "genus": "Euphorbia",
+      "references": 2,
+      "structures": 27,
+      "vietnameseCandidate": [
+        "cỏ sữa lá nhỏ"
+      ],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q3004537",
+      "organismName": "Croton joufra",
+      "family": "Euphorbiaceae",
+      "genus": "Croton",
+      "references": 2,
+      "structures": 3,
+      "vietnameseCandidate": [
+        "ba đậu lá thuôn"
+      ],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q6676255",
+      "organismName": "Acalypha australis",
+      "family": "Euphorbiaceae",
+      "genus": "Acalypha",
+      "references": 1,
+      "structures": 10,
+      "vietnameseCandidate": [
+        "tai tượng úc"
+      ],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q15248201",
+      "organismName": "Alchornea rugosa",
+      "family": "Euphorbiaceae",
+      "genus": "Alchornea",
+      "references": 1,
+      "structures": 5,
+      "vietnameseCandidate": [
+        "đom đóm"
+      ],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    }
+  ],
+  "focusTopWithoutVietnameseCandidate": [
+    {
+      "qid": "Q36177",
+      "organismName": "Euphorbia hirta",
+      "family": "Euphorbiaceae",
+      "genus": "Euphorbia",
+      "references": 38,
+      "structures": 87,
+      "vietnameseCandidate": [],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q148889",
+      "organismName": "Euphorbia helioscopia",
+      "family": "Euphorbiaceae",
+      "genus": "Euphorbia",
+      "references": 32,
+      "structures": 165,
+      "vietnameseCandidate": [],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q15236078",
+      "organismName": "Mallotus japonicus",
+      "family": "Euphorbiaceae",
+      "genus": "Mallotus",
+      "references": 32,
+      "structures": 123,
+      "vietnameseCandidate": [],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q4300964",
+      "organismName": "Euphorbia fischeriana",
+      "family": "Euphorbiaceae",
+      "genus": "Euphorbia",
+      "references": 29,
+      "structures": 73,
+      "vietnameseCandidate": [],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q148924",
+      "organismName": "Euphorbia peplus",
+      "family": "Euphorbiaceae",
+      "genus": "Euphorbia",
+      "references": 24,
+      "structures": 62,
+      "vietnameseCandidate": [],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q15383457",
+      "organismName": "Euphorbia ebracteolata",
+      "family": "Euphorbiaceae",
+      "genus": "Euphorbia",
+      "references": 24,
+      "structures": 55,
+      "vietnameseCandidate": [],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q177322",
+      "organismName": "Euphorbia maculata",
+      "family": "Euphorbiaceae",
+      "genus": "Euphorbia",
+      "references": 22,
+      "structures": 140,
+      "vietnameseCandidate": [],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q12847854",
+      "organismName": "Euphorbia humifusa",
+      "family": "Euphorbiaceae",
+      "genus": "Euphorbia",
+      "references": 20,
+      "structures": 55,
+      "vietnameseCandidate": [],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q15232450",
+      "organismName": "Euphorbia micractina",
+      "family": "Euphorbiaceae",
+      "genus": "Euphorbia",
+      "references": 19,
+      "structures": 91,
+      "vietnameseCandidate": [],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q702175",
+      "organismName": "Triadica sebifera",
+      "family": "Euphorbiaceae",
+      "genus": "Triadica",
+      "references": 19,
+      "structures": 52,
+      "vietnameseCandidate": [],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q5851669",
+      "organismName": "Euphorbia guyoniana",
+      "family": "Euphorbiaceae",
+      "genus": "Euphorbia",
+      "references": 19,
+      "structures": 44,
+      "vietnameseCandidate": [],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q3004060",
+      "organismName": "Croton cajucara",
+      "family": "Euphorbiaceae",
+      "genus": "Croton",
+      "references": 19,
+      "structures": 26,
+      "vietnameseCandidate": [],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q3163048",
+      "organismName": "Jatropha gossypiifolia",
+      "family": "Euphorbiaceae",
+      "genus": "Jatropha",
+      "references": 18,
+      "structures": 45,
+      "vietnameseCandidate": [],
+      "asciiReview": [
+        "jatropha gossypifolia"
+      ],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q4888123",
+      "organismName": "Euphorbia segetalis",
+      "family": "Euphorbiaceae",
+      "genus": "Euphorbia",
+      "references": 18,
+      "structures": 43,
+      "vietnameseCandidate": [],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q10936724",
+      "organismName": "Euphorbia jolkinii",
+      "family": "Euphorbiaceae",
+      "genus": "Euphorbia",
+      "references": 18,
+      "structures": 38,
+      "vietnameseCandidate": [],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q2658650",
+      "organismName": "Euphorbia resinifera",
+      "family": "Euphorbiaceae",
+      "genus": "Euphorbia",
+      "references": 18,
+      "structures": 27,
+      "vietnameseCandidate": [],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q2713938",
+      "organismName": "Croton lechleri",
+      "family": "Euphorbiaceae",
+      "genus": "Croton",
+      "references": 17,
+      "structures": 61,
+      "vietnameseCandidate": [],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q13113095",
+      "organismName": "Trewia nudiflora",
+      "family": "Euphorbiaceae",
+      "genus": "Mallotus",
+      "references": 16,
+      "structures": 87,
+      "vietnameseCandidate": [],
+      "asciiReview": [
+        "trevia nudiflora"
+      ],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q1250055",
+      "organismName": "Euphorbia paralias",
+      "family": "Euphorbiaceae",
+      "genus": "Euphorbia",
+      "references": 16,
+      "structures": 73,
+      "vietnameseCandidate": [],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q8960521",
+      "organismName": "Euphorbia wallichii",
+      "family": "Euphorbiaceae",
+      "genus": "Euphorbia",
+      "references": 16,
+      "structures": 10,
+      "vietnameseCandidate": [],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q1994224",
+      "organismName": "Euphorbia nicaeensis",
+      "family": "Euphorbiaceae",
+      "genus": "Euphorbia",
+      "references": 14,
+      "structures": 47,
+      "vietnameseCandidate": [],
+      "asciiReview": [
+        "euphorbi nicaeensis"
+      ],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q4117008",
+      "organismName": "Euphorbia rigida",
+      "family": "Euphorbiaceae",
+      "genus": "Euphorbia",
+      "references": 14,
+      "structures": 22,
+      "vietnameseCandidate": [],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q160566",
+      "organismName": "Euphorbia virgata",
+      "family": "Euphorbiaceae",
+      "genus": "Euphorbia",
+      "references": 14,
+      "structures": 14,
+      "vietnameseCandidate": [],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q3020630",
+      "organismName": "Macaranga tanarius",
+      "family": "Euphorbiaceae",
+      "genus": "Macaranga",
+      "references": 13,
+      "structures": 115,
+      "vietnameseCandidate": [],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q15361640",
+      "organismName": "Mallotus nudiflorus",
+      "family": "Euphorbiaceae",
+      "genus": "Mallotus",
+      "references": 13,
+      "structures": 47,
+      "vietnameseCandidate": [],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q149364",
+      "organismName": "Euphorbia palustris",
+      "family": "Euphorbiaceae",
+      "genus": "Euphorbia",
+      "references": 13,
+      "structures": 5,
+      "vietnameseCandidate": [],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q104396934",
+      "organismName": "Croton oblongifolius",
+      "family": "Euphorbiaceae",
+      "genus": "Chrozophora",
+      "references": 12,
+      "structures": 76,
+      "vietnameseCandidate": [],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q15946660",
+      "organismName": "Romanoa",
+      "family": "Euphorbiaceae",
+      "genus": "Romanoa",
+      "references": 12,
+      "structures": 27,
+      "vietnameseCandidate": [],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q859880",
+      "organismName": "Euphorbia pithyusa",
+      "family": "Euphorbiaceae",
+      "genus": "Euphorbia",
+      "references": 12,
+      "structures": 14,
+      "vietnameseCandidate": [],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q12230497",
+      "organismName": "Euphorbia cheiradenia",
+      "family": "Euphorbiaceae",
+      "genus": "Euphorbia",
+      "references": 12,
+      "structures": 7,
+      "vietnameseCandidate": [],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q10914652",
+      "organismName": "Euphorbia formosana",
+      "family": "Euphorbiaceae",
+      "genus": "Euphorbia",
+      "references": 12,
+      "structures": 5,
+      "vietnameseCandidate": [],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q805519",
+      "organismName": "Euphorbia balsamifera",
+      "family": "Euphorbiaceae",
+      "genus": "Euphorbia",
+      "references": 12,
+      "structures": 2,
+      "vietnameseCandidate": [],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q15383560",
+      "organismName": "Suregada multiflora",
+      "family": "Euphorbiaceae",
+      "genus": "Suregada",
+      "references": 11,
+      "structures": 60,
+      "vietnameseCandidate": [],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q15389184",
+      "organismName": "Chrozophora oblongifolia",
+      "family": "Euphorbiaceae",
+      "genus": "Chrozophora",
+      "references": 11,
+      "structures": 45,
+      "vietnameseCandidate": [],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q15387087",
+      "organismName": "Euphorbia decipiens",
+      "family": "Euphorbiaceae",
+      "genus": "Euphorbia",
+      "references": 11,
+      "structures": 43,
+      "vietnameseCandidate": [],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q104667603",
+      "organismName": "Euphorbia polycaulis",
+      "family": "Euphorbiaceae",
+      "genus": "Euphorbia",
+      "references": 11,
+      "structures": 43,
+      "vietnameseCandidate": [],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q15207847",
+      "organismName": "Euphorbia fischeri",
+      "family": "Euphorbiaceae",
+      "genus": "Euphorbia",
+      "references": 11,
+      "structures": 42,
+      "vietnameseCandidate": [],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q15245367",
+      "organismName": "Euphorbia sessiliflora",
+      "family": "Euphorbiaceae",
+      "genus": "Euphorbia",
+      "references": 11,
+      "structures": 15,
+      "vietnameseCandidate": [],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q15386145",
+      "organismName": "Euphorbia jaxartica",
+      "family": "Euphorbiaceae",
+      "genus": "Euphorbia",
+      "references": 11,
+      "structures": 5,
+      "vietnameseCandidate": [],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q425890",
+      "organismName": "Euphorbia characias",
+      "family": "Euphorbiaceae",
+      "genus": "Euphorbia",
+      "references": 10,
+      "structures": 57,
+      "vietnameseCandidate": [],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    }
+  ],
+  "otherTopWithVietnameseCandidate": [
+    {
+      "qid": "Q161093",
+      "organismName": "Catharanthus roseus",
+      "family": "Apocynaceae",
+      "genus": "Catharanthus",
+      "references": 266,
+      "structures": 363,
+      "vietnameseCandidate": [
+        "bông dừa",
+        "cây bông dừa",
+        "cây hải đằng",
+        "dương giác",
+        "dừa cạn",
+        "hải đằng",
+        "trường xuân hoa"
+      ],
+      "asciiReview": [
+        "vinca rosea"
+      ],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q101815",
+      "organismName": "Camellia sinensis",
+      "family": "Theaceae",
+      "genus": "Camellia",
+      "references": 224,
+      "structures": 715,
+      "vietnameseCandidate": [
+        "chè",
+        "cây chè",
+        "cây trà",
+        "trà"
+      ],
+      "asciiReview": [
+        "thea bohea",
+        "thea viridis"
+      ],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q182881",
+      "organismName": "Panax ginseng",
+      "family": "Araliaceae",
+      "genus": "Panax",
+      "references": 213,
+      "structures": 653,
+      "vietnameseCandidate": [
+        "nhân sâm"
+      ],
+      "asciiReview": [],
+      "rankPrefixed": [
+        "chi sâm"
+      ],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q23501",
+      "organismName": "Solanum lycopersicum",
+      "family": "Solanaceae",
+      "genus": "Solanum",
+      "references": 179,
+      "structures": 808,
+      "vietnameseCandidate": [
+        "cà chua"
+      ],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q11575",
+      "organismName": "Zea mays",
+      "family": "Poaceae",
+      "genus": "Zea",
+      "references": 176,
+      "structures": 431,
+      "vietnameseCandidate": [
+        "bắp",
+        "ngô"
+      ],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q43284",
+      "organismName": "Ginkgo biloba",
+      "family": "Ginkgoaceae",
+      "genus": "Ginkgo",
+      "references": 176,
+      "structures": 327,
+      "vietnameseCandidate": [
+        "bạch quả"
+      ],
+      "asciiReview": [],
+      "rankPrefixed": [
+        "chi bạch quả"
+      ],
+      "ambiguousNames": [
+        "bạch quả"
+      ]
+    },
+    {
+      "qid": "Q181095",
+      "organismName": "Nicotiana tabacum",
+      "family": "Solanaceae",
+      "genus": "Nicotiana",
+      "references": 161,
+      "structures": 860,
+      "vietnameseCandidate": [
+        "cây thuốc lá",
+        "thuốc lá"
+      ],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q157307",
+      "organismName": "Morus alba",
+      "family": "Moraceae",
+      "genus": "Morus",
+      "references": 160,
+      "structures": 464,
+      "vietnameseCandidate": [
+        "cây dâu tằm",
+        "dâu trắng",
+        "dâu tằm",
+        "dâu tằm trắng"
+      ],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": [
+        "cây dâu tằm",
+        "dâu tằm"
+      ]
+    },
+    {
+      "qid": "Q11006",
+      "organismName": "Glycine max",
+      "family": "Fabaceae",
+      "genus": "Glycine",
+      "references": 159,
+      "structures": 397,
+      "vietnameseCandidate": [
+        "đậu tương"
+      ],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q125337",
+      "organismName": "Citrus reticulata",
+      "family": "Rutaceae",
+      "genus": "Citrus",
+      "references": 157,
+      "structures": 574,
+      "vietnameseCandidate": [
+        "quýt"
+      ],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q1111359",
+      "organismName": "Salvia officinalis",
+      "family": "Lamiaceae",
+      "genus": "Salvia",
+      "references": 156,
+      "structures": 446,
+      "vietnameseCandidate": [
+        "xô thơm"
+      ],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q1308044",
+      "organismName": "Artemisia annua",
+      "family": "Asteraceae",
+      "genus": "Artemisia",
+      "references": 155,
+      "structures": 556,
+      "vietnameseCandidate": [
+        "thanh hao hoa vàng"
+      ],
+      "asciiReview": [
+        "thanh hao"
+      ],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q42339",
+      "organismName": "Phaseolus vulgaris",
+      "family": "Fabaceae",
+      "genus": "Phaseolus",
+      "references": 154,
+      "structures": 663,
+      "vietnameseCandidate": [
+        "đậu cô ve",
+        "đậu cô-ve",
+        "đậu tây"
+      ],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q170461",
+      "organismName": "Azadirachta indica",
+      "family": "Meliaceae",
+      "genus": "Azadirachta",
+      "references": 153,
+      "structures": 449,
+      "vietnameseCandidate": [
+        "sầu đâu",
+        "sầu đông",
+        "xoan chịu hạn",
+        "xoan trắng",
+        "xoan ăn gỏi",
+        "xoan ấn độ"
+      ],
+      "asciiReview": [
+        "nim"
+      ],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q25237",
+      "organismName": "Pisum sativum",
+      "family": "Fabaceae",
+      "genus": "Pisum",
+      "references": 145,
+      "structures": 417,
+      "vietnameseCandidate": [
+        "đậu hà lan"
+      ],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q1000854",
+      "organismName": "Salvia miltiorrhiza",
+      "family": "Lamiaceae",
+      "genus": "Salvia",
+      "references": 144,
+      "structures": 204,
+      "vietnameseCandidate": [
+        "đan sâm"
+      ],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q37083",
+      "organismName": "Olea europaea",
+      "family": "Oleaceae",
+      "genus": "Olea",
+      "references": 133,
+      "structures": 274,
+      "vietnameseCandidate": [
+        "ô liu"
+      ],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q23400",
+      "organismName": "Allium sativum",
+      "family": "Amaryllidaceae",
+      "genus": "Allium",
+      "references": 128,
+      "structures": 232,
+      "vietnameseCandidate": [
+        "tỏi"
+      ],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q10998",
+      "organismName": "Solanum tuberosum",
+      "family": "Solanaceae",
+      "genus": "Solanum",
+      "references": 127,
+      "structures": 460,
+      "vietnameseCandidate": [
+        "khoai tây"
+      ],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q35625",
+      "organismName": "Zingiber officinale",
+      "family": "Zingiberaceae",
+      "genus": "Zingiber",
+      "references": 121,
+      "structures": 713,
+      "vietnameseCandidate": [
+        "gừng",
+        "sinh khương"
+      ],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q179729",
+      "organismName": "Taxus baccata",
+      "family": "Taxaceae",
+      "genus": "Taxus",
+      "references": 121,
+      "structures": 230,
+      "vietnameseCandidate": [
+        "thanh tùng châu âu",
+        "thanh tùng âu châu"
+      ],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q43084",
+      "organismName": "Piper nigrum",
+      "family": "Piperaceae",
+      "genus": "Piper",
+      "references": 120,
+      "structures": 432,
+      "vietnameseCandidate": [
+        "bạch cổ nguyệt",
+        "cây hồ tiêu",
+        "cổ nguyệt",
+        "hạt tiêu",
+        "hắc cổ nguyệt",
+        "hồ tiêu"
+      ],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q146212",
+      "organismName": "Brassica oleracea",
+      "family": "Brassicaceae",
+      "genus": "Brassica",
+      "references": 119,
+      "structures": 258,
+      "vietnameseCandidate": [
+        "cải bắp dại"
+      ],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q30056",
+      "organismName": "Daucus carota",
+      "family": "Apiaceae",
+      "genus": "Daucus",
+      "references": 118,
+      "structures": 416,
+      "vietnameseCandidate": [
+        "cà rốt dại"
+      ],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q131584",
+      "organismName": "Papaver somniferum",
+      "family": "Papaveraceae",
+      "genus": "Papaver",
+      "references": 118,
+      "structures": 108,
+      "vietnameseCandidate": [
+        "a phiến",
+        "anh túc",
+        "cây anh túc",
+        "thẩu"
+      ],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q161426",
+      "organismName": "Oryza sativa",
+      "family": "Poaceae",
+      "genus": "Oryza",
+      "references": 116,
+      "structures": 457,
+      "vietnameseCandidate": [
+        "cây lúa",
+        "lúa",
+        "lúa gạo",
+        "lúa nước"
+      ],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": [
+        "lúa"
+      ]
+    },
+    {
+      "qid": "Q186553",
+      "organismName": "Taxus wallichiana",
+      "family": "Taxaceae",
+      "genus": "Taxus",
+      "references": 109,
+      "structures": 382,
+      "vietnameseCandidate": [
+        "sam hạt đỏ lá dài",
+        "thông đỏ nam"
+      ],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q156106",
+      "organismName": "Medicago sativa",
+      "family": "Fabaceae",
+      "genus": "Medicago",
+      "references": 109,
+      "structures": 328,
+      "vietnameseCandidate": [
+        "cỏ linh lăng"
+      ],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q80024",
+      "organismName": "Citrus maxima",
+      "family": "Rutaceae",
+      "genus": "Citrus",
+      "references": 109,
+      "structures": 282,
+      "vietnameseCandidate": [
+        "bòng",
+        "bưởi",
+        "bưởi ta"
+      ],
+      "asciiReview": [
+        "citrus grandis"
+      ],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q23485",
+      "organismName": "Allium cepa",
+      "family": "Amaryllidaceae",
+      "genus": "Allium",
+      "references": 107,
+      "structures": 320,
+      "vietnameseCandidate": [
+        "hành tây"
+      ],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q42562",
+      "organismName": "Curcuma longa",
+      "family": "Zingiberaceae",
+      "genus": "Curcuma",
+      "references": 107,
+      "structures": 239,
+      "vietnameseCandidate": [
+        "nghệ"
+      ],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q803769",
+      "organismName": "Scutellaria baicalensis",
+      "family": "Lamiaceae",
+      "genus": "Scutellaria",
+      "references": 102,
+      "structures": 196,
+      "vietnameseCandidate": [
+        "hoàng cầm"
+      ],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q1196166",
+      "organismName": "Glycyrrhiza uralensis",
+      "family": "Fabaceae",
+      "genus": "Glycyrrhiza",
+      "references": 99,
+      "structures": 290,
+      "vietnameseCandidate": [
+        "cam thảo"
+      ],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q171497",
+      "organismName": "Helianthus annuus",
+      "family": "Asteraceae",
+      "genus": "Helianthus",
+      "references": 94,
+      "structures": 488,
+      "vietnameseCandidate": [
+        "hoa mặt trời",
+        "hoa quỳ",
+        "hướng dương"
+      ],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": [
+        "hoa quỳ"
+      ]
+    },
+    {
+      "qid": "Q275620",
+      "organismName": "Annona squamosa",
+      "family": "Annonaceae",
+      "genus": "Annona",
+      "references": 90,
+      "structures": 385,
+      "vietnameseCandidate": [
+        "mãng cầu dai",
+        "mãng cầu giai",
+        "mãng cầu ta"
+      ],
+      "asciiReview": [
+        "na",
+        "na dai",
+        "xylopia frutescens"
+      ],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q150064",
+      "organismName": "Citrus medica",
+      "family": "Rutaceae",
+      "genus": "Citrus",
+      "references": 90,
+      "structures": 319,
+      "vietnameseCandidate": [
+        "thanh yên"
+      ],
+      "asciiReview": [
+        "citrus limonimedica",
+        "citrus medica ssp. bajoura"
+      ],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q13188",
+      "organismName": "Punica granatum",
+      "family": "Lythraceae",
+      "genus": "Punica",
+      "references": 87,
+      "structures": 507,
+      "vietnameseCandidate": [
+        "cây lựu",
+        "lựu",
+        "quả lựu"
+      ],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q685336",
+      "organismName": "Piper longum",
+      "family": "Piperaceae",
+      "genus": "Piper",
+      "references": 87,
+      "structures": 112,
+      "vietnameseCandidate": [
+        "tiêu lốt"
+      ],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q238591",
+      "organismName": "Murraya paniculata",
+      "family": "Rutaceae",
+      "genus": "Murraya",
+      "references": 85,
+      "structures": 400,
+      "vietnameseCandidate": [
+        "nguyệt quới"
+      ],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    },
+    {
+      "qid": "Q165191",
+      "organismName": "Beta vulgaris",
+      "family": "Chenopodiaceae",
+      "genus": "Beta",
+      "references": 81,
+      "structures": 237,
+      "vietnameseCandidate": [
+        "củ cải ngọt"
+      ],
+      "asciiReview": [],
+      "rankPrefixed": [],
+      "ambiguousNames": []
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "inputs": {
+    "taxa": "gbif-pilot-20261220.tsv",
+    "taxaSha256": "134783f5c3236e39ed703d0673fdab6f39ca40a908540464c2b3ab5692a54269",
+    "snapshot": "gbif-pilot-vietnam-20261228",
+    "snapshotManifestSha256": "e31efdf9f2e472c1a0e655618db58a6323c613d9691c80355bed69cbe30341d5"
+  },
+  "pools": {
+    "A": {
+      "rows": 150,
+      "quota": 48,
+      "present": 53,
+      "absent": 91,
+      "undecided": 6,
+      "presentByWcvp": 29,
+      "presentByOtherLists": 46,
+      "presentByRecords": 49,
+      "rankWhenFullIfAllPresentAreInTheBook": 137,
+      "sameWithUndecided": 117
+    },
+    "B": {
+      "rows": 150,
+      "quota": 32,
+      "present": 111,
+      "absent": 30,
+      "undecided": 9,
+      "presentByWcvp": 84,
+      "presentByOtherLists": 88,
+      "presentByRecords": 95,
+      "rankWhenFullIfAllPresentAreInTheBook": 43,
+      "sameWithUndecided": 39
+    }
+  }
+}

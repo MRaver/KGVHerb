@@ -1,0 +1,34 @@
+{
+  "all300": {
+    "records": 67551,
+    "percent": {
+      "namesThePlant": 54.9,
+      "namesNoSpecies": 24.5,
+      "namesBoth": 9.4,
+      "namesAnotherSpecies": 6.4,
+      "ambiguousSynonym": 3.5,
+      "noText": 1.4
+    },
+    "openFullText": {
+      "recordsPercent": 3.1,
+      "papers": 249,
+      "papersPercent": 2.2
+    }
+  },
+  "first80": {
+    "records": 28059,
+    "percent": {
+      "namesThePlant": 53.4,
+      "namesNoSpecies": 28.3,
+      "namesBoth": 9.0,
+      "namesAnotherSpecies": 6.0,
+      "ambiguousSynonym": 1.9,
+      "noText": 1.4
+    },
+    "openFullText": {
+      "recordsPercent": 3.8,
+      "papers": 127,
+      "papersPercent": 2.4
+    }
+  }
+}

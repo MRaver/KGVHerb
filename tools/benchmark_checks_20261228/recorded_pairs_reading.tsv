@@ -1,0 +1,86 @@
+sample	item	organism_name	compound	doi	by_guide	note
+noSpeciesNamed	1	Oryza sativa	Carlinoside	10.1007/bf00989555	có	rice
+noSpeciesNamed	2	Eucalyptus globulus	Guaiacylglycerol	10.1002/cbdv.201100021	không	"the text is about ""Eucalyptus maideni"", a spelling the name rule does not know"
+noSpeciesNamed	3	Prunus avium	(-)-Matairesinol	10.1207/s15327914nc5402_5	không rõ	121 foods, none named for this plant
+noSpeciesNamed	4	Brassica rapa	Sinapic acid	10.1007/bf02671339	không rõ	rapeseed and mustard, several species
+noSpeciesNamed	5	Cannabis sativa	Hexadecanamide	10.1111/j.2042-7158.1977.tb11266.x	không rõ	genus name only; resin
+noSpeciesNamed	6	Triticum aestivum	2'-Deoxymugineic acid	10.1074/jbc.270.28.16549	có	wheat
+noSpeciesNamed	7	Capsicum annuum	N-Nitrosopyrrolidine	10.1016/0304-3835(88)90018-3	không rõ	dried chillies, not in fresh ones
+noSpeciesNamed	8	Pisum sativum	(-)-beta-Sitosterol	10.1042/bj0990735	có	pea
+noSpeciesNamed	9	Vitis vinifera	Fertaric acid	10.1021/jf980461s	có	grapevine
+noSpeciesNamed	10	Camellia sinensis	Aurochrome	10.1002/jsfa.2740580205	có	fresh leaf of tea
+noSpeciesNamed	11	Solanum tuberosum	iso-Diazepam	10.1016/0024-3205(91)90347-e	không rõ	plants, none named
+noSpeciesNamed	12	Helianthus annuus	Gossypol	10.1021/jf00124a027	không	okra and cottonseed
+noSpeciesNamed	13	Brassica oleracea	quercetin 3-O-sophoroside	10.3109/10715769709065782	có	broccoli
+noSpeciesNamed	14	Capsicum annuum	Choline	10.1002/ptr.2650010211	có	red pepper among seven spices
+noSpeciesNamed	15	Salvia officinalis	Kaempferol	10.1016/s0308-8146(01)00114-5	không rõ	after acid hydrolysis, 15 herbs
+noSpeciesNamed	16	Rauvolfia serpentina	(-)-Loganin	10.1016/s0031-9422(98)00733-x	không rõ	title only, no plant
+noSpeciesNamed	17	Camellia sinensis	Nicotine	10.1016/0278-6915(91)90109-k	không rõ	black and instant tea: processed
+noSpeciesNamed	18	Hypericum perforatum	Beta-Amyrin	10.1016/0378-8741(84)90002-3	không rõ	67 plants, none named
+noSpeciesNamed	19	Capsicum annuum	(-)-Secoisolariciresinol	10.1079/bjn20051371	không rõ	foods, none named for this plant
+noSpeciesNamed	20	Triticum aestivum	Procyanidin B2	10.1021/jf000549h	không rõ	56 foods, not this one
+noSpeciesNamed	21	Rosmarinus officinalis	Isorhamnetin	10.1016/s0308-8146(01)00114-5	không rõ	after acid hydrolysis, 15 herbs
+noSpeciesNamed	22	Camellia sinensis	Apigenin	10.1021/jf00032a015	không	not detected in any of the beverages
+noSpeciesNamed	23	Vitis vinifera	Physcion	10.1016/s0278-6915(99)00027-7	có	grape vine leaves
+noSpeciesNamed	24	Coffea arabica	Quercetin	10.1021/jf00032a015	không rõ	coffee: below 1 mg/L
+noSpeciesNamed	25	Hordeum vulgare	Vitamin E	10.1016/0955-2863(94)90086-8	không	only its succinate was isolated
+noSpeciesNamed	26	Camellia sinensis	(-)-Matairesinol	10.1207/s15327914nc5402_5	không rõ	121 foods, none named for this plant
+noSpeciesNamed	27	Vitis vinifera	Linoleic Acid	10.1051/ctv/20163101031	không rõ	fatty acid composition of esters
+noSpeciesNamed	28	Vitis vinifera	Astilbin	10.1021/jf991171u	có	grape stems
+noSpeciesNamed	29	Prunus avium	Harman	10.1002/(sici)1099-1565(199909/10)10:5<247::aid-pca465>3.0.co;2-9	không rõ	medicinal and edible plants, none named
+noSpeciesNamed	30	Brassica rapa	Emodin	10.1016/s0278-6915(99)00027-7	không rõ	vegetables, not this one
+noSpeciesNamed	31	Hordeum vulgare	Tryptamine	10.1271/bbb.58.1723	có	barley leaves after UV light
+noSpeciesNamed	32	Brassica rapa	Folic Acid	10.1016/s0308-8146(96)00318-4	không	only the unit of the results
+noSpeciesNamed	33	Vicia faba	Phytate	10.1002/pca.2800050505	có	broad beans
+noSpeciesNamed	34	Daucus carota	Carbofuran	10.1021/jf00108a006	không	a pesticide; its metabolite in carrots
+noSpeciesNamed	35	Nicotiana tabacum	Succinamopine	10.1128/jb.157.2.357-362.1984	không rõ	crown gall tumours, plant not named
+noSpeciesNamed	36	Rauvolfia serpentina	Methylursubin	10.1016/0031-9422(95)00330-a	không rõ	"""Rauwolfia"": a spelling the name rule does not know; made from a compound that was fed"
+noSpeciesNamed	37	Daucus carota	Procyanidin B2	10.1021/jf000549h	không rõ	56 foods, not this one
+noSpeciesNamed	38	Triticum aestivum	Gramine	10.1016/s0031-9422(00)81728-8	không rõ	barley and wheat, title only
+noSpeciesNamed	39	Coffea arabica	Acetaldehyde	10.1021/jf00035a028	không rõ	14 foods, none named
+noSpeciesNamed	40	Vitis vinifera	Castavinol	10.1016/0040-4039(96)01761-3	không rõ	wine: processed
+noSpeciesNamed	41	Oryza sativa	2-Acetyl-1-pyrroline	10.6013/jbrewsocjapan1988.85.350	có	rice
+noSpeciesNamed	42	Vicia faba	7,4'-Dihydroxyflavone	10.1021/jf00002a006	có	broad bean pods
+noSpeciesNamed	43	Glycine max	Gossypol	10.1021/jf00124a027	không	okra and cottonseed
+noSpeciesNamed	44	Chrozophora plicata	Linoleic Acid	10.1002/lipi.19800820608	không rõ	eight species, one other is named
+noSpeciesNamed	45	Vitis vinifera	(+)-alpha-Terpineol	10.1111/j.1365-2621.1994.tb06919.x	không rõ	only as the start of a reaction at pH 3
+threeOrMorePlantsListed	1	Cullen corylifolium	Psoralenoside	10.1248/cpb.54.714	có	
+threeOrMorePlantsListed	2	Carthamus tinctorius	Helianol	10.1016/s0031-9422(96)00343-3	có	
+threeOrMorePlantsListed	3	Eucalyptus globulus	Sinapaldehyde	10.1515/hfsg.1995.49.5.411	có	
+threeOrMorePlantsListed	4	Murraya exotica	Murrangatin	10.1248/cpb.35.4277	không	only its acetate
+threeOrMorePlantsListed	5	Artemisia dracunculus	Pellitorine	10.1016/s0031-9422(01)00347-8	có	
+threeOrMorePlantsListed	6	Astragalus membranaceus	acetylastragaloside I	10.1248/cpb.31.698	có	
+threeOrMorePlantsListed	7	Glycyrrhiza glabra	3,4-Didehydroglabridin	10.1248/cpb.53.847	có	
+threeOrMorePlantsListed	8	Brassica rapa	Gluconapoleiferin	10.1016/j.phytochem.2006.11.017	có	
+threeOrMorePlantsListed	9	Erythrina abyssinica	Abyssinone V 4'-methyl ether	10.1021/np9703048	có	
+threeOrMorePlantsListed	10	Astragalus membranaceus	Gamma-Aminobutyric Acid	10.1055/s-0028-1097733	có	
+threeOrMorePlantsListed	11	Euphorbia peplus	Germanicol	10.1515/znc-1988-11-1202	không rõ	"three species, ""distinctive variations"""
+threeOrMorePlantsListed	12	Citrus unshiu	(+)-alpha-Terpineol	10.2503/jjshs.53.141	có	
+threeOrMorePlantsListed	13	Annona cherimola	Squamocin	10.1016/s0031-9422(99)00002-3	có	
+threeOrMorePlantsListed	14	Brassica oleracea	Gluconapoleiferin	10.1007/s10886-013-0338-4	có	
+threeOrMorePlantsListed	15	Euphorbia guyoniana	Cycloartenol	10.1016/j.phytochem.2007.01.017	có	
+threeOrMorePlantsListed	16	Citrus unshiu	Eriocitrin	10.1080/00021369.1979.10863651	không rõ	hybrids of the plant
+threeOrMorePlantsListed	17	Brassica oleracea	Glycine	10.1021/jf00044a010	không rõ	several plants together
+threeOrMorePlantsListed	18	Glycyrrhiza uralensis	Oxypaeoniflorin	10.1002/jssc.201400522	không	a compound of Paeonia lactiflora in the same text
+threeOrMorePlantsListed	19	Helianthus annuus	Ayapin	10.1016/s0031-9422(00)94505-9	có	
+threeOrMorePlantsListed	20	Camellia sinensis	Taraxasterol	10.1007/bf02534064	có	
+threeOrMorePlantsListed	21	Mallotus japonicus	Norbergenin	10.1016/0031-9422(90)89047-d	không	only its gallic acid esters
+threeOrMorePlantsListed	22	Mallotus japonicus	Mallonin	10.1248/cpb.37.2063	có	
+threeOrMorePlantsListed	23	Stephania cephalantha	Aknadinine	10.1021/np960080d	có	
+threeOrMorePlantsListed	24	Rosmarinus officinalis	Rofficerone	10.1055/s-2006-959670	có	
+threeOrMorePlantsListed	25	Prunus persica	Dehydrovomifoliol	10.1021/jf00004a032	không rõ	three fruits together; set free from glycosides
+threeOrMorePlantsListed	26	Valeriana officinalis	Kessane	10.1002/(sici)1099-1026(199709/10)12:5<359::aid-ffj660>3.0.co;2-g	có	
+threeOrMorePlantsListed	27	Tanacetum vulgare	Apigenin	10.1016/s0031-9422(99)00021-7	không	found in Tanacetum parthenium; this plant has the glucuronide
+threeOrMorePlantsListed	28	Apium graveolens	Phellopterin	10.1007/bf00993733	không rõ	"""five of these"" occur in the plant"
+threeOrMorePlantsListed	29	Glycyrrhiza uralensis	Sophoraflavanone B	10.1248/cpb.51.1147	có	
+threeOrMorePlantsListed	30	Codiaeum variegatum	Propionylcholine	10.1111/j.1399-3054.1984.tb04583.x	có	
+threeOrMorePlantsListed	31	Sesamum indicum	Citrostadienol	10.1002/jsfa.2740590309	có	
+threeOrMorePlantsListed	32	Glycyrrhiza glabra	Astragalin	10.1021/np050034q	có	
+threeOrMorePlantsListed	33	Croton ruizianus	Flavinantine	10.1021/np970399d	có	
+threeOrMorePlantsListed	34	Citrus medica	Etrogol	10.1248/cpb.36.3292	không rõ	several Citrus plants together
+threeOrMorePlantsListed	35	Rosmarinus officinalis	Diosmin	10.1021/jf040078p	có	
+threeOrMorePlantsListed	36	Eucalyptus globulus	(+)-alpha-Phellandrene	10.1080/10412905.1992.9698059	có	
+threeOrMorePlantsListed	37	Stephania cephalantha	Dehydrocrebanine	10.1248/yakushi1947.101.10_951	có	
+threeOrMorePlantsListed	38	Citrus reticulata	Phytol	10.3390/molecules21060814	không rõ	a hybrid of the plant
+threeOrMorePlantsListed	39	Cullen corylifolium	Bakuchalcone	10.1016/0031-9422(82)83076-8	có	
+threeOrMorePlantsListed	40	Eleutherococcus senticosus	Stigmasterol	10.1016/j.phytochem.2005.02.016	có	

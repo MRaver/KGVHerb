@@ -1,0 +1,20 @@
+{
+  "otherPairs": {
+    "total": 1690,
+    "namedSpeciesListedForThePaper": 1516,
+    "namedSpeciesNotListed": 174
+  },
+  "otherRecordsByWhatIsListedForTheNamedSpecies": {
+    "total": 4493,
+    "sameSkeletonOtherStereoForm": 1312,
+    "onlyOtherCompounds": 708,
+    "sameCompound": 1919,
+    "namedSpeciesNotListed": 554
+  },
+  "recordsWithoutStereochemistryPercent": {
+    "noText": 46.8,
+    "none": 45.5,
+    "other": 64.9,
+    "own": 33.9
+  }
+}

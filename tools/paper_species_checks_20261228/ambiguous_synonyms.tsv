@@ -1,0 +1,160 @@
+row	organism_name	synonym_in_text	verdict	papers	gbif_species
+B-101	Cullen corylifolium	Psoralea corylifolia	thisSpeciesOnly	50	Cullen corylifolium
+B-41	Melia azedarach	Melia toosendan	thisSpeciesOnly	28	Melia azedarach
+B-105	Eleutherococcus senticosus	Acanthopanax senticosus	thisSpeciesOnly	26	Eleutherococcus senticosus
+B-9	Morus alba	Morus lhou	thisSpeciesOnly	17	Morus alba
+B-46	Citrus medica	Citrus hassaku	thisSpeciesOnly	16	Citrus medica
+B-127	Senna sophera	Cassia torosa	thisSpeciesOnly	15	Senna sophera
+B-138	Picrasma quassioides	Picrasma ailanthoides	thisSpeciesOnly	15	Picrasma quassioides
+B-77	Matricaria chamomilla	Chamomilla recutita	thisSpeciesOnly	15	Matricaria chamomilla
+B-1	Catharanthus roseus	Vinca rosea	thisSpeciesOnly	14	Catharanthus roseus
+B-78	Chamomilla recutita	Matricaria chamaemilla	thisSpeciesOnly	14	Matricaria chamomilla
+B-78	Chamomilla recutita	Matricaria chamomilla	thisSpeciesOnly	14	Matricaria chamomilla
+B-99	Senna alexandrina	Cassia angustifolia	thisSpeciesOnly	14	Senna alexandrina
+A-27	Croton kongensis	Croton tonkinensis	thisSpeciesOnly	13	Croton kongensis
+A-13	Euphorbia maculata	Euphorbia supina	thisSpeciesOnly	12	Euphorbia maculata
+B-134	Curcuma aromatica	Curcuma wenyujin	thisSpeciesOnly	12	Curcuma aromatica
+B-73	Isodon rubescens	Rabdosia rubescens	thisSpeciesOnly	12	Isodon rubescens
+B-77	Matricaria chamomilla	Matricaria recutita	thisSpeciesOnly	12	Matricaria chamomilla
+B-78	Chamomilla recutita	Matricaria recutita	thisSpeciesOnly	12	Matricaria chamomilla
+A-18	Triadica sebifera	Sapium sebiferum	thisSpeciesOnly	11	Triadica sebifera
+B-141	Senna alata	Cassia alata	thisSpeciesOnly	11	Senna alata
+B-144	Piper retrofractum	Piper chaba	thisSpeciesOnly	11	Piper retrofractum
+A-49	Euphorbia polycaulis	Euphorbia decipiens	thisSpeciesOnly	10	Euphorbia polycaulis
+B-92	Brucea javanica	Rhus javanica	thisSpeciesOnly	10	Brucea javanica
+B-83	Tabernaemontana divaricata	Ervatamia coronaria	thisSpeciesOnly	9	Tabernaemontana divaricata
+B-22	Tripterygium wilfordii	Tripterygium regelii	thisSpeciesOnly	8	Tripterygium wilfordii
+B-38	Curcuma longa	Curcuma domestica	thisSpeciesOnly	8	Curcuma longa
+A-72	Vernicia fordii	Aleurites fordii	thisSpeciesOnly	7	Vernicia fordii
+A-74	Croton bonplandianus	Croton sparsiflorus	thisSpeciesOnly	7	Croton bonplandianus
+B-22	Tripterygium wilfordii	Tripterygium hypoglaucum	thisSpeciesOnly	7	Tripterygium wilfordii
+B-111	Buxus sempervirens	Buxus hyrcana	thisSpeciesOnly	6	Buxus sempervirens
+B-114	Paeonia lactiflora	Paeonia albiflora	thisSpeciesOnly	6	Paeonia lactiflora
+B-127	Senna sophera	Cassia sophera	thisSpeciesOnly	6	Senna sophera
+B-129	Glycosmis pentaphylla	Glycosmis arborea	thisSpeciesOnly	6	Glycosmis pentaphylla
+B-80	Lupinus albus	Lupinus termis	thisSpeciesOnly	6	Lupinus albus
+B-88	Prunus persica	Persica vulgaris	thisSpeciesOnly	6	Prunus persica
+A-111	Falconeria insignis	Sapium insigne	thisSpeciesOnly	5	Falconeria insignis
+A-46	Suregada multiflora	Gelonium multiflorum	thisSpeciesOnly	5	Suregada multiflora
+B-121	Murraya koenigii	Murraya siamensis	thisSpeciesOnly	5	Murraya koenigii
+B-4	Camellia sinensis	Thea sinensis	thisSpeciesOnly	5	Camellia sinensis
+B-96	Erythrina variegata	Erythrina orientalis	thisSpeciesOnly	5	Erythrina variegata
+A-124	Cnidoscolus quercifolius	Cnidoscolus phyllacanthus	thisSpeciesOnly	4	Cnidoscolus quercifolius
+A-141	Shirakiopsis indica	Sapium indicum	thisSpeciesOnly	4	Shirakiopsis indica
+A-106	Euphorbia tithymaloides	Pedilanthus tithymaloides	thisSpeciesOnly	3	Euphorbia tithymaloides
+A-54	Croton grewioides	Croton zehntneri	thisSpeciesOnly	3	Croton grewioides
+B-108	Tabernaemontana corymbosa	Ervatamia yunnanensis	thisSpeciesOnly	3	Tabernaemontana corymbosa
+B-35	Citrus maxima	Citrus decumana	thisSpeciesOnly	3	Citrus maxima
+B-94	Tanacetum parthenium	Chrysanthemum parthenium	thisSpeciesOnly	3	Tanacetum parthenium
+B-99	Senna alexandrina	Cassia senna	thisSpeciesOnly	3	Senna alexandrina
+A-134	Trigonostemon flavidus	Trigonostemon heterophyllus	thisSpeciesOnly	2	Trigonostemon flavidus
+A-16	Euphorbia micractina	Euphorbia wangii	thisSpeciesOnly	2	Euphorbia micractina
+A-24	Euphorbia jolkinii	Euphorbia nematocypha	thisSpeciesOnly	2	Euphorbia jolkinii
+A-89	Croton pulegiodorus	Croton regelianus	thisSpeciesOnly	2	Croton pulegiodorus
+B-106	Ailanthus altissima	Ailanthus vilmoriniana	thisSpeciesOnly	2	Ailanthus altissima
+B-110	Psidium guajava	Psidium guava	thisSpeciesOnly	2	Psidium guajava
+B-136	Datura metel	Datura fastuosa	thisSpeciesOnly	2	Datura metel
+B-144	Piper retrofractum	Piper officinarum	thisSpeciesOnly	2	Piper retrofractum
+B-17	Azadirachta indica	Melia azadirachta	thisSpeciesOnly	2	Azadirachta indica
+B-38	Curcuma longa	Curcuma ochrorhiza	thisSpeciesOnly	2	Curcuma longa
+B-44	Perilla frutescens	Perilla ocymoides	thisSpeciesOnly	2	Perilla frutescens
+B-79	Glycyrrhiza inflata	Glycyrrhiza eurycarpa	thisSpeciesOnly	2	Glycyrrhiza inflata
+B-83	Tabernaemontana divaricata	Ervatamia divaricata	thisSpeciesOnly	2	Tabernaemontana divaricata
+B-83	Tabernaemontana divaricata	Tabernaemontana coronaria	thisSpeciesOnly	2	Tabernaemontana divaricata
+B-90	Astragalus mongholicus	Astragalus propinquus	thisSpeciesOnly	2	Astragalus mongholicus
+B-92	Brucea javanica	Brucea amarissima	thisSpeciesOnly	2	Brucea javanica
+A-112	Euphorbia hyssopifolia	Chamaesyce hyssopifolia	thisSpeciesOnly	1	Euphorbia hyssopifolia
+A-113	Croton argyrophyllus	Croton argyroglossus	thisSpeciesOnly	1	Croton argyrophyllus
+A-115	Euphorbia trigona	Euphorbia hermentiana	thisSpeciesOnly	1	Euphorbia trigona
+A-146	Excoecaria cochinchinensis	Excoecaria bicolor	thisSpeciesOnly	1	Excoecaria cochinchinensis
+A-18	Triadica sebifera	Stillingia sebifera	thisSpeciesOnly	1	Triadica sebifera
+A-24	Euphorbia jolkinii	Euphorbia formosana	thisSpeciesOnly	1	Euphorbia jolkinii
+A-32	Manihot esculenta	Manihot utilissima	thisSpeciesOnly	1	Manihot esculenta
+A-38	Euphorbia pulcherrima	Poinsettia pulcherrima	thisSpeciesOnly	1	Euphorbia pulcherrima
+A-64	Euphorbia prostrata	Chamaesyce prostrata	thisSpeciesOnly	1	Euphorbia prostrata
+A-65	Euphorbia chamaesyce	Euphorbia canescens	thisSpeciesOnly	1	Euphorbia chamaesyce
+A-68	Chrozophora plicata	Chrozophora prostrata	thisSpeciesOnly	1	Chrozophora plicata
+A-86	Euphorbia macroclada	Euphorbia tinctoria	thisSpeciesOnly	1	Euphorbia macroclada
+B-106	Ailanthus altissima	Ailanthus glandulosa	thisSpeciesOnly	1	Ailanthus altissima
+B-106	Ailanthus altissima	Ailanthus giraldii	thisSpeciesOnly	1	Ailanthus altissima
+B-108	Tabernaemontana corymbosa	Ervatamia hirta	thisSpeciesOnly	1	Tabernaemontana corymbosa
+B-108	Tabernaemontana corymbosa	Ervatamia corymbosa	thisSpeciesOnly	1	Tabernaemontana corymbosa
+B-108	Tabernaemontana corymbosa	Ervatamia chinensis	thisSpeciesOnly	1	Tabernaemontana corymbosa
+B-111	Buxus sempervirens	Buxus colchica	thisSpeciesOnly	1	Buxus sempervirens
+B-130	Artemisia dracunculus	Artemisia dracunculoides	thisSpeciesOnly	1	Artemisia dracunculus
+B-135	Cinnamomum burmanni	Cinnamomum macrostemon	thisSpeciesOnly	1	Cinnamomum burmanni
+B-17	Azadirachta indica	Melia indica	thisSpeciesOnly	1	Azadirachta indica
+B-22	Tripterygium wilfordii	Tripterygium forrestii	thisSpeciesOnly	1	Tripterygium wilfordii
+B-33	Oryza sativa	Oryza aristata	thisSpeciesOnly	1	Oryza sativa
+B-38	Curcuma longa	Curcuma soloensis	thisSpeciesOnly	1	Curcuma longa
+B-46	Citrus medica	Citrus lumia	thisSpeciesOnly	1	Citrus medica
+B-69	Withania somnifera	Withania obtusifolia	thisSpeciesOnly	1	Withania somnifera
+B-9	Morus alba	Morus multicaulis	thisSpeciesOnly	1	Morus alba
+B-92	Brucea javanica	Brucea sumatrensis	thisSpeciesOnly	1	Brucea javanica
+B-92	Brucea javanica	Brucea sumatrana	thisSpeciesOnly	1	Brucea javanica
+B-99	Senna alexandrina	Cassia acutifolia	thisSpeciesOnly	1	Senna alexandrina
+B-124	Astragalus trimestris	Astragalus membranaceus	alsoAnotherSpecies	35	Astragalus mongholicus; Astragalus trimestris
+B-90	Astragalus mongholicus	Astragalus membranaceus	alsoAnotherSpecies	34	Astragalus mongholicus; Astragalus trimestris
+B-6	Solanum lycopersicum	Lycopersicon esculentum	alsoAnotherSpecies	30	Solanum lycopersicoides; Solanum lycopersicum
+B-11	Citrus reticulata	Citrus unshiu	alsoAnotherSpecies	26	Citrus aurantium; Citrus reticulata
+B-135	Cinnamomum burmanni	Cinnamomum cassia	alsoAnotherSpecies	26	Cinnamomum burmanni; Cinnamomum cassia; Neolitsea cassia
+B-50	Murraya paniculata	Murraya exotica	alsoAnotherSpecies	22	Aglaia odorata; Glycosmis pentaphylla; Murraya paniculata
+B-120	Pongamia pinnata	Pongamia glabra	alsoAnotherSpecies	20	Pongamia glabra; Pongamia pinnata
+B-35	Citrus maxima	Citrus grandis	alsoAnotherSpecies	17	Citrus grandis; Citrus maxima
+B-43	Brassica rapa	Brassica campestris	alsoAnotherSpecies	17	Brassica campestris; Brassica rapa
+A-37	Mallotus nudiflorus	Trewia nudiflora	alsoAnotherSpecies	12	Mallotus nudiflorus; Trewia nudiflora
+A-47	Chrozophora oblongifolia	Croton oblongifolius	alsoAnotherSpecies	10	Chrozophora oblongifolia; Chrozophora tinctoria; Croton oblongifolius; Croton persimilis
+B-129	Glycosmis pentaphylla	Murraya exotica	alsoAnotherSpecies	10	Aglaia odorata; Glycosmis pentaphylla; Murraya paniculata
+B-134	Curcuma aromatica	Curcuma zedoaria	alsoAnotherSpecies	10	Curcuma aromatica; Curcuma zedoaria
+B-139	Scutellaria barbata	Scutellaria rivularis	alsoAnotherSpecies	9	Scutellaria barbata; Scutellaria rivularis
+B-46	Citrus medica	Citrus sudachi	alsoAnotherSpecies	9	Citrus japonica; Citrus medica
+B-28	Zingiber officinale	Zingiber aromaticum	alsoAnotherSpecies	5	Zingiber officinale; Zingiber zerumbet
+A-112	Euphorbia hyssopifolia	Euphorbia serrulata	alsoAnotherSpecies	4	Euphorbia bifida; Euphorbia hyssopifolia; Euphorbia stricta
+A-116	Euphorbia burmanni	Euphorbia biglandulosa	alsoAnotherSpecies	4	Euphorbia burmanni; Euphorbia nicaeensis; Euphorbia rigida
+A-137	Euphorbia stricta	Euphorbia serrulata	alsoAnotherSpecies	4	Euphorbia bifida; Euphorbia hyssopifolia; Euphorbia stricta
+A-138	Euphorbia bifida	Euphorbia serrulata	alsoAnotherSpecies	4	Euphorbia bifida; Euphorbia hyssopifolia; Euphorbia stricta
+A-34	Euphorbia rigida	Euphorbia biglandulosa	alsoAnotherSpecies	4	Euphorbia burmanni; Euphorbia nicaeensis; Euphorbia rigida
+B-15	Phaseolus vulgaris	Phaseolus multiflorus	alsoAnotherSpecies	4	Phaseolus coccineus; Phaseolus vulgaris
+B-39	Scutellaria baicalensis	Scutellaria speciosa	alsoAnotherSpecies	4	Scutellaria aurata; Scutellaria baicalensis
+B-45	Annona squamosa	Annona glabra	alsoAnotherSpecies	4	Annona glabra; Annona squamosa
+B-85	Digitalis lanata	Digitalis orientalis	alsoAnotherSpecies	4	Digitalis grandiflora; Digitalis lamarckii; Digitalis lanata
+B-96	Erythrina variegata	Erythrina indica	alsoAnotherSpecies	4	Erythrina indica; Erythrina variegata
+A-131	Croton nitens	Croton eluteria	alsoAnotherSpecies	3	Croton eluteria; Croton nitens
+A-68	Chrozophora plicata	Chrozophora obliqua	alsoAnotherSpecies	3	Chrozophora plicata; Chrozophora tinctoria
+B-135	Cinnamomum burmanni	Cinnamomum sieboldii	alsoAnotherSpecies	3	Cinnamomum burmanni; Cinnamomum sieboldii
+B-31	Daucus carota	Daucus glaber	alsoAnotherSpecies	3	Ammi majus; Daucus carota; Daucus littoralis
+B-41	Melia azedarach	Melia dubia	alsoAnotherSpecies	3	Melia azedarach; Melia dubia
+B-52	Prunus avium	Prunus dulcis	alsoAnotherSpecies	3	Prunus amygdalus; Prunus avium
+B-75	Solanum melongena	Solanum indicum	alsoAnotherSpecies	3	Solanum melongena; Solanum violaceum
+A-118	Croton aromaticus	Croton laccifer	alsoAnotherSpecies	2	Croton aromaticus; Macaranga tanarius
+A-36	Macaranga tanarius	Croton laccifer	alsoAnotherSpecies	2	Croton aromaticus; Macaranga tanarius
+A-36	Macaranga tanarius	Croton lacciferus	alsoAnotherSpecies	2	Croton lacciferus; Macaranga tanarius
+A-95	Euphorbia terracina	Euphorbia obtusifolia	alsoAnotherSpecies	2	Euphorbia lamarckii; Euphorbia paradoxa; Euphorbia terracina
+B-11	Citrus reticulata	Citrus nobilis	alsoAnotherSpecies	2	Citrus aurantium; Citrus reticulata
+B-11	Citrus reticulata	Citrus poonensis	alsoAnotherSpecies	2	Citrus aurantium; Citrus reticulata
+B-111	Buxus sempervirens	Buxus macrophylla	alsoAnotherSpecies	2	Buxus macrophylla; Buxus sempervirens
+B-136	Datura metel	Datura alba	alsoAnotherSpecies	2	Datura leichhardtii; Datura metel
+B-144	Piper retrofractum	Piper longum	alsoAnotherSpecies	2	Piper longum; Piper retrofractum
+B-46	Citrus medica	Citrus mitis	alsoAnotherSpecies	2	Citrus medica; Citrus microcarpa
+B-48	Piper longum	Piper sarmentosum	alsoAnotherSpecies	2	Piper longum; Piper sarmentosum
+B-71	Thalictrum minus	Thalictrum longipedunculatum	alsoAnotherSpecies	2	Thalictrum minus; Thalictrum rhynchocarpum
+B-80	Lupinus albus	Lupinus hirsutus	alsoAnotherSpecies	2	Lupinus albus; Lupinus hirsutus; Lupinus pilosus
+A-19	Croton tiglium	Croton arboreus	alsoAnotherSpecies	1	Croton arboreus; Croton tiglium
+A-7	Euphorbia fischeriana	Euphorbia lathyris	alsoAnotherSpecies	1	Euphorbia fischeriana; Euphorbia lathyris
+B-11	Citrus reticulata	Citrus tankan	alsoAnotherSpecies	1	Citrus aurantium; Citrus reticulata
+B-117	Tanacetum vulgare	Tanacetum boreale	alsoAnotherSpecies	1	Tanacetum bipinnatum; Tanacetum boreale; Tanacetum vulgare
+B-145	Erythrina abyssinica	Erythrina suberosa	alsoAnotherSpecies	1	Erythrina abyssinica; Erythrina suberosa
+B-18	Capsicum annuum	Capsicum baccatum	alsoAnotherSpecies	1	Capsicum annuum; Capsicum baccatum; Capsicum frutescens
+B-23	Glycyrrhiza glabra	Glycyrrhiza echinata	alsoAnotherSpecies	1	Glycyrrhiza echinata; Glycyrrhiza glabra
+B-3	Vitis vinifera	Vitis labrusca	alsoAnotherSpecies	1	Ampelocissus tomentosa; Vitis aestivalis; Vitis coignetiae; Vitis labrusca; Vitis vinifera
+B-30	Brassica oleracea	Brassica alba	alsoAnotherSpecies	1	Brassica alba; Brassica oleracea; Sinapis alba
+B-34	Medicago sativa	Medicago falcata	alsoAnotherSpecies	1	Medicago falcata; Medicago sativa
+B-35	Citrus maxima	Citrus pyriformis	alsoAnotherSpecies	1	Citrus maxima; Citrus medica
+B-46	Citrus medica	Citrus pyriformis	alsoAnotherSpecies	1	Citrus maxima; Citrus medica
+B-65	Eucalyptus globulus	Eucalyptus gigantea	alsoAnotherSpecies	1	Eucalyptus delegatensis; Eucalyptus globulus
+B-74	Brassica napus	Brassica napobrassica	alsoAnotherSpecies	1	Brassica napobrassica; Brassica napobrassica; Brassica napus
+B-82	Malus domestica	Malus pumila	alsoAnotherSpecies	1	Malus domestica; Malus orientalis
+B-83	Tabernaemontana divaricata	Tabernaemontana citrifolia	alsoAnotherSpecies	1	Tabernaemontana citrifolia; Tabernaemontana divaricata; Tabernaemontana pandacaqui
+A-1	Euphorbia hirta	Euphorbia pilulifera	anotherSpeciesOnly	1	Euphorbia parviflora; Euphorbia pilulifera
+B-64	Rauvolfia serpentina	Rauwolfia serpentina	unknown	36	
+B-35	Citrus maxima	Citrus decumanus	unknown	3	

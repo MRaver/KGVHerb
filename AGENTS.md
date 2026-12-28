@@ -6,7 +6,8 @@ Develop an evidence-grounded GraphRAG system for Vietnamese medicinal plants usi
 
 ## Environment
 - Windows 11
-- Root: D:\vietherb_rag
+- Root: D:\KGVHerb (moved from D:\vietherb_rag; historical manifests keep the old path)
+- Ontology source: src/VHO.owl
 - Python: 3.15
 - RDFLib: 7.6.0
 - Neo4j driver: 6.4.1

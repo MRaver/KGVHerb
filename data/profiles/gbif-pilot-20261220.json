@@ -1,0 +1,331 @@
+{
+  "snapshot": "gbif-pilot-20261220",
+  "snapshotManifestSha256": "2b4bac7cdcfa048a813dca85e2e5e99bed8a5f90f280b3a0f686d82dcf84b11f",
+  "backbone": {
+    "datasetKey": "d7dddbf4-2cf0-4f39-9b2a-bb099caae36c",
+    "title": "GBIF Backbone Taxonomy",
+    "doi": "10.15468/39omei",
+    "pubDate": "2023-08-28T00:00:00.000+00:00",
+    "modified": "2023-11-17T17:05:37.477+00:00"
+  },
+  "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+  "taxa": 300,
+  "tally": {
+    "lotusKeyStatus:ACCEPTED": 263,
+    "lotusKeyStatus:DOUBTFUL": 6,
+    "lotusKeyStatus:HETEROTYPIC_SYNONYM": 6,
+    "lotusKeyStatus:HOMOTYPIC_SYNONYM": 2,
+    "lotusKeyStatus:NO_LOTUS_GBIF_ID": 4,
+    "lotusKeyStatus:PROPARTE_SYNONYM": 2,
+    "lotusKeyStatus:SYNONYM": 17,
+    "matchType:EXACT": 290,
+    "matchType:FUZZY": 2,
+    "matchType:HIGHERRANK": 7,
+    "matchType:NONE": 1,
+    "resolution:agree": 278,
+    "resolution:conflict": 5,
+    "resolution:lotusOnly": 7,
+    "resolution:matchOnly": 7,
+    "resolution:unresolved": 3,
+    "vhoMapping:family": 141,
+    "vhoMapping:genus": 143,
+    "vhoMapping:species": 1
+  },
+  "resolutionPolicy": "Conservative resolution of one LOTUS organism to a backbone accepted usage. agree : LOTUS key's accepted usage == strict EXACT name match's accepted usage matchOnly : LOTUS key missing or DOUBTFUL, and the strict name match is EXACT/ACCEPTED lotusOnly : LOTUS key resolves but the name does not match exactly (homonyms, higher-rank match) -> review conflict : both resolve, to different usages -> review unresolved: neither resolves -> review Returns (resolution, accepted key or None, genus, family).",
+  "vhoMappingPolicy": "First VHO class whose name equals the backbone accepted species, genus or family name (names: rank -> name), tried in that order. A species or genus hit is refused unless the VHO class lies under the same family as the backbone record (compared with family_key): one spelling can name unrelated taxa, e.g. VHO's plant genus anabaena (Anabaena A.Juss., Euphorbiaceae; GBIF: synonym of Romanoa Trevis.) and the cyanobacterium Anabaena (Nostocaceae). A key shared by several VHO classes is refused as ambiguous. Returns (mapping, refusal notes); refusals are for review.",
+  "needsReview": [
+    {
+      "pool": "A",
+      "rank": "6",
+      "qid": "Q148882",
+      "organism_name": "Euphorbia esula",
+      "lotus_gbif_id": "3064250",
+      "lotus_key_status": "HOMOTYPIC_SYNONYM",
+      "lotus_accepted_name": "Euphorbia esula Kotschy ex Boiss., 1862",
+      "match_type": "EXACT",
+      "match_status": "ACCEPTED",
+      "resolution": "conflict"
+    },
+    {
+      "pool": "A",
+      "rank": "28",
+      "qid": "Q13113095",
+      "organism_name": "Trewia nudiflora",
+      "lotus_gbif_id": "3062562",
+      "lotus_key_status": "SYNONYM",
+      "lotus_accepted_name": "Mallotus nudiflorus (L.) Kulju & Welzen",
+      "match_type": "EXACT",
+      "match_status": "ACCEPTED",
+      "resolution": "conflict"
+    },
+    {
+      "pool": "A",
+      "rank": "35",
+      "qid": "Q160566",
+      "organism_name": "Euphorbia virgata",
+      "lotus_gbif_id": "3064308",
+      "lotus_key_status": "HETEROTYPIC_SYNONYM",
+      "lotus_accepted_name": "Euphorbia lamarckii Sweet",
+      "match_type": "EXACT",
+      "match_status": "ACCEPTED",
+      "resolution": "conflict"
+    },
+    {
+      "pool": "A",
+      "rank": "52",
+      "qid": "Q15386145",
+      "organism_name": "Euphorbia jaxartica",
+      "lotus_gbif_id": "3064310",
+      "lotus_key_status": "SYNONYM",
+      "lotus_accepted_name": "Euphorbia virgata Waldst. & Kit.",
+      "match_type": "HIGHERRANK",
+      "match_status": "DOUBTFUL",
+      "resolution": "lotusOnly"
+    },
+    {
+      "pool": "A",
+      "rank": "83",
+      "qid": "Q104253278",
+      "organism_name": "Mallotus philippinensis",
+      "lotus_gbif_id": "8790134",
+      "lotus_key_status": "ACCEPTED",
+      "lotus_accepted_name": "Mallotus philippinensis",
+      "match_type": "NONE",
+      "match_status": "",
+      "resolution": "lotusOnly"
+    },
+    {
+      "pool": "A",
+      "rank": "105",
+      "qid": "Q28934900",
+      "organism_name": "Chrozophora obliqua",
+      "lotus_gbif_id": "",
+      "lotus_key_status": "NO_LOTUS_GBIF_ID",
+      "lotus_accepted_name": "",
+      "match_type": "HIGHERRANK",
+      "match_status": "ACCEPTED",
+      "resolution": "unresolved"
+    },
+    {
+      "pool": "B",
+      "rank": "12",
+      "qid": "Q20686225",
+      "organism_name": "Citrus deliciosa",
+      "lotus_gbif_id": "3832414",
+      "lotus_key_status": "PROPARTE_SYNONYM",
+      "lotus_accepted_name": "Citrus ×aurantium L.",
+      "match_type": "HIGHERRANK",
+      "match_status": "ACCEPTED",
+      "resolution": "lotusOnly"
+    },
+    {
+      "pool": "B",
+      "rank": "14",
+      "qid": "Q1308044",
+      "organism_name": "Artemisia annua",
+      "lotus_gbif_id": "3121605",
+      "lotus_key_status": "HETEROTYPIC_SYNONYM",
+      "lotus_accepted_name": "Artemisia gmelinii Weber ex Stechm.",
+      "match_type": "EXACT",
+      "match_status": "ACCEPTED",
+      "resolution": "conflict"
+    },
+    {
+      "pool": "B",
+      "rank": "36",
+      "qid": "Q21004587",
+      "organism_name": "Citrus grandis",
+      "lotus_gbif_id": "3190161",
+      "lotus_key_status": "SYNONYM",
+      "lotus_accepted_name": "Citrus maxima (Burm.) Merr.",
+      "match_type": "EXACT",
+      "match_status": "ACCEPTED",
+      "resolution": "conflict"
+    },
+    {
+      "pool": "B",
+      "rank": "66",
+      "qid": "Q875262",
+      "organism_name": "Citrus unshiu",
+      "lotus_gbif_id": "3837471",
+      "lotus_key_status": "PROPARTE_SYNONYM",
+      "lotus_accepted_name": "Citrus ×aurantium L.",
+      "match_type": "HIGHERRANK",
+      "match_status": "ACCEPTED",
+      "resolution": "lotusOnly"
+    },
+    {
+      "pool": "B",
+      "rank": "81",
+      "qid": "Q158657",
+      "organism_name": "Malus pumila",
+      "lotus_gbif_id": "3001093",
+      "lotus_key_status": "HETEROTYPIC_SYNONYM",
+      "lotus_accepted_name": "Malus domestica (Suckow) Borkh.",
+      "match_type": "HIGHERRANK",
+      "match_status": "ACCEPTED",
+      "resolution": "lotusOnly"
+    },
+    {
+      "pool": "B",
+      "rank": "97",
+      "qid": "Q1519478",
+      "organism_name": "Datura inoxia",
+      "lotus_gbif_id": "2928745",
+      "lotus_key_status": "SYNONYM",
+      "lotus_accepted_name": "Datura innoxia Mill.",
+      "match_type": "FUZZY",
+      "match_status": "ACCEPTED",
+      "resolution": "lotusOnly"
+    },
+    {
+      "pool": "B",
+      "rank": "109",
+      "qid": "Q104084086",
+      "organism_name": "Cullen corylifolia",
+      "lotus_gbif_id": "",
+      "lotus_key_status": "NO_LOTUS_GBIF_ID",
+      "lotus_accepted_name": "",
+      "match_type": "FUZZY",
+      "match_status": "ACCEPTED",
+      "resolution": "unresolved"
+    },
+    {
+      "pool": "B",
+      "rank": "125",
+      "qid": "Q15532251",
+      "organism_name": "Astragalus membranaceus",
+      "lotus_gbif_id": "5345205",
+      "lotus_key_status": "HETEROTYPIC_SYNONYM",
+      "lotus_accepted_name": "Astragalus mongholicus Bunge",
+      "match_type": "HIGHERRANK",
+      "match_status": "ACCEPTED",
+      "resolution": "lotusOnly"
+    },
+    {
+      "pool": "B",
+      "rank": "148",
+      "qid": "Q24853223",
+      "organism_name": "Murraya exotica",
+      "lotus_gbif_id": "",
+      "lotus_key_status": "NO_LOTUS_GBIF_ID",
+      "lotus_accepted_name": "",
+      "match_type": "HIGHERRANK",
+      "match_status": "ACCEPTED",
+      "resolution": "unresolved"
+    }
+  ],
+  "vhoMappingRefusals": [],
+  "acceptedKeysSharedByMultipleTaxa": {
+    "3057864": [
+      "Q3005001",
+      "Q3005039"
+    ],
+    "3057960": [
+      "Q3004097",
+      "Q110379952"
+    ],
+    "3058458": [
+      "Q3004398",
+      "Q3005418"
+    ],
+    "3066890": [
+      "Q10936724",
+      "Q10914652"
+    ],
+    "3068543": [
+      "Q15387087",
+      "Q104667603"
+    ],
+    "8370958": [
+      "Q28437",
+      "Q50837010"
+    ]
+  },
+  "vhoSpecies": [
+    {
+      "vhoIri": "http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#euphorbia_hira",
+      "vhoLocal": "euphorbia_hira",
+      "matchType": "HIGHERRANK",
+      "confidence": 94,
+      "usageKey": 11397237,
+      "scientificName": "Euphorbia L.",
+      "status": "DOUBTFUL",
+      "alternatives": [
+        {
+          "usageKey": 11883578,
+          "scientificName": "Euphorbia berryi V.W.Steinm.",
+          "matchType": "FUZZY",
+          "confidence": 16
+        },
+        {
+          "usageKey": 3064801,
+          "scientificName": "Euphorbia cyri V.W.Steinm.",
+          "matchType": "FUZZY",
+          "confidence": 16
+        },
+        {
+          "usageKey": 3067444,
+          "scientificName": "Euphorbia hallii R.A.Dyer",
+          "matchType": "FUZZY",
+          "confidence": 16
+        },
+        {
+          "usageKey": 12211482,
+          "scientificName": "Euphorbia hardyi (Rauh) Haev. & Hett.",
+          "matchType": "FUZZY",
+          "confidence": 16
+        },
+        {
+          "usageKey": 3065012,
+          "scientificName": "Euphorbia herrei A.C.White, R.A.Dyer & B.Sloane",
+          "matchType": "FUZZY",
+          "confidence": 16
+        }
+      ],
+      "note": "candidate only; never rewrite the VHO IRI"
+    },
+    {
+      "vhoIri": "http://www.semanticweb.org/metruoi/ontologies/2017/2/VHO#euphorbia_thymifolia",
+      "vhoLocal": "euphorbia_thymifolia",
+      "matchType": "EXACT",
+      "confidence": 99,
+      "usageKey": 3066919,
+      "scientificName": "Euphorbia thymifolia L.",
+      "status": "ACCEPTED",
+      "alternatives": [
+        {
+          "usageKey": 8267379,
+          "scientificName": "Euphorbia thymifolia Forssk.",
+          "matchType": "EXACT",
+          "confidence": 99
+        },
+        {
+          "usageKey": 8130331,
+          "scientificName": "Euphorbia thymifolia Pursh, 1813",
+          "matchType": "EXACT",
+          "confidence": 97
+        },
+        {
+          "usageKey": 7773371,
+          "scientificName": "Euphorbia thymifolia Thunb., 1784",
+          "matchType": "EXACT",
+          "confidence": 97
+        },
+        {
+          "usageKey": 7465296,
+          "scientificName": "Euphorbia thymifolia Wall., 1847",
+          "matchType": "EXACT",
+          "confidence": 97
+        },
+        {
+          "usageKey": 8201296,
+          "scientificName": "Euphorbia tinifolia Duss",
+          "matchType": "FUZZY",
+          "confidence": 95
+        }
+      ],
+      "note": "candidate only; never rewrite the VHO IRI"
+    }
+  ]
+}

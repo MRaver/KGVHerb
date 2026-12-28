@@ -1,0 +1,294 @@
+{
+  "inputs": {
+    "layer2Plan": "7e2b51cf5e5ba737891a56e8d95fcef118473de8562cb882e0fab26eeca0053e",
+    "lotusMetadataSha256": "09885dcfb3bc0e6d700fefcd5778e91446a1f9d5d2fbbcbf00eb5d2e83b68844",
+    "wikidataNamesSha256": "db4724e87f2da018c88626efd4ef7cd773a5d46fc9aa1e357a6eb75a9daaa6d0"
+  },
+  "compoundsOfATaxon": {
+    "taxa": 300,
+    "answerSize": {
+      "1-10": 23,
+      "11-20": 43,
+      "21-50": 54,
+      "51-200": 96,
+      ">200": 84
+    },
+    "taxaWithUpTo20": 66,
+    "ofThoseWithTwoVariantsOfOneSkeleton": 45
+  },
+  "compoundsOfATaxonInOnePaper": {
+    "taxonPaperPairs": 14404,
+    "answerSize": {
+      "1": 5049,
+      "2-10": 7692,
+      "11-20": 1097,
+      ">20": 566
+    }
+  },
+  "compoundsOfOneClassInATaxon": {
+    "compoundsWithAnNpclassifierClass": 23535,
+    "taxonClassPairs": 8784,
+    "taxa": 300,
+    "answerSize": {
+      "1": 3760,
+      "2-10": 4136,
+      "11-20": 501,
+      ">20": 387
+    }
+  },
+  "taxaOfACompound": {
+    "compounds": 25840,
+    "withAShortName": 10030,
+    "answerSizeForShortNames": {
+      "1": 6819,
+      "2-5": 2372,
+      "6-20": 691,
+      ">20": 148
+    }
+  },
+  "papersOfACompoundInATaxon": {
+    "pairs": 46163,
+    "answerSize": {
+      "1": 35249,
+      "2": 5869,
+      "3-5": 3722,
+      ">5": 1323
+    }
+  },
+  "compoundsSharedByTwoTaxa": {
+    "taxonPairs": 44850,
+    "answerSize": {
+      "0": 20122,
+      "1-5": 17434,
+      "6-20": 5001,
+      ">20": 2293
+    }
+  },
+  "taxaOfAVhoFamilyWithACompound": {
+    "familiesWithTwoOrMoreTaxa": 26,
+    "familyCompoundPairs": 14645,
+    "answerSize": {
+      "1": 11495,
+      "2-5": 3001,
+      "6-20": 146,
+      ">20": 3
+    }
+  },
+  "taxonOfAVietnameseName": {
+    "source": "Wikidata names, heuristic candidates; to be replaced by the book names",
+    "taxaWithAName": 125,
+    "names": 238,
+    "namesSharedByTwoPilotTaxa": 0
+  },
+  "noRecord": {
+    "pairsOfAShortNamedCompoundInTwoOrMoreTaxaWithATaxonThatLacksIt": 944627
+  },
+  "compoundNames": {
+    "compounds": 25840,
+    "withAName": 24962,
+    "withAShortName": 10030,
+    "shortNameLimit": 30
+  },
+  "stereoVariants": {
+    "skeletons": 17686,
+    "skeletonsWithSeveralInchikeys": 5166,
+    "compoundsInThem": 13320,
+    "shortNamedCompoundsThatGainTaxaIfVariantsAreMerged": 2130
+  },
+  "vietnameseNamesSharedAcrossLotus": {
+    "names": 2368,
+    "sharedByTwoOrMoreOrganisms": 35,
+    "ofThoseTouchingAPilotTaxon": 5,
+    "organismsToAddForThose": 4
+  },
+  "taxaWithTheSameRecords": {
+    "minOverlap": 0.9,
+    "minPapers": 3,
+    "taxaInThem": 25,
+    "groups": 12,
+    "pairs": [
+      {
+        "taxa": [
+          "Citrus deliciosa",
+          "Citrus reticulata"
+        ],
+        "records": [
+          987,
+          987
+        ],
+        "shared": 987,
+        "papers": 157,
+        "overlap": 1.0
+      },
+      {
+        "taxa": [
+          "Citrus grandis",
+          "Citrus maxima"
+        ],
+        "records": [
+          471,
+          471
+        ],
+        "shared": 471,
+        "papers": 109,
+        "overlap": 1.0
+      },
+      {
+        "taxa": [
+          "Malus domestica",
+          "Malus pumila"
+        ],
+        "records": [
+          448,
+          448
+        ],
+        "shared": 448,
+        "papers": 64,
+        "overlap": 1.0
+      },
+      {
+        "taxa": [
+          "Chamomilla recutita",
+          "Matricaria chamomilla"
+        ],
+        "records": [
+          403,
+          403
+        ],
+        "shared": 403,
+        "papers": 64,
+        "overlap": 1.0
+      },
+      {
+        "taxa": [
+          "Cullen corylifolia",
+          "Cullen corylifolium"
+        ],
+        "records": [
+          247,
+          254
+        ],
+        "shared": 247,
+        "papers": 57,
+        "overlap": 0.97
+      },
+      {
+        "taxa": [
+          "Astragalus membranaceus",
+          "Astragalus trimestris"
+        ],
+        "records": [
+          206,
+          206
+        ],
+        "shared": 206,
+        "papers": 54,
+        "overlap": 1.0
+      },
+      {
+        "taxa": [
+          "Croton grewioides",
+          "Croton zehntneri"
+        ],
+        "records": [
+          55,
+          55
+        ],
+        "shared": 55,
+        "papers": 10,
+        "overlap": 1.0
+      },
+      {
+        "taxa": [
+          "Euphorbia retusa",
+          "Euphorbia sulcata"
+        ],
+        "records": [
+          55,
+          55
+        ],
+        "shared": 55,
+        "papers": 9,
+        "overlap": 1.0
+      },
+      {
+        "taxa": [
+          "Euphorbia decipiens",
+          "Euphorbia polycaulis"
+        ],
+        "records": [
+          46,
+          46
+        ],
+        "shared": 46,
+        "papers": 11,
+        "overlap": 1.0
+      },
+      {
+        "taxa": [
+          "Euphorbia bifida",
+          "Euphorbia stricta"
+        ],
+        "records": [
+          17,
+          17
+        ],
+        "shared": 17,
+        "papers": 4,
+        "overlap": 1.0
+      },
+      {
+        "taxa": [
+          "Croton pulegiodorus",
+          "Croton tetradenius"
+        ],
+        "records": [
+          16,
+          16
+        ],
+        "shared": 16,
+        "papers": 7,
+        "overlap": 1.0
+      },
+      {
+        "taxa": [
+          "Croton pulegiodorus",
+          "Croton regelianus"
+        ],
+        "records": [
+          16,
+          15
+        ],
+        "shared": 15,
+        "papers": 6,
+        "overlap": 0.94
+      },
+      {
+        "taxa": [
+          "Croton regelianus",
+          "Croton tetradenius"
+        ],
+        "records": [
+          15,
+          16
+        ],
+        "shared": 15,
+        "papers": 6,
+        "overlap": 0.94
+      },
+      {
+        "taxa": [
+          "Euphorbia cattimandoo",
+          "Euphorbia lamprocarpa"
+        ],
+        "records": [
+          9,
+          10
+        ],
+        "shared": 9,
+        "papers": 9,
+        "overlap": 0.9
+      }
+    ]
+  }
+}

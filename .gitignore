@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# Local temp (TEMP/TMP kept on drive D)
+.tmp/
+
+# Downloaded third-party data (large; licences require attribution, not
+# redistribution from this repo). Manifests in data/manifests/ ARE committed.
+data/raw/
+
+# Secrets — never commit
+.env
+*.env
+key.env
+
+# Claude Code personal approvals (project .claude/settings.json is shared)
+.claude/settings.local.json
+
+# Editors / OS
+.vscode/
+.idea/
+Thumbs.db

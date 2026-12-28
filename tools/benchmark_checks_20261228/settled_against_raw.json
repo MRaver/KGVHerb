@@ -1,0 +1,37 @@
+{
+  "G1a": {
+    "questions": 369,
+    "different": 0,
+    "examples": []
+  },
+  "G1b": {
+    "questions": 101,
+    "different": 0,
+    "examples": []
+  },
+  "G2": {
+    "questions": 239,
+    "different": 0,
+    "examples": []
+  },
+  "G3": {
+    "questions": 114,
+    "different": 0,
+    "examples": []
+  },
+  "G4": {
+    "questions": 50,
+    "different": 0,
+    "examples": []
+  },
+  "G5": {
+    "questions": 47,
+    "different": 0,
+    "examples": []
+  },
+  "G6": {
+    "questions": 264,
+    "different": 0,
+    "examples": []
+  }
+}

@@ -18,7 +18,7 @@ def require_target(database):
         raise IntegrityError('Only explicit vietherb-test is permitted')
 
 
-def inspect_target(driver,database):
+def inspect_target(driver,database,required=REQUIRED):
     require_target(database)
     def read(session,query):
         return session.execute_read(lambda tx:[dict(r) for r in tx.run(query)])
@@ -42,7 +42,7 @@ def inspect_target(driver,database):
         constraints=read(session,CONSTRAINTS)
         indexes=read(session,INDEXES)
         components=read(session,COMPONENTS)
-    for name,(label,prop) in REQUIRED.items():
+    for name,(label,prop) in required.items():
         found=[r for r in constraints if r.get('name')==name]
         if len(found)!=1 or any(found[0].get(k)!=v for k,v in
                 {'entityType':'NODE','labelsOrTypes':[label],'properties':[prop]}.items()):

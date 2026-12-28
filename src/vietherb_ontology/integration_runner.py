@@ -8,21 +8,21 @@ from uuid import uuid4
 from .pipeline import BASELINE_SHA256,IntegrityError,export_rows,validate_roundtrip,digest
 from .import_plan import build_plan,verify_plan
 from .target import TEST_DATABASE,REQUIRED,require_target,inspect_target
-from .neo4j_io import Neo4jWriter,export_snapshot
+from .neo4j_io import Neo4jWriter,export_snapshot,bounded,TX_TIMEOUT_SECONDS
 
 
-def rollback_probes(driver,database):
+def rollback_probes(driver,database,required=REQUIRED):
     """Real server probes, executed only by the explicitly enabled write mode."""
     from neo4j.exceptions import ConstraintError
     require_target(database)
     evidence=[]
     with driver.session(database=database) as session:
-        for name,(label,prop) in REQUIRED.items():
+        for name,(label,prop) in required.items():
             # Label/property identifiers are from the constant reviewed allowlist.
             marker=digest(['integration-probe',uuid4().hex,name])
             query=f'CREATE (n:{label} {{{prop}:$marker}}) RETURN n.{prop} AS value'
             try:
-                with session.begin_transaction() as tx:
+                with session.begin_transaction(timeout=TX_TIMEOUT_SECONDS) as tx:
                     tx.run(query,marker=marker).consume()
                     try:
                         tx.run(query,marker=marker).consume()
@@ -39,7 +39,7 @@ def rollback_probes(driver,database):
                 if count!=0:
                     raise IntegrityError('Rollback probe left committed records')
         marker=digest(['rollback-sentinel',uuid4().hex])
-        with session.begin_transaction() as tx:
+        with session.begin_transaction(timeout=TX_TIMEOUT_SECONDS) as tx:
             tx.run('CREATE (:RdfTerm {key:$key,kind:"iri",iri:"urn:integration:sentinel"})',key=marker).consume()
             tx.rollback()
         count=session.execute_read(lambda tx:tx.run(
@@ -50,6 +50,7 @@ def rollback_probes(driver,database):
     return evidence
 
 
+@bounded
 def snapshot_counts(tx,key):
     # Count role relationships, including duplicates, scoped to the snapshot.
     query='''MATCH (:ImportSnapshot {key:$key})-[a:ASSERTS]->(t:RdfTriple)
@@ -82,7 +83,7 @@ def integration_suite(driver,plan,database):
         if before!=after or not second['passed']:
             raise IntegrityError('Canonical idempotency failed')
         # Corrupt only inside a rolled-back explicit transaction; retain baseline.
-        with session.begin_transaction() as tx:
+        with session.begin_transaction(timeout=TX_TIMEOUT_SECONDS) as tx:
             tx.run('''MATCH (:ImportSnapshot {key:$key})-[:ASSERTS]->(t:RdfTriple)
                 WITH t LIMIT 1 MATCH (t)-[:SUBJECT]->(s)
                 CREATE (t)-[:SUBJECT]->(s)''',key=key).consume()
@@ -90,7 +91,10 @@ def integration_suite(driver,plan,database):
             tx.rollback()
             if corrupted['passed']:
                 raise IntegrityError('Duplicate role link escaped validation')
-        restored=session.execute_read(lambda tx:validate_roundtrip(graph,export_snapshot(tx,key),'VALIDATED')[0])
+        @bounded
+        def revalidate(tx):
+            return validate_roundtrip(graph,export_snapshot(tx,key),'VALIDATED')[0]
+        restored=session.execute_read(revalidate)
         if not restored['passed']:
             raise IntegrityError('Post-rollback validation failed')
     return {'mode':'integration','databaseOperations':True,'target':target,
@@ -101,7 +105,7 @@ def integration_suite(driver,plan,database):
 def run(argv=None,*,driver_factory=None):
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--database',required=True)
-    parser.add_argument('--source',type=Path,default=Path('VHO.owl'))
+    parser.add_argument('--source',type=Path,default=Path('src/VHO.owl'))
     mode=parser.add_mutually_exclusive_group()
     mode.add_argument('--read-only',action='store_true')
     mode.add_argument('--execute-writes',action='store_true')

@@ -1,0 +1,17 @@
+row	organism_name	doi	reading	why
+B-104	Achillea millefolium	10.3390/molecules19056428	mentioned	its extract is only a comparison in the bioassay; the compounds were isolated from A. ptarmica
+B-12	Citrus deliciosa	10.3390/molecules21060814	studied	one of the 22 genotypes whose oil was analysed (C-8)
+B-128	Lonicera japonica	10.3390/molecules21091157	mentioned	earlier reports are cited; the berries studied are L. caerulea
+B-13	Salvia officinalis	10.3390/molecules22101690	mentioned	named once in the introduction as a medicinal herb
+B-3	Vitis vinifera	10.3390/molecules23112761	mentioned	the compound "has previously been isolated" from it, with a citation
+B-30	Brassica oleracea	10.1007/s10886-007-9350-x	mentioned	caterpillars were reared on it; the plants analysed are B. nigra
+B-30	Brassica oleracea	10.3390/molecules18078682	mentioned	only as the origin of gene sequences; the plant studied is B. rapa
+B-35	Citrus maxima	10.3390/molecules21060814	studied	one of the 22 genotypes, as C. grandis (C-14)
+B-36	Citrus grandis	10.3390/molecules21060814	studied	one of the 22 genotypes (C-14)
+B-37	Allium cepa	10.1186/s13104-016-1942-5	mentioned	an earlier report is cited; the authors chose A. fistulosum, A. chinense and A. tuberosum
+B-43	Brassica rapa	10.1007/s10886-007-9350-x	mentioned	an earlier measurement is cited; the plants analysed are B. nigra
+B-43	Brassica rapa	10.1007/s10886-013-0338-4	mentioned	only in a cited title that the article keeps outside its reference list
+B-46	Citrus medica	10.3390/molecules21060814	studied	one of the 22 genotypes (C-15)
+B-61	Poncirus trifoliata	10.3390/molecules21060814	studied	one of the 22 genotypes (C-20)
+B-74	Brassica napus	10.1007/s10886-007-9350-x	mentioned	earlier work is cited; the plants analysed are B. nigra
+B-74	Brassica napus	10.1007/s10886-013-0338-4	mentioned	earlier work is cited; the plants analysed are B. oleracea

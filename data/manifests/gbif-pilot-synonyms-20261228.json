@@ -1,0 +1,2262 @@
+{
+  "snapshot": "gbif-pilot-synonyms-20261228",
+  "source": "gbif",
+  "api": "https://api.gbif.org/v1",
+  "userAgent": "kgvherb-research-client",
+  "backbone": {
+    "datasetKey": "d7dddbf4-2cf0-4f39-9b2a-bb099caae36c",
+    "title": "GBIF Backbone Taxonomy",
+    "doi": "10.48580/d477p",
+    "pubDate": "2023-08-28T00:00:00.000+00:00",
+    "modified": "2026-12-25T08:59:40.645+00:00"
+  },
+  "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+  "input": {
+    "taxa": "gbif-pilot-20261220.tsv",
+    "taxaSha256": "134783f5c3236e39ed703d0673fdab6f39ca40a908540464c2b3ab5692a54269"
+  },
+  "requestListSha256": "09bced2000c1ad1d70f502987706bcd5137ab2858db16fb71e4ad5375cf9345b",
+  "rawDir": "data/raw/gbif/gbif-pilot-synonyms-20261228",
+  "responses": [
+    {
+      "file": "backbone-dataset.json",
+      "path": "/dataset/d7dddbf4-2cf0-4f39-9b2a-bb099caae36c",
+      "retrievedUtc": "2026-12-27T21:28:43.073409+00:00",
+      "sha256": "2c8ce9546c81dc6a275e80e919956d9510ae5af1f854bbcd47c2f4dfd7dcd941",
+      "md5": "968ac3a78f4b8b9100b3b717b060bef6",
+      "bytes": 12383
+    },
+    {
+      "file": "synonyms-2703459.json",
+      "path": "/species/2703459/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:28:44.927636+00:00",
+      "sha256": "df26f3943783b1d1602aa78e564aad5795120658853121113dd3a396f5f32f6a",
+      "md5": "5ed8c24226b575ef7e63339a7ed6db9b",
+      "bytes": 322645
+    },
+    {
+      "file": "synonyms-2706056.json",
+      "path": "/species/2706056/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:28:46.707652+00:00",
+      "sha256": "927cf03514843a0f9e54e7ab0acb8f26c5ff2bf57f663cb3545a2bf8256e378f",
+      "md5": "077efde96c6ba2660d1106836e3487ed",
+      "bytes": 225979
+    },
+    {
+      "file": "synonyms-2747430.json",
+      "path": "/species/2747430/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:28:47.805966+00:00",
+      "sha256": "9f908ecb7718cf4e283724950097b7af387117e6dbde4c18824ecb64ce12b122",
+      "md5": "f46c8c842d40d8357eff4eb32749867a",
+      "bytes": 13650
+    },
+    {
+      "file": "synonyms-2757280.json",
+      "path": "/species/2757280/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:28:48.992518+00:00",
+      "sha256": "f79abf40d3dd34d789c681ce74157efedbfceda6bbe9f0369fe911f3ac5f30c4",
+      "md5": "433ca361123bcaa34c9ea2f19eab171d",
+      "bytes": 26326
+    },
+    {
+      "file": "synonyms-2757544.json",
+      "path": "/species/2757544/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:28:49.924683+00:00",
+      "sha256": "7e2c596e6cdd86a9c3faf7336489f7f97738b1a75e3384c6edf75e5334a09814",
+      "md5": "b33bcbbb00c33e9f5fdbd3fccc7c4353",
+      "bytes": 1990
+    },
+    {
+      "file": "synonyms-2757624.json",
+      "path": "/species/2757624/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:28:51.017153+00:00",
+      "sha256": "c16c94ed3df5855e05315dd148612db20e7e7775a06b3d1caf4371b8dc0f2576",
+      "md5": "b8ee5a425d3ec33f0f44fbfd27cc8b44",
+      "bytes": 12611
+    },
+    {
+      "file": "synonyms-2856681.json",
+      "path": "/species/2856681/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:28:52.191852+00:00",
+      "sha256": "530f65e2f6f6b669eb66d1ddd1cb01f9bac182f8a7a5a2c1fc4840c9be80da10",
+      "md5": "6c6ad19901fdfed3137b2ce13e55bac7",
+      "bytes": 31501
+    },
+    {
+      "file": "synonyms-2857697.json",
+      "path": "/species/2857697/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:28:53.642937+00:00",
+      "sha256": "ba4373ecf99ea338b649dac9ade9ee4ed24cab98cd7f88eec948c5c018fb9ad8",
+      "md5": "4b4b0a5385939648ea2e642a1b9e2347",
+      "bytes": 75812
+    },
+    {
+      "file": "synonyms-2874581.json",
+      "path": "/species/2874581/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:28:54.592703+00:00",
+      "sha256": "3d4414181b5cad6237d8e7b40dafa19fcd68f437806fbf5023b3074eb13ae4c2",
+      "md5": "36fd1f58b753aee4e1224c84bff5dc82",
+      "bytes": 4948
+    },
+    {
+      "file": "synonyms-2888439.json",
+      "path": "/species/2888439/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:28:56.071637+00:00",
+      "sha256": "2270b66510147069d913f5c87b9735e41c53e5de7f5bec8141f7032a82eb13c4",
+      "md5": "418e3722d1cdce058447f4337813b2f1",
+      "bytes": 54962
+    },
+    {
+      "file": "synonyms-2888763.json",
+      "path": "/species/2888763/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:28:57.208466+00:00",
+      "sha256": "68b205530b44aa0ad4ba14e40570280776ea018df2d84261c2f84ff686677c68",
+      "md5": "fb90364946ca0f1584f9da2143401a78",
+      "bytes": 12265
+    },
+    {
+      "file": "synonyms-2895345.json",
+      "path": "/species/2895345/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:28:58.680844+00:00",
+      "sha256": "b2b3b7c087bf8a41ded566e926cdca60d012f83d1f4ac681bc27829aa736767f",
+      "md5": "2c7b18d8dcc1018197f407c01e5a9ccc",
+      "bytes": 74841
+    },
+    {
+      "file": "synonyms-2925303.json",
+      "path": "/species/2925303/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:28:59.824062+00:00",
+      "sha256": "ee3958870c284b3154af5acd1a467d3628d3491cf73a19c4acd586499141005f",
+      "md5": "ff7bf65822e854b91e955878e79d949f",
+      "bytes": 11508
+    },
+    {
+      "file": "synonyms-2926087.json",
+      "path": "/species/2926087/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:29:00.769154+00:00",
+      "sha256": "09e396b3ee9e69b4c7bd4b18b0300d115a50901a820cb42a9e3bdf30ea535434",
+      "md5": "124fece605e694870a25787671a6a9fb",
+      "bytes": 6861
+    },
+    {
+      "file": "synonyms-2927004.json",
+      "path": "/species/2927004/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:29:01.714072+00:00",
+      "sha256": "eea237769d751985fa74266105b0d7d50079036a6b4f39030ecf5831ed942fc5",
+      "md5": "6048ec9e2d9454ed7c0b73e46bfb0054",
+      "bytes": 3067
+    },
+    {
+      "file": "synonyms-2927096.json",
+      "path": "/species/2927096/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:29:02.678706+00:00",
+      "sha256": "d0272a4d046290ef1f95c33ea5e6a369fbdc697827e2da0d76ce9f4adaf01757",
+      "md5": "f3a5a1b910e9dedaaaaf373e46abf4c0",
+      "bytes": 3925
+    },
+    {
+      "file": "synonyms-2928551.json",
+      "path": "/species/2928551/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:29:04.130200+00:00",
+      "sha256": "8d3c0066b9fcef3b04ea1e7a092895b93fe54c8350d83fc0aa25a8eaaca0237e",
+      "md5": "6023a136bfa89a15b1a0467f34ec4ed0",
+      "bytes": 87856
+    },
+    {
+      "file": "synonyms-2928747.json",
+      "path": "/species/2928747/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:29:05.595580+00:00",
+      "sha256": "bb35858c8d4d37540f6d4c73bd5b5390b51f181bf7e70331729a21b879315979",
+      "md5": "c366d90955c553461494974ae8fde6b1",
+      "bytes": 54497
+    },
+    {
+      "file": "synonyms-2928751.json",
+      "path": "/species/2928751/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:29:06.960262+00:00",
+      "sha256": "4c2b055c2ca9db33492154684c0e5b9b6cd3c766303c2c4ee5a02f451a17d3e0",
+      "md5": "178c6e7854f7a37b3f789bbc228ce14e",
+      "bytes": 43165
+    },
+    {
+      "file": "synonyms-2928774.json",
+      "path": "/species/2928774/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:29:08.404210+00:00",
+      "sha256": "43e101c1d433d7bc64a06b0fb80e5b8e4b46df40ee8ec5c926448814d3d04f32",
+      "md5": "f3236fd2cbf4c333de76d150726dde55",
+      "bytes": 97274
+    },
+    {
+      "file": "synonyms-2928840.json",
+      "path": "/species/2928840/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:29:09.581229+00:00",
+      "sha256": "22e68df187c1bfc3a9e461c2795f4739177c67da2361777d7f52f535d04d5769",
+      "md5": "0cbcca2bccc3adf99b2a30d4f78e8be1",
+      "bytes": 31667
+    },
+    {
+      "file": "synonyms-2930137.json",
+      "path": "/species/2930137/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:29:11.095016+00:00",
+      "sha256": "061dc92a8cdc21c48dd19d36ff2e7aa3e61a1d39cd6b4950e48252d49bd99aca",
+      "md5": "b2064ebd5abf50d4e40387294b67e1ac",
+      "bytes": 88808
+    },
+    {
+      "file": "synonyms-2930262.json",
+      "path": "/species/2930262/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:29:13.410122+00:00",
+      "sha256": "c7843e150e8fc1a6605d45204e1c8d548c9aae359264651997ce681391755769",
+      "md5": "8f319dbb9d9b48354a6907aea23068a2",
+      "bytes": 766896
+    },
+    {
+      "file": "synonyms-2930617.json",
+      "path": "/species/2930617/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:29:14.956985+00:00",
+      "sha256": "883fe5ff7788a8f37b525bc92b6beae2a0ae46ac90cec4259ff897e953e78754",
+      "md5": "8f4b477cabb79a223c724e87d53d63ed",
+      "bytes": 110532
+    },
+    {
+      "file": "synonyms-2932944.json",
+      "path": "/species/2932944/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:29:16.635943+00:00",
+      "sha256": "95c4b954e01c1e1d12bf010fc235be987d0f66d88ab2e7bbcf722ee4adbf6381",
+      "md5": "d81cfa196b601b1f7fa21fbbbf1ccfaf",
+      "bytes": 145766
+    },
+    {
+      "file": "synonyms-2948930.json",
+      "path": "/species/2948930/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:29:17.597544+00:00",
+      "sha256": "0f57a50b95e054b0c27d06fc333b3b67356726a0a329fb7ee45169e479b92084",
+      "md5": "ea8c2727ba7d1111365531f1710191d7",
+      "bytes": 7090
+    },
+    {
+      "file": "synonyms-2956947.json",
+      "path": "/species/2956947/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:29:18.744276+00:00",
+      "sha256": "35e3ec10ee18f1bc34996737cb61ca85819da14175525dab417083d89621f26a",
+      "md5": "1d05c20a117b0cfba2975e00e9a973df",
+      "bytes": 11677
+    },
+    {
+      "file": "synonyms-2957379.json",
+      "path": "/species/2957379/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:29:20.101167+00:00",
+      "sha256": "362b3c00c09f2f4545fc363ebc851db410619419084da2a03425a075fc84af50",
+      "md5": "6dbe0f6c44b7ab7b6322a29e079c5eb0",
+      "bytes": 52939
+    },
+    {
+      "file": "synonyms-2958032.json",
+      "path": "/species/2958032/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:29:21.052636+00:00",
+      "sha256": "755f1bacf9756955631b25a8c0ff1d26412dd7bad8bff102568193493266b80b",
+      "md5": "b440183c76b78e084db67ede619e3268",
+      "bytes": 3952
+    },
+    {
+      "file": "synonyms-2958966.json",
+      "path": "/species/2958966/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:29:22.005977+00:00",
+      "sha256": "fb436a81ded57496885e01835e0accfb15020b38075a5d654714eb33c5375275",
+      "md5": "3fb6f87a5aa61b7a5c90401cec2784f4",
+      "bytes": 2141
+    },
+    {
+      "file": "synonyms-2959073.json",
+      "path": "/species/2959073/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:29:22.943796+00:00",
+      "sha256": "1e904002bf844586375e0fc662d860bf06bfaee672a8c7e1eed7ea31f81e2db0",
+      "md5": "6f6c3d109bde4e0db84340c39efbe09e",
+      "bytes": 2066
+    },
+    {
+      "file": "synonyms-2963817.json",
+      "path": "/species/2963817/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:29:24.201977+00:00",
+      "sha256": "5ad13cc39d4d1ee82bc0817e132ba71c0a89ff066429e16149411dbb6c74fcd3",
+      "md5": "9acd2060f137c2be85451e3ba11d97b3",
+      "bytes": 27291
+    },
+    {
+      "file": "synonyms-2964167.json",
+      "path": "/species/2964167/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:29:25.190004+00:00",
+      "sha256": "7e499f6d7b1ee294a1878848f21ead07968f5dd085a7d57f1f4b07cb6f267bb8",
+      "md5": "44117d89ce207cf81e5cbe2e2b0b6990",
+      "bytes": 2977
+    },
+    {
+      "file": "synonyms-2965732.json",
+      "path": "/species/2965732/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:29:26.423424+00:00",
+      "sha256": "7d92b593478ef46a97db006500d66f55819f6e39a750bcdac3987f2a9e835939",
+      "md5": "ac343b0c6ce11b4e4af4fb17a789b7f1",
+      "bytes": 37702
+    },
+    {
+      "file": "synonyms-2965745.json",
+      "path": "/species/2965745/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:29:27.364348+00:00",
+      "sha256": "c3b5740906d159b4bcef53d125503bba230674c1ba026a30eef9c4cee8f3b1a5",
+      "md5": "4e6353c6ff5f2a862ca7d013d7aa5efa",
+      "bytes": 5145
+    },
+    {
+      "file": "synonyms-2965911.json",
+      "path": "/species/2965911/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:29:28.355831+00:00",
+      "sha256": "a8ad6b7ac6fee4ebfad81f460568c864d049cc80089d0534c5e927b65d14e2a1",
+      "md5": "602b01ae2a69265d7cc83c694f797b77",
+      "bytes": 8022
+    },
+    {
+      "file": "synonyms-2974832.json",
+      "path": "/species/2974832/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:29:29.779255+00:00",
+      "sha256": "43a4f621280ddb7b6b02a90a8aeed4d274c949c3c9d576abf1c9d90b51319148",
+      "md5": "987dd1b54ff911844fbdce66243cb668",
+      "bytes": 72497
+    },
+    {
+      "file": "synonyms-2984535.json",
+      "path": "/species/2984535/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:29:30.939714+00:00",
+      "sha256": "f2245265ed173bc5f80210853ecbf87ebefdeb1fe1297debb3d6f8ffe1667a92",
+      "md5": "cbf6d0a7098ebca06fe77a15c4510fcb",
+      "bytes": 16697
+    },
+    {
+      "file": "synonyms-2984671.json",
+      "path": "/species/2984671/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:29:32.392117+00:00",
+      "sha256": "268a2cba73b021d43d90acffe658f72787eb6b83ffae1203cac37bcf09278834",
+      "md5": "253ebe17e9c72b4be4e6b47555c43477",
+      "bytes": 74816
+    },
+    {
+      "file": "synonyms-3001244.json",
+      "path": "/species/3001244/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:29:34.400793+00:00",
+      "sha256": "3b6bf12a54754490695817bdc19215c4b28bba5b9653b316f1b2144eb802702a",
+      "md5": "8db4ac2488716e8b36a249bc42b8a03d",
+      "bytes": 399888
+    },
+    {
+      "file": "synonyms-3020791.json",
+      "path": "/species/3020791/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:29:36.301120+00:00",
+      "sha256": "59475d77db660a55bcdab3ff47e529bb7603eec4f207033af0baeaed99c2bd21",
+      "md5": "3da088a99209bc40f6f099e58a0abee1",
+      "bytes": 260447
+    },
+    {
+      "file": "synonyms-3033129.json",
+      "path": "/species/3033129/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:29:37.461163+00:00",
+      "sha256": "9f7ac8c075be8f1ccf929878628ea3825bdf67cfac056850955a485bcb322b86",
+      "md5": "a5ea49db68becd96e968fc2147e0f360",
+      "bytes": 20520
+    },
+    {
+      "file": "synonyms-3033673.json",
+      "path": "/species/3033673/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:29:38.416644+00:00",
+      "sha256": "a95b881fc5ad968a3f013dcceaab91b59d93011ec3f3265ab351562e906f4f24",
+      "md5": "233af72096cf5c14c036bdaba4763d8b",
+      "bytes": 9551
+    },
+    {
+      "file": "synonyms-3033985.json",
+      "path": "/species/3033985/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:29:39.569676+00:00",
+      "sha256": "ab37e6662c41fbd85c61fbcc04ce641de04d6baa0e9f3d50af3ec7dc5a8bb4f2",
+      "md5": "886717b3aa5315f6cd16eb553cfe3cec",
+      "bytes": 30898
+    },
+    {
+      "file": "synonyms-3034742.json",
+      "path": "/species/3034742/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:29:40.786482+00:00",
+      "sha256": "0d56a5959930193901d456fb94b5f91bb13a079ca98ca8153c6f81b9ac72b478",
+      "md5": "8207eaeac2cfe7addbbde702cf27c801",
+      "bytes": 17027
+    },
+    {
+      "file": "synonyms-3034922.json",
+      "path": "/species/3034922/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:29:41.801688+00:00",
+      "sha256": "40c47e1f27e580488ffb070403cfc1a72c199f998a60f47386351a7d33d7cf18",
+      "md5": "33d1c0e5c8dd80e0e54acbd3cd44ac3f",
+      "bytes": 7816
+    },
+    {
+      "file": "synonyms-3035369.json",
+      "path": "/species/3035369/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:29:42.880750+00:00",
+      "sha256": "95286344f07100ea525b5ad626379937b65799cce937e36599f2bdc5ffba84fa",
+      "md5": "8e66b16b0dea82cef5167fc581be3c3d",
+      "bytes": 14620
+    },
+    {
+      "file": "synonyms-3042636.json",
+      "path": "/species/3042636/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:29:44.515519+00:00",
+      "sha256": "963f8828645cf0ac93eede577b5fb92722117a6c6710ce9701fe19cf6bf1c8e0",
+      "md5": "a969f66f3bff92ff419a73347f21ffa6",
+      "bytes": 126910
+    },
+    {
+      "file": "synonyms-3042845.json",
+      "path": "/species/3042845/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:29:46.319936+00:00",
+      "sha256": "d5add9eddc5db28b57bf463c4029c82ae81473eaee73197934140346e5cd2210",
+      "md5": "32fb9013f411a4fef295fed18333585b",
+      "bytes": 233571
+    },
+    {
+      "file": "synonyms-3052436.json",
+      "path": "/species/3052436/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:29:49.148945+00:00",
+      "sha256": "d262ae734f56b5055755ff2ecc958210adaf59b26c29163127398d6bccf08c3f",
+      "md5": "5426478e503f098e7da4b88a9e5e1b56",
+      "bytes": 44531
+    },
+    {
+      "file": "synonyms-3054399.json",
+      "path": "/species/3054399/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:29:50.346496+00:00",
+      "sha256": "6f0b8f71012b19ede0e84a19f8233ae3e5ee8e616e555bace10adad8b12caa28",
+      "md5": "b519561a9ebed464f966fb7e81b8ce84",
+      "bytes": 26593
+    },
+    {
+      "file": "synonyms-3054429.json",
+      "path": "/species/3054429/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:29:51.304484+00:00",
+      "sha256": "7114fbb792304e61449c74515aecdfd8d79e24e77af8ee9e7cc77853aacc57de",
+      "md5": "d3d08e568ce1ef2224e9b195d82a3aba",
+      "bytes": 1105
+    },
+    {
+      "file": "synonyms-3054448.json",
+      "path": "/species/3054448/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:29:52.466598+00:00",
+      "sha256": "b3f79d75c230352d00e47e60b0be1c93834d6b4d2ff8868328fd96db6d8c8eda",
+      "md5": "c357be03068c29414e749f8602e9e40b",
+      "bytes": 22805
+    },
+    {
+      "file": "synonyms-3054670.json",
+      "path": "/species/3054670/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:29:53.405957+00:00",
+      "sha256": "30cf4b8c9b6e6977a3edf91ff7e3475ef8e664229ddcdb197507c7597bf9e147",
+      "md5": "fe5e7a0866f3974d53f47f227cb095e5",
+      "bytes": 58
+    },
+    {
+      "file": "synonyms-3054898.json",
+      "path": "/species/3054898/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:29:54.637382+00:00",
+      "sha256": "5314e05ec3702c0977bc0568bc6cfc5e4d04e564d867f431cb2d8426e46704ca",
+      "md5": "9d83c60e37f2bb811a4c35dc9a5d2691",
+      "bytes": 19395
+    },
+    {
+      "file": "synonyms-3056259.json",
+      "path": "/species/3056259/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:29:57.068867+00:00",
+      "sha256": "87213eeb649d103a8242dfcd2694312b0ff11214b7ad3b03892873a224b0432b",
+      "md5": "129fef9fedf1f482c9a07a7b8de6f127",
+      "bytes": 15692
+    },
+    {
+      "file": "synonyms-3057491.json",
+      "path": "/species/3057491/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:29:58.147651+00:00",
+      "sha256": "3dea322f6b57b09f44bc5c7a58c85269d517785456df2d2f19eb0056453edf59",
+      "md5": "67ac28b100d58293c15eb5021d2765fb",
+      "bytes": 11152
+    },
+    {
+      "file": "synonyms-3057531.json",
+      "path": "/species/3057531/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:29:59.234516+00:00",
+      "sha256": "66134f241adaed16440f3299a3e3177a8a99612d8bbd77f814c99e058aab7d44",
+      "md5": "c158b82f1c9ed24695a320f0f44bad9e",
+      "bytes": 16978
+    },
+    {
+      "file": "synonyms-3057545.json",
+      "path": "/species/3057545/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:30:00.231600+00:00",
+      "sha256": "e5d6c79ffc391083abcde0170fd5085046722030641afb0fdce28e45ec41bb34",
+      "md5": "e425a4b0a82b37b20d7c922ab14844b8",
+      "bytes": 9377
+    },
+    {
+      "file": "synonyms-3057656.json",
+      "path": "/species/3057656/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:30:01.331191+00:00",
+      "sha256": "537b28006df10251c4f52df236e371f96b1a2b643d10200ab86ffd7b5725ffbc",
+      "md5": "bd2d0a755b212e2418a5fd5805f83627",
+      "bytes": 21717
+    },
+    {
+      "file": "synonyms-3057734.json",
+      "path": "/species/3057734/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:30:02.539870+00:00",
+      "sha256": "195243f0a523184346914990ec99662cf299f5e066993fe2221301bb58713ad4",
+      "md5": "2f17d6a3bc30a249fd4b15420023c1af",
+      "bytes": 31083
+    },
+    {
+      "file": "synonyms-3057776.json",
+      "path": "/species/3057776/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:30:03.555364+00:00",
+      "sha256": "70e61d9c763703e645f1c26a912209863f99e2a7e662095a42f283d41f80287c",
+      "md5": "084d0f8b56f166a584c50bb6edcefd50",
+      "bytes": 2096
+    },
+    {
+      "file": "synonyms-3057864.json",
+      "path": "/species/3057864/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:30:04.545441+00:00",
+      "sha256": "79f0e48017da0e3337d9890fdc41a7edd9bfbe0333c7735ebd74337c1706c702",
+      "md5": "56c29bfdb107fb994bf69a3310d20dbc",
+      "bytes": 8155
+    },
+    {
+      "file": "synonyms-3057960.json",
+      "path": "/species/3057960/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:30:07.103654+00:00",
+      "sha256": "04edca5af6a7f5f2527499205b795adcd9e9b40fbcdfbb4885fa03a3b227409d",
+      "md5": "a124fb18535f4fa14a7be9be32c36044",
+      "bytes": 12042
+    },
+    {
+      "file": "synonyms-3058034.json",
+      "path": "/species/3058034/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:30:08.181107+00:00",
+      "sha256": "7908c7433d2e05ecf682cfd416404a98c52d42ceb75a48131d300c1adec29a75",
+      "md5": "bd380beb43dbf03bb39e412d56b1a6e9",
+      "bytes": 14952
+    },
+    {
+      "file": "synonyms-3058140.json",
+      "path": "/species/3058140/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:30:09.128322+00:00",
+      "sha256": "6aab574d91fc06db9657d4d39452ccfa5b91e1200825792888dcfb08adc14768",
+      "md5": "06bc5b53bd1ff6c6a7c459efc4526dd1",
+      "bytes": 3201
+    },
+    {
+      "file": "synonyms-3058147.json",
+      "path": "/species/3058147/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:30:10.105018+00:00",
+      "sha256": "98bd30e2bcb00bd6ad3d55671c23bbda70d66ba2eaf08a418206b2e8b83b6ada",
+      "md5": "3186536bb8c20ebee56e237be898ed54",
+      "bytes": 5912
+    },
+    {
+      "file": "synonyms-3058150.json",
+      "path": "/species/3058150/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:30:11.367394+00:00",
+      "sha256": "6bec747cf46fa22054887dbd595282a92944f0850c4d87b2d7f405314f06d2aa",
+      "md5": "d87270339afa639c6d543e9cf25a109f",
+      "bytes": 16234
+    },
+    {
+      "file": "synonyms-3058458.json",
+      "path": "/species/3058458/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:30:12.298124+00:00",
+      "sha256": "de6ce71bde163e9ace3ac5e110278e3a7d1407ec28457f79ff5301a931477b31",
+      "md5": "703594639231bc38160b3701dd5d3fe9",
+      "bytes": 3075
+    },
+    {
+      "file": "synonyms-3058543.json",
+      "path": "/species/3058543/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:30:13.323672+00:00",
+      "sha256": "7dc4cf435bfbfeba1535b1d8f6ec8391263f6673717306176a3c1930cc158493",
+      "md5": "f7541bfbc594b974ac8a43914976e536",
+      "bytes": 6204
+    },
+    {
+      "file": "synonyms-3058591.json",
+      "path": "/species/3058591/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:30:14.320971+00:00",
+      "sha256": "30cf4b8c9b6e6977a3edf91ff7e3475ef8e664229ddcdb197507c7597bf9e147",
+      "md5": "fe5e7a0866f3974d53f47f227cb095e5",
+      "bytes": 58
+    },
+    {
+      "file": "synonyms-3058629.json",
+      "path": "/species/3058629/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:30:15.280512+00:00",
+      "sha256": "ebaefca95b7616c4d7ee892842d24d307dc5138bf9bdbf2e34f631ad59f01a26",
+      "md5": "9a02f7b75293d0b216698a71bef6d665",
+      "bytes": 8018
+    },
+    {
+      "file": "synonyms-3058688.json",
+      "path": "/species/3058688/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:30:16.243626+00:00",
+      "sha256": "30cf4b8c9b6e6977a3edf91ff7e3475ef8e664229ddcdb197507c7597bf9e147",
+      "md5": "fe5e7a0866f3974d53f47f227cb095e5",
+      "bytes": 58
+    },
+    {
+      "file": "synonyms-3058727.json",
+      "path": "/species/3058727/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:30:17.203808+00:00",
+      "sha256": "9874c15873cbe22db7d3e6bd364fc5c814c1aa2410251ef8ab109ac696153431",
+      "md5": "af4b7bf0fbc8dbc1e7ce2249d36e1d81",
+      "bytes": 1112
+    },
+    {
+      "file": "synonyms-3058758.json",
+      "path": "/species/3058758/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:30:18.186922+00:00",
+      "sha256": "6f4bf7bb4eac7964638f0bca8d26f7998711709bb9f2ecbf5b27e86735ea99a8",
+      "md5": "2f6ebdb5735c644947b0287b3adddbca",
+      "bytes": 3073
+    },
+    {
+      "file": "synonyms-3059224.json",
+      "path": "/species/3059224/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:30:19.301666+00:00",
+      "sha256": "ea94e25779eb3523692eb929e1ec5d53611d7dc78f4ff7eaa9061e3e1a53d00a",
+      "md5": "74cf65821eb00659a09d9e8648d36749",
+      "bytes": 13493
+    },
+    {
+      "file": "synonyms-3059319.json",
+      "path": "/species/3059319/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:30:20.226888+00:00",
+      "sha256": "cf6b4a607e6ceef4a72378a61135027d943dbe00932c7ab4ae95d4e100b4e088",
+      "md5": "0656790bf2f7f27e024b076e6fc68c60",
+      "bytes": 5098
+    },
+    {
+      "file": "synonyms-3059335.json",
+      "path": "/species/3059335/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:30:21.221272+00:00",
+      "sha256": "0560f3a82b329adb3df684e75bc8966087220b5020ec529d6b7f37d5154de8cc",
+      "md5": "a55d985cca3290bd0b10201f45b79e51",
+      "bytes": 1111
+    },
+    {
+      "file": "synonyms-3059370.json",
+      "path": "/species/3059370/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:30:22.217404+00:00",
+      "sha256": "9bbd778feae86b1e8edb529b23f76623778febe68a946d9e8217c0a8c3611972",
+      "md5": "29432ca7851413c8e3071d978ba4d6c1",
+      "bytes": 1099
+    },
+    {
+      "file": "synonyms-3059425.json",
+      "path": "/species/3059425/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:30:23.179601+00:00",
+      "sha256": "f95042cab012415a3b7d1a1c54d3689019ab64a5221ea552e1b643c5aa370aed",
+      "md5": "41efa713c15877aad03451a22ee60fe8",
+      "bytes": 3034
+    },
+    {
+      "file": "synonyms-3059809.json",
+      "path": "/species/3059809/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:30:24.181695+00:00",
+      "sha256": "1e549277ddad00e90932985c427e9e74c5913c1db89b8beb547cc9e1c229be41",
+      "md5": "7829cffb3fe022ca44a9344e59321cd8",
+      "bytes": 1099
+    },
+    {
+      "file": "synonyms-3059926.json",
+      "path": "/species/3059926/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:30:25.112985+00:00",
+      "sha256": "87a6445b1f07d6f88bacbb78a6f010632f0a3b8ed40d72627f440a669db34c33",
+      "md5": "3b2f1b72b306a6368c5fa43cf3d2ec9f",
+      "bytes": 1128
+    },
+    {
+      "file": "synonyms-3059962.json",
+      "path": "/species/3059962/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:30:26.083909+00:00",
+      "sha256": "9583b969c56717ed1cc200fb990d673cb03c47b4fef010dfe9b6ad07e76249b5",
+      "md5": "242d1152eaab56ed7c20bf613946e28a",
+      "bytes": 1040
+    },
+    {
+      "file": "synonyms-3059987.json",
+      "path": "/species/3059987/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:30:27.072418+00:00",
+      "sha256": "70aa995917466de9000e2432434da99bc1cbee2d05107e21bb5c23f8a1ae1098",
+      "md5": "61a053397462b0b66d93404097794c84",
+      "bytes": 5023
+    },
+    {
+      "file": "synonyms-3059994.json",
+      "path": "/species/3059994/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:30:28.012410+00:00",
+      "sha256": "498a15d613e2af9451ce6a89888146858a2503784e5507fc22f90c91edf12048",
+      "md5": "785754e1f998e762886f2e19e1435d43",
+      "bytes": 7001
+    },
+    {
+      "file": "synonyms-3060012.json",
+      "path": "/species/3060012/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:30:28.965374+00:00",
+      "sha256": "331f6b012ec423c58267a5dde16caccc72b31c557e5dfd208380a97dd85c00cd",
+      "md5": "03dc86141b2c10c18f4ced11204d34b3",
+      "bytes": 3233
+    },
+    {
+      "file": "synonyms-3060105.json",
+      "path": "/species/3060105/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:30:29.922549+00:00",
+      "sha256": "6b02e3957ff03ef90a9c7dfe3cf4f12791c07e1ccbbb679471777d1bf85fe2e0",
+      "md5": "fada2e0bf8d70c759c3e718ae3c4f477",
+      "bytes": 3058
+    },
+    {
+      "file": "synonyms-3060155.json",
+      "path": "/species/3060155/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:30:30.849451+00:00",
+      "sha256": "760663523b823b322fe1b2f29836d033c055e9d3fb64e1aa9c64b5c0ca57a61e",
+      "md5": "a47b0188e23a9e111bbb6617ca8f4ffc",
+      "bytes": 1047
+    },
+    {
+      "file": "synonyms-3060306.json",
+      "path": "/species/3060306/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:30:31.850300+00:00",
+      "sha256": "acdcf33232891a9a5f5c9edc9c30f5fb0d2b9a817be6c0362b7ac3ec311c21fa",
+      "md5": "65359eed398dfed9439ddbf232dec52b",
+      "bytes": 2089
+    },
+    {
+      "file": "synonyms-3060466.json",
+      "path": "/species/3060466/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:30:32.864750+00:00",
+      "sha256": "832623627a130d4f6a5382506f65da7afcb0b389aa398730f44da361c39fe139",
+      "md5": "394ce2f4b729e6097ff4bb3a583866a5",
+      "bytes": 6275
+    },
+    {
+      "file": "synonyms-3060998.json",
+      "path": "/species/3060998/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:30:34.462312+00:00",
+      "sha256": "346eaaa5efbf00fe3209a976e599648421efa44abda3865e3c0237e05beb449f",
+      "md5": "f0a627b6d1cee4e2ce1c9ffcd4864917",
+      "bytes": 111170
+    },
+    {
+      "file": "synonyms-3061423.json",
+      "path": "/species/3061423/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:30:35.612532+00:00",
+      "sha256": "60ecac69eb6b3fe129c180f9a5404c057b4a63028b1a092b05ed7e3545d12dac",
+      "md5": "e8edb8d21c6b37330ef4b5a0990489d7",
+      "bytes": 12451
+    },
+    {
+      "file": "synonyms-3063407.json",
+      "path": "/species/3063407/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:30:36.620479+00:00",
+      "sha256": "5330cd4768f799088297ca92759e771f6c11b3294c2c20929244c09a7a13b8a3",
+      "md5": "0e3791438da8beaf799d8a0e2b096aad",
+      "bytes": 3127
+    },
+    {
+      "file": "synonyms-3063409.json",
+      "path": "/species/3063409/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:30:37.647964+00:00",
+      "sha256": "3f48262ff98d23ee02b57da00b44f88b39de17bce909f99e55881cd3971722aa",
+      "md5": "c9a5f323fee530969ad3efe0568090ef",
+      "bytes": 2113
+    },
+    {
+      "file": "synonyms-3063740.json",
+      "path": "/species/3063740/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:30:38.617278+00:00",
+      "sha256": "05d1c190ba33c129c165a8f4388157e6159d04ff8275254a797e9dd92108769f",
+      "md5": "afa07d4e810f88de5e30918c875024f4",
+      "bytes": 10381
+    },
+    {
+      "file": "synonyms-3063803.json",
+      "path": "/species/3063803/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:30:39.830184+00:00",
+      "sha256": "418a8c45b14db54046d77605c7321bf2635d34d2f922db0a07b5b5e1cea78f4a",
+      "md5": "f99971a0059244ab918abc3e6ba1fb5e",
+      "bytes": 17439
+    },
+    {
+      "file": "synonyms-3064056.json",
+      "path": "/species/3064056/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:30:40.909977+00:00",
+      "sha256": "59e9ca021a6f82d56cadc2688e43e0effc7014eac06efa75ae3b71cef2f27f4f",
+      "md5": "688a3f3a1bf6e3a2c0cf0ee1baa11064",
+      "bytes": 13072
+    },
+    {
+      "file": "synonyms-3064472.json",
+      "path": "/species/3064472/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:30:42.317893+00:00",
+      "sha256": "5dbc77a4d8b8f0d7124667ec2729b84b1de7a449a8781b14351bf37c90eca521",
+      "md5": "0f4060dd9b3b680c4843011beda51593",
+      "bytes": 69257
+    },
+    {
+      "file": "synonyms-3064669.json",
+      "path": "/species/3064669/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:30:43.309496+00:00",
+      "sha256": "47fa7528fbe3e89fcb5f2c977ca20a0414a36236be782c593c313cb810f09c79",
+      "md5": "4744b2864ad2338505a8acf14dbb8919",
+      "bytes": 7360
+    },
+    {
+      "file": "synonyms-3064863.json",
+      "path": "/species/3064863/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:30:44.272616+00:00",
+      "sha256": "11732a0a47a11ac80f8639ff96691c3e47ec30c32bca4ebd7a31dfc6396ccb24",
+      "md5": "65fc48de538f794b7b59d84d5696e0ae",
+      "bytes": 3138
+    },
+    {
+      "file": "synonyms-3064865.json",
+      "path": "/species/3064865/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:30:45.258784+00:00",
+      "sha256": "116b2c4de903acc38aa913581114ad6afca8bd4e04fcd945c2ceee204ea7e661",
+      "md5": "24106ab998fbdee54e0b1a191c875f0e",
+      "bytes": 7161
+    },
+    {
+      "file": "synonyms-3065081.json",
+      "path": "/species/3065081/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:30:46.457751+00:00",
+      "sha256": "9e9634cd76a1a20e7b98f50d94783cacf13d033ccfb78ac6b52bb895f0cb99b4",
+      "md5": "d5ff71ea2ff39673d78e4876698a99cb",
+      "bytes": 15935
+    },
+    {
+      "file": "synonyms-3065239.json",
+      "path": "/species/3065239/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:30:47.409959+00:00",
+      "sha256": "a52bcaefc19db882c34d834fd821bd4e5421740b748f8bdb93b6ef9827dc66b8",
+      "md5": "2998288788f136a08d3937876194b07c",
+      "bytes": 5335
+    },
+    {
+      "file": "synonyms-3065329.json",
+      "path": "/species/3065329/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:30:48.353710+00:00",
+      "sha256": "2f483a4697a88a8b69709ba49c756c3a420f2dc693bb4157e4e49fd05304aaa9",
+      "md5": "9d8c66b450fae0ac306a53b14f8bbadb",
+      "bytes": 2995
+    },
+    {
+      "file": "synonyms-3065503.json",
+      "path": "/species/3065503/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:30:49.554643+00:00",
+      "sha256": "443db7dac8460492cbe99eea6eb21ea72d113c06305d2defcf4b9fee12132b82",
+      "md5": "d0c28935158199be50c83d20d322b669",
+      "bytes": 33134
+    },
+    {
+      "file": "synonyms-3065594.json",
+      "path": "/species/3065594/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:30:50.500132+00:00",
+      "sha256": "e3b89dea83eed360a9fc8936304aafa784b8f94f257de79d13283caa37a65431",
+      "md5": "1f223aa6a42ea4b01c248260a90ff085",
+      "bytes": 6043
+    },
+    {
+      "file": "synonyms-3065663.json",
+      "path": "/species/3065663/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:30:51.445941+00:00",
+      "sha256": "c05463d96b2e25842c587ef5d0edf2913976e93d956b6e97c36a679066a82ea4",
+      "md5": "b48bf635154e599aae24c6214527fbdc",
+      "bytes": 8348
+    },
+    {
+      "file": "synonyms-3065669.json",
+      "path": "/species/3065669/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:30:52.439737+00:00",
+      "sha256": "24f583959f22e188df27dacb17005aedb5b05880c3147d4099aa722465cc829d",
+      "md5": "aaa27a122126c65ddb3c883b277a1dcf",
+      "bytes": 5382
+    },
+    {
+      "file": "synonyms-3065761.json",
+      "path": "/species/3065761/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:30:53.434262+00:00",
+      "sha256": "c7b70ef866e08c8bbd60b09a306b14da85695bf1bde03ae4f403bd0c253ece34",
+      "md5": "807072a35373c090df0099a588e845fd",
+      "bytes": 1021
+    },
+    {
+      "file": "synonyms-3065773.json",
+      "path": "/species/3065773/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:30:54.426036+00:00",
+      "sha256": "f40d56051b95f317d90e4d358b3f2988a823fa50044ccf314b018f4571df3c3b",
+      "md5": "d9b412537e8ffbaa64edded27b4a4515",
+      "bytes": 5592
+    },
+    {
+      "file": "synonyms-3065786.json",
+      "path": "/species/3065786/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:30:55.399441+00:00",
+      "sha256": "9751fb16fad521ea0d95c41a935c0388f7b5fcf91a9e61cb7b83551336aaef5c",
+      "md5": "3dca7fa0990e0b75213b5ed472bb4401",
+      "bytes": 1053
+    },
+    {
+      "file": "synonyms-3065819.json",
+      "path": "/species/3065819/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:30:56.369348+00:00",
+      "sha256": "89aa7494809905a577211436c92d2ba3a98e938bc85db88fe63b33531cab3a44",
+      "md5": "c6dbccdad66d7a0a81dbb82b4129d370",
+      "bytes": 7379
+    },
+    {
+      "file": "synonyms-3065855.json",
+      "path": "/species/3065855/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:30:57.611066+00:00",
+      "sha256": "f8729fd17d189ea66e91f9b495c1a52717bf66a49d5f7a79414da0b57c2591bd",
+      "md5": "d80b78c89d6d9fb2bc1d2fefbe8afeb0",
+      "bytes": 31011
+    },
+    {
+      "file": "synonyms-3065910.json",
+      "path": "/species/3065910/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:30:58.534895+00:00",
+      "sha256": "b2fd800149a78bd7e4d83d74b7ff2147e16e09ecf0048c59ffa7624e3f36aa69",
+      "md5": "878f7458bc31296d7b05790ef10759c8",
+      "bytes": 4251
+    },
+    {
+      "file": "synonyms-3065912.json",
+      "path": "/species/3065912/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:30:59.918781+00:00",
+      "sha256": "e5a94a95c0d2149c32ae73d191c1c2df4beb4087d253c70202c925cf54d32417",
+      "md5": "085a3bc9b8cf2b624980641d9399dc22",
+      "bytes": 55806
+    },
+    {
+      "file": "synonyms-3066367.json",
+      "path": "/species/3066367/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:31:00.891942+00:00",
+      "sha256": "4de501b023bc811d5e92fe2532675e2c3d58198147fbcf3e5380a26e8d9b23f0",
+      "md5": "382f2dfd0760b62986f20d37373dfd5e",
+      "bytes": 4253
+    },
+    {
+      "file": "synonyms-3066386.json",
+      "path": "/species/3066386/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:31:01.970185+00:00",
+      "sha256": "9dd06b42e5cc40c36665d420dc9db74855334d9cd9a4b43d2214bfea03f6ba37",
+      "md5": "7b942a1f9907bd9e5eaa2baba97d0dd6",
+      "bytes": 11634
+    },
+    {
+      "file": "synonyms-3066465.json",
+      "path": "/species/3066465/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:31:03.194006+00:00",
+      "sha256": "a1a89ed5f57b64b082e19743d5e54675a7e1bd99dec64f725c05f72fa30ce544",
+      "md5": "97331f2e0bbe8da031ff3dfd2946b37b",
+      "bytes": 33629
+    },
+    {
+      "file": "synonyms-3066495.json",
+      "path": "/species/3066495/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:31:04.185344+00:00",
+      "sha256": "022202925772b54bff4ba1e1a7113666a7baad4ff45e0192a0ce75065dfdfc4c",
+      "md5": "47fc9f16ee0c406683ed3de2a2c4fe2c",
+      "bytes": 9330
+    },
+    {
+      "file": "synonyms-3066564.json",
+      "path": "/species/3066564/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:31:05.162761+00:00",
+      "sha256": "f097e2f2ab50297dc2d1ad5227d97d388bade77ee4a1deba8b88d32a21bc2da4",
+      "md5": "9671867ccb9c274580659850decff4e9",
+      "bytes": 3200
+    },
+    {
+      "file": "synonyms-3066890.json",
+      "path": "/species/3066890/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:31:06.392279+00:00",
+      "sha256": "472e1b4a55fcbfacb2359c8aaead6c8c5fe7d9c55a6d52b3b76fe0092b7e4454",
+      "md5": "141396c0f0bdda101cc5a213075987e7",
+      "bytes": 26295
+    },
+    {
+      "file": "synonyms-3066964.json",
+      "path": "/species/3066964/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:31:07.555569+00:00",
+      "sha256": "3f4185c8e2590ba3fad83541440bdf0a47b4dc96affca73ae0883e3a410ca3da",
+      "md5": "498da3b23446ad1898f332e4ed26c5c1",
+      "bytes": 14945
+    },
+    {
+      "file": "synonyms-3066965.json",
+      "path": "/species/3066965/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:31:08.628218+00:00",
+      "sha256": "1be460c7528a8ebbc3e44cee94605bc7ad468a3f71d12d85fb30377395c631b4",
+      "md5": "250624d98940bff08b62867b9410f028",
+      "bytes": 12185
+    },
+    {
+      "file": "synonyms-3067021.json",
+      "path": "/species/3067021/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:31:09.584371+00:00",
+      "sha256": "11d21fda94b9c357c0dd6f935b418e11e52d02c509ee351a93c1b593a5617f1c",
+      "md5": "09cbbd5a94b0cb1771f4d8c55762e1b4",
+      "bytes": 2232
+    },
+    {
+      "file": "synonyms-3067054.json",
+      "path": "/species/3067054/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:31:10.735336+00:00",
+      "sha256": "e0542a522d415f240349b1489c272b2f04c239e86c11758b127574e6784295f4",
+      "md5": "67c9c1093e2bb5659ae9d6f2b9382b03",
+      "bytes": 38240
+    },
+    {
+      "file": "synonyms-3067080.json",
+      "path": "/species/3067080/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:31:11.725962+00:00",
+      "sha256": "389c16e73e402dc55b55ddb70d9c0d69386ca762f892df34d39fa87e8805e9e4",
+      "md5": "9f46a6fd458d2a3c533f700eae823fb7",
+      "bytes": 5417
+    },
+    {
+      "file": "synonyms-3067098.json",
+      "path": "/species/3067098/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:31:12.700367+00:00",
+      "sha256": "f96480df63250a61017b3d2f4987c24e447266998014a823d017580c9c4f3852",
+      "md5": "bee248cec8c93eebc7d22908e7c85315",
+      "bytes": 1037
+    },
+    {
+      "file": "synonyms-3067108.json",
+      "path": "/species/3067108/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:31:13.663300+00:00",
+      "sha256": "6db6bdab7d90000e92e37db9dda832a1c923c1c498d0e3d8a09ec254066e8dc5",
+      "md5": "0bcf625077895ed0fcdc4e6a8ad51814",
+      "bytes": 4449
+    },
+    {
+      "file": "synonyms-3067119.json",
+      "path": "/species/3067119/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:31:14.856738+00:00",
+      "sha256": "3b9fd11360bd6e17a9e04b386789f82d076e0de30ebbff41af32f64964003ccb",
+      "md5": "45db9da77219afe90801f9f0ea7026c2",
+      "bytes": 22379
+    },
+    {
+      "file": "synonyms-3067157.json",
+      "path": "/species/3067157/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:31:16.030683+00:00",
+      "sha256": "4b32450cf7aa2a0bf8182f0ddef05c5c9f68ebf5d8d2547051c0b5c66896d838",
+      "md5": "01a37090d42ea6ca54d392873843a3d8",
+      "bytes": 16688
+    },
+    {
+      "file": "synonyms-3067205.json",
+      "path": "/species/3067205/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:31:16.930511+00:00",
+      "sha256": "7fbaa8c0228ac30beddfd15d37b5457628a9c5c741b0ab24379050399fb8c63b",
+      "md5": "f8db9e0890dda71fcc41d0ff13bb85c3",
+      "bytes": 10640
+    },
+    {
+      "file": "synonyms-3067353.json",
+      "path": "/species/3067353/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:31:17.829116+00:00",
+      "sha256": "b0917e89b4cc2d0c0d26722ac778c9d485fcb4fc3bee981a533f033ca63607bc",
+      "md5": "236dbb6ff736fd188ad183d191d3858e",
+      "bytes": 3199
+    },
+    {
+      "file": "synonyms-3067398.json",
+      "path": "/species/3067398/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:31:19.194820+00:00",
+      "sha256": "231de56a493216c38d9faecdd653b4fca2aced5ed57c844826223376c2529aa6",
+      "md5": "3df511ccce6d87b51af6ba5d52fade0b",
+      "bytes": 11185
+    },
+    {
+      "file": "synonyms-3067527.json",
+      "path": "/species/3067527/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:31:20.442305+00:00",
+      "sha256": "e352c0f577dfdd1f9e222d795e1605a2601e247d0589daa919fa21fa2f050e00",
+      "md5": "06e386d614512cc7ffa2c0d661a70cee",
+      "bytes": 12622
+    },
+    {
+      "file": "synonyms-3067750.json",
+      "path": "/species/3067750/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:31:21.471489+00:00",
+      "sha256": "8dc7d57029f3f4f9e4a0b529a1e5045e351d691f776957a97222c288b65585c9",
+      "md5": "592ab8f28aabe3504dc6e6cdb7b90e80",
+      "bytes": 4415
+    },
+    {
+      "file": "synonyms-3067814.json",
+      "path": "/species/3067814/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:31:22.448769+00:00",
+      "sha256": "b1a1f9ad6c3658b1b526b8a91231b9406421763ebebceda602d5acb10f457f77",
+      "md5": "c5e3aa26ba237086cce528c736a56bf4",
+      "bytes": 9416
+    },
+    {
+      "file": "synonyms-3067823.json",
+      "path": "/species/3067823/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:31:23.342016+00:00",
+      "sha256": "4d23e51ef57521e19116507ab426dced26acbf6d46303bbf3c7e92cabe116eec",
+      "md5": "c973c950585315364a646347325bba13",
+      "bytes": 1164
+    },
+    {
+      "file": "synonyms-3067866.json",
+      "path": "/species/3067866/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:31:24.337407+00:00",
+      "sha256": "30cf4b8c9b6e6977a3edf91ff7e3475ef8e664229ddcdb197507c7597bf9e147",
+      "md5": "fe5e7a0866f3974d53f47f227cb095e5",
+      "bytes": 58
+    },
+    {
+      "file": "synonyms-3067869.json",
+      "path": "/species/3067869/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:31:25.629299+00:00",
+      "sha256": "9b1dc1fe24c24e4829b2e831a6882b1d083817ea2fad240de90b67b42f8356ef",
+      "md5": "ff92fd27583fff2ef1b8d42c29496608",
+      "bytes": 49938
+    },
+    {
+      "file": "synonyms-3067891.json",
+      "path": "/species/3067891/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:31:26.826016+00:00",
+      "sha256": "f51cb890efd45cf2037278c04af5971694d58e9302eb5430b3ce4f1a6f6b130e",
+      "md5": "9e7dbe0d5579b536efed6c2afadba0b8",
+      "bytes": 19570
+    },
+    {
+      "file": "synonyms-3068128.json",
+      "path": "/species/3068128/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:31:27.772898+00:00",
+      "sha256": "b5e5ea75dca68e77fdea9994de3a5095cf5c8bb3ccbc6c6e276b62a5ea806284",
+      "md5": "106df33430967640cf2b848537b469ec",
+      "bytes": 8165
+    },
+    {
+      "file": "synonyms-3068190.json",
+      "path": "/species/3068190/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:31:28.799800+00:00",
+      "sha256": "f5a8f382c2b3a6dedfd90ad4eeefaab85d16adf83425d0223e37a2b08ca3ce31",
+      "md5": "15e3d9fc12555dafe5158ecd43cdecc7",
+      "bytes": 1142
+    },
+    {
+      "file": "synonyms-3068310.json",
+      "path": "/species/3068310/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:31:29.746360+00:00",
+      "sha256": "1098ddd493341bcc4812a7da1e9ca5ec2e91822cabcd2a7dcb680b814a2e9fed",
+      "md5": "84c1c996ee2e4b54a85200d582e71e4b",
+      "bytes": 1199
+    },
+    {
+      "file": "synonyms-3068433.json",
+      "path": "/species/3068433/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:31:30.708356+00:00",
+      "sha256": "7987ce78741b1408b592e3f1d1ddedfd09a57499c03ec9d3eb178e12556e0d3f",
+      "md5": "6d1cbac5a6634524b7bb1d8860bcb47f",
+      "bytes": 9270
+    },
+    {
+      "file": "synonyms-3068445.json",
+      "path": "/species/3068445/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:31:31.685808+00:00",
+      "sha256": "750352149a0c0d7e7b4ec1c50a5fbf7d5f61ab94e9135326fc4818452a102560",
+      "md5": "eb1882aadccb2d8c79072ad12bcbba45",
+      "bytes": 5233
+    },
+    {
+      "file": "synonyms-3068543.json",
+      "path": "/species/3068543/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:31:32.628355+00:00",
+      "sha256": "dede9a2a6f8fdd4c18f06e7adf1f1068a8aad8785dc8ae113e05283a5b7726ed",
+      "md5": "e36c4c49e3e75931c4151bb59e07aeb2",
+      "bytes": 5393
+    },
+    {
+      "file": "synonyms-3068544.json",
+      "path": "/species/3068544/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:31:33.554776+00:00",
+      "sha256": "cb9d480813407f63fd4022641f50158c75c77d57f7ec79472efe2f0bac055a17",
+      "md5": "aba96b3b2a63a1372c5cd9d3e2be5b19",
+      "bytes": 9736
+    },
+    {
+      "file": "synonyms-3068607.json",
+      "path": "/species/3068607/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:31:34.425787+00:00",
+      "sha256": "afa2895cd865eac4aef60813d09efd31f1a33ea2f1e85b5f91df8f33f1639f83",
+      "md5": "32d266fc6d8dc05078e543babae97170",
+      "bytes": 2074
+    },
+    {
+      "file": "synonyms-3068684.json",
+      "path": "/species/3068684/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:31:35.392207+00:00",
+      "sha256": "c8f194a8e3f64af8609712843be5bef7c654ea3311fdb43c028993b077f28726",
+      "md5": "78cb6f67d4f3473fa1d68a929f8ec8f8",
+      "bytes": 6344
+    },
+    {
+      "file": "synonyms-3068845.json",
+      "path": "/species/3068845/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:31:36.362916+00:00",
+      "sha256": "4b8caa3364483d9390bee79f2be79c761951fce9cf707f2218ec451fdba221a6",
+      "md5": "4d0de149413d244bc913e9bbd7df263b",
+      "bytes": 8152
+    },
+    {
+      "file": "synonyms-3068937.json",
+      "path": "/species/3068937/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:31:37.828064+00:00",
+      "sha256": "187b54e66cb4a5293cb1f11f2133757010e15c22cc53da6d9e627d9636a64f08",
+      "md5": "ee50275f14aea4c7f00a200da94f9f04",
+      "bytes": 54081
+    },
+    {
+      "file": "synonyms-3069168.json",
+      "path": "/species/3069168/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:31:38.805884+00:00",
+      "sha256": "cb6ce2656579be177a8657632263a2f302b26d395ab7b33fd442f179a8f14560",
+      "md5": "3ea5e6afe0c5196b3d97343c12251fa4",
+      "bytes": 4241
+    },
+    {
+      "file": "synonyms-3069296.json",
+      "path": "/species/3069296/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:31:39.790022+00:00",
+      "sha256": "fb60f96daf7e9795a77d9ef3c4dea288137d81d927c322938c35c2462e5d6c09",
+      "md5": "d17ad46e9688a25f71168967bcb9302a",
+      "bytes": 6385
+    },
+    {
+      "file": "synonyms-3069353.json",
+      "path": "/species/3069353/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:31:40.972220+00:00",
+      "sha256": "4694af0250306aea2c4289fb89d65ba5558dfdc0ee9a4a19ca8a3d312da125c2",
+      "md5": "326cd60a1f090b8eb87c345a35fac7f0",
+      "bytes": 17387
+    },
+    {
+      "file": "synonyms-3069465.json",
+      "path": "/species/3069465/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:31:41.879130+00:00",
+      "sha256": "d9609e4738e457c89402356e8d6405779a3d7f3ad6fdc81daeb423d7addd34b6",
+      "md5": "21c49a9dd8767d6296e50fad48f909ce",
+      "bytes": 2170
+    },
+    {
+      "file": "synonyms-3069535.json",
+      "path": "/species/3069535/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:31:42.850453+00:00",
+      "sha256": "fb5e054f911ed49546bdb60136a16bde4398e219d3d50a5fe13916e8313aef2e",
+      "md5": "f949101eead95de9b9a6a0f2e39b6aff",
+      "bytes": 5109
+    },
+    {
+      "file": "synonyms-3069679.json",
+      "path": "/species/3069679/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:31:43.851684+00:00",
+      "sha256": "5694821c12a7558bb9d7e9e9aa3bbf0093bdb4a79fa1c054cdc005e27dec8d5c",
+      "md5": "11c0dd8c88661e0d7d74dd2541dde140",
+      "bytes": 1152
+    },
+    {
+      "file": "synonyms-3069761.json",
+      "path": "/species/3069761/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:31:44.831644+00:00",
+      "sha256": "7c654c50eabb69822ea0ea6f1bc4259ae178f503ce08bd30ecdb9e2aeaaef0bc",
+      "md5": "8ef52d0b9f1a3311b383c1101978314c",
+      "bytes": 7237
+    },
+    {
+      "file": "synonyms-3069871.json",
+      "path": "/species/3069871/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:31:45.835112+00:00",
+      "sha256": "d53885b79205724889df369a7f515843c6a625544b375bff660a7f82b264c3b1",
+      "md5": "cd6176dae8301f8aba0d7f0cceceeccb",
+      "bytes": 5363
+    },
+    {
+      "file": "synonyms-3070024.json",
+      "path": "/species/3070024/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:31:47.039213+00:00",
+      "sha256": "e56c623fa054c738c8140dd8a35428392240e9915ca95f8173d483379607c124",
+      "md5": "76746fdb5feb2e9cb343810b3f4c90d6",
+      "bytes": 22270
+    },
+    {
+      "file": "synonyms-3070052.json",
+      "path": "/species/3070052/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:31:48.013915+00:00",
+      "sha256": "bcb064a33acdbc3fd0e3fd2adc5fc81810dddd8b88f46cbadcca9c17a552857c",
+      "md5": "72c0e86631104d7547c59e038793d1f4",
+      "bytes": 1183
+    },
+    {
+      "file": "synonyms-3070132.json",
+      "path": "/species/3070132/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:31:49.227501+00:00",
+      "sha256": "672182fe42fd68776e4a78d2e73e40735abd10f732b8ce001aa9685fc5724345",
+      "md5": "63b55da9ffaa28a1d9fb40783fb6fa7e",
+      "bytes": 23096
+    },
+    {
+      "file": "synonyms-3070323.json",
+      "path": "/species/3070323/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:31:50.227860+00:00",
+      "sha256": "30cf4b8c9b6e6977a3edf91ff7e3475ef8e664229ddcdb197507c7597bf9e147",
+      "md5": "fe5e7a0866f3974d53f47f227cb095e5",
+      "bytes": 58
+    },
+    {
+      "file": "synonyms-3071171.json",
+      "path": "/species/3071171/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:31:51.451635+00:00",
+      "sha256": "c84519bd5507a1891d023ea8ea4376386ae758c888e631c5f8a12d229c7b432b",
+      "md5": "ec66dc2569b59020119316f75af3fadf",
+      "bytes": 22018
+    },
+    {
+      "file": "synonyms-3071476.json",
+      "path": "/species/3071476/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:31:52.861898+00:00",
+      "sha256": "845c8572280c916c384441e2d716050c1ee1ea6dbf5411b10c59118b16f81951",
+      "md5": "447f877a50ef2e923fb7c7bf2170c0f8",
+      "bytes": 57064
+    },
+    {
+      "file": "synonyms-3071702.json",
+      "path": "/species/3071702/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:31:54.055415+00:00",
+      "sha256": "918060e8c0aa4b6b155ec2e914ac1cd49088627549b45feecd5288fe3ae83fc0",
+      "md5": "3a2b625dd65175f6963dffb7c1002fa0",
+      "bytes": 20770
+    },
+    {
+      "file": "synonyms-3071716.json",
+      "path": "/species/3071716/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:31:55.163879+00:00",
+      "sha256": "ffb16189858300f2255322a96ea6779f46828075e9e5e9021775dc81018560e7",
+      "md5": "62394a9127ae98f10579a1a1befdd2d3",
+      "bytes": 13721
+    },
+    {
+      "file": "synonyms-3072900.json",
+      "path": "/species/3072900/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:31:56.122198+00:00",
+      "sha256": "5384b2ab07a17a7e1965abf734d9d441a689752a18e303dba12ba61fb50d0b7c",
+      "md5": "07dc9c8b249e527f1a9280b84f865c61",
+      "bytes": 3222
+    },
+    {
+      "file": "synonyms-3072953.json",
+      "path": "/species/3072953/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:31:57.342228+00:00",
+      "sha256": "dacb478a611bbffa1e2589b9fe4bc7b6c9ed046e881ff04c65ab0682d6707b42",
+      "md5": "30bc69c8ed9c141f34295c1abaaf9aa2",
+      "bytes": 19825
+    },
+    {
+      "file": "synonyms-3072985.json",
+      "path": "/species/3072985/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:31:58.277338+00:00",
+      "sha256": "785bbe49c3af1d0b55457b0da4c2eacffebba893117d6d9190a272eaca55a8de",
+      "md5": "41eadf77456d7e5c125719ebf4f4db0e",
+      "bytes": 3091
+    },
+    {
+      "file": "synonyms-3073010.json",
+      "path": "/species/3073010/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:31:59.260380+00:00",
+      "sha256": "c99cb3aa19f26cc6c0ab65008f9e0169f717f618cfcb795b3c7d9919a58b195f",
+      "md5": "16439c4ea8f73cd4e4e3af9fb594236d",
+      "bytes": 9126
+    },
+    {
+      "file": "synonyms-3073016.json",
+      "path": "/species/3073016/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:32:00.260331+00:00",
+      "sha256": "30cf4b8c9b6e6977a3edf91ff7e3475ef8e664229ddcdb197507c7597bf9e147",
+      "md5": "fe5e7a0866f3974d53f47f227cb095e5",
+      "bytes": 58
+    },
+    {
+      "file": "synonyms-3073017.json",
+      "path": "/species/3073017/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:32:01.387046+00:00",
+      "sha256": "6ad87e7d857b5d68f535e77b89e250e39283ea8a1908c951a81902b30c6647f4",
+      "md5": "61f9e599b2d6fde220ce4c999a00ae67",
+      "bytes": 17818
+    },
+    {
+      "file": "synonyms-3073448.json",
+      "path": "/species/3073448/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:32:02.481900+00:00",
+      "sha256": "6fbe0a4e78225c82d458f337f28e78d1c313df03f511c24a6a2595a7ca64850c",
+      "md5": "dd5a91424450f4a08be322cb53d96464",
+      "bytes": 12795
+    },
+    {
+      "file": "synonyms-3073948.json",
+      "path": "/species/3073948/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:32:03.471612+00:00",
+      "sha256": "b468a12e419c8c73edb333be6460b316c49f144b8a01188394c6bcf274ba2d9d",
+      "md5": "bb63c9749a39eeb155ea586bdb3e6c85",
+      "bytes": 3016
+    },
+    {
+      "file": "synonyms-3074251.json",
+      "path": "/species/3074251/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:32:04.589906+00:00",
+      "sha256": "00f6da294d80f3ca9a801f58dd90a15b058549a29d1dcfe503e56bce2696834e",
+      "md5": "b112a567ee688c6827c91e2b3dce5148",
+      "bytes": 19482
+    },
+    {
+      "file": "synonyms-3074906.json",
+      "path": "/species/3074906/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:32:05.582026+00:00",
+      "sha256": "813b6335c84398bb5897ce981a5cae7e449d47ed588b7e53857b9d5482699806",
+      "md5": "ed1cd7ab632d63526e84ebae36aa30fc",
+      "bytes": 2212
+    },
+    {
+      "file": "synonyms-3083486.json",
+      "path": "/species/3083486/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:32:06.791044+00:00",
+      "sha256": "f29066c810101eeaf7601c26ac0690a06df634b1f4fce416daa4ca526c019c08",
+      "md5": "d5dc3ab2f8ad8d34ca8322ca0c73dc53",
+      "bytes": 37071
+    },
+    {
+      "file": "synonyms-3086338.json",
+      "path": "/species/3086338/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:32:07.758220+00:00",
+      "sha256": "4d19af1cc0d8d29672a3904a29a14c7bae7b38326db8954566500a77e570fa83",
+      "md5": "8c5acef7b801363ea4dbec8e66e2a3e6",
+      "bytes": 5986
+    },
+    {
+      "file": "synonyms-3086342.json",
+      "path": "/species/3086342/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:32:08.961679+00:00",
+      "sha256": "73f9d7a7baa2b42d3dd1a0097843ed4b00f4ba02f915979cea6999e6e0500f3e",
+      "md5": "4ff333256a372377e183b5a224cbc3b4",
+      "bytes": 23786
+    },
+    {
+      "file": "synonyms-3086357.json",
+      "path": "/species/3086357/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:32:10.104250+00:00",
+      "sha256": "e46f5252e21b84ac70669a4d5a46aac37c7c8fd9965c005ec9081b59906166dc",
+      "md5": "8a2944148627bb7e358e31f364ae1fcf",
+      "bytes": 23478
+    },
+    {
+      "file": "synonyms-3118274.json",
+      "path": "/species/3118274/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:32:11.014347+00:00",
+      "sha256": "b6d04e353bf10d9049b0c57794149417aa3e078a55aaac7f4b16778e63426f5e",
+      "md5": "7df9e8490a858a69ed578b7356ec28f0",
+      "bytes": 5042
+    },
+    {
+      "file": "synonyms-3118430.json",
+      "path": "/species/3118430/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:32:12.470867+00:00",
+      "sha256": "1583bb07c667c74803014afcbc29aaa26ae1a10a3a7076c7467040b8a09092f7",
+      "md5": "8c1a5d6b9d570842de6f6a09d3221fb1",
+      "bytes": 59820
+    },
+    {
+      "file": "synonyms-3120060.json",
+      "path": "/species/3120060/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:32:13.778433+00:00",
+      "sha256": "66ef746e33fa8af8fb16c58b4bd9becee459585f58814936548983b356018d6c",
+      "md5": "327e41411a7fe1fa641afc53a66f6ee0",
+      "bytes": 47981
+    },
+    {
+      "file": "synonyms-3120722.json",
+      "path": "/species/3120722/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:32:14.960778+00:00",
+      "sha256": "4241b1246bc30fa0a30baa16523645b5c6a4aefee0d174d1852e036fe472850c",
+      "md5": "e59f39b352abcda90bc05f3ce9378f4a",
+      "bytes": 27184
+    },
+    {
+      "file": "synonyms-3121581.json",
+      "path": "/species/3121581/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:32:16.385292+00:00",
+      "sha256": "f4ffdffc3cc57daf0b9cdc6be64f7e563e0fcd0c7060bf0738a17a6ffd514a77",
+      "md5": "096d62b9c58dfa0c917482dcd4755bcf",
+      "bytes": 61783
+    },
+    {
+      "file": "synonyms-3125557.json",
+      "path": "/species/3125557/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:32:17.359954+00:00",
+      "sha256": "01a70a78d52bd80b9ce6758d2c28c3847c6aa6904f5b16fa5af9a1d8315b8abf",
+      "md5": "161eb6cdae0594431f4e265989582338",
+      "bytes": 2169
+    },
+    {
+      "file": "synonyms-3138327.json",
+      "path": "/species/3138327/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:32:18.463404+00:00",
+      "sha256": "b2010a54df9c568230d4f0930fe57040865b86397fbff862d27104b54bec5bcf",
+      "md5": "ee95f97424859a4b4cadc91a113e930c",
+      "bytes": 13289
+    },
+    {
+      "file": "synonyms-3145214.json",
+      "path": "/species/3145214/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:32:19.662183+00:00",
+      "sha256": "f20b297c4bf878def9326d26ed3b6c54e55eb60e9c5323c64af2b96f780b7406",
+      "md5": "2dbd02e14ec0e94e788f164e40175a1a",
+      "bytes": 21059
+    },
+    {
+      "file": "synonyms-3150933.json",
+      "path": "/species/3150933/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:32:20.623322+00:00",
+      "sha256": "e37c370365fe7d7094d60d8b1d15c1b82a699670980e7210441886685a0b55fe",
+      "md5": "38b4350bd4d542e4b3067a897e81303a",
+      "bytes": 5559
+    },
+    {
+      "file": "synonyms-3150935.json",
+      "path": "/species/3150935/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:32:21.759753+00:00",
+      "sha256": "bb9e0599814ae1d21ddcc00a3d2baf48c95d9a028c9391683d542524ebdae8fb",
+      "md5": "a03d46d9787e31a74e98c27354ee2e8c",
+      "bytes": 28365
+    },
+    {
+      "file": "synonyms-3152661.json",
+      "path": "/species/3152661/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:32:23.337662+00:00",
+      "sha256": "86e6dcf367d9e58cceae99595b9c869294a09e72215d5035f795da2b341432aa",
+      "md5": "51f4d2ce5ea57d160d8aaa35e6dc9255",
+      "bytes": 104685
+    },
+    {
+      "file": "synonyms-3169625.json",
+      "path": "/species/3169625/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:32:24.556962+00:00",
+      "sha256": "4dd3defaa246d8f86f9f1dcc71f77fee4e302e34db19bc1c07f179751e4047af",
+      "md5": "d28bbcbfb16d16ea82c24e071b739d83",
+      "bytes": 34938
+    },
+    {
+      "file": "synonyms-3169787.json",
+      "path": "/species/3169787/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:32:25.522913+00:00",
+      "sha256": "5b00ce8facf6ad53c7a27e42fd87e0f7c88a393aa66f579a6cb310ad13a39aa4",
+      "md5": "0629b0d686fbf8d992133f9ca41249b2",
+      "bytes": 8368
+    },
+    {
+      "file": "synonyms-3169830.json",
+      "path": "/species/3169830/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:32:26.706667+00:00",
+      "sha256": "028ba27d5ccbb99ddd5794c531f10241613f265037248fb557fb073671205689",
+      "md5": "5e81b509e85caff78e224379e82e6b30",
+      "bytes": 17917
+    },
+    {
+      "file": "synonyms-3172622.json",
+      "path": "/species/3172622/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:32:27.596655+00:00",
+      "sha256": "908fb96bbf3b62a2a44644c2d8a2380668df4545c96a194dc49a313c03192a0f",
+      "md5": "c9093bef9c7b9b99638eaaf9b3a0e419",
+      "bytes": 3099
+    },
+    {
+      "file": "synonyms-3173178.json",
+      "path": "/species/3173178/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:32:28.560214+00:00",
+      "sha256": "bbe6b1845bfef9ca56055db5c1a7008790b214ef37c81286d3941f93298add8d",
+      "md5": "98d17054f676a70e4d430347b481cbcc",
+      "bytes": 7193
+    },
+    {
+      "file": "synonyms-3176787.json",
+      "path": "/species/3176787/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:32:29.542329+00:00",
+      "sha256": "dd717a272fbb11655c5b941fc10e6bba51ba5563bef5357c73b96a808e94ce5c",
+      "md5": "57fdb2222da642950a669f74f21cd062",
+      "bytes": 7908
+    },
+    {
+      "file": "synonyms-3189486.json",
+      "path": "/species/3189486/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:32:30.537828+00:00",
+      "sha256": "a07a243661fea6bc8a73a22b5dcaf5846be4eee6f56c4f901e2dc146e320a9e8",
+      "md5": "ad8dc6b7a4d65e08732a053860a48268",
+      "bytes": 1091
+    },
+    {
+      "file": "synonyms-3189565.json",
+      "path": "/species/3189565/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:32:31.529441+00:00",
+      "sha256": "63ac28190adea44cbc88fb4bc86eb838a2205405b0987d4a5fe2721df5e652f8",
+      "md5": "481f39710f00a507569bf8ac9adbf6c4",
+      "bytes": 8353
+    },
+    {
+      "file": "synonyms-3189571.json",
+      "path": "/species/3189571/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:32:32.479919+00:00",
+      "sha256": "1c179d5567b12c3d03f8904a8a48e30d54b47609d2b9ef08fc0791bffcc5580a",
+      "md5": "0caafbb91b4841813cbf74a4941623b6",
+      "bytes": 1037
+    },
+    {
+      "file": "synonyms-3189635.json",
+      "path": "/species/3189635/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:32:33.985555+00:00",
+      "sha256": "e83609d5b8ef6420928585f3dcb4e28545077f38233e613385de0312de1d3122",
+      "md5": "6152a1563b0b440769e6c792a60759fd",
+      "bytes": 71330
+    },
+    {
+      "file": "synonyms-3190129.json",
+      "path": "/species/3190129/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:32:34.910597+00:00",
+      "sha256": "5c2af494ef5dcab2931fb69e994201bef66631ba5b46660f87d118996002e793",
+      "md5": "9dcf6680bc82750e78b9acc8860c5ead",
+      "bytes": 10316
+    },
+    {
+      "file": "synonyms-3190157.json",
+      "path": "/species/3190157/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:32:36.312181+00:00",
+      "sha256": "536421b46ef4fed244c730e5528751de0ba94a27ec450bb551e29e1ddaeedf7f",
+      "md5": "6a4e289541af0e929c39b62e51490c0b",
+      "bytes": 69015
+    },
+    {
+      "file": "synonyms-3190160.json",
+      "path": "/species/3190160/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:32:37.448182+00:00",
+      "sha256": "cb94a69e6ae84c5ab33dbd1dbd647973f771122051a6ecbbfe398b365f0a9449",
+      "md5": "5c799f7ddd228742ef6313a933740ecd",
+      "bytes": 28541
+    },
+    {
+      "file": "synonyms-3190172.json",
+      "path": "/species/3190172/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:32:38.657273+00:00",
+      "sha256": "668e98a04a214d2fbdb8323c82bc2028f67bb72a83717637b0680702eb3e7a11",
+      "md5": "674de773aa2a86e1c6b1878bb44c63ea",
+      "bytes": 28555
+    },
+    {
+      "file": "synonyms-3190382.json",
+      "path": "/species/3190382/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:32:39.783346+00:00",
+      "sha256": "666fac155f98f4c643ea2d831f8d5ac53845cb2bc597f53f824daba931564ad0",
+      "md5": "98629a4f1f355bdeb4d1ec1a6e3d8e48",
+      "bytes": 22891
+    },
+    {
+      "file": "synonyms-3190474.json",
+      "path": "/species/3190474/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:32:40.989406+00:00",
+      "sha256": "a8a9d83abd464e6071f2f757be186f8d4705f197b644c6921f377dca6fbf07e7",
+      "md5": "9140d44e5a9cc891d00c71c9ec5752fc",
+      "bytes": 16204
+    },
+    {
+      "file": "synonyms-3190638.json",
+      "path": "/species/3190638/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:32:42.328244+00:00",
+      "sha256": "a4cdba832cb8501fbbfd09ac829596bf1039c01ac8873f5f1591522fcbf08759",
+      "md5": "21a3a778fb7820ccb5eacc5b8b1bc42c",
+      "bytes": 47485
+    },
+    {
+      "file": "synonyms-3190653.json",
+      "path": "/species/3190653/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:32:43.641580+00:00",
+      "sha256": "72ad911753d17d0f1e5b94bad952d2cee66806301ebe68e386ab2586080254e7",
+      "md5": "88a6dcf91b5dd5366697bb027dbf3792",
+      "bytes": 47927
+    },
+    {
+      "file": "synonyms-3190677.json",
+      "path": "/species/3190677/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:32:44.751716+00:00",
+      "sha256": "54fd62deb28066ebd6fa8ebe794902acac3d5ccbd82b2fe32a6a4ae31727e810",
+      "md5": "91aad132705946cb08a26d9a976f8365",
+      "bytes": 12445
+    },
+    {
+      "file": "synonyms-3919726.json",
+      "path": "/species/3919726/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:32:45.702497+00:00",
+      "sha256": "481014d60ab6912b1e1ebc3373548cd7481371f159cc900d097c5859e65d8ea1",
+      "md5": "43304ec7df6437a803d23ab0c5c10203",
+      "bytes": 6100
+    },
+    {
+      "file": "synonyms-4930679.json",
+      "path": "/species/4930679/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:32:46.991419+00:00",
+      "sha256": "87e105b0fa448816d5d255425a92746b9ffcc166c0e63b4085a10abcf7211b6a",
+      "md5": "97e40fa495241b5a823e53291a2a564a",
+      "bytes": 45627
+    },
+    {
+      "file": "synonyms-5290052.json",
+      "path": "/species/5290052/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:32:48.242503+00:00",
+      "sha256": "ba588e1f6ef476aabe8200c8eb01ceda6a6c16dd6f199ac8cc62b7516a60a216",
+      "md5": "c9f9571bbba221e64f9221fda4782b05",
+      "bytes": 21466
+    },
+    {
+      "file": "synonyms-5334186.json",
+      "path": "/species/5334186/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:32:49.550725+00:00",
+      "sha256": "9744aac33f2491e13fe431e97d8309457108c515f34c55fc8530658339fcb9e3",
+      "md5": "9950a8e3c5ad846613165e1748147b2a",
+      "bytes": 43697
+    },
+    {
+      "file": "synonyms-5334240.json",
+      "path": "/species/5334240/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:32:50.993989+00:00",
+      "sha256": "34d95abb75c71bbd42e018e049c3b508c1c94dd58d0b95b8d3048dcb2d320de8",
+      "md5": "0d750526193a5724e679519b92c716f0",
+      "bytes": 63860
+    },
+    {
+      "file": "synonyms-5335125.json",
+      "path": "/species/5335125/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:32:52.523308+00:00",
+      "sha256": "371c7af7f6505767632363d93210dec0fedcd07d54000ae0791d8bc7c88635c6",
+      "md5": "57b60e017040647ce6e23f417c97122b",
+      "bytes": 98109
+    },
+    {
+      "file": "synonyms-5339879.json",
+      "path": "/species/5339879/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:32:53.692067+00:00",
+      "sha256": "cfafb70233ccfa4e2915fe90cb6d175c7b4064ee2ae4a1e5099f6cd8624df39d",
+      "md5": "118c996093950ce434b2b4bf027a7205",
+      "bytes": 25208
+    },
+    {
+      "file": "synonyms-5341394.json",
+      "path": "/species/5341394/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:32:54.679963+00:00",
+      "sha256": "10da4b07ed3873c4df485d1dc0e3b1adb243151fbf972ca2a80b169d92af9f29",
+      "md5": "01ab8bdece5f6ea3a8092d10802c96cc",
+      "bytes": 5999
+    },
+    {
+      "file": "synonyms-5343332.json",
+      "path": "/species/5343332/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:32:55.650523+00:00",
+      "sha256": "efbdf95ff9bf86222be1f8cb32e96a56c88769109a690bf16909a59640d3d42a",
+      "md5": "9991291ae3be27e8e72645afc9dbaf5d",
+      "bytes": 9240
+    },
+    {
+      "file": "synonyms-5345341.json",
+      "path": "/species/5345341/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:32:56.819948+00:00",
+      "sha256": "80bd67536ae9476b4e6f56e02cf0b3355e66f67c2e4af8c86b4508abe5a60410",
+      "md5": "7680d25489349cfe8949609d7a9e805b",
+      "bytes": 22996
+    },
+    {
+      "file": "synonyms-5347846.json",
+      "path": "/species/5347846/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:32:58.624832+00:00",
+      "sha256": "06e4108a345cf17c3689231f1616a0ad5ef389d1720980128d8a0aa40d5e3dd2",
+      "md5": "3d79de9f57f4afd8d303bbfc67e97b4b",
+      "bytes": 223695
+    },
+    {
+      "file": "synonyms-5349581.json",
+      "path": "/species/5349581/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:33:00.104320+00:00",
+      "sha256": "3f669d47765ade47bdbc4b1f272cece0f5d0c2f7a3be880c87a5424c6d03321d",
+      "md5": "efed934e9189a6fbc1819bd86a854bdf",
+      "bytes": 63279
+    },
+    {
+      "file": "synonyms-5350452.json",
+      "path": "/species/5350452/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:33:02.301499+00:00",
+      "sha256": "3c34689f0b5303ae72d943b1ae06c095759e2148799eef410340535390c60a25",
+      "md5": "40796617f0b5534aaf13d34bd02adceb",
+      "bytes": 343159
+    },
+    {
+      "file": "synonyms-5357108.json",
+      "path": "/species/5357108/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:33:03.396224+00:00",
+      "sha256": "174ef479c17984032195135d9a2b24bdee3210746b008434d14fa5bc4dc69c9a",
+      "md5": "fdf05cae6f632c4c6767cc4ff374bf08",
+      "bytes": 12798
+    },
+    {
+      "file": "synonyms-5359660.json",
+      "path": "/species/5359660/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:33:04.292000+00:00",
+      "sha256": "e6a4d77a9f1e8a12727cb5b73e9b8c8bb3b582243f36aeeb465639406802385c",
+      "md5": "36d965f164f7c485ea066713b65da4e9",
+      "bytes": 8509
+    },
+    {
+      "file": "synonyms-5360475.json",
+      "path": "/species/5360475/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:33:05.499147+00:00",
+      "sha256": "1b572fc81e46270080e1e1d7b428f51f5aa5ad1cca14c80ba8e5eecc521c8382",
+      "md5": "6fcd2120bd9892e9a26f17c0fd3ecfac",
+      "bytes": 31315
+    },
+    {
+      "file": "synonyms-5361880.json",
+      "path": "/species/5361880/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:33:06.484766+00:00",
+      "sha256": "bbdc3e1adc10b05e28296b19f1ea966afc5f40db471b535b834bd876fbf6e735",
+      "md5": "844fad1e103a349ddbcb3ea710ebfaf1",
+      "bytes": 3033
+    },
+    {
+      "file": "synonyms-5361889.json",
+      "path": "/species/5361889/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:33:08.127321+00:00",
+      "sha256": "9574655178cf16742c5be7caa6b0df4dde3abf3d4b84e91b5140382abdc7740d",
+      "md5": "a0cd7251757092d0e31c5c1716eb83cf",
+      "bytes": 120884
+    },
+    {
+      "file": "synonyms-5371879.json",
+      "path": "/species/5371879/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:33:09.527919+00:00",
+      "sha256": "436b5dcba9c1d0ecb5af7d608dd62655dbf90f92c1bac11b4692bec20ceb86fa",
+      "md5": "4cae1fcf5ac948e719f06a91288515e0",
+      "bytes": 42286
+    },
+    {
+      "file": "synonyms-5372246.json",
+      "path": "/species/5372246/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:33:10.664071+00:00",
+      "sha256": "d6ee8b178c6e4a287a6273b77847e2425ad3b2e434e35f91f2ab309b1dad09cc",
+      "md5": "003bc77295e3e97045e93ad2ab4187e8",
+      "bytes": 12248
+    },
+    {
+      "file": "synonyms-5372262.json",
+      "path": "/species/5372262/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:33:11.642846+00:00",
+      "sha256": "44b45e7b2701fb5767a86433386cbb0c2d0acdaa2b36539156478401d5a66435",
+      "md5": "beb703c4bf4245b7d5dadbcae91a7f51",
+      "bytes": 8316
+    },
+    {
+      "file": "synonyms-5372392.json",
+      "path": "/species/5372392/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:33:13.316359+00:00",
+      "sha256": "013400dd7c232e3e651cde3ab100d2a3ae9fcad8ffaabf946585c71e62c402ee",
+      "md5": "4f5bcb751043f70d496dddada9789c86",
+      "bytes": 196737
+    },
+    {
+      "file": "synonyms-5378605.json",
+      "path": "/species/5378605/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:33:14.523202+00:00",
+      "sha256": "387d4d4d140eedf1e56af5b42cc08d9e5a86e996e71d9fbcc1f9720d6d6909b1",
+      "md5": "6890becf51fa3f604b1a6a8abe55ec40",
+      "bytes": 33037
+    },
+    {
+      "file": "synonyms-5378648.json",
+      "path": "/species/5378648/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:33:15.693813+00:00",
+      "sha256": "2be09afd244e51385c3134ceddcc0e0373ff0c6bd0565fafe542511d2142adbb",
+      "md5": "768c8a56fc32915cd5fdc35bc35ba253",
+      "bytes": 16979
+    },
+    {
+      "file": "synonyms-5378769.json",
+      "path": "/species/5378769/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:33:16.784435+00:00",
+      "sha256": "91ef58ac169b225f65b005f8e609e8f1a321bd962418067c9a8251253dacd800",
+      "md5": "df9f03923e00fbd3e7bd63507a57a0e4",
+      "bytes": 11535
+    },
+    {
+      "file": "synonyms-5378775.json",
+      "path": "/species/5378775/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:33:17.678021+00:00",
+      "sha256": "d5701e8487d0eec5290c556ee638231a31c1ac3eb335d5a17518941df66a7333",
+      "md5": "136dfaadc373ebfd0f15834748878c03",
+      "bytes": 7097
+    },
+    {
+      "file": "synonyms-5378880.json",
+      "path": "/species/5378880/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:33:18.618086+00:00",
+      "sha256": "768bfa02f08cbb28809d4dc369810e6d38e89c85ffa628e77b1f56db60103442",
+      "md5": "61b977e7167ecee3c467a264eb7ee230",
+      "bytes": 7486
+    },
+    {
+      "file": "synonyms-5380041.json",
+      "path": "/species/5380041/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:33:20.582549+00:00",
+      "sha256": "6673472641eaa71c63173764297db5188d254ad1836cf69b0288b23aa00ac337",
+      "md5": "0612fde81cbda13f097f5298162606f3",
+      "bytes": 323896
+    },
+    {
+      "file": "synonyms-5407099.json",
+      "path": "/species/5407099/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:33:21.665161+00:00",
+      "sha256": "d2ccaca46872d25be6db6e8e4a2c8e4458db109029e27aa93cac134213793811",
+      "md5": "50c9bb9380c82bf532780b5759393471",
+      "bytes": 13736
+    },
+    {
+      "file": "synonyms-5407123.json",
+      "path": "/species/5407123/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:33:22.669162+00:00",
+      "sha256": "b3c1b8dc81b25c1293a5d073a15c41de43b5d659bf759943a961eb1074de7cc1",
+      "md5": "a3b529a8db0a4557dc19148edd4e0aae",
+      "bytes": 7360
+    },
+    {
+      "file": "synonyms-5407147.json",
+      "path": "/species/5407147/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:33:23.653888+00:00",
+      "sha256": "462305848d6d955f81e4d71a9efced6b5bcfad3eef0705be6aabf1f13a466861",
+      "md5": "04dd845fcc80432f2c8cd6eff8724747",
+      "bytes": 7277
+    },
+    {
+      "file": "synonyms-5407273.json",
+      "path": "/species/5407273/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:33:24.757832+00:00",
+      "sha256": "eed870ced528907ed1472dca2e53bd9c61975074db5763d470ee6e2d50a2a14f",
+      "md5": "8234137b099762284b2ef9179d26b66b",
+      "bytes": 13501
+    },
+    {
+      "file": "synonyms-5414399.json",
+      "path": "/species/5414399/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:33:25.700265+00:00",
+      "sha256": "7d1bb2ebc5b4c4a4739cb3b0552215a70469be87c655ea8da73213bc669072d5",
+      "md5": "69053c6ce6b2e969e25b0bbce9ce57b1",
+      "bytes": 5987
+    },
+    {
+      "file": "synonyms-5414989.json",
+      "path": "/species/5414989/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:33:26.611803+00:00",
+      "sha256": "c5f09971408b95b214511f90e406ae5fb32875359b5e0e4896338f7cd83cd9ef",
+      "md5": "bec91133c43b3707112487a1ed499894",
+      "bytes": 1011
+    },
+    {
+      "file": "synonyms-5414995.json",
+      "path": "/species/5414995/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:33:27.535092+00:00",
+      "sha256": "ff8028c5db74c97818e8e1cea29d8663c37697f34bbbefdd5be182e8e1105c9e",
+      "md5": "b03cad5265b3bb3e0c9f56449fb3a84e",
+      "bytes": 4036
+    },
+    {
+      "file": "synonyms-5415040.json",
+      "path": "/species/5415040/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:33:28.551709+00:00",
+      "sha256": "3d1ad4cdcf754f0ffef63eeb788b807446162a932f99895f928919f6f5b5e462",
+      "md5": "c6e85b8aad9e7fd8435484e9047a9342",
+      "bytes": 3826
+    },
+    {
+      "file": "synonyms-5420380.json",
+      "path": "/species/5420380/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:33:29.955950+00:00",
+      "sha256": "689228f9e62efc419c12bcc65eae87109d98715780479143c20ddbc078592e55",
+      "md5": "55a0e867e3ad6c3dde18dcc818f70ec3",
+      "bytes": 42376
+    },
+    {
+      "file": "synonyms-5420901.json",
+      "path": "/species/5420901/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:33:31.140594+00:00",
+      "sha256": "1c8dd77700b92a54b86b1849f94df2892d2d4f17b7f88324c9bf6e825243cb45",
+      "md5": "43f300e7a766e5e39a959f12ab11c0b9",
+      "bytes": 36759
+    },
+    {
+      "file": "synonyms-5421116.json",
+      "path": "/species/5421116/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:33:32.349630+00:00",
+      "sha256": "cb9b3bc894029e817ceec957b85df5cdd742475ef97cfdbfe981946541e950dc",
+      "md5": "871aefb2fffac8d550ff4e313b39b6ec",
+      "bytes": 23472
+    },
+    {
+      "file": "synonyms-5421333.json",
+      "path": "/species/5421333/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:33:33.338225+00:00",
+      "sha256": "203d2a0a91a9368a8ebd494341849cea4d19df56c69611518902819991bb6520",
+      "md5": "b5a41f7104a4fc36271c2203851b23bd",
+      "bytes": 7205
+    },
+    {
+      "file": "synonyms-5555210.json",
+      "path": "/species/5555210/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:33:34.543052+00:00",
+      "sha256": "3b6103f83fb86333d036d3391179f3a2d330ea4cba7a70660e78270db5cb6dd4",
+      "md5": "984ed8b877ee9bc621f9386ada9fb226",
+      "bytes": 21170
+    },
+    {
+      "file": "synonyms-5579615.json",
+      "path": "/species/5579615/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:33:35.717186+00:00",
+      "sha256": "54e19a4df840642af312fe20c425290e274fd5f68bff4a0c121ab8bba4919d31",
+      "md5": "f09c7c71c6a1b3eeb3746fa2e6086339",
+      "bytes": 20447
+    },
+    {
+      "file": "synonyms-5592644.json",
+      "path": "/species/5592644/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:33:36.717423+00:00",
+      "sha256": "a3fe3a2c183d2f4d5097413b84cdbcd2a33f2d5f14fbc63a3020be81c8570cfb",
+      "md5": "fb501db4016071418e25ae4a6df85fa1",
+      "bytes": 3082
+    },
+    {
+      "file": "synonyms-5609933.json",
+      "path": "/species/5609933/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:33:37.720157+00:00",
+      "sha256": "9addfe781cfcbc3739f286c7fcf2c43dded838d7f5789d89ecc2b70e23c7346c",
+      "md5": "014ad4997547c610509b4a779b00d5cf",
+      "bytes": 8071
+    },
+    {
+      "file": "synonyms-5914287.json",
+      "path": "/species/5914287/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:33:39.199335+00:00",
+      "sha256": "8933256eb2e49b4b18196aed3203f501681ee8bd2abf127ec491dc29486f7581",
+      "md5": "7d257ecc961bd8dca92a70a3a04c2280",
+      "bytes": 76666
+    },
+    {
+      "file": "synonyms-7225893.json",
+      "path": "/species/7225893/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:33:40.854074+00:00",
+      "sha256": "c95d608e60f0dfd216f1931c3d7b945467d5613874cbaae423454852f3ea605c",
+      "md5": "4731c7f99272c29589e05448b809d9c2",
+      "bytes": 125634
+    },
+    {
+      "file": "synonyms-7308369.json",
+      "path": "/species/7308369/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:33:41.823468+00:00",
+      "sha256": "0400c7e06a8f791fc9598f3d54126397e990cac144bbc991d654e3abb4e40608",
+      "md5": "ccf799e0dfb2ee2134058bd25d56a8e2",
+      "bytes": 1046
+    },
+    {
+      "file": "synonyms-7308552.json",
+      "path": "/species/7308552/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:33:42.927072+00:00",
+      "sha256": "41cee4976cf72e28dc9c87820fbb904ee46254fcab03cce41661e05e25535e64",
+      "md5": "de68c2454fb31cd8354130605dd7a822",
+      "bytes": 12407
+    },
+    {
+      "file": "synonyms-7309014.json",
+      "path": "/species/7309014/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:33:43.851183+00:00",
+      "sha256": "1ec9e3f6f1896756cb26971462d661132f954b7bbc0670b45b00a03cf690dd7d",
+      "md5": "061f0b70cda0b0d77bd3f5d715c670fe",
+      "bytes": 9123
+    },
+    {
+      "file": "synonyms-7659098.json",
+      "path": "/species/7659098/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:33:45.045971+00:00",
+      "sha256": "e80f173c1f24649c90a55c79773ac4b091fd2803acaf993be31abee637ce5843",
+      "md5": "148932b965ebfef979c9078edea2db9c",
+      "bytes": 24428
+    },
+    {
+      "file": "synonyms-7678610.json",
+      "path": "/species/7678610/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:33:46.558730+00:00",
+      "sha256": "57d1af041ff8f569c9487d968f371dfd0ab6fea47f303a7f6e45d980bdf5bd9f",
+      "md5": "88b87ab4c52d944c67d592b7e40d0932",
+      "bytes": 103349
+    },
+    {
+      "file": "synonyms-7696841.json",
+      "path": "/species/7696841/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:33:47.672348+00:00",
+      "sha256": "4a45508c606b85f83db97d87313c35f900fd11fb39d0b3a404992c2e36dd5866",
+      "md5": "5c61dd37d5b86b78c272a512e1d88713",
+      "bytes": 15282
+    },
+    {
+      "file": "synonyms-7736449.json",
+      "path": "/species/7736449/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:33:48.647046+00:00",
+      "sha256": "f714bf2a1a08ca121e0a0e53af2d715cbba1b0691e39c8cfcd3e161492d82af9",
+      "md5": "dc6ada6750fe55d9e67b21218441a4ea",
+      "bytes": 3388
+    },
+    {
+      "file": "synonyms-7795888.json",
+      "path": "/species/7795888/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:33:50.048483+00:00",
+      "sha256": "13f0aded63a26d01ad3a198b74e2c1a4ac14c04ef1912cfa6cd9914dad72523f",
+      "md5": "bab825a41741add64d5c8a783fce5663",
+      "bytes": 83320
+    },
+    {
+      "file": "synonyms-7861283.json",
+      "path": "/species/7861283/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:33:51.285581+00:00",
+      "sha256": "ac6305f1f22ba1a681f58d934a206a355a4ad70db94e0a70ebade1c1ea63725e",
+      "md5": "1538907ad647ea61b84ad9efa95b92b0",
+      "bytes": 17685
+    },
+    {
+      "file": "synonyms-7903057.json",
+      "path": "/species/7903057/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:33:53.229434+00:00",
+      "sha256": "7fee8cba07204398548dac8b12ce1d9422674d7103fa3d136d99f536aa8cb840",
+      "md5": "8d83f8231f96721380b85b477875fa5a",
+      "bytes": 320270
+    },
+    {
+      "file": "synonyms-8004482.json",
+      "path": "/species/8004482/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:33:54.545669+00:00",
+      "sha256": "d5de666ccecf9dd929b14c1ddac769dc3650539f887f4caa8f446897bc70f02f",
+      "md5": "02b76bb7ed1853c17ef624631f8430a4",
+      "bytes": 39050
+    },
+    {
+      "file": "synonyms-8056545.json",
+      "path": "/species/8056545/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:33:55.549320+00:00",
+      "sha256": "87cb3bb7d60a92ff95271179e8a6c2e4f4f281346c98bd77437f94d9949ab824",
+      "md5": "63027e25f4eacf2d412856adf197b0b6",
+      "bytes": 1022
+    },
+    {
+      "file": "synonyms-8149923.json",
+      "path": "/species/8149923/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:33:57.533278+00:00",
+      "sha256": "2ff7428dafc877137c2e9cdb9efe9d26f22f3a9245de638467410705727f63f2",
+      "md5": "3f372f7bae6dcf9d7109aba64f6cb673",
+      "bytes": 253665
+    },
+    {
+      "file": "synonyms-8172343.json",
+      "path": "/species/8172343/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:33:58.996905+00:00",
+      "sha256": "8c9b98142de23c0780f35a87fc05a513604737bc33b577d4b48eaa72a379106a",
+      "md5": "529d35943f59c1775d80ebb5a0db88de",
+      "bytes": 54873
+    },
+    {
+      "file": "synonyms-8190743.json",
+      "path": "/species/8190743/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:34:00.220793+00:00",
+      "sha256": "6184ebb0871fc22ded1becb6ad2edf36f2b10f2407a2f76e95d59018521271bf",
+      "md5": "ea32889ddf9b62617bd809e4e4dfacfc",
+      "bytes": 29370
+    },
+    {
+      "file": "synonyms-8241662.json",
+      "path": "/species/8241662/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:34:01.402684+00:00",
+      "sha256": "0caaed6bd4e3cef4cabff77dc73552f26458a17b187beac7fd234071bea44fd0",
+      "md5": "377f59fdfcc00d698c8026cc44e8c67d",
+      "bytes": 21638
+    },
+    {
+      "file": "synonyms-8324121.json",
+      "path": "/species/8324121/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:34:02.564965+00:00",
+      "sha256": "04967ecb6d9e6f710c460360cfa50520b6bac246874207b5a2b19b68bdac7c83",
+      "md5": "ebb3f6944452d4f028aa5debea4356ea",
+      "bytes": 17892
+    },
+    {
+      "file": "synonyms-8370958.json",
+      "path": "/species/8370958/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:34:03.916616+00:00",
+      "sha256": "cc3c61e4a0e2f88b2e36b3c2d3298a0734d3ebfa5dba0b94971d7128678fe9f1",
+      "md5": "33233ee23f49d1ebb9634a8dea0d512e",
+      "bytes": 91225
+    },
+    {
+      "file": "synonyms-8707933.json",
+      "path": "/species/8707933/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:34:05.403291+00:00",
+      "sha256": "5d270449a42dad796bd15f0b8c6bcf20cf8444d1f8820b1f79a7f4e6f7c7594d",
+      "md5": "73873b219d2667368cdb58f52670e8f2",
+      "bytes": 73323
+    },
+    {
+      "file": "synonyms-9151957.json",
+      "path": "/species/9151957/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:34:06.359596+00:00",
+      "sha256": "db951b4a5c2f3b7be9101c3c1a998ec2851376b5286877a83504b1930ab28faf",
+      "md5": "b74db621c97e3e7e243c08933feddf3f",
+      "bytes": 10747
+    },
+    {
+      "file": "synonyms-9206251.json",
+      "path": "/species/9206251/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:34:07.815902+00:00",
+      "sha256": "f2f2734d7cd2df28db62cefe9400d44da069da23db361856a04bfd92e5d2017e",
+      "md5": "e39a229df9d3b80904126a4618f53c82",
+      "bytes": 81537
+    },
+    {
+      "file": "synonyms-10902460.json",
+      "path": "/species/10902460/synonyms?limit=1000",
+      "retrievedUtc": "2026-12-27T21:34:09.177552+00:00",
+      "sha256": "be1bb28d449bd08def7a9c08d7b07455979a9e014662cfd1927c8f598d1a12e0",
+      "md5": "e81c07d1a7b896d45f1a2baff5d31384",
+      "bytes": 46705
+    }
+  ]
+}

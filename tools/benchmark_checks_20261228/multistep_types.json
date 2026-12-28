@@ -1,0 +1,54 @@
+{
+  "first80": {
+    "papers": {
+      "questions": 6,
+      "plants": 3,
+      "guess": 0.0,
+      "everything": 0.36
+    },
+    "genus": {
+      "questions": 51,
+      "plants": 14,
+      "guess": 0.3,
+      "everything": 0.51
+    },
+    "family": {
+      "questions": 43,
+      "plants": 20,
+      "guess": 0.28,
+      "everything": 0.61
+    },
+    "without": {
+      "questions": 43,
+      "plants": 10,
+      "guess": 0.33,
+      "everything": 0.81
+    }
+  },
+  "all300": {
+    "papers": {
+      "questions": 196,
+      "plants": 21,
+      "guess": 0.01,
+      "everything": 0.39
+    },
+    "genus": {
+      "questions": 60,
+      "plants": 32,
+      "guess": 0.18,
+      "everything": 0.48
+    },
+    "family": {
+      "questions": 185,
+      "plants": 52,
+      "guess": 0.36,
+      "everything": 0.55
+    },
+    "without": {
+      "questions": 281,
+      "plants": 60,
+      "guess": 0.22,
+      "everything": 0.79
+    }
+  }
+}

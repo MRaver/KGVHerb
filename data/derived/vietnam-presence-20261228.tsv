@@ -1,0 +1,301 @@
+row	qid	organism_name	gbif_key	wcvp_vietnam	other_lists_vietnam	gbif_records_vietnam	in_vietnam
+A-1	Q36177	Euphorbia hirta	3068937	introduced	Catalogue of Life; Global Register of Introduced and Invasive Species - Vietnam	172	present
+A-2	Q164223	Euphorbia lathyris	3066965	introduced	Catalogue of Life	1	present
+A-3	Q5419710	Excoecaria agallocha	3071702	native	Catalogue of Life; World Register of Marine Species	54	present
+A-4	Q148889	Euphorbia helioscopia	3066367	native		0	present
+A-5	Q15236078	Mallotus japonicus	5378769	no		8	present
+A-6	Q148882	Euphorbia esula					undecided
+A-7	Q4300964	Euphorbia fischeriana	3066964	no		0	absent
+A-8	Q155867	Ricinus communis	5380041	no	Catalogue of Life; Global Dataset of Freshwater Invasive and Alien Species; Global Register of Introduced and Invasive Species - Vietnam	132	present
+A-9	Q883685	Euphorbia tirucalli	3069353	introduced	Catalogue of Life	14	present
+A-10	Q15232469	Euphorbia kansui	3065761	no		0	absent
+A-11	Q148924	Euphorbia peplus	3066386	no		0	absent
+A-12	Q15383457	Euphorbia ebracteolata	3068544	no		0	absent
+A-13	Q177322	Euphorbia maculata	3067119	no	Catalogue of Life	0	present
+A-14	Q419654	Euphorbia antiquorum	3069535	native	Catalogue of Life	5	present
+A-15	Q12847854	Euphorbia humifusa	3067054	no		1	present
+A-16	Q15232450	Euphorbia micractina	3067814	no		0	absent
+A-17	Q74644	Jatropha curcas	3072953	no	Catalogue of Life; Global Register of Introduced and Invasive Species - Vietnam	31	present
+A-18	Q702175	Triadica sebifera	3054399	native	Catalogue of Life	32	present
+A-19	Q2089847	Croton tiglium	3057656	native	Catalogue of Life	36	present
+A-20	Q5851669	Euphorbia guyoniana	3068310	no		0	absent
+A-21	Q3004060	Croton cajucara	3060105	no		0	absent
+A-22	Q3163048	Jatropha gossypiifolia	3072900	no	Catalogue of Life; Global Register of Introduced and Invasive Species - Vietnam	41	present
+A-23	Q4888123	Euphorbia segetalis	3066495	no		0	absent
+A-24	Q10936724	Euphorbia jolkinii	3066890	no		0	absent
+A-25	Q2658650	Euphorbia resinifera	3068445	no		0	absent
+A-26	Q2713938	Croton lechleri	3057776	no		0	absent
+A-27	Q3004556	Croton kongensis	3060155	native	Catalogue of Life	22	present
+A-28	Q13113095	Trewia nudiflora					undecided
+A-29	Q1250055	Euphorbia paralias	3069761	no		0	absent
+A-30	Q156538	Hevea brasiliensis	3071171	no	Catalogue of Life	4	present
+A-31	Q8960521	Euphorbia wallichii	3065773	no		0	absent
+A-32	Q83124	Manihot esculenta	3060998	no	Catalogue of Life	83	present
+A-33	Q1994224	Euphorbia nicaeensis	3065819	no		0	absent
+A-34	Q4117008	Euphorbia rigida	3067205	no		0	absent
+A-35	Q160566	Euphorbia virgata					undecided
+A-36	Q3020630	Macaranga tanarius	3074251	native	Catalogue of Life	2	present
+A-37	Q15361640	Mallotus nudiflorus	5378648	native	Catalogue of Life	25	present
+A-38	Q208253	Euphorbia pulcherrima	3066465	no	Catalogue of Life	49	present
+A-39	Q149364	Euphorbia palustris	3064056	no		0	absent
+A-40	Q104396934	Croton oblongifolius	8056545	noData		0	absent
+A-41	Q2859740	Jatropha multifida	3072985	no	Catalogue of Life	21	present
+A-42	Q859880	Euphorbia pithyusa	3068684	no		0	absent
+A-43	Q12230497	Euphorbia cheiradenia	3067080	no		0	absent
+A-44	Q10914652	Euphorbia formosana	3066890	no		0	absent
+A-45	Q805519	Euphorbia balsamifera	3069871	no		0	absent
+A-46	Q15383560	Suregada multiflora	3054898	native	Catalogue of Life	57	present
+A-47	Q15389184	Chrozophora oblongifolia	3054429	no		0	absent
+A-48	Q15387087	Euphorbia decipiens	3068543	no		0	absent
+A-49	Q104667603	Euphorbia polycaulis	3068543	no		0	absent
+A-50	Q15207847	Euphorbia fischeri	3067021	no		0	absent
+A-51	Q15245367	Euphorbia sessiliflora	3069465	native	Catalogue of Life	4	present
+A-52	Q15386145	Euphorbia jaxartica					undecided
+A-53	Q425890	Euphorbia characias	3067353	no		0	absent
+A-54	Q3004398	Croton grewioides	3058458	no		0	absent
+A-55	Q3005418	Croton zehntneri	3058458	no		0	absent
+A-56	Q15385247	Trigonostemon reidioides	3063407	native	Catalogue of Life	11	present
+A-57	Q15385695	Euphorbia indica	3063803	no	Catalogue of Life	10	present
+A-58	Q15388816	Euphorbia polygonifolia	3065669	no		0	absent
+A-59	Q5851367	Euphorbia ampliphylla	3065329	no		0	absent
+A-60	Q15387169	Euphorbia lamprocarpa	3067108	no		0	absent
+A-61	Q3004405	Croton gratissimus	3058727	no		0	absent
+A-62	Q5851932	Euphorbia sulcata	3065910	no		0	absent
+A-63	Q15388877	Euphorbia retusa	3068128	no		0	absent
+A-64	Q1023705	Euphorbia prostrata	3067891	no	Catalogue of Life	4	present
+A-65	Q5410411	Euphorbia chamaesyce	3067869	no		0	absent
+A-66	Q3004097	Croton cascarilloides	3057960	native	Catalogue of Life	50	present
+A-67	Q5851486	Euphorbia cattimandoo	3070323	no		0	absent
+A-68	Q12203350	Chrozophora plicata	3054448	no	Catalogue of Life	0	present
+A-69	Q3005165	Croton sonderianus	3059926	noData		0	absent
+A-70	Q11076094	Mallotus repandus	8004482	native	Catalogue of Life	27	present
+A-71	Q3004494	Croton insularis	3059994	no		0	absent
+A-72	Q1422363	Vernicia fordii	3074906	native	Catalogue of Life	17	present
+A-73	Q12230503	Euphorbia petiolata	7736449	no		0	absent
+A-74	Q3004030	Croton bonplandianus	3058543	no		0	absent
+A-75	Q9256163	Euphorbia neriifolia	3064865	native	Catalogue of Life	9	present
+A-76	Q15385415	Euphorbia iberica	3065663	no		0	absent
+A-77	Q3005235	Croton sublyratus	3059809	no		0	absent
+A-78	Q3005077	Croton ruizianus	3059319	no		0	absent
+A-79	Q12205007	Jatropha elliptica	3073010	no		0	absent
+A-80	Q135671	Croton eluteria	3058150	no		0	absent
+A-81	Q5410412	Euphorbia cornigera	3068190	no		0	absent
+A-82	Q5410558	Euphorbia royleana	3065786	no		0	absent
+A-83	Q104253278	Mallotus philippinensis					undecided
+A-84	Q2510557	Mallotus philippensis	5378605	native	Catalogue of Life	69	present
+A-85	Q2305124	Euphorbia myrsinites	3064669	no		0	absent
+A-86	Q15387492	Euphorbia macroclada	3067527	no		0	absent
+A-87	Q7578203	Spirostachys africana	5378880	no		0	absent
+A-88	Q1160961	Aleurites moluccanus	4930679	native	Catalogue of Life	30	present
+A-89	Q3005001	Croton pulegiodorus	3057864	no		0	absent
+A-90	Q3005268	Croton tetradenius	3058140	no		0	absent
+A-91	Q3005332	Croton urucurana	3057491	no		0	absent
+A-92	Q3005192	Croton steenkampianus	3058591	no		0	absent
+A-93	Q811479	Euphorbia dendroides	3067398	no		0	absent
+A-94	Q3004447	Croton hieronymi	3059335	no		0	absent
+A-95	Q5851935	Euphorbia terracina	3064472	no		0	absent
+A-96	Q15249530	Mallotus apelta	5378775	native	Catalogue of Life	67	present
+A-97	Q5410581	Euphorbia stygiana	3069679	no		0	absent
+A-98	Q5851722	Euphorbia lagascae	3065594	no		0	absent
+A-99	Q8846375	Euphorbia nivulia	3064863	no	Catalogue of Life	0	present
+A-100	Q15383944	Euphorbia ferganensis	3067823	no		0	absent
+A-101	Q3005039	Croton regelianus	3057864	no		0	absent
+A-102	Q5851474	Euphorbia caducifolia	3067866	no		0	absent
+A-103	Q15363876	Maprounea africana	3054670	no		0	absent
+A-104	Q110379952	Croton cumingii	3057960	native	Catalogue of Life	50	present
+A-105	Q28934900	Chrozophora obliqua					undecided
+A-106	Q3338078	Euphorbia tithymaloides	3069168	no	Global Register of Introduced and Invasive Species - Vietnam	8	present
+A-107	Q10927847	Euphorbia prolifera	3069296	no		2	present
+A-108	Q3004810	Croton nepetifolius	3058758	no		0	absent
+A-109	Q3339634	Acalypha indica	3056259	native	Catalogue of Life	29	present
+A-110	Q1930222	Jatropha integerrima	3073017	no	Catalogue of Life	29	present
+A-111	Q15390134	Falconeria insignis	3063740	native	Catalogue of Life	1	present
+A-112	Q15232466	Euphorbia hyssopifolia	3065912	no		0	absent
+A-113	Q15359354	Croton argyrophyllus	3059224	no		0	absent
+A-114	Q15387627	Euphorbia larica	3068607	no		0	absent
+A-115	Q1257890	Euphorbia trigona	3067098	no		0	absent
+A-116	Q5851467	Euphorbia burmanni	3068433	no		0	absent
+A-117	Q3004324	Croton flavens	3057734	no		1	present
+A-118	Q3003946	Croton aromaticus	3057545	no		0	absent
+A-119	Q3004099	Croton caudatus	3057531	native	Catalogue of Life	15	present
+A-120	Q3005122	Croton schiedeanus	3060306	no		0	absent
+A-121	Q5240151	Jatropha podagrica	3073016	no	Catalogue of Life	23	present
+A-122	Q3004200	Croton crassifolius	3058629	native	Catalogue of Life	5	present
+A-123	Q161338	Euphorbia falcata	3068845	no		0	absent
+A-124	Q3281681	Cnidoscolus quercifolius	3073448	no		0	absent
+A-125	Q3004525	Croton jatrophoides	3058688	no		0	absent
+A-126	Q3004918	Croton penduliflorus	3059425	no		0	absent
+A-127	Q18119746	Croton linearis	3058034	no		0	absent
+A-128	Q3004778	Croton montevidensis	3060466	no		0	absent
+A-129	Q149367	Euphorbia amygdaloides	3065239	no		0	absent
+A-130	Q110384222	Euphorbia lunulata	7225893	no		0	absent
+A-131	Q3004817	Croton nitens	3058147	no		0	absent
+A-132	Q3060409	Euphorbia portlandica	3065081	no		0	absent
+A-133	Q3004721	Croton megalocarpus	3059962	no		0	absent
+A-134	Q15384926	Trigonostemon flavidus	3063409	no	Catalogue of Life	2	present
+A-135	Q3004432	Croton hemiargyreus	3060012	no		0	absent
+A-136	Q148829	Euphorbia milii	3067157	no	Catalogue of Life	14	present
+A-137	Q160459	Euphorbia stricta	3070024	no		1	present
+A-138	Q15232443	Euphorbia bifida	3065503	native	Catalogue of Life	26	present
+A-139	Q1345646	Codiaeum variegatum	3071476	no	Catalogue of Life	37	present
+A-140	Q3004581	Croton laevigatus	3059370	no		8	present
+A-141	Q15381986	Shirakiopsis indica	3061423	native	Catalogue of Life	3	present
+A-142	Q5851404	Euphorbia boetica	3919726	no		0	absent
+A-143	Q10927762	Euphorbia granulata	3070132	no		0	absent
+A-144	Q15388991	Euphorbia serrula	3070052	no		0	absent
+A-145	Q1153181	Euphorbia pekinensis	3067750	no		0	absent
+A-146	Q3336409	Excoecaria cochinchinensis	3071716	native	Catalogue of Life	61	present
+A-147	Q5851632	Euphorbia glareosa	3065855	no		0	absent
+A-148	Q3004105	Croton celtidifolius	3059987	no		0	absent
+A-149	Q15359742	Macaranga schweinfurthii	3073948	no		0	absent
+A-150	Q15382284	Euphorbia calyptrata	3066564	no		0	absent
+B-1	Q161093	Catharanthus roseus	3169830	introduced	Catalogue of Life	233	present
+B-2	Q158695	Arabidopsis thaliana	3052436	no		0	absent
+B-3	Q30046	Vitis vinifera	5372392	introduced		1	present
+B-4	Q101815	Camellia sinensis	3189635	native	Catalogue of Life	102	present
+B-5	Q182881	Panax ginseng	5372262	no		0	absent
+B-6	Q23501	Solanum lycopersicum	2930137	introduced	Catalogue of Life	85	present
+B-7	Q11575	Zea mays	5290052	introduced	Catalogue of Life	24	present
+B-8	Q181095	Nicotiana tabacum	2928774	introduced	Catalogue of Life	32	present
+B-9	Q157307	Morus alba	5361889	introduced	Catalogue of Life	15	present
+B-10	Q11006	Glycine max	5359660	introduced	Catalogue of Life	2313	present
+B-11	Q125337	Citrus reticulata	3190172	no	Catalogue of Life	153	present
+B-12	Q20686225	Citrus deliciosa					undecided
+B-13	Q1111359	Salvia officinalis	2927004	no		0	absent
+B-14	Q1308044	Artemisia annua					undecided
+B-15	Q42339	Phaseolus vulgaris	5350452	introduced	Catalogue of Life	131	present
+B-16	Q158289	Hypericum perforatum	3189486	no		0	absent
+B-17	Q170461	Azadirachta indica	3190474	native	Catalogue of Life	28	present
+B-18	Q1380	Capsicum annuum	2932944	introduced	Catalogue of Life	292	present
+B-19	Q25237	Pisum sativum	5347846	introduced	Catalogue of Life	10	present
+B-20	Q1000854	Salvia miltiorrhiza	7308369	native	Catalogue of Life	0	present
+B-21	Q37083	Olea europaea	5415040	no		0	absent
+B-22	Q1424919	Tripterygium wilfordii	5579615	native		0	present
+B-23	Q257106	Glycyrrhiza glabra	2965732	no	Global Register of Introduced and Invasive Species - Vietnam	0	present
+B-24	Q104212	Humulus lupulus	2984535	no	Catalogue of Life	0	present
+B-25	Q23400	Allium sativum	2856681	no		24	present
+B-26	Q10998	Solanum tuberosum	2930262	introduced	Catalogue of Life	9	present
+B-27	Q31795573	Sophora flavescens	2959073	no		0	absent
+B-28	Q35625	Zingiber officinale	2757280	introduced	Catalogue of Life	53	present
+B-29	Q43084	Piper nigrum	3086357	introduced	Catalogue of Life	110	present
+B-30	Q146212	Brassica oleracea	3042845	introduced	Catalogue of Life	59	present
+B-31	Q30056	Daucus carota	3034742	introduced		2	present
+B-32	Q131584	Papaver somniferum	2888439	introduced	Catalogue of Life	19	present
+B-33	Q161426	Oryza sativa	2703459	introduced	Catalogue of Life; Global Dataset of Freshwater Invasive and Alien Species	13370	present
+B-34	Q156106	Medicago sativa	9151957	no		0	absent
+B-35	Q80024	Citrus maxima	3190160	native		188	present
+B-36	Q21004587	Citrus grandis					undecided
+B-37	Q23485	Allium cepa	2857697	no		18	present
+B-38	Q42562	Curcuma longa	2757624	introduced	Catalogue of Life	15	present
+B-39	Q803769	Scutellaria baicalensis	7309014	native	Catalogue of Life	0	present
+B-40	Q1196166	Glycyrrhiza uralensis	7861283	no		0	absent
+B-41	Q162171	Melia azedarach	5914287	native	Catalogue of Life	92	present
+B-42	Q171497	Helianthus annuus	9206251	no	Catalogue of Life; World Register of Marine Species	2	present
+B-43	Q3384	Brassica rapa	7903057	introduced	Global Dataset of Freshwater Invasive and Alien Species	56	present
+B-44	Q1076038	Perilla frutescens	5341394	native	Catalogue of Life	37	present
+B-45	Q275620	Annona squamosa	5407099	introduced	Catalogue of Life; Global Register of Introduced and Invasive Species - Vietnam	66	present
+B-46	Q150064	Citrus medica	3190157	introduced	Catalogue of Life	48	present
+B-47	Q13188	Punica granatum	5420901	introduced	Catalogue of Life	17	present
+B-48	Q685336	Piper longum	3086338	native	Catalogue of Life	21	present
+B-49	Q26726	Cannabis sativa	5361880	introduced		22	present
+B-50	Q238591	Murraya paniculata	8190743	noData	Catalogue of Life	78	present
+B-51	Q122679	Rosmarinus officinalis	10902460	no		5	present
+B-52	Q165137	Prunus avium	3020791	no		0	absent
+B-53	Q161098	Triticum aestivum	7795888	introduced	Catalogue of Life	2	present
+B-54	Q157819	Valeriana officinalis	2888763	no		0	absent
+B-55	Q1709343	Annona muricata	5407273	introduced	Catalogue of Life; Global Register of Introduced and Invasive Species - Vietnam	21	present
+B-56	Q25062	Ruta graveolens	3190382	introduced		2	present
+B-57	Q900986	Schisandra chinensis	7696841	no		4	present
+B-58	Q133481	Gossypium hirsutum	3152661	introduced	Catalogue of Life	30	present
+B-59	Q170662	Garcinia mangostana	3189571	introduced	Catalogue of Life	15	present
+B-60	Q158986	Annona cherimola	5407147	no	Catalogue of Life	0	present
+B-61	Q859433	Poncirus trifoliata	3190129	no	Catalogue of Life	1	present
+B-62	Q47685	Coffea arabica	2895345	no	Catalogue of Life	37	present
+B-63	Q1551608	Andrographis paniculata	3173178	introduced	Catalogue of Life	3	present
+B-64	Q1145301	Rauvolfia serpentina	3169787	native	Catalogue of Life	5	present
+B-65	Q159528	Eucalyptus globulus	3176787	no	Global Register of Introduced and Invasive Species - Vietnam	0	present
+B-66	Q875262	Citrus unshiu					undecided
+B-67	Q11577	Hordeum vulgare	2706056	introduced	Catalogue of Life	2	present
+B-68	Q43511	Foeniculum vulgare	3034922	introduced	Catalogue of Life	2	present
+B-69	Q852660	Withania somnifera	2928840	no		0	absent
+B-70	Q161117	Cassia fistula	5357108	introduced	Catalogue of Life	89	present
+B-71	Q164268	Thalictrum minus	3033129	no		0	absent
+B-72	Q131342	Vicia faba	2974832	introduced	Catalogue of Life	5	present
+B-73	Q15332588	Isodon rubescens	7308552	no		0	absent
+B-74	Q177932	Brassica napus	3042636	no		6	present
+B-75	Q7540	Solanum melongena	2930617	native	Catalogue of Life	235	present
+B-76	Q2561734	Aconitum carmichaelii	3033673	native		14	present
+B-77	Q28437	Matricaria chamomilla	8370958	native		0	present
+B-78	Q50837010	Chamomilla recutita	8370958	native		0	present
+B-79	Q5572787	Glycyrrhiza inflata	2965745	no		0	absent
+B-80	Q161372	Lupinus albus	2964167	no		0	absent
+B-81	Q158657	Malus pumila					undecided
+B-82	Q18674606	Malus domestica	3001244	no	Catalogue of Life	0	present
+B-83	Q45150	Tabernaemontana divaricata	3169625	native	Catalogue of Life	56	present
+B-84	Q1072101	Gardenia jasminoides	5335125	native	Catalogue of Life	43	present
+B-85	Q157838	Digitalis lanata	5414989	introduced		0	present
+B-86	Q3919027	Mangifera indica	3190638	introduced	Catalogue of Life	164	present
+B-87	Q159751	Lupinus luteus	2963817	no		0	absent
+B-88	Q13189	Prunus persica	8149923	noData	Catalogue of Life	29	present
+B-89	Q5763748	Artemisia capillaris	3120722	introduced	Catalogue of Life; World Register of Marine Species	1	present
+B-90	Q15520533	Astragalus mongholicus	5345341	no		0	absent
+B-91	Q272661	Echinacea purpurea	3150935	no		0	absent
+B-92	Q7691623	Brucea javanica	5555210	native	Catalogue of Life	49	present
+B-93	Q7224565	Raphanus sativus	7678610	noData		116	present
+B-94	Q818481	Tanacetum parthenium	3118430	no		0	absent
+B-95	Q156635	Trifolium pratense	8324121	no		0	absent
+B-96	Q715744	Erythrina variegata	5349581	native	Catalogue of Life	15	present
+B-97	Q1519478	Datura inoxia					undecided
+B-98	Q15592453	Lithospermum erythrorhizon	2926087	no		0	absent
+B-99	Q132675	Senna alexandrina	2958032	no		0	absent
+B-100	Q15041677	Crocus sativus	2747430	no		0	absent
+B-101	Q15530962	Cullen corylifolium	2948930	native	Catalogue of Life	3	present
+B-102	Q28298	Apium graveolens	5371879	introduced	Catalogue of Life	5	present
+B-103	Q157555	Digitalis purpurea	5414995	introduced	Catalogue of Life	4	present
+B-104	Q25408	Achillea millefolium	3120060	introduced	World Register of Marine Species	2	present
+B-105	Q894245	Eleutherococcus senticosus	3035369	no	Catalogue of Life	0	present
+B-106	Q159570	Ailanthus altissima	3190653	introduced	Catalogue of Life	2	present
+B-107	Q156625	Carthamus tinctorius	3138327	introduced	Catalogue of Life; World Register of Marine Species	2	present
+B-108	Q5229169	Tabernaemontana corymbosa	8172343	native	Catalogue of Life	40	present
+B-109	Q104084086	Cullen corylifolia					undecided
+B-110	Q166843	Psidium guajava	5420380	no	Catalogue of Life; Global Register of Introduced and Invasive Species - Vietnam	71	present
+B-111	Q27344	Buxus sempervirens	2984671	no		1	present
+B-112	Q2737217	Panax quinquefolius	5372246	no		0	absent
+B-113	Q1062627	Echinacea angustifolia	3150933	no		0	absent
+B-114	Q163076	Paeonia lactiflora	3083486	no	Catalogue of Life	0	present
+B-115	Q332469	Lantana camara	2925303	no	Global Register of Introduced and Invasive Species - Vietnam	92	present
+B-116	Q133205	Trigonella foenum-graecum	5360475	no		2	present
+B-117	Q27079	Tanacetum vulgare	3118274	no		0	absent
+B-118	Q2717605	Garcinia dulcis	3189565	native		2	present
+B-119	Q428750	Momordica charantia	2874581	native	Global Register of Introduced and Invasive Species - Vietnam	78	present
+B-120	Q24852568	Pongamia pinnata	2965911	native	Catalogue of Life	66	present
+B-121	Q244731	Murraya koenigii	5421333	noData	Catalogue of Life	14	present
+B-122	Q10938127	Stephania cephalantha	5592644	native		1	present
+B-123	Q7213452	Stevia rebaudiana	3125557	no		0	absent
+B-124	Q12232253	Astragalus trimestris	5343332	no		0	absent
+B-125	Q15532251	Astragalus membranaceus					undecided
+B-126	Q7563135	Sophora tonkinensis	2958966	native	Catalogue of Life	13	present
+B-127	Q2724545	Senna sophera	2957379	introduced	Catalogue of Life	2	present
+B-128	Q161083	Lonicera japonica	5334240	introduced	Catalogue of Life	1	present
+B-129	Q11045138	Glycosmis pentaphylla	8241662	noData	Catalogue of Life	39	present
+B-130	Q155814	Artemisia dracunculus	3121581	native	Catalogue of Life; World Register of Marine Species	1	present
+B-131	Q38859	Ocimum basilicum	2927096	native	Catalogue of Life	31	present
+B-132	Q235889	Tribulus terrestris	5421116	native	Catalogue of Life; Global Register of Introduced and Invasive Species - Vietnam	12	present
+B-133	Q472653	Annona reticulata	5407123	introduced	Catalogue of Life; Global Register of Introduced and Invasive Species - Vietnam	11	present
+B-134	Q1911231	Curcuma aromatica	2757544	native	Catalogue of Life	4	present
+B-135	Q4115136	Cinnamomum burmanni	3033985	native	Catalogue of Life	59	present
+B-136	Q715019	Datura metel	2928747	introduced	Catalogue of Life	91	present
+B-137	Q193798	Silybum marianum	3145214	introduced	World Register of Marine Species	0	present
+B-138	Q855778	Picrasma quassioides	3190677	no		1	present
+B-139	Q4115797	Scutellaria barbata	5609933	native	Catalogue of Life	12	present
+B-140	Q156807	Chelidonium majus	5334186	no		0	absent
+B-141	Q41504	Senna alata	2956947	introduced	Catalogue of Life; Global Register of Introduced and Invasive Species - Vietnam	94	present
+B-142	Q234238	Morinda citrifolia	5339879	native	Catalogue of Life	55	present
+B-143	Q37937	Ipomoea batatas	2928551	introduced	Catalogue of Life	35	present
+B-144	Q7504329	Piper retrofractum	3086342	introduced	Catalogue of Life	12	present
+B-145	Q2746574	Erythrina abyssinica	7659098	no		0	absent
+B-146	Q102165594	Mentha piperita	8707933	no	Global Register of Introduced and Invasive Species - Vietnam	0	present
+B-147	Q30959	Datura stramonium	2928751	introduced		0	present
+B-148	Q24853223	Murraya exotica					undecided
+B-149	Q2763698	Sesamum indicum	3172622	introduced		274	present
+B-150	Q272945	Strychnos nux-vomica	5414399	native	Catalogue of Life	67	present

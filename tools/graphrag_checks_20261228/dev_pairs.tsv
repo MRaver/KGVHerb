@@ -1,0 +1,103 @@
+item	kind	organism_name	plant_id	compound	compound_key	doi	label	note
+1	unrecorded	Carthamus tinctorius	wikidata:Q156625	1,3-Cyclohexadiene	MGNZXYYWBUKAII	10.5604/12321966.1235170	có	
+2	unrecorded	Senna sophera	wikidata:Q2724545	Chrysoeriol	SCZVLDHREVKTSH	10.1248/cpb.42.2588	có	Senna sophera is written Cassia torosa
+3	unrecorded	Lonicera japonica	wikidata:Q161083	ADP ribose	PWJFNRJRHXWEPT	10.1016/j.fct.2012.04.034	không	part of the name of an enzyme (PARP)
+4	unrecorded	Apium graveolens	wikidata:Q28298	Mevalonic Acid	KJTLQQUUPVSXIM	10.1016/s0031-9422(00)89523-0	không	given to the cells
+5	recorded	Panax quinquefolius	wikidata:Q2737217	Ginsenoside Rg3	RWXIFXNRCLMQCD	10.3892/ijo.32.5.975	có	
+6	recorded	Cullen corylifolium	wikidata:Q15530962	Neobavachalcone	CMPZYNFZRHFABH	10.1016/0031-9422(77)80111-8	có	
+7	recorded	Euphorbia fischeriana	wikidata:Q4300964	12-Deoxyphorbol-13-decanoate	GBPFUNXWLIRXDO	10.1021/np0600088	có	
+8	recorded	Picrasma quassioides	wikidata:Q855778	Nigakilactone F	OFOPXAFBCZQTFU	10.1002/hlca.200490145	có	
+9	unrecorded	Murraya exotica	wikidata:Q24853223	Alpha-Zingiberene	KKOXKGNSUHTUBV	10.1002/ffj.1547	có	
+10	unrecorded	Murraya koenigii	wikidata:Q244731	Theophylline	ZFXYFBGIUFBOJW	10.1016/j.bmc.2013.01.012	không	stimulates the test cells
+11	unrecorded	Strychnos nux-vomica	wikidata:Q272945	Silymarin	SEBFKMXJBCUCAI	10.1002/(sici)1099-1573(199809)12:6<405::aid-ptr322>3.0.co;2-n	không	standard drug
+12	recorded	Euphorbia hyssopifolia	wikidata:Q15232466	Corilagin	TUSDEZXZIZRFGC	10.1002/(sici)1099-1573(199702)11:1<22::aid-ptr951>3.0.co;2-3	có	
+13	recorded	Stevia rebaudiana	wikidata:Q7213452	Rebaudioside F	HYLAUKAHEAUVFE	10.1016/s0031-9422(01)00416-2	có	
+14	unrecorded	Picrasma quassioides	wikidata:Q855778	Camp	IVOMOUWHDPKRLL	10.1248/cpb.32.1872	không	part of the name of an enzyme
+15	recorded	Trigonella foenum-graecum	wikidata:Q133205	3-Octen-2-one	ZCFOBLITZWHNNC	10.3166/sda.22.249-264	có	
+16	recorded	Euphorbia paralias	wikidata:Q1250055	Uvaol	XUARCIYIVXVTAE	10.1055/s-0028-1097667	có	
+17	recorded	Lonicera japonica	wikidata:Q161083	Lonijaposide C	DXFHNEGQVDLRDO	10.1021/np800040k	có	
+18	unrecorded	Tanacetum vulgare	wikidata:Q27079	1,8-Cineole	WEEGYLXZBRQIMU	10.1139/v63-250	có	
+19	unrecorded	Euphorbia chamaesyce	wikidata:Q5410411	Ellagitannin	DVBQHEGQMJLCBQ	10.1248/cpb.42.2005	không rõ	name of a class of compounds
+20	unrecorded	Euphorbia ebracteolata	wikidata:Q15383457	Jolkinolide B	SOVOCMGDFRGRKF	10.1055/s-2005-864102	có	
+21	recorded	Stephania cephalantha	wikidata:Q10938127	(+)-Magnoflorine	YLRXAIKMLINXQY	10.1248/cpb.48.370	có	
+22	recorded	Artemisia dracunculus	wikidata:Q155814	Artemidin	DHKBMMCQVXFEJY	10.1007/bf00564259	có	
+23	unrecorded	Lonicera japonica	wikidata:Q161083	Oleanolic Acid	MIJYXULNPSFWEK	10.1248/cpb.36.4769	không	only as the aglycone of saponins
+24	recorded	Garcinia dulcis	wikidata:Q2717605	Dulxanthone E	DLIXREHRECIYQJ	10.1016/s0031-9422(99)00387-8	có	
+25	recorded	Euphorbia kansui	wikidata:Q15232469	Kansuinin D	SAPRIFGFGXNNHU	10.1248/cpb.51.935	có	
+26	unrecorded	Lonicera japonica	wikidata:Q161083	Phenylpyruvic acid	BTNMPGBKDVTSJY	10.1021/np2004566	không	only parts of the new compounds are derived from it
+27	unrecorded	Cullen corylifolium	wikidata:Q15530962	Arachidonic Acid	YZXBAPSDXZZRGB	10.1021/np960157y	không	triggers the aggregation in the assay
+28	unrecorded	Sophora tonkinensis	wikidata:Q7563135	Quercetin	REFJWTPEDVJJIY	10.1016/s1875-5364(13)60081-3	có	
+29	unrecorded	Artemisia dracunculus	wikidata:Q155814	Vomifoliol, (+)-	KPQMCAKZRXOZLB	10.1055/s-2006-960148	không	only its glucosides
+30	unrecorded	Ailanthus altissima	wikidata:Q159570	Isoscopoletin	SYTYLPHCLSSCOJ	10.1007/bf00233319	không	product of an isolated enzyme
+31	recorded	Morinda citrifolia	wikidata:Q234238	Cycloartenol	ONQRKEUAIJMULO	10.1002/ptr.1003	có	
+32	recorded	Psidium guajava	wikidata:Q166843	Beta-Eudesmol	BOPIMTNSYWYZOC	10.1016/j.phytochem.2018.06.006	có	written trans-beta-Eudesmol
+33	unrecorded	Psidium guajava	wikidata:Q166843	Naloxone	UZHSEJADLWPNLE	10.1002/(sici)1099-1573(19980201)12:1<24::aid-ptr181>3.0.co;2-b	không	drug of the test
+34	recorded	Psidium guajava	wikidata:Q166843	Hinesol	ICWHTQRTTHCUHW	10.1016/j.phytochem.2018.06.006	có	
+35	unrecorded	Digitalis purpurea	wikidata:Q157555	(+)-Gibberellic Acid	IXORZMNAPKEEDV	10.1139/b96-047	không	part of the medium
+36	recorded	Murraya koenigii	wikidata:Q244731	Koenine	VISKLVOLGCYFCW	10.1016/j.fitote.2009.08.016	có	
+37	unrecorded	Senna sophera	wikidata:Q2724545	Protocatechuic Acid	YQUVCSBJEUQKSH	10.1248/cpb.32.3436	có	
+38	unrecorded	Carthamus tinctorius	wikidata:Q156625	(-)-Caryophyllene	NPNUFJAVOOONJE	10.1007/s11655-013-1354-5	có	
+39	unrecorded	Carthamus tinctorius	wikidata:Q156625	Cumene	RWGFKTVRMDUZSP	10.1016/j.lfs.2003.06.033	không	cumene hydroperoxide, a reagent
+40	unrecorded	Digitalis purpurea	wikidata:Q157555	Cycloeucalenol	HUNLTIZKNQDZEI	10.1111/j.2042-7158.1972.tb08969.x	có	
+41	unrecorded	Chelidonium majus	wikidata:Q156807	Prostaglandin E-2	XEYBRNLFEZDVAW	10.1007/bf02975845	không	made by the test cells
+42	recorded	Curcuma aromatica	wikidata:Q1911231	Curcumenone	HUZJLWLCLJEXEL	10.1248/cpb.35.53	có	
+43	recorded	Cullen corylifolium	wikidata:Q15530962	Bavachromanol	UGEVDAKDRYGXKU	10.1016/s0031-9422(00)81991-3	có	
+44	recorded	Apium graveolens	wikidata:Q28298	Sphondin	DLCJNIBLOSKIQW	10.1006/pmpp.1993.1014	có	
+45	unrecorded	Murraya koenigii	wikidata:Q244731	Dehydrocrebanine	HCKFFNXOLCSPAI	10.1055/s-2006-960858	không rõ	four plants, not said which one
+46	recorded	Euphorbia decipiens	wikidata:Q15387087	Beta-Amyrin	JFSHUTJDVKUMTJ	10.1515/znb-2002-0913	có	
+47	unrecorded	Mentha piperita	wikidata:Q102165594	Beta-Carotene	OENHQHLEOONYIE	10.1016/j.phytochem.2006.04.025	không	reagent of the assay
+48	unrecorded	Carthamus tinctorius	wikidata:Q156625	Octane	TVMXDCGIABBOFY	10.5604/12321966.1235170	có	
+49	unrecorded	Ocimum basilicum	wikidata:Q38859	S-adenosyl-L-methionine	MEFKEPWMEQBLKI	10.1016/s0168-9452(00)00357-5	không	substrate of an enzyme assay
+50	unrecorded	Lantana camara	wikidata:Q332469	Emodin	RHMXXJGYXNZAPX	10.1111/j.2042-7158.2010.01151.x	không	from another plant of the same paper
+51	recorded	Trigonella foenum-graecum	wikidata:Q133205	Daidzein	ZQSIJRDFPHDXIC	10.1007/s11418-010-0407-8	có	
+52	unrecorded	Croton grewioides	wikidata:Q3004398	Caffeine	RYYVLZVUVIJVGH	10.1016/0378-8741(95)01301-6	không	used in the test on muscles
+53	unrecorded	Euphorbia peplus	wikidata:Q148924	Lupeol Acetate	ODSSDTBFHAYYMD	10.1515/znc-1988-11-1202	không rõ	three species, not said which one
+54	unrecorded	Silybum marianum	wikidata:Q193798	Betaine	KWIUHFFTVRNATP	10.1055/s-2008-1074893	không rõ	only key words
+55	unrecorded	Sophora tonkinensis	wikidata:Q7563135	(-)-Kurarinone	LTTQKYMNTNISSZ	10.1016/s1875-5364(13)60081-3	có	
+56	unrecorded	Morinda citrifolia	wikidata:Q234238	Sulforaphane	SUVMJBTUFCVSAD	10.1021/np050383k	không	positive control
+57	recorded	Eleutherococcus senticosus	wikidata:Q894245	Sinapaldehyde Glucoside	OYTCTPHTVUEGCL	10.1002/pca.2800020310	có	
+58	recorded	Stephania cephalantha	wikidata:Q10938127	Cyclanoline	LKLWVKCEYSPQHL	10.1248/cpb.48.370	có	
+59	recorded	Buxus sempervirens	wikidata:Q27344	N-Tigloylbuxahyrcanine	NYZKFMALHZMJAX	10.1021/np020446o	có	Buxus sempervirens is written Buxus hyrcana
+60	unrecorded	Erythrina abyssinica	wikidata:Q2746574	Doxorubicin	AOJJSUZBOXZQNB	10.1080/14786419.2011.573791	không	positive control
+61	unrecorded	Lonicera japonica	wikidata:Q161083	Hederagenin	PGOYMURMZNDHNS	10.1248/cpb.36.4769	không	only as the aglycone of saponins
+62	unrecorded	Croton schiedeanus	wikidata:Q3005122	Quercetin	REFJWTPEDVJJIY	10.1211/002235702760345455	không	compared with the isolated compound
+63	recorded	Tribulus terrestris	wikidata:Q235889	Methylprotodioscin	HSSJYSJXBOCKQM	10.1515/znc-2002-1-206	có	
+64	recorded	Ocimum basilicum	wikidata:Q38859	(+)-alpha-Terpineol	WUOACPNHFRMFPN	10.1016/j.foodchem.2006.01.045	có	
+65	recorded	Achillea millefolium	wikidata:Q25408	Campesterol	SGNBVLSWZMBQTH	10.1002/jps.2600710621	có	
+66	unrecorded	Eleutherococcus senticosus	wikidata:Q894245	Epinephrine	UCTWMZQNUQWSLP	10.1055/s-2004-827159	không	triggers the aggregation in the assay
+67	recorded	Murraya koenigii	wikidata:Q244731	(+)-Byakangelicin	PKRPFNXROFUNDE	10.1016/s0367-326x(99)00163-x	có	
+68	unrecorded	Tabernaemontana corymbosa	wikidata:Q5229169	Conophylline	QZRIMAMDGWAHPQ	10.1021/acs.jnatprod.8b00919	có	
+69	unrecorded	Murraya exotica	wikidata:Q24853223	Germacrene B	GXEGJTGWYVZSNR	10.1002/ffj.1547	có	
+70	recorded	Morinda citrifolia	wikidata:Q234238	Quercetin	REFJWTPEDVJJIY	10.1021/np0605539	có	
+71	unrecorded	Stevia rebaudiana	wikidata:Q7213452	Histamine	NTYJJOPFIAHURM	10.1271/bbb.70.489	không	triggers the contraction in the test
+72	unrecorded	Lantana camara	wikidata:Q332469	2-Methylbutanoic Acid	WLAMNBDJUVNPJU	10.1071/ch9831895	không	only from hydrolysis of an ester
+73	unrecorded	Picrasma quassioides	wikidata:Q855778	Vomifoliol, (+)-	KPQMCAKZRXOZLB	10.1246/bcsj.52.3027	có	
+74	unrecorded	Croton lechleri	wikidata:Q2713938	Dihydrobenzofuran	HBEDSQVIWPRPAY	10.1021/np50096a013	không	word for the skeleton of a lignan
+75	unrecorded	Euphorbia jolkinii	wikidata:Q10936724	Ellagitannin	DVBQHEGQMJLCBQ	10.1021/np0400297	không rõ	name of a class of compounds
+76	otherSpecies	Euphorbia ebracteolata	wikidata:Q15383457	Butyrospermol	DICCPNLDOZNSML	10.1016/j.phytochem.2007.01.017	không	
+77	otherSpecies	Euphorbia nicaeensis	wikidata:Q1994224	Butyrospermol	DICCPNLDOZNSML	10.1515/znb-1985-0420	không	
+78	otherSpecies	Euphorbia fischeriana	wikidata:Q4300964	Butyrospermol	DICCPNLDOZNSML	10.1016/j.phytochem.2007.01.017	không	
+79	otherSpecies	Euphorbia fischeri	wikidata:Q15207847	17-Hydroxyjolkinolide A	DIJWCRKTZVUBDY	10.3390/molecules16010466	không	
+80	otherSpecies	Momordica charantia	wikidata:Q428750	Rosmarinic Acid	DOUMFZQKYFQNTF	10.1055/s-2006-960072	không	
+81	otherSpecies	Euphorbia glareosa	wikidata:Q5851632	Linolenic Acid	DTOSIQBPPRVQHS	10.1007/bf02542410	có	the text has the name of this plant with a spelling mistake
+82	otherSpecies	Tanacetum vulgare	wikidata:Q27079	Santin	DWZAJFZEYZIHPO	10.1021/np960163u	không	
+83	otherSpecies	Euphorbia iberica	wikidata:Q15385415	Betulin	FVWJYYTZTCVBKE	10.1055/s-0028-1097667	không	
+84	otherSpecies	Euphorbia segetalis	wikidata:Q4888123	Betulin	FVWJYYTZTCVBKE	10.1055/s-0028-1097667	không	
+85	otherSpecies	Euphorbia fischeri	wikidata:Q15207847	Fischeria A	HJTIEBXNTWYKEY	10.1016/s0040-4039(98)02455-1	không	
+86	otherSpecies	Euphorbia royleana	wikidata:Q5410558	Cycloeucalenol	HUNLTIZKNQDZEI	10.1016/j.phytochem.2007.01.017	không	
+87	otherSpecies	Digitalis purpurea	wikidata:Q157555	Lanatoside C	JAYAGJDXJIDEKI	10.1016/0003-2697(86)90169-7	không	
+88	otherSpecies	Momordica charantia	wikidata:Q428750	Zeaxanthin	JKQXZKUSFCKOGQ	10.1271/bbb.66.2479	không	
+89	otherSpecies	Apium graveolens	wikidata:Q28298	Dillapiol	LIKYNOPXHGPMIH	10.1016/j.foodres.2018.12.054	không	
+90	otherSpecies	Garcinia dulcis	wikidata:Q2717605	Oleanolic Acid	MIJYXULNPSFWEK	10.1016/s0031-9422(99)00391-x	không	
+91	otherSpecies	Euphorbia nicaeensis	wikidata:Q1994224	(+)-Obtusifoliol	MMNYKQIDRZNIKT	10.1515/znb-1985-0420	không	
+92	otherSpecies	Euphorbia granulata	wikidata:Q10927762	Lupeol	MQYXUWHLBZFQQO	10.4268/cjcmm20141227	không	
+93	otherSpecies	Momordica charantia	wikidata:Q428750	Lycopene	OAIJSZIZWZSQBC	10.1271/bbb.66.2479	không	
+94	otherSpecies	Momordica charantia	wikidata:Q428750	Beta-Carotene	OENHQHLEOONYIE	10.1271/bbb.66.2479	không	
+95	otherSpecies	Euphorbia wallichii	wikidata:Q8960521	Jolkinol B	OMBNGHNNZSKBRK	10.1021/np900305j	không	
+96	otherSpecies	Euphorbia nicaeensis	wikidata:Q1994224	Cycloartenol	ONQRKEUAIJMULO	10.1515/znb-1985-0420	không	
+97	otherSpecies	Garcinia dulcis	wikidata:Q2717605	Scortechinone B	POTOKMBTWJNFNG	10.1055/s-2005-837785	không	
+98	otherSpecies	Croton montevidensis	wikidata:Q3004778	4-Hydroxybenzaldehyde	RGHHSNMVTDWUBI	10.1248/cpb.54.262	không	
+99	otherSpecies	Annona reticulata	wikidata:Q472653	(+)-Glaucine	RUZIUYOSRDWYQF	10.1021/np9800046	không	
+100	otherSpecies	Euphorbia ebracteolata	wikidata:Q15383457	Ingenol	VEBVPUXQAPLADL	10.1055/s-0028-1097689	không	
+101	otherSpecies	Euphorbia fischeriana	wikidata:Q4300964	Ingenol	VEBVPUXQAPLADL	10.1055/s-0028-1097689	không	
+102	otherSpecies	Strychnos nux-vomica	wikidata:Q272945	Strictosidine	XBAMJZTXGWPTRM	10.1055/s-2006-957807	không	

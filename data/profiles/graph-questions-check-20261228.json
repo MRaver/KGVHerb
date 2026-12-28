@@ -1,0 +1,42 @@
+{
+  "inputs": {
+    "layer2Plan": "7e2b51cf5e5ba737891a56e8d95fcef118473de8562cb882e0fab26eeca0053e",
+    "firstRanksOfEachPool": null,
+    "ontologySha256": "2f7083f9fc1758edfadd45bf3b721661c585f1c2d3c750d509d94af78976aa73",
+    "pilotPapersSha256": "cce71c46c9574bd23858e80d03794b280a41f9af001462b4bfcf69c487fdc3b5"
+  },
+  "snapshot": "2ed6f3d9a5efca1a6e79f1d620f0ba6cc3a18a9d07dd2786c947cedbab6ff54d",
+  "seed": 20261228,
+  "types": {
+    "G1a": {
+      "asked": 40,
+      "different": 0,
+      "examples": [],
+      "slowestSeconds": 0.015
+    },
+    "G2": {
+      "asked": 40,
+      "different": 0,
+      "examples": [],
+      "slowestSeconds": 0.024
+    },
+    "G3": {
+      "asked": 40,
+      "different": 0,
+      "examples": [],
+      "slowestSeconds": 0.044
+    },
+    "G4": {
+      "asked": 40,
+      "different": 0,
+      "examples": [],
+      "slowestSeconds": 0.029
+    },
+    "G6": {
+      "asked": 40,
+      "different": 0,
+      "examples": [],
+      "slowestSeconds": 1.414
+    }
+  }
+}

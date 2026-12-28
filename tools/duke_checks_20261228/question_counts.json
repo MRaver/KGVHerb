@@ -1,0 +1,50 @@
+{
+  "allRows": {
+    "taxa": 300,
+    "taxaWithUses": 204,
+    "usesOfATaxon": 88,
+    "taxaOfAUse": 374,
+    "taxaWithCompoundAndUse": {
+      "pairs": 73546,
+      "compounds": 1280,
+      "uses": 325,
+      "settled": 23006,
+      "settledCompounds": 1090,
+      "settledUses": 322,
+      "meanF1": {
+        "everyPlantWithTheCompound": 0.36,
+        "everyPlantWithTheUse": 0.3,
+        "commonestPlantsWithTheUse": 0.38,
+        "commonestPlants": 0.07
+      }
+    },
+    "referencesOfAUse": {
+      "pairs": 5583,
+      "withTwoOrMoreReferences": 1383
+    }
+  },
+  "firstRanks": {
+    "taxa": 80,
+    "taxaWithUses": 61,
+    "usesOfATaxon": 23,
+    "taxaOfAUse": 265,
+    "taxaWithCompoundAndUse": {
+      "pairs": 19154,
+      "compounds": 563,
+      "uses": 143,
+      "settled": 5479,
+      "settledCompounds": 470,
+      "settledUses": 142,
+      "meanF1": {
+        "everyPlantWithTheCompound": 0.46,
+        "everyPlantWithTheUse": 0.43,
+        "commonestPlantsWithTheUse": 0.51,
+        "commonestPlants": 0.08
+      }
+    },
+    "referencesOfAUse": {
+      "pairs": 1795,
+      "withTwoOrMoreReferences": 433
+    }
+  }
+}

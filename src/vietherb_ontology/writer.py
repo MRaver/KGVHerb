@@ -11,7 +11,7 @@ import neo4j
 from .pipeline import IntegrityError,canonical,digest,plan_batches,validate_roundtrip
 from .import_plan import verify_plan
 from .target import require_target,inspect_target
-from .neo4j_io import rows,write_terms,write_triples,export_snapshot
+from .neo4j_io import rows,write_terms,write_triples,export_snapshot,bounded
 
 LOOKUP_RUN='''MATCH (r:ImportRun {id:$owner}) OPTIONAL MATCH (r)-[a:TARGETS]->(s)
 RETURN properties(r) AS run, collect(s.key) AS targets, count(a) AS targetCount'''
@@ -113,6 +113,7 @@ class GuardedWriter:
         started=utc_now(); metadata=canonical(run_metadata(plan,self.database,target,started))
         params={'key':key,'owner':run_id,'sha':manifest['sourceSha256'],
                 'byte_count':manifest['byteCount'],'manifest':manifest_json,'identity':identity}
+        @bounded
         def initialize(tx):
             state=check_identity(tx,**params)
             result=rows(tx,INIT,key=key,owner=run_id,sha=manifest['sourceSha256'],
@@ -131,6 +132,7 @@ class GuardedWriter:
                     for callback,group in batches:
                         for batch in group:
                             session.execute_write(callback,key,run_id,batch)
+                @bounded
                 def finish(tx):
                     check_identity(tx,**params)
                     exported=export_snapshot(tx,key,allow_loading=True,owner=run_id)
@@ -147,6 +149,7 @@ class GuardedWriter:
             except Exception as original:
                 if initialized:
                     try:
+                        @bounded
                         def fail(tx):
                             check_identity(tx,**params)
                             if rows(tx,FAILED,key=key,owner=run_id,identity=identity,

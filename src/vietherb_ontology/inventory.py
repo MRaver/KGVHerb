@@ -14,15 +14,18 @@ from pathlib import Path
 from typing import Any
 
 from rdflib import Graph, Literal, RDF, RDFS, OWL, URIRef
-from .pipeline import parse_bytes
+from .pipeline import parse_bytes, reject_synthetic_base_iris, resolve_base
 from rdflib import __version__ as rdflib_version
 
 
 def load_graph(source: str | Path, *, format: str = "xml") -> Graph:
     """Parse *source* without inference or IRI normalization."""
 
-    path = Path(source).resolve()
-    return parse_bytes(path.read_bytes(), format=format, base=path.as_uri())
+    raw = Path(source).resolve().read_bytes()
+    base = resolve_base(raw)
+    graph = parse_bytes(raw, format=format, base=base)
+    reject_synthetic_base_iris(graph, base)
+    return graph
 
 
 def _iri_values(graph: Graph, predicate: Any, object_: Any) -> list[str]:

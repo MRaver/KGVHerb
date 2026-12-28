@@ -1,0 +1,102 @@
+{
+  "snapshot": "benchmark-text-probe-20261228",
+  "snapshotManifestSha256": "5448b4aa123e0c37f5378a829b8dca722f8d4fa3628f6f369ba69e394f1a5dc1",
+  "sample": {
+    "population": 75118,
+    "size": 300,
+    "seed": 20261228,
+    "method": "random.Random(seed).sample over FOUND_IN evidences sorted by key"
+  },
+  "records": 300,
+  "papers": 286,
+  "abstractInOpenAlex": {
+    "hits": 145,
+    "of": 300,
+    "percent": 48.3,
+    "wilson95": [
+      42.7,
+      54.0
+    ]
+  },
+  "abstractInEuropePmc": {
+    "hits": 160,
+    "of": 300,
+    "percent": 53.3,
+    "wilson95": [
+      47.7,
+      58.9
+    ]
+  },
+  "abstractInEither": {
+    "hits": 206,
+    "of": 300,
+    "percent": 68.7,
+    "wilson95": [
+      63.2,
+      73.7
+    ]
+  },
+  "textNamesTheSpecies": {
+    "hits": 171,
+    "of": 300,
+    "percent": 57.0,
+    "wilson95": [
+      51.3,
+      62.5
+    ]
+  },
+  "textNamesOnlyTheGenus": {
+    "hits": 50,
+    "of": 300,
+    "percent": 16.7,
+    "wilson95": [
+      12.9,
+      21.3
+    ]
+  },
+  "textNamesTheCompound": {
+    "hits": 44,
+    "of": 300,
+    "percent": 14.7,
+    "wilson95": [
+      11.1,
+      19.1
+    ]
+  },
+  "textNamesSpeciesAndCompound": {
+    "hits": 30,
+    "of": 300,
+    "percent": 10.0,
+    "wilson95": [
+      7.1,
+      13.9
+    ]
+  },
+  "lotusListsACongenerForTheSameCompoundAndPaper": {
+    "hits": 65,
+    "of": 300,
+    "percent": 21.7,
+    "wilson95": [
+      17.4,
+      26.7
+    ]
+  },
+  "textNamesOnlySuchACongener": {
+    "hits": 18,
+    "of": 300,
+    "percent": 6.0,
+    "wilson95": [
+      3.8,
+      9.3
+    ]
+  },
+  "sameAmongShortNamedCompoundsWithAnAbstract": {
+    "hits": 29,
+    "of": 129,
+    "percent": 22.5,
+    "wilson95": [
+      16.1,
+      30.4
+    ]
+  }
+}

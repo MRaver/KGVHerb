@@ -1,0 +1,141 @@
+sample	item	row	organism_name	compound	doi	kind	reading	why	note	by_guide	kept_by_final_rules	read_before
+1	1	A-42	Euphorbia pithyusa	Lathyrol	10.1021/np990209u	unrecorded	no	comparison	NMR data of lathyrol are compared with those of its isolated esters	không	1	0
+1	2	A-18	Triadica sebifera	Coniferaldehyde	10.4268/cjcmm20150818	unrecorded	yes			có	1	0
+1	3	A-18	Triadica sebifera	12-Deoxyphorbol	10.1016/0041-0101(87)90141-3	unrecorded	no	part	only esters of it were isolated	không	1	0
+1	4	B-22	Tripterygium wilfordii	Isoquercitrin	10.1080/10286020.2019.1642330	unrecorded	no	enzyme	made from quercetin by a cloned enzyme in E. coli	không rõ	1	0
+1	5	B-13	Salvia officinalis	Carnosic Acid	10.1016/0021-9673(94)80582-2	recorded	yes		title only	có	1	0
+1	6	B-28	Zingiber officinale	1,8-Cineole	10.1016/j.phytochem.2009.03.012	recorded	yes		"the second list of a ""respectively"" sentence belongs to ginger"	có	1	0
+1	7	B-31	Daucus carota	Eugenin	10.1021/jf034085+	recorded	yes			có	1	0
+1	8	A-5	Mallotus japonicus	Mallotochromanol	10.1021/np50044a016	recorded	yes			có	1	0
+1	9	B-15	Phaseolus vulgaris	Galacturonic Acid	10.1016/j.foodres.2014.06.044	unrecorded	unclear	part	galacturonic acid content of pectin	không rõ	1	0
+1	10	B-18	Capsicum annuum	Octopamine	10.1080/00021369.1981.10864909	unrecorded	no	part	N-feruloyl octopamine	không	0	0
+1	11	B-23	Glycyrrhiza glabra	Cellulase	10.1007/s00344-018-9847-2	unrecorded	no	added	elicitor added to the culture	không	1	0
+1	12	B-26	Solanum tuberosum	Tryptamine	10.1111/j.1399-3054.1985.tb02307.x	unrecorded	yes			có	1	0
+1	13	B-2	Arabidopsis thaliana	Xanthoxin	10.3389/fpls.2012.00283	unrecorded	unclear	implied	precursor of abscisic acid, blocked by an inhibitor	không rõ	1	0
+1	14	B-14	Artemisia annua	Scoparone	10.4268/cjcmm20142423	unrecorded	yes			có	1	0
+1	15	B-28	Zingiber officinale	Triglyceride	10.1002/jsfa.2740660314	unrecorded	yes		a class name rather than one compound	không rõ	1	0
+1	16	B-15	Phaseolus vulgaris	24-Methylenecholesterol	10.1016/0031-9422(91)85257-z	unrecorded	no	enzyme	substrate offered to a cell-free extract	không rõ	1	0
+1	17	B-4	Camellia sinensis	Serotonin	10.1016/j.bmc.2011.08.042	unrecorded	no	assay	released from mouse gut	không	1	0
+1	18	B-26	Solanum tuberosum	Linoleic Acid	10.1016/s1388-1981(03)00105-7	unrecorded	yes			có	1	0
+1	19	B-2	Arabidopsis thaliana	Formononetin	10.1016/j.plaphy.2005.11.006	unrecorded	yes			có	1	0
+1	20	B-18	Capsicum annuum	(+)-5-Epi-Aristolochene	10.1006/abbi.2001.2483	unrecorded	unclear	implied	earlier work suggested its oxidation in this plant	không rõ	1	0
+1	21	B-9	Morus alba	Moracin P	10.1248/cpb.58.257	recorded	yes			có	1	0
+1	22	B-16	Hypericum perforatum	(+-)-alpha-Pinene	10.1002/(sici)1099-1026(199707)12:4<285::aid-ffj649>3.0.co;2-w	recorded	yes			có	1	0
+1	23	B-31	Daucus carota	Dihydroactinidiolide	10.1271/nogeikagaku1924.63.185	unrecorded	no	otherPlant	constituent of Carpesium abrotanoides	không	1	0
+1	24	B-16	Hypericum perforatum	3-p-Coumaroylquinic acid	10.1155/2013/602752	recorded	yes		hairy root culture	có	1	0
+1	25	A-10	Euphorbia kansui	Kansuiphorin B	10.1021/np50075a011	recorded	yes			có	1	0
+1	26	A-5	Mallotus japonicus	Linolenic Acid	10.1246/bcsj.43.2174	unrecorded	no	part	ester with linolenic acid	không	1	0
+1	27	B-20	Salvia miltiorrhiza	Palmitic Acid	10.1021/np980117p	unrecorded	yes			có	1	0
+1	28	B-16	Hypericum perforatum	Etoposide	10.1016/s0006-2952(01)00759-6	unrecorded	no	assay	drug used in the test	không	1	0
+1	29	A-11	Euphorbia peplus	Beta-Amyrin	10.1515/znc-1988-11-1202	recorded	unclear	several	thirteen compounds vary among three species	không rõ	1	0
+1	30	B-21	Olea europaea	Ligstroside	10.1002/(sici)1096-9888(199705)32:5<533::aid-jms506>3.0.co;2-9	recorded	yes			có	1	0
+1	31	B-31	Daucus carota	Geranyl Acetate	10.1002/cbdv.201300390	recorded	yes			có	1	0
+1	32	B-10	Glycine max	Ginsenosides	10.1016/s0731-7085(00)00264-8	unrecorded	no	otherPlant	constituents of Panax ginseng	không	1	0
+1	33	B-27	Sophora flavescens	Kushenol I	10.1080/14786419.2017.1297992	recorded	yes			có	1	0
+1	34	B-3	Vitis vinifera	(-)-Methyl jasmonate	10.1021/np990239x	unrecorded	no	added	elicitor added to the culture	không	1	0
+1	35	B-9	Morus alba	Luteolin	10.1080/01635581.2013.748924	unrecorded	yes			có	1	0
+1	36	B-5	Panax ginseng	Mannitol	10.1055/s-2006-959438	unrecorded	no	added	sugar of the culture medium	không	1	0
+1	37	B-2	Arabidopsis thaliana	Genistein	10.1016/j.plaphy.2005.11.006	unrecorded	yes			có	1	0
+1	38	B-18	Capsicum annuum	Vanillyl alcohol	10.1021/jf980135c	recorded	unclear	keyword	listed as a keyword only	không rõ	1	0
+1	39	B-2	Arabidopsis thaliana	(-)-Abscisic acid	10.1046/j.1365-313x.1998.00231.x	recorded	no	added	hormone treatment	không	1	0
+1	40	B-8	Nicotiana tabacum	Castasterone	10.1271/bbb.58.2241	unrecorded	no	otherPlant	found in rice and Perilla	không	1	0
+1	41	B-20	Salvia miltiorrhiza	Lithospermic Acid	10.1016/s0166-3542(02)00011-6	recorded	yes			có	1	0
+1	42	B-16	Hypericum perforatum	Protocatechuic Acid	10.1055/s-2002-20053	recorded	yes			có	1	0
+1	43	B-7	Zea mays	Sucrose	10.1007/s10886-006-9250-5	unrecorded	yes			có	1	0
+1	44	B-14	Artemisia annua	Artemisinin	10.1002/pca.2800020208	recorded	yes			có	1	0
+1	45	A-8	Ricinus communis	Farnesyl pyrophosphate	10.1104/pp.81.2.335	unrecorded	no	enzyme	name of the enzyme	không rõ	0	0
+1	46	B-19	Pisum sativum	Galacturonic Acid	10.1021/jf960815k	unrecorded	no	added	sugar attached to a pea protein in the laboratory	không	1	0
+1	47	B-1	Catharanthus roseus	Indole	10.1002/9781119991311.ch10	unrecorded	no	class	indole alkaloid	không rõ	0	0
+1	48	B-2	Arabidopsis thaliana	Shikimic Acid	10.4014/jmb.1312.12076	recorded	no	class	shikimic acid pathway	không rõ	0	0
+1	49	A-25	Euphorbia resinifera	(+)-Obtusifoliol	10.1016/j.phytochem.2008.01.004	unrecorded	no	otherPlant	constituent of Euphorbia officinarum	không	1	0
+1	50	B-1	Catharanthus roseus	2,3-Dihydroxybenzoic Acid	10.1007/bf00233788	unrecorded	yes		elicited culture	có	1	0
+1	51	A-10	Euphorbia kansui	Kansuinine B	10.1007/s11418-009-0366-0	recorded	yes			có	1	0
+1	52	B-7	Zea mays	Tryptamine	10.1016/0031-9422(74)85129-0	unrecorded	no	part	N-ferulyl tryptamine	không	0	0
+1	53	B-20	Salvia miltiorrhiza	Salvianolic acid K	10.1248/cpb.46.107	unrecorded	no	otherPlant	constituent of Salvia deserta	không	1	0
+1	54	A-1	Euphorbia hirta	Prostaglandin E-2	10.1055/s-2006-959694	unrecorded	no	assay	used to induce diarrhoea	không	1	0
+1	55	B-26	Solanum tuberosum	Adenine	10.1042/bj20130792	unrecorded	no	enzyme	substrate of the expressed protein	không rõ	1	0
+1	56	B-32	Papaver somniferum	Morphinone	10.1055/s-2007-969727	recorded	unclear	feeding	isolated in a small amount after feeding a labelled precursor	không rõ	1	0
+1	57	A-1	Euphorbia hirta	Cyclopentanone	10.1007/s10600-012-0315-0	unrecorded	no	class	cyclopentanone derivative	không rõ	0	0
+1	58	B-24	Humulus lupulus	Inosine	10.1016/j.phytochem.2004.08.006	unrecorded	no	part	inosine monophosphate	không	0	0
+1	59	B-10	Glycine max	Petunidin 3-Glucoside	10.1021/jf010550w	recorded	yes			có	1	0
+1	60	B-2	Arabidopsis thaliana	Glycyrrhizin	10.1248/bpb.24.912	unrecorded	no	otherPlant	made by licorice	không	1	0
+1	61	B-24	Humulus lupulus	Isocohumulone	10.1002/pca.991	recorded	yes		from an isomerised extract	không rõ	1	0
+1	62	B-16	Hypericum perforatum	Quercitrin	10.1016/j.phytochem.2006.11.026	recorded	yes			có	1	0
+1	63	B-4	Camellia sinensis	Allantoin	10.1016/s0304-4165(97)00045-7	unrecorded	yes		formed from labelled theophylline in leaf segments	không rõ	1	0
+1	64	A-7	Euphorbia fischeriana	12-Deoxyphorbol-13-decanoate	10.1021/np0600088	recorded	yes			có	1	0
+1	65	B-8	Nicotiana tabacum	Pterostilbene	10.1007/s00709-011-0335-9	unrecorded	unclear	transgenic	accumulates in tobacco that carries two grapevine genes	không rõ	1	0
+1	66	B-2	Arabidopsis thaliana	Quercetin	10.1074/jbc.m303523200	unrecorded	no	enzyme	substrate of the expressed enzymes	không rõ	1	0
+1	67	B-3	Vitis vinifera	Violaxanthin	10.1021/jf034275k	recorded	yes			có	1	0
+1	68	B-16	Hypericum perforatum	(+)-beta-Caryophyllene	10.1002/(sici)1099-1026(199707)12:4<285::aid-ffj649>3.0.co;2-w	recorded	yes			có	1	0
+1	69	A-11	Euphorbia peplus	Hyperoside	10.1055/s-0028-1097820	unrecorded	yes			có	1	0
+1	70	B-16	Hypericum perforatum	Mannitol	10.4268/cjcmm20121613	unrecorded	yes			có	1	0
+1	71	A-2	Euphorbia lathyris	Ingenol	10.1002/pca.592	recorded	no	part	the L-factors are its esters	không	1	0
+1	72	B-10	Glycine max	(+-)-Dihydrozeatin	10.1104/pp.70.6.1619	recorded	yes			có	1	0
+1	73	B-27	Sophora flavescens	(+-)-Naringenin	10.1055/s-2004-815545	unrecorded	no	comparison	flavonoid without side chain, tested for comparison	không	1	0
+1	74	A-46	Suregada multiflora	Ent-Kaurene	10.1016/j.phytochem.2006.09.031	unrecorded	no	class	ent-kaurene diterpenes	không rõ	0	0
+1	75	B-4	Camellia sinensis	Alpha-Spinasterol	10.1007/bf02532689	recorded	yes			có	1	0
+1	76	B-19	Pisum sativum	D-Galactosamine	10.1248/cpb.49.1003	unrecorded	no	assay	used to injure the liver	không	1	0
+1	77	A-15	Euphorbia humifusa	Sanguisorbic acid dilactone	10.4268/cjcmm20100516	unrecorded	yes			có	1	0
+1	78	B-27	Sophora flavescens	Isoprene	10.1016/s0031-9422(02)00111-5	unrecorded	no	class	isoprene units	không rõ	0	0
+1	79	B-2	Arabidopsis thaliana	6-Oxocampestanol	10.1016/s0031-9422(02)00113-9	unrecorded	unclear	several	metabolic experiments with three species	không rõ	1	0
+1	80	B-9	Morus alba	(-)-beta-Sitosterol	10.1556/achrom.21.2009.4.11	recorded	yes			có	1	0
+2	1	B-13	Salvia officinalis	(-)-cis-Sabinol	10.1016/0003-9861(87)90346-8	unrecorded	unclear	implied	intermediate that an enzyme of the plant oxidises	không rõ	1	0
+2	2	B-26	Solanum tuberosum	Beta-Elemene	10.1021/jf040437g	recorded	yes			có	1	0
+2	3	B-11	Citrus reticulata	Isolimonexic acid	10.1515/znc-2003-3-403	recorded	no	part	isolimonexic acid methyl ether	không	0	0
+2	4	B-2	Arabidopsis thaliana	Pterin	10.1038/nbt1351	recorded	no	class	pterin branch of a pathway	không rõ	1	0
+2	5	B-9	Morus alba	Isoquercitrin	10.1016/j.fct.2010.11.045	unrecorded	yes			có	1	0
+2	6	B-27	Sophora flavescens	Kurarinol	10.1007/s12272-011-0206-0	recorded	yes			có	1	0
+2	7	B-16	Hypericum perforatum	Gallic Acid	10.1021/jf010697n	unrecorded	no	assay	results given as gallic acid equivalents	không	1	0
+2	8	B-17	Azadirachta indica	Salannin	10.1002/(sici)1099-1565(199901/02)10:1<39::aid-pca426>3.0.co;2-l	recorded	yes			có	1	0
+2	9	A-21	Croton cajucara	Stigmasterol	10.1016/s0378-8741(99)00159-2	recorded	yes			có	1	0
+2	10	B-2	Arabidopsis thaliana	Uridine	10.1111/j.1469-8137.2011.03711.x	recorded	unclear	implied	broken down by an enzyme of the plant	không rõ	1	0
+2	11	A-17	Jatropha curcas	(-)-Arctigenin	10.1016/j.chmed.2022.08.010	unrecorded	yes			có	1	0
+2	12	B-27	Sophora flavescens	Adenosine	10.1248/cpb.34.2094	unrecorded	no	part	adenosine cyclic monophosphate	không	0	0
+2	13	A-20	Euphorbia guyoniana	(+)-Obtusifoliol	10.1016/j.phytochem.2007.01.017	recorded	yes			có	1	0
+2	14	B-25	Allium sativum	Allicin	10.1002/j.1537-2197.1994.tb15413.x	recorded	yes			có	1	0
+2	15	B-8	Nicotiana tabacum	Gamma-Terpinene	10.1111/j.1365-313x.2004.02113.x	recorded	unclear	transgenic	product of lemon genes expressed in tobacco	không rõ	1	0
+2	16	B-17	Azadirachta indica	Azadirachtol	10.1021/np50081a005	recorded	yes			có	1	0
+2	17	B-1	Catharanthus roseus	Xanthine	10.1016/s0304-4165(97)00045-7	unrecorded	yes		formed from labelled theophylline in cell culture	không rõ	1	0
+2	18	B-5	Panax ginseng	Ginsenoside Rh1	10.1016/j.molp.2015.05.010	recorded	unclear	implied	product of an enzyme of the plant, made in yeast	không rõ	1	0
+2	19	A-32	Manihot esculenta	Lotaustralin	10.1016/0031-9422(95)00398-q	recorded	yes			có	1	0
+2	20	B-2	Arabidopsis thaliana	Scopoletin	10.1016/j.phytochem.2005.11.006	recorded	yes			có	1	0
+2	21	B-5	Panax ginseng	Camp	10.1016/j.ejphar.2013.01.048	unrecorded	no	assay	measured in human cells	không	1	0
+2	22	B-7	Zea mays	Malic Acid	10.1007/bf00387469	unrecorded	unclear	implied	assumed to be the source of carbon dioxide	không rõ	1	0
+2	23	B-16	Hypericum perforatum	(-)-Methyl jasmonate	10.1016/j.phytochem.2005.10.017	unrecorded	no	added	primes the cell culture	không	1	0
+2	24	B-9	Morus alba	Kuwanon C	10.1021/jf200423g	recorded	yes		named only by the synonym Morus lhou	có	1	0
+2	25	B-4	Camellia sinensis	Cycloeucalenol	10.1007/bf02532689	unrecorded	unclear	several	found occasionally in some of the oils	không rõ	1	0
+2	26	B-3	Vitis vinifera	Terpinen-4-ol	10.1016/s0021-9673(01)01150-5	unrecorded	unclear	part	released by acid from glycosides of the juice	không rõ	1	0
+2	27	B-1	Catharanthus roseus	Isopentenyl diphosphate	10.1016/s0014-5793(98)01022-9	unrecorded	unclear	implied	intermediate of a pathway in general	không rõ	1	0
+2	28	B-24	Humulus lupulus	Isoxanthohumol	10.1002/ptr.2286	recorded	yes			có	1	0
+2	29	B-25	Allium sativum	Abts	10.1515/pjfns-2017-0005	unrecorded	no	assay	antioxidant test	không	1	0
+2	30	B-9	Morus alba	Cholesterol	10.1016/j.lfs.2005.10.010	unrecorded	no	assay	in the diet and blood of rats	không	1	0
+2	31	B-26	Solanum tuberosum	Phytuberol	10.1023/a:1023038804556	unrecorded	yes		elicited hairy root culture	có	1	0
+2	32	B-20	Salvia miltiorrhiza	Horminone	10.1248/cpb.46.107	unrecorded	no	otherPlant	constituent of Salvia deserta	không	1	0
+2	33	B-28	Zingiber officinale	Valencene	10.5530/pj.2016.3.3	unrecorded	yes			có	1	0
+2	34	B-4	Camellia sinensis	Adenosine	10.1016/s0031-9422(02)00086-9	unrecorded	unclear	implied	labelled precursor of caffeine	không rõ	1	0
+2	35	B-16	Hypericum perforatum	Astilbin	10.1016/j.phytochem.2006.11.026	recorded	yes			có	1	0
+2	36	B-13	Salvia officinalis	Quinone methide	10.1016/s0031-9422(97)00151-9	unrecorded	no	class	a quinone methide	không rõ	1	0
+2	37	B-2	Arabidopsis thaliana	Tryptamine	10.1104/pp.109.141507	unrecorded	no	otherPlant	detected in pea	không	1	0
+2	38	B-18	Capsicum annuum	Cellulase	10.1007/bf00232372	unrecorded	no	added	elicitor added to the culture	không	1	0
+2	39	B-21	Olea europaea	2-Methoxy-4-Methylphenol	10.1016/j.foodchem.2013.10.090	unrecorded	yes		in processed olives	không rõ	1	0
+2	40	B-32	Papaver somniferum	Tyramine	10.1104/pp.111.3.687	unrecorded	unclear	implied	product of an enzyme of the plant	không rõ	1	0
+2	41	B-17	Azadirachta indica	Esculin	10.1080/15287398409530517	unrecorded	unclear	several	eight compounds from three plants, not said which from which	không rõ	1	0
+2	42	B-2	Arabidopsis thaliana	Raffinose	10.1016/j.phytochem.2008.09.020	unrecorded	no	class	raffinose family oligosaccharides	không rõ	0	0
+2	43	B-25	Allium sativum	Dipropyl trisulfide	10.1002/ptr.4725	unrecorded	no	otherPlant	constituent of leek	không	1	0
+2	44	B-27	Sophora flavescens	Abts	10.1248/bpb.31.908	unrecorded	no	assay	antioxidant test	không	1	0
+2	45	B-4	Camellia sinensis	Xanthine	10.1016/s0304-4165(97)00045-7	unrecorded	yes		formed from labelled theophylline in leaf segments	không rõ	1	0
+2	46	B-5	Panax ginseng	Abts	10.3389/fpls.2016.00994	unrecorded	no	assay	antioxidant test	không	1	0
+2	47	B-16	Hypericum perforatum	Prostaglandin E-2	10.1016/j.phytochem.2008.06.010	unrecorded	no	assay	made by the cells used in the test	không	1	0
+2	48	A-9	Euphorbia tirucalli	Linoleic Acid	10.1007/bf00267653	recorded	yes		callus culture	có	1	0
+2	49	B-2	Arabidopsis thaliana	6-Oxocampestanol	10.1016/s0031-9422(02)00113-9	unrecorded	unclear	several	metabolic experiments with three species	không rõ	1	1
+2	50	A-23	Euphorbia segetalis	Cycloartenol Acetate	10.1080/14786410310001605841	recorded	yes			có	1	0
+2	51	B-26	Solanum tuberosum	Abts	10.1016/j.jfca.2013.09.006	unrecorded	no	assay	antioxidant test	không	1	0
+2	52	A-5	Mallotus japonicus	Acetophenone	10.1248/cpb.38.1624	unrecorded	no	class	an acetophenone	không rõ	1	0
+2	53	B-15	Phaseolus vulgaris	Peonidin-3-glucoside	10.1271/bbb.60.589	unrecorded	no	otherPlant	found in Phaseolus lunatus	không	1	0
+2	54	B-1	Catharanthus roseus	Nicotine	10.1104/pp.87.2.402	unrecorded	no	added	given to protoplasts; the text says it is not endogenous	không	1	0
+2	55	B-2	Arabidopsis thaliana	Tannic Acid	10.1007/s10863-012-9445-0	unrecorded	no	assay	inhibitor of a transport protein	không	1	0
+2	56	B-19	Pisum sativum	Riboflavin	10.1007/bf02024787	unrecorded	unclear	several	measured in many vegetables, no value for this one	không rõ	1	0
+2	57	B-20	Salvia miltiorrhiza	Adenine	10.1002/ptr.5789	unrecorded	no	part	nicotinamide adenine dinucleotide phosphate	không	0	0
+2	58	B-8	Nicotiana tabacum	(+)-3-Carene	10.1016/0031-9422(94)85067-4	recorded	no	added	substrate given to the cell culture	không	1	0
+2	59	A-17	Jatropha curcas	(-)-Syringaresinol	10.1016/j.chmed.2022.08.010	unrecorded	yes			có	1	0
+2	60	B-22	Tripterygium wilfordii	Isoquercitrin	10.1080/10286020.2019.1642330	unrecorded	no	enzyme	made from quercetin by a cloned enzyme in E. coli	không rõ	1	1

@@ -1,0 +1,2863 @@
+{
+  "snapshot": "benchmark-text-probe-20261228",
+  "inputs": {
+    "layer2Plan": "7e2b51cf5e5ba737891a56e8d95fcef118473de8562cb882e0fab26eeca0053e",
+    "lotusMetadataSha256": "09885dcfb3bc0e6d700fefcd5778e91446a1f9d5d2fbbcbf00eb5d2e83b68844"
+  },
+  "userAgent": "kgvherb-research-client",
+  "sample": {
+    "population": 75118,
+    "size": 300,
+    "seed": 20261228,
+    "method": "random.Random(seed).sample over FOUND_IN evidences sorted by key"
+  },
+  "rawDir": "data/raw/textprobe/benchmark-text-probe-20261228",
+  "records": [
+    {
+      "evidence_key": "b7b33e9ff464d2232bf47eb632d1d69fa3eb8b98f093dd2a455e5b9a84f80372",
+      "inchikey": "JUUBCHWRXWPFFH-UHFFFAOYSA-N",
+      "compound_name": "Hydroxytyrosol",
+      "taxon": "wikidata:Q37083",
+      "scientific_name": "Olea europaea",
+      "reference": "wikidata:Q44023973",
+      "doi": "10.1021/jf0115138"
+    },
+    {
+      "evidence_key": "a92a95a1af3ae0df0656e216ee123f7ddacb13786d06c4d97c1cf6328269b432",
+      "inchikey": "RKWHWFONKJEUEF-WVXKDWSHSA-O",
+      "compound_name": "Cyanidin 3-O-galactoside",
+      "taxon": "wikidata:Q3919027",
+      "scientific_name": "Mangifera indica",
+      "reference": "wikidata:Q34399072",
+      "doi": "10.1021/jf0484069"
+    },
+    {
+      "evidence_key": "e736c877e755a4a9dc613e7b9e634038d32c0762810ffb2b62ff081a9d405607",
+      "inchikey": "YUECNVSODFDKOQ-SNVBAGLBSA-N",
+      "compound_name": "hexyl (2R)-2-methylbutanoate",
+      "taxon": "wikidata:Q1380",
+      "scientific_name": "Capsicum annuum",
+      "reference": "wikidata:Q115784558",
+      "doi": "10.3724/sp.j.1238.2012.00106"
+    },
+    {
+      "evidence_key": "281ba9e0c896dde8c1f3f682b0bc9d27d5665dc24c565e30e32ef290dbf70046",
+      "inchikey": "HUMNYLRZRPPJDN-UHFFFAOYSA-N",
+      "compound_name": "Benzaldehyde",
+      "taxon": "wikidata:Q125337",
+      "scientific_name": "Citrus reticulata",
+      "reference": "wikidata:Q43277788",
+      "doi": "10.1016/j.phytochem.2009.07.031"
+    },
+    {
+      "evidence_key": "da39981e11eca12a76e24a8a1cfed1a35210c819d64b643231aee633a4ea0c31",
+      "inchikey": "CWVRJTMFETXNAD-NXLLHMKUSA-N",
+      "compound_name": "Neochlorogenic acid",
+      "taxon": "wikidata:Q101815",
+      "scientific_name": "Camellia sinensis",
+      "reference": "wikidata:Q44271539",
+      "doi": "10.1080/1071576021000006707"
+    },
+    {
+      "evidence_key": "df76f4eab92037eede8dcb52de1c9b5a63020c57f013e70c913558fceafe7485",
+      "inchikey": "XVSZRAWFCDHCBP-UHFFFAOYSA-N",
+      "compound_name": "Isoamyl hexanoate",
+      "taxon": "wikidata:Q3919027",
+      "scientific_name": "Mangifera indica",
+      "reference": "wikidata:Q46380420",
+      "doi": "10.1021/jf0402633"
+    },
+    {
+      "evidence_key": "d747eab3fa67157e0f40c1af0a0d53703b809377c2d035b0759484a024dc3731",
+      "inchikey": "YRCWQPVGYLYSOX-UHFFFAOYSA-N",
+      "compound_name": "Synephrine",
+      "taxon": "wikidata:Q20686225",
+      "scientific_name": "Citrus deliciosa",
+      "reference": "wikidata:Q44013529",
+      "doi": "10.1007/s00216-002-1300-4"
+    },
+    {
+      "evidence_key": "b9d40646188d032261ce79731a66b8438241d400a4c9ee6f76d60771b5233bf5",
+      "inchikey": "MGSRCZKZVOBKFT-UHFFFAOYSA-N",
+      "compound_name": "Thymol",
+      "taxon": "wikidata:Q20686225",
+      "scientific_name": "Citrus deliciosa",
+      "reference": "wikidata:Q104247151",
+      "doi": "10.1007/bf00579167"
+    },
+    {
+      "evidence_key": "3d98f951f4f76b936db6b89f69a7081f7d05dca9ddea99c46fa6ed32ce24627b",
+      "inchikey": "FFWOKTFYGVYKIR-UHFFFAOYSA-N",
+      "compound_name": "Physcion",
+      "taxon": "wikidata:Q2724545",
+      "scientific_name": "Senna sophera",
+      "reference": "wikidata:Q104846884",
+      "doi": "10.1021/np50041a032"
+    },
+    {
+      "evidence_key": "401ad76fb6cd20793e4e58fb49de8488c27c6b6d219ba369a204c436ceb133b6",
+      "inchikey": "IKGXIBQEEMLURG-NVPNHPEKSA-N",
+      "compound_name": "Rutin",
+      "taxon": "wikidata:Q18674606",
+      "scientific_name": "Malus domestica",
+      "reference": "wikidata:Q105114490",
+      "doi": "10.1016/s0308-8146(99)00099-0"
+    },
+    {
+      "evidence_key": "6e64b5474ab7b14171a56193ddf073ee3357efbc7ba7e4bdb7cdeef7acef57bc",
+      "inchikey": "PFTAWBLQPZVEMU-DZGCQCFKSA-N",
+      "compound_name": "Catechin",
+      "taxon": "wikidata:Q3919027",
+      "scientific_name": "Mangifera indica",
+      "reference": "wikidata:Q43878075",
+      "doi": "10.1021/jf011064b"
+    },
+    {
+      "evidence_key": "639ed8c08ecfa1a7b26099049310bef19c468fde9143ee4d16f26db44ad9f210",
+      "inchikey": "VHVMXWZXFBOANQ-UHFFFAOYSA-N",
+      "compound_name": "1-Penten-3-Ol",
+      "taxon": "wikidata:Q23501",
+      "scientific_name": "Solanum lycopersicum",
+      "reference": "wikidata:Q46231949",
+      "doi": "10.1016/j.ijfoodmicro.2008.10.017"
+    },
+    {
+      "evidence_key": "bdad889454e01adeca0181e4afcd3c41dba9dc7798e0273400875edaa57c0c17",
+      "inchikey": "JMSVCTWVEWCHDZ-UHFFFAOYSA-N",
+      "compound_name": "Syringic Acid",
+      "taxon": "wikidata:Q37083",
+      "scientific_name": "Olea europaea",
+      "reference": "wikidata:Q105012089",
+      "doi": "10.1016/j.foodchem.2006.08.014"
+    },
+    {
+      "evidence_key": "604ee9a7a26a51374d0ff0ec22b27f2f6e0ac8d9b2323c8dec764334ba740c18",
+      "inchikey": "GXEBTQQOZPQEKD-UEWJCKJZSA-N",
+      "compound_name": "[(1S,2R,4S,5R,6S,7S,8R,9R,12R)-12-acetyloxy-4,5,8-trihydroxy-2,6,10,10-tetramethyl-11-oxatricyclo[7.2.1.01,6]dodecan-7-yl] benzoate",
+      "taxon": "wikidata:Q1424919",
+      "scientific_name": "Tripterygium wilfordii",
+      "reference": "wikidata:Q104991729",
+      "doi": "10.1016/0031-9422(91)84209-b"
+    },
+    {
+      "evidence_key": "14742afd9afdeb43fc45da911ec269bd762766c95e28467f1efb6351157f44e4",
+      "inchikey": "UNXDMEUOZWETRG-UHFFFAOYSA-N",
+      "compound_name": "5-Methoxynoracronycine",
+      "taxon": "wikidata:Q80024",
+      "scientific_name": "Citrus maxima",
+      "reference": "wikidata:Q105220470",
+      "doi": "10.1016/s0031-9422(00)84813-x"
+    },
+    {
+      "evidence_key": "0dbd352f489bc46e719c7376c336961854f3526dc83d13a0051a40860ee50c91",
+      "inchikey": "ZZIALNLLNHEQPJ-UHFFFAOYSA-N",
+      "compound_name": "Coumestrol",
+      "taxon": "wikidata:Q156106",
+      "scientific_name": "Medicago sativa",
+      "reference": "wikidata:Q100713595",
+      "doi": "10.1071/bt9680089"
+    },
+    {
+      "evidence_key": "7667ac10195199b289f6662e57d1fb528925f05f47bf6869b2c48e6f3cdf7e78",
+      "inchikey": "XCTGXGVGJYACEI-LCENJUANSA-O",
+      "compound_name": "Delphinidin 3,5-diglucoside",
+      "taxon": "wikidata:Q30046",
+      "scientific_name": "Vitis vinifera",
+      "reference": "wikidata:Q40613103",
+      "doi": "10.1021/jf030278l"
+    },
+    {
+      "evidence_key": "a5c0bdc15def6af98157bd2b38f8c2b050ea2fbff85cf88ef99bc9f8eb1834d9",
+      "inchikey": "UBEIMDKGOYBUKT-FLIQGJDUSA-N",
+      "compound_name": "Trilinolenin",
+      "taxon": "wikidata:Q12230503",
+      "scientific_name": "Euphorbia petiolata",
+      "reference": "wikidata:Q104415164",
+      "doi": "10.1016/s0031-9422(96)00843-6"
+    },
+    {
+      "evidence_key": "6aeb6a2c467f57588a1f76508c8c5bf1bde03f7bbbe3907ea2371bb57df498fa",
+      "inchikey": "NGSWKAQJJWESNS-UHFFFAOYSA-N",
+      "compound_name": "4-Coumaric acid",
+      "taxon": "wikidata:Q23501",
+      "scientific_name": "Solanum lycopersicum",
+      "reference": "wikidata:Q44023965",
+      "doi": "10.1021/jf020028p"
+    },
+    {
+      "evidence_key": "f318e079041344c66f1949fc4b2ce79f05e553f26105f7392f2f93bfcec0ea60",
+      "inchikey": "HXTFHSYLYXVTHC-AJHDJQPGSA-N",
+      "compound_name": "Narirutin",
+      "taxon": "wikidata:Q20686225",
+      "scientific_name": "Citrus deliciosa",
+      "reference": "wikidata:Q104995552",
+      "doi": "10.1271/bbb1961.49.909"
+    },
+    {
+      "evidence_key": "38e71f1351cee6d8d1953f271f6dbe60d85929de213046bc70e629095abc3bad",
+      "inchikey": "CCEFMUBVSUDRLG-KXUCPTDWSA-N",
+      "compound_name": "cis-(+)-Limonene oxide",
+      "taxon": "wikidata:Q20686225",
+      "scientific_name": "Citrus deliciosa",
+      "reference": "wikidata:Q115783982",
+      "doi": "10.5897/jmpr11.972"
+    },
+    {
+      "evidence_key": "0d0613cef01a23244d133a3c70553942dbd6c0d5b85f4d0ccf31f9edc2004442",
+      "inchikey": "QMGGMESMCJCABO-UHFFFAOYSA-N",
+      "compound_name": "N-Oxysophocarpine",
+      "taxon": "wikidata:Q31795573",
+      "scientific_name": "Sophora flavescens",
+      "reference": "wikidata:Q104907905",
+      "doi": "10.1016/s0031-9422(98)00486-5"
+    },
+    {
+      "evidence_key": "388598a68131f2f8d621caea36d3310c0977b3025bf1085cb968552076b6b614",
+      "inchikey": "ODKSFYDXXFIFQN-BYPYZUCNSA-N",
+      "compound_name": "Protonated arginine",
+      "taxon": "wikidata:Q182881",
+      "scientific_name": "Panax ginseng",
+      "reference": "wikidata:Q104414004",
+      "doi": "10.1021/jf00093a051"
+    },
+    {
+      "evidence_key": "5f625020df42693884bbb67af6f653d21f8d195978545461bac90148726fc8c4",
+      "inchikey": "SZCBXWMUOPQSOX-WVJDLNGLSA-N",
+      "compound_name": "Violaxanthin",
+      "taxon": "wikidata:Q11575",
+      "scientific_name": "Zea mays",
+      "reference": "wikidata:Q33336289",
+      "doi": "10.1007/bf00391272"
+    },
+    {
+      "evidence_key": "69b79197ace8fbf8632a0db39da4601498348d4ab4d8e32b28c7df6eb7ae6e57",
+      "inchikey": "FFWOKTFYGVYKIR-UHFFFAOYSA-N",
+      "compound_name": "Physcion",
+      "taxon": "wikidata:Q234238",
+      "scientific_name": "Morinda citrifolia",
+      "reference": "wikidata:Q104391002",
+      "doi": "10.3109/13880209309082938"
+    },
+    {
+      "evidence_key": "498dfb036bced997e62d4b08f8329b20fad3eb2e052ead0f741e336d1d5e579a",
+      "inchikey": "ARUXHDLPKVRONO-KFVPNXHBSA-N",
+      "compound_name": "[(1R,3E,5R,7S,9E,11S,12R,13S,14S)-1,11-diacetyloxy-10-(acetyloxymethyl)-3,6,6,14-tetramethyl-2-oxo-13-tricyclo[10.3.0.05,7]pentadeca-3,9-dienyl] benzoate",
+      "taxon": "wikidata:Q164223",
+      "scientific_name": "Euphorbia lathyris",
+      "reference": "wikidata:Q104917582",
+      "doi": "10.1016/s0031-9422(00)80486-0"
+    },
+    {
+      "evidence_key": "95bb7324abfa0e9a43aae4dac7df486dacfcdd7a10dfe4cfe737725870b8ed2f",
+      "inchikey": "DTXKPYYJPVZPRP-QGZVFWFLSA-N",
+      "compound_name": "(3R)-3-(1,3-benzodioxol-5-yl)-1-(2,4-dimethoxyphenyl)-3-methoxypropan-1-one",
+      "taxon": "wikidata:Q24852568",
+      "scientific_name": "Pongamia pinnata",
+      "reference": "wikidata:Q120073615",
+      "doi": "10.1016/0031-9422(92)80055-j"
+    },
+    {
+      "evidence_key": "0b9ec79389689ffdadb5f03b12737161c9296687961d05f6cad422a546ef1eba",
+      "inchikey": "TUSDEZXZIZRFGC-XIGLUPEJSA-N",
+      "compound_name": "Corilagin",
+      "taxon": "wikidata:Q15232466",
+      "scientific_name": "Euphorbia hyssopifolia",
+      "reference": "wikidata:Q104666730",
+      "doi": "10.1002/(sici)1099-1573(199702)11:1<22::aid-ptr951>3.0.co;2-3"
+    },
+    {
+      "evidence_key": "c39a228eb6d1bc600ddad22a152af1d0c41e93853b05ba22b19b22e3ab449bac",
+      "inchikey": "HEYZWPRKKUGDCR-QBXMEVCASA-N",
+      "compound_name": "Swertiamarin",
+      "taxon": "wikidata:Q161083",
+      "scientific_name": "Lonicera japonica",
+      "reference": "wikidata:Q35165162",
+      "doi": "10.1371/journal.pone.0096214"
+    },
+    {
+      "evidence_key": "45152c9d26ae0f6c5fa743fa8cee26331d03d7798648d6d73ccbe0037dbd47df",
+      "inchikey": "BOPGDPNILDQYTO-YKHMDQMUSA-N",
+      "compound_name": "[[(2S,3S,4S,5S)-5-(6-aminopurin-9-yl)-3,4-dihydroxyoxolan-2-yl]methoxy-hydroxyphosphoryl] [(2R,3R,4S,5R)-5-(3-carbamoyl-4H-pyridin-1-yl)-3,4-dihydroxyoxolan-2-yl]methyl hydrogen phosphate",
+      "taxon": "wikidata:Q158695",
+      "scientific_name": "Arabidopsis thaliana",
+      "reference": "wikidata:Q54455773",
+      "doi": "10.1111/j.1742-4658.2006.05446.x"
+    },
+    {
+      "evidence_key": "22444ea45ec2f65cc4e941873cf5ac88ec00a79caf184b990e0306909503368e",
+      "inchikey": "MWOOGOJBHIARFG-UHFFFAOYSA-N",
+      "compound_name": "Vanillin",
+      "taxon": "wikidata:Q7540",
+      "scientific_name": "Solanum melongena",
+      "reference": "wikidata:Q105145373",
+      "doi": "10.1080/00021369.1978.10863028"
+    },
+    {
+      "evidence_key": "449238f2d751b69a2e068dffa57b2614c36bce4f8c917c229f8f7ff42c5015ae",
+      "inchikey": "UZIOUZHBUYLDHW-XUBRWZAZSA-N",
+      "compound_name": "Ginsenoside Rf",
+      "taxon": "wikidata:Q182881",
+      "scientific_name": "Panax ginseng",
+      "reference": "wikidata:Q104887703",
+      "doi": "10.1248/cpb.37.1934"
+    },
+    {
+      "evidence_key": "10baf02aeee285d3572a3e153423561ee0620be3960a03e73879ffe23d0cfacb",
+      "inchikey": "CXENHBSYCFFKJS-VDQVFBMKSA-N",
+      "compound_name": "Farnesene",
+      "taxon": "wikidata:Q1076038",
+      "scientific_name": "Perilla frutescens",
+      "reference": "wikidata:Q104374555",
+      "doi": "10.1021/jf00023a054"
+    },
+    {
+      "evidence_key": "39a6940ff81653d61dc69abc8950ea1b354a185ea21d6398cac9c60f16c2a47e",
+      "inchikey": "CXENHBSYCFFKJS-VDQVFBMKSA-N",
+      "compound_name": "Farnesene",
+      "taxon": "wikidata:Q28437",
+      "scientific_name": "Matricaria chamomilla",
+      "reference": "wikidata:Q46682814",
+      "doi": "10.1016/j.lfs.2005.05.095"
+    },
+    {
+      "evidence_key": "f7b5f12f7ec96eeb87fdbf2983c62bbd14f2b27add25239ea31cba76f84cb3da",
+      "inchikey": "JRMIBKXNMDYCPR-UHFFFAOYSA-N",
+      "compound_name": "1-Hydroxyrutacridone epoxide",
+      "taxon": "wikidata:Q25062",
+      "scientific_name": "Ruta graveolens",
+      "reference": "wikidata:Q79898626",
+      "doi": "10.1055/s-2007-969580"
+    },
+    {
+      "evidence_key": "40430087a7be072f347242dfacc0c7d28ff8ab9ad44b8543e1b88bee2f0093e4",
+      "inchikey": "YTEYTHRWXHJPKG-BOLLXYOYSA-N",
+      "compound_name": "Curcusone B",
+      "taxon": "wikidata:Q74644",
+      "scientific_name": "Jatropha curcas",
+      "reference": "wikidata:Q104396035",
+      "doi": "10.1016/0378-8741(88)90047-5"
+    },
+    {
+      "evidence_key": "29a26160b9d0b3cde8954194edfffb42dd814de39624b0e0f370425358738688",
+      "inchikey": "NLZUEZXRPGMBCV-UHFFFAOYSA-N",
+      "compound_name": "2,6-Di-tert-butyl-4-methylphenol",
+      "taxon": "wikidata:Q3919027",
+      "scientific_name": "Mangifera indica",
+      "reference": "wikidata:Q115783965",
+      "doi": "10.1016/s0925-5214(02)00250-8"
+    },
+    {
+      "evidence_key": "5ef20c5b52ef5401bcceac85e142c29c1bda83ffb72c7a9d926121dd973b2830",
+      "inchikey": "FRMCCTDTYSRUBE-ARUSPNSKSA-N",
+      "compound_name": "(1aR,4aR,7S,7aS,7bR)-1,1,7-Trimethyl-4-methylidenedecahydro-1H-cyclopropa[e]azulen-7-ol",
+      "taxon": "wikidata:Q38859",
+      "scientific_name": "Ocimum basilicum",
+      "reference": "wikidata:Q115784008",
+      "doi": "10.1016/j.foodchem.2006.01.045"
+    },
+    {
+      "evidence_key": "fabb3f9f978dbca5dc709aead085314e9a8e6b22d4ebf6b532054c697d93bbc8",
+      "inchikey": "XTHINBCPCUAECJ-UHFFFAOYSA-N",
+      "compound_name": "6-(2,4-Dihydroxycinnamoyl)-7-hydroxy-2,2-dimethyl-8-prenyl-2h-chromene",
+      "taxon": "wikidata:Q7563135",
+      "scientific_name": "Sophora tonkinensis",
+      "reference": "wikidata:Q105158954",
+      "doi": "10.1248/cpb.21.1192"
+    },
+    {
+      "evidence_key": "4d4f3736dd55629a8ba115f90159521972ee716fdfb1cd2af97348067d76ac7e",
+      "inchikey": "IZEUIYYDWBKERE-UHFFFAOYSA-N",
+      "compound_name": "[17-(5-ethyl-6-methylhept-3-en-2-yl)-10,13-dimethyl-2,3,4,7,8,9,11,12,14,15,16,17-dodecahydro-1H-cyclopenta[a]phenanthren-3-yl] acetate",
+      "taxon": "wikidata:Q35625",
+      "scientific_name": "Zingiber officinale",
+      "reference": "wikidata:Q64898863",
+      "doi": "10.1021/acs.jafc.8b03600"
+    },
+    {
+      "evidence_key": "799ec469041081a904fc63c1094191d3d17b442b41a6bfa59d00adc450298e2f",
+      "inchikey": "RKWHWFONKJEUEF-NPUISUJTSA-O",
+      "compound_name": "(2S,5S)-2-[2-(3,4-dihydroxyphenyl)-5,7-dihydroxychromenylium-3-yl]oxy-6-(hydroxymethyl)oxane-3,4,5-triol",
+      "taxon": "wikidata:Q13189",
+      "scientific_name": "Prunus persica",
+      "reference": "wikidata:Q104849976",
+      "doi": "10.1007/bf00570721"
+    },
+    {
+      "evidence_key": "130cce26dfaec6c4a5ff25b7395af023d3a610b8868f2b9faaeaa68ee0588348",
+      "inchikey": "UYCWETIUOAGWIL-UHFFFAOYSA-N",
+      "compound_name": "Isosinensetin",
+      "taxon": "wikidata:Q20686225",
+      "scientific_name": "Citrus deliciosa",
+      "reference": "wikidata:Q41560868",
+      "doi": "10.1248/cpb.41.714"
+    },
+    {
+      "evidence_key": "79e3783a5fb49a63dc7beb6e1bc6c60f9a6464b98bea56438c92a3f69b2279f6",
+      "inchikey": "BYKNKNBUHGFXQF-NXZHAISVSA-N",
+      "compound_name": "1-[(2E,8E)-9-(3,4-methylenedioxyphenyl)-2,8-nonadienoyl]pyrrolidine",
+      "taxon": "wikidata:Q685336",
+      "scientific_name": "Piper longum",
+      "reference": "wikidata:Q86615357",
+      "doi": "10.1039/c3an00016h"
+    },
+    {
+      "evidence_key": "c8e5feec8fc9e54d80581cbd9b90bf1a00eaa8f39068e630e96317e2030ae3d1",
+      "inchikey": "RBSZCNOWHDHRFZ-JPAZAREGSA-N",
+      "compound_name": "Isotalatizidine",
+      "taxon": "wikidata:Q2561734",
+      "scientific_name": "Aconitum carmichaelii",
+      "reference": "wikidata:Q44526207",
+      "doi": "10.1002/pca.2407"
+    },
+    {
+      "evidence_key": "7c5d78140b4ff4642b594255fff2b2dd1ef17eac8313fed674d4a2f648c2fcde",
+      "inchikey": "OVMFOVNOXASTPA-ZUGZFPASSA-N",
+      "compound_name": "5,7-dihydroxy-2-(4-hydroxyphenyl)-8-[(2S,3R,4R,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]-6-[(2S,3S,4S,5S)-3,4,5-trihydroxyoxan-2-yl]chromen-4-one",
+      "taxon": "wikidata:Q131342",
+      "scientific_name": "Vicia faba",
+      "reference": "wikidata:Q50935587",
+      "doi": "10.1104/pp.69.2.522"
+    },
+    {
+      "evidence_key": "4542d1950c6ba746ab0271c937a036495fd17c3972ef4f93849e5b3fc84934c5",
+      "inchikey": "IMDXRLLSWYZMEN-HNNXBMFYSA-N",
+      "compound_name": "(3S)-1,7-bis(3,4-dihydroxyphenyl)-5-oxoheptane-3-sulfonic acid",
+      "taxon": "wikidata:Q35625",
+      "scientific_name": "Zingiber officinale",
+      "reference": "wikidata:Q78862637",
+      "doi": "10.1016/s0031-9422(02)00618-0"
+    },
+    {
+      "evidence_key": "0c2bfa13cf3e5d482523f19404010a9fffbd299d0a3aa15e994ef85452e23384",
+      "inchikey": "WMBWREPUVVBILR-UHFFFAOYSA-N",
+      "compound_name": "Tea, ext.",
+      "taxon": "wikidata:Q101815",
+      "scientific_name": "Camellia sinensis",
+      "reference": "wikidata:Q104913718",
+      "doi": "10.1080/10575630008041237"
+    },
+    {
+      "evidence_key": "74943bc27014b5a3de7b0b76d41c2106283d6bf78dd041d6342127a867bcab6c",
+      "inchikey": "RIKKBBVWCNNHHE-HTKOZGHBSA-N",
+      "compound_name": "[(1S,4S,4aR,8aR)-1,6-dimethyl-4-propan-2-yl-3,4,4a,7,8,8a-hexahydro-2H-naphthalen-1-yl] 3-[(2E)-3,7-dimethylocta-2,6-dienyl]-2,4-dihydroxy-6-pentylbenzoate",
+      "taxon": "wikidata:Q26726",
+      "scientific_name": "Cannabis sativa",
+      "reference": "wikidata:Q36942670",
+      "doi": "10.1021/np070454a"
+    },
+    {
+      "evidence_key": "c8ea9f23dd7fbdebe7861ec6878b9ab4d10e8a87620d4b72e8d33902cf9c34cd",
+      "inchikey": "QLTCHMYAEJEXBT-ZEBDFXRSSA-N",
+      "compound_name": "Linamarin",
+      "taxon": "wikidata:Q156538",
+      "scientific_name": "Hevea brasiliensis",
+      "reference": "wikidata:Q105223773",
+      "doi": "10.4038/jnsfsr.v19i2.8157"
+    },
+    {
+      "evidence_key": "7bbecb7399252fad647d0a0f299e509e551fe4c0a5286360b318d4835aae9eb9",
+      "inchikey": "TYALNCRUIKOKGP-UHFFFAOYSA-N",
+      "compound_name": "Garcinone D",
+      "taxon": "wikidata:Q170662",
+      "scientific_name": "Garcinia mangostana",
+      "reference": "wikidata:Q28301908",
+      "doi": "10.1021/jf052649z"
+    },
+    {
+      "evidence_key": "d016082fd1fed5e8e7da7c2309e864222859cff7b0b06ab5824840c0240b8f70",
+      "inchikey": "FWKQNCXZGNBPFD-UHFFFAOYSA-N",
+      "compound_name": "Guaiazulene",
+      "taxon": "wikidata:Q182881",
+      "scientific_name": "Panax ginseng",
+      "reference": "wikidata:Q33370588",
+      "doi": "10.1002/jssc.200800253"
+    },
+    {
+      "evidence_key": "59a2e35746c4659bb02f65206af95c30b8e4dd5f9519932c8f04761bb75905e5",
+      "inchikey": "HIUKQMVQSJHRNC-UHFFFAOYSA-N",
+      "compound_name": "2-(3,4-Dimethoxyphenyl)-5-hydroxy-7,8-dimethoxy-4H-1-benzopyran-4-one",
+      "taxon": "wikidata:Q125337",
+      "scientific_name": "Citrus reticulata",
+      "reference": "wikidata:Q38698041",
+      "doi": "10.3390/molecules22071114"
+    },
+    {
+      "evidence_key": "6212d623ae1dafe9f8b630324e3d1cb365f38e3bee56c5d9d2d7d69d4569519c",
+      "inchikey": "QIEYGXSDRKENPK-FOWTUZBSSA-N",
+      "compound_name": "",
+      "taxon": "wikidata:Q26726",
+      "scientific_name": "Cannabis sativa",
+      "reference": "wikidata:Q36950435",
+      "doi": "10.1021/np900067k"
+    },
+    {
+      "evidence_key": "4004a6167785be2feafaa6f76333f395eccf69715337f0695a17b15744b40d6a",
+      "inchikey": "DSCFFEYYQKSRSV-ABXOWTNVSA-N",
+      "compound_name": "",
+      "taxon": "wikidata:Q3004105",
+      "scientific_name": "Croton celtidifolius",
+      "reference": "wikidata:Q104384083",
+      "doi": "10.1016/s0031-9422(00)84129-1"
+    },
+    {
+      "evidence_key": "7e1ca1e75e5ec277f8d7d0a8bebeedc6ba568c8926430bf8d67cbff67408c3fa",
+      "inchikey": "JMEAKUYWADWLJX-PKMWWCJOSA-N",
+      "compound_name": "bruceosideB",
+      "taxon": "wikidata:Q7691623",
+      "scientific_name": "Brucea javanica",
+      "reference": "wikidata:Q80997289",
+      "doi": "10.1016/j.phytochem.2004.08.029"
+    },
+    {
+      "evidence_key": "974c504d899ada116b500190a53475f4705271566d1d8d1d1f4f552bd2da96e6",
+      "inchikey": "PFTAWBLQPZVEMU-UKRRQHHQSA-N",
+      "compound_name": "Epicatechin",
+      "taxon": "wikidata:Q13189",
+      "scientific_name": "Prunus persica",
+      "reference": "wikidata:Q39122123",
+      "doi": "10.1021/jf0104681"
+    },
+    {
+      "evidence_key": "513240ab23015e5c9405d1412b26d706645d790522168835dc8a9ec2b568dd62",
+      "inchikey": "VOSTXBQUXUOFQQ-FTKVYYONSA-N",
+      "compound_name": "Jolkinol D",
+      "taxon": "wikidata:Q15232450",
+      "scientific_name": "Euphorbia micractina",
+      "reference": "wikidata:Q43287209",
+      "doi": "10.1021/np900305j"
+    },
+    {
+      "evidence_key": "7597478a2ece56186684e9cf5a4627a07b9cc4712c2cbe3ccb5c7333daf3408b",
+      "inchikey": "NPMMYTVKEWLZKD-UHFFFAOYSA-N",
+      "compound_name": "Gossypetin 3,7,8,3',4'-pentamethyl ether",
+      "taxon": "wikidata:Q20686225",
+      "scientific_name": "Citrus deliciosa",
+      "reference": "wikidata:Q91895001",
+      "doi": "10.1016/j.jpba.2019.03.056"
+    },
+    {
+      "evidence_key": "bd520b277e46372ff032e0baec7eb73aeb7c44b552f4f306bcab751dc3122d3d",
+      "inchikey": "GRWFGVWFFZKLTI-UHFFFAOYSA-N",
+      "compound_name": "(+-)-alpha-Pinene",
+      "taxon": "wikidata:Q150064",
+      "scientific_name": "Citrus medica",
+      "reference": "wikidata:Q43277788",
+      "doi": "10.1016/j.phytochem.2009.07.031"
+    },
+    {
+      "evidence_key": "6c1bf8d1e89698601f4a02f010862b017a3773525faea3fac064941249f861c3",
+      "inchikey": "DSSYKIVIOFKYAU-UHFFFAOYSA-N",
+      "compound_name": "Camphor",
+      "taxon": "wikidata:Q1308044",
+      "scientific_name": "Artemisia annua",
+      "reference": "wikidata:Q61920332",
+      "doi": "10.4268/cjcmm20142423"
+    },
+    {
+      "evidence_key": "565db8aff30f81ba21fd0f2b3b4ac3af2f590519c16c82fb65d4fb8203f5b437",
+      "inchikey": "FUWBBIWGILZPAC-UHFFFAOYSA-N",
+      "compound_name": "1,6,6-Trimethyl-1,2,7,8-tetrahydronaphtho[1,2-g][1]benzofuran-9,10,11-trione",
+      "taxon": "wikidata:Q1000854",
+      "scientific_name": "Salvia miltiorrhiza",
+      "reference": "wikidata:Q39814055",
+      "doi": "10.1002/rcm.4195"
+    },
+    {
+      "evidence_key": "c9395e80bf6f8d1d08f9d4b53455811dcc466a60be231c51f2f72b044372e306",
+      "inchikey": "SFXPZLCQRZASKK-FLFKKGGYSA-N",
+      "compound_name": "1-[(3S,5S,8S,9R,10S,13S,14R)-3-hydroxy-10,13-dimethyl-2,3,4,5,6,7,8,9,11,12,14,15-dodecahydro-1H-cyclopenta[a]phenanthren-17-yl]ethanone",
+      "taxon": "wikidata:Q23501",
+      "scientific_name": "Solanum lycopersicum",
+      "reference": "wikidata:Q105252127",
+      "doi": "10.1016/s0031-9422(00)83650-x"
+    },
+    {
+      "evidence_key": "ab5ea7454008e66a0a362c1f5634eb40790ef31140776bbdf036c9326e552edc",
+      "inchikey": "MBIPADCEHSKJDQ-PBOSXPJTSA-N",
+      "compound_name": "(+)-Calarene",
+      "taxon": "wikidata:Q125337",
+      "scientific_name": "Citrus reticulata",
+      "reference": "wikidata:Q115784536",
+      "doi": "10.1016/j.lwt.2018.05.011"
+    },
+    {
+      "evidence_key": "402bf5e8937d017322a5676f6be0a8a54efe6da5b523d466193b2787840492a6",
+      "inchikey": "FBPFZTCFMRRESA-JGWLITMVSA-N",
+      "compound_name": "Sorbitol",
+      "taxon": "wikidata:Q158657",
+      "scientific_name": "Malus pumila",
+      "reference": "wikidata:Q104375500",
+      "doi": "10.1016/0305-1978(88)90095-6"
+    },
+    {
+      "evidence_key": "b6d8cb3f78e55e18ed49b6941d1ad8ba64486f0656942864bad1e1cb38bc8b5c",
+      "inchikey": "CAHGCLMLTWQZNJ-WZLOIPHISA-N",
+      "compound_name": "(+)-Euphol",
+      "taxon": "wikidata:Q15232469",
+      "scientific_name": "Euphorbia kansui",
+      "reference": "wikidata:Q105102027",
+      "doi": "10.38212/2224-6614.2818"
+    },
+    {
+      "evidence_key": "ec6ca1bc996bd37ba33ff6503652a189e5db69247da9ca37cf9eb6e039dca173",
+      "inchikey": "JXTPJDDICSTXJX-UHFFFAOYSA-N",
+      "compound_name": "Triacontane",
+      "taxon": "wikidata:Q26726",
+      "scientific_name": "Cannabis sativa",
+      "reference": "wikidata:Q40284493",
+      "doi": "10.1021/np50008a001"
+    },
+    {
+      "evidence_key": "f24d1117b9482ac5c961a5dd0a3aa1421a235872c4c29e2cc3dc84c273718d4f",
+      "inchikey": "ZPRYGZNEAVBQEP-ZGZPQACOSA-N",
+      "compound_name": "(2S)-4-[(2R,8R)-2,8-dihydroxy-9-[(2R,5S)-5-[(1S,4R,5R)-1,4,5-trihydroxyheptadecyl]oxolan-2-yl]nonyl]-2-methyl-2H-furan-5-one",
+      "taxon": "wikidata:Q1709343",
+      "scientific_name": "Annona muricata",
+      "reference": "wikidata:Q34125383",
+      "doi": "10.1021/np0105578"
+    },
+    {
+      "evidence_key": "6e877f81de70a94e2d8d95afad7c50544d39a86ad4ae0dfbb515c9c499c73627",
+      "inchikey": "PWAACAMQKVIVPZ-UHFFFAOYSA-N",
+      "compound_name": "Corylin",
+      "taxon": "wikidata:Q104084086",
+      "scientific_name": "Cullen corylifolia",
+      "reference": "wikidata:Q44986900",
+      "doi": "10.1016/j.bmc.2004.06.014"
+    },
+    {
+      "evidence_key": "470d44b3b38073ac751aa026846b945f1477fff11cb23f8327d83c5c8d7f0d6b",
+      "inchikey": "ZAWCPGMKVKTLKI-VDMVXBFBSA-N",
+      "compound_name": "(E)-8beta,17-Epoxylabd-12-ene-15,16-dial",
+      "taxon": "wikidata:Q35625",
+      "scientific_name": "Zingiber officinale",
+      "reference": "wikidata:Q104402972",
+      "doi": "10.1351/pac199466102327"
+    },
+    {
+      "evidence_key": "90573b2199aa22b73d5e3ea1e2b564666c70350e4fe5373e2a36358c5c3dce9d",
+      "inchikey": "DCXYFEDJOCDNAF-REOHCLBHSA-N",
+      "compound_name": "(-)-Asparagine",
+      "taxon": "wikidata:Q157819",
+      "scientific_name": "Valeriana officinalis",
+      "reference": "wikidata:Q63457249",
+      "doi": "10.1055/s-2006-959538"
+    },
+    {
+      "evidence_key": "a7799f0ae37d3f97d27fb119fc1ddc63022d3c88257c7cc6502ed0a8c754c815",
+      "inchikey": "NFLGAXVYCFJBMK-IUCAKERBSA-N",
+      "compound_name": "Isomenthone, (+-)-",
+      "taxon": "wikidata:Q102165594",
+      "scientific_name": "Mentha piperita",
+      "reference": "wikidata:Q104374474",
+      "doi": "10.1080/10412905.1995.9698515"
+    },
+    {
+      "evidence_key": "5730cf65f70c642c02a1cc562f943809d5f9622ea25a3df42cea87062d877f28",
+      "inchikey": "AYMHVZBATCNDEX-HAMMYILSSA-N",
+      "compound_name": "(2S,3R,4S,5R,6R)-2-[(2R,3R,4S,5R,6R)-2-[[(3S,5R,8R,9R,10R,12R,13R,14R,17S)-17-[(E,2S)-6-hydroperoxy-2-hydroxy-6-methylhept-4-en-2-yl]-12-hydroxy-4,4,8,10,14-pentamethyl-2,3,5,6,7,9,11,12,13,15,16,17-dodecahydro-1H-cyclopenta[a]phenanthren-3-yl]oxy]-4,5-dihydroxy-6-(hydroxymethyl)oxan-3-yl]oxy-6-(hydroxymethyl)oxane-3,4,5-triol",
+      "taxon": "wikidata:Q182881",
+      "scientific_name": "Panax ginseng",
+      "reference": "wikidata:Q80100054",
+      "doi": "10.1248/cpb.55.571"
+    },
+    {
+      "evidence_key": "092cf5445506fccc620352074468722b4d13506ef4e8b21b794295335bb119b8",
+      "inchikey": "XJWZDXFFNOMMTD-JTQLQIEISA-N",
+      "compound_name": "(1R)-1-methyl-4-propan-2-ylcyclohex-3-en-1-ol",
+      "taxon": "wikidata:Q158695",
+      "scientific_name": "Arabidopsis thaliana",
+      "reference": "wikidata:Q57815968",
+      "doi": "10.1016/j.jplph.2018.10.006"
+    },
+    {
+      "evidence_key": "7fb9e1aa93355bbf3e3da696fb73ccefcb460ad5ed1e29370df1cd75dadf558b",
+      "inchikey": "PFTAWBLQPZVEMU-UHFFFAOYSA-N",
+      "compound_name": "2-(3,4-dihydroxyphenyl)-3,4-dihydro-2H-1-benzopyran-3,5,7-triol",
+      "taxon": "wikidata:Q101815",
+      "scientific_name": "Camellia sinensis",
+      "reference": "wikidata:Q46717767",
+      "doi": "10.1021/np0580614"
+    },
+    {
+      "evidence_key": "ab84f6be9b776f99c5d407cd8f380f8ff35bee87f29bb878a15723eb7705f4b7",
+      "inchikey": "VBBXZFLAYWAXSK-HYJCDKNOSA-N",
+      "compound_name": "(E)-3-[(1R,4S,7R,7aR)-1-acetyloxy-3,7-dimethyl-2,4,5,6,7,7a-hexahydro-1H-inden-4-yl]-2-methylprop-2-enoic acid",
+      "taxon": "wikidata:Q157819",
+      "scientific_name": "Valeriana officinalis",
+      "reference": "wikidata:Q104993904",
+      "doi": "10.1002/jlac.19576030117"
+    },
+    {
+      "evidence_key": "6772535960fb695ef013daa45436331ebcfcf18949726882bce3fa3d123bbfd6",
+      "inchikey": "IFDBQDQJQMSEDP-ZZAPNIFLSA-N",
+      "compound_name": "methyl (1S,4S,5R,6S,7R,8S,10S,14S,15R,16R,18S,19R,22R,23R,25S,26S)-14,23-diacetyloxy-7-hydroxy-4-methoxy-6,16,22-trimethyl-25-[(E)-2-methylbut-2-enoyl]oxy-3,9,11,17,20-pentaoxaoctacyclo[17.6.1.18,15.01,5.06,18.07,16.010,14.022,26]heptacos-12-ene-4-carboxylate",
+      "taxon": "wikidata:Q162171",
+      "scientific_name": "Melia azedarach",
+      "reference": "wikidata:Q44380591",
+      "doi": "10.1021/np100150n"
+    },
+    {
+      "evidence_key": "14839f691b9cf33a27fe333d61e55b408625aba8a4de8d03c95db31c2f30a2c8",
+      "inchikey": "MAGQQZHFHJDIRE-BNFZFUHLSA-N",
+      "compound_name": "Pellitorine",
+      "taxon": "wikidata:Q7504329",
+      "scientific_name": "Piper retrofractum",
+      "reference": "wikidata:Q104386187",
+      "doi": "10.1007/s11418-007-0159-2"
+    },
+    {
+      "evidence_key": "bb52e2923662521d699a679dabca2ba2c767a67513ce64a0068421bda7454af6",
+      "inchikey": "LWYFITNQEPSUDK-UHFFFAOYSA-N",
+      "compound_name": "1-Hydroxycanthin-6-one",
+      "taxon": "wikidata:Q159570",
+      "scientific_name": "Ailanthus altissima",
+      "reference": "wikidata:Q105158662",
+      "doi": "10.1016/s0031-9422(00)95152-5"
+    },
+    {
+      "evidence_key": "9957b85a5de7d77f0752e59664a19de2eaecf731430675ce7f4544cf509a6374",
+      "inchikey": "LFYJSSARVMHQJB-QIXNEVBVSA-N",
+      "compound_name": "(+)-Bakuchiol",
+      "taxon": "wikidata:Q15530962",
+      "scientific_name": "Cullen corylifolium",
+      "reference": "wikidata:Q39999523",
+      "doi": "10.1016/j.bmcl.2008.03.028"
+    },
+    {
+      "evidence_key": "560bf0b9df36606cf80c2388197b250b25209a62a507aec01ba9223c830a8026",
+      "inchikey": "YWTXVAUUCWGHSO-OTUMHNDOSA-N",
+      "compound_name": "Rel-annotemoyin-1",
+      "taxon": "wikidata:Q275620",
+      "scientific_name": "Annona squamosa",
+      "reference": "wikidata:Q50512506",
+      "doi": "10.1021/jf203017f"
+    },
+    {
+      "evidence_key": "8936ea61d3966028ba62d077f6168537006513102d4aaa06380355ce133092b8",
+      "inchikey": "HBLTZTMUODEVKI-FKTGXNKUSA-N",
+      "compound_name": "Karajinone A",
+      "taxon": "wikidata:Q15387087",
+      "scientific_name": "Euphorbia decipiens",
+      "reference": "wikidata:Q105025366",
+      "doi": "10.1016/s0031-9422(98)00072-7"
+    },
+    {
+      "evidence_key": "4c758b1eb6adbfdcb718a3411ac7c35560bcfdbc82fe9f1cd83a844e763212a6",
+      "inchikey": "NZMAJUHVSZBJHL-UHFFFAOYSA-N",
+      "compound_name": "N,N-Dibutylformamide",
+      "taxon": "wikidata:Q165137",
+      "scientific_name": "Prunus avium",
+      "reference": "wikidata:Q92083617",
+      "doi": "10.1016/j.foodchem.2019.02.022"
+    },
+    {
+      "evidence_key": "ce126c858b7057b6260dedea1e6c8d0dec9dac7910b9f2f5e9a9371ec320fc06",
+      "inchikey": "NJMQSVWMCODQIP-SLXLMCMPSA-N",
+      "compound_name": "(2R,3R,4S,5R,6R)-2-[[(2S,3R,4R)-3,4-dihydroxy-4-(hydroxymethyl)oxolan-2-yl]oxymethyl]-6-phenylmethoxyoxane-3,4,5-triol",
+      "taxon": "wikidata:Q28298",
+      "scientific_name": "Apium graveolens",
+      "reference": "wikidata:Q30882309",
+      "doi": "10.1016/s0031-9422(03)00461-8"
+    },
+    {
+      "evidence_key": "6cd123a9657ae60ee854dea16d4722b40cf03ca70be75a6c709fc469a6d156a3",
+      "inchikey": "CFXOOHNXLDSCHT-UHFFFAOYSA-N",
+      "compound_name": "Kumujian A",
+      "taxon": "wikidata:Q855778",
+      "scientific_name": "Picrasma quassioides",
+      "reference": "wikidata:Q39581867",
+      "doi": "10.1248/cpb.59.359"
+    },
+    {
+      "evidence_key": "effd705b65d21a60696d83743462a5bc93dff43468c6603708296b3da7ba2cd8",
+      "inchikey": "DFPMSGMNTNDNHN-OHXUDFEXSA-N",
+      "compound_name": "(2S)-7-[(2S,3R,4S,5S,6S)-4,5-dihydroxy-6-(hydroxymethyl)-3-[(2S,3R,4S,5R,6S)-3,4,5-trihydroxy-6-methyloxan-2-yl]oxyoxan-2-yl]oxy-5-hydroxy-2-(4-hydroxyphenyl)-2,3-dihydrochromen-4-one",
+      "taxon": "wikidata:Q10998",
+      "scientific_name": "Solanum tuberosum",
+      "reference": "wikidata:Q38783268",
+      "doi": "10.1016/j.phytochem.2016.12.003"
+    },
+    {
+      "evidence_key": "0a59a7de85f875a01ca9be584d905633110edec61a161a9986fa5cb8dfbbbd1b",
+      "inchikey": "HKQYGTCOTHHOMP-UHFFFAOYSA-N",
+      "compound_name": "Formononetin",
+      "taxon": "wikidata:Q156635",
+      "scientific_name": "Trifolium pratense",
+      "reference": "wikidata:Q104385002",
+      "doi": "10.1016/s0021-9673(96)00578-x"
+    },
+    {
+      "evidence_key": "808bc3782a7c04689b30d5de925c04595b23a809831047c6f461636a1cc88b92",
+      "inchikey": "WNLWIOJSURYFIB-UHFFFAOYSA-N",
+      "compound_name": "1,2,4-Triethylbenzene",
+      "taxon": "wikidata:Q3919027",
+      "scientific_name": "Mangifera indica",
+      "reference": "wikidata:Q115783965",
+      "doi": "10.1016/s0925-5214(02)00250-8"
+    },
+    {
+      "evidence_key": "4c6e8ec3f0b04b45d87bb64b3e241c39a445a2a13a36a5467b6dba42ff77c437",
+      "inchikey": "VYEJYURNQIJVJU-SPSNPJKPSA-N",
+      "compound_name": "(2S)-2-methyl-4-[(2R,5R,6S)-2,5,6-trihydroxy-9-[(2S,5R)-5-[(1R,4S,5R)-1,4,5-trihydroxyheptadecyl]oxolan-2-yl]nonyl]-2H-furan-5-one",
+      "taxon": "wikidata:Q1709343",
+      "scientific_name": "Annona muricata",
+      "reference": "wikidata:Q77331065",
+      "doi": "10.1016/s0031-9422(98)00172-1"
+    },
+    {
+      "evidence_key": "baaffd77688566d2930144cb2666a8dc6674efa7da506c373b3174a65b98a949",
+      "inchikey": "WHUUTDBJXJRKMK-VKHMYHEASA-N",
+      "compound_name": "CID 44272391",
+      "taxon": "wikidata:Q131342",
+      "scientific_name": "Vicia faba",
+      "reference": "wikidata:Q46739402",
+      "doi": "10.1016/j.plaphy.2015.04.008"
+    },
+    {
+      "evidence_key": "8d93f27bf4bcbe972251c55f5e389363847b37a45efb2cdfe4ad38f4697d627a",
+      "inchikey": "MIJYXULNPSFWEK-UHFFFAOYSA-N",
+      "compound_name": "3-Hydroxyolean-12-en-28-oic acid",
+      "taxon": "wikidata:Q15232450",
+      "scientific_name": "Euphorbia micractina",
+      "reference": "wikidata:Q39130649",
+      "doi": "10.1055/s-0028-1097667"
+    },
+    {
+      "evidence_key": "bea3949f8e5e8b1e11dbcdd4e5b6fd0d36aa93b0ed3b1bfa7098a9859d691cdc",
+      "inchikey": "QWODMBKBVGCKFL-NLVUKCNFSA-N",
+      "compound_name": "(2R,4aS,6aS,12bR,14aS,14bR)-11-hydroxy-9-(hydroxymethyl)-10-methoxy-2,4a,6a,12b,14a-pentamethyl-8-oxo-1,2,3,4,4a,5,6,6a,8,12b,13,14,14a,14b-tetradecahydropicene-2-carboxylic acid",
+      "taxon": "wikidata:Q1424919",
+      "scientific_name": "Tripterygium wilfordii",
+      "reference": "wikidata:Q104952203",
+      "doi": "10.1016/s0031-9422(97)00288-4"
+    },
+    {
+      "evidence_key": "6f029c41d8eb5f151ae4fab18f9b7300cb3db24e6ad79e55eb87af648ed794cf",
+      "inchikey": "DIDVBISMWJGFOF-UHFFFAOYSA-N",
+      "compound_name": "Citracridone I",
+      "taxon": "wikidata:Q20686225",
+      "scientific_name": "Citrus deliciosa",
+      "reference": "wikidata:Q45178045",
+      "doi": "10.1055/s-2006-962657"
+    },
+    {
+      "evidence_key": "89e8651b7d301d752de099ec5b29714a49e605f33af91e506242a2ab1f5d412d",
+      "inchikey": "CIWBSHSKHKDKBQ-JLAZNSOCSA-N",
+      "compound_name": "L-Ascorbic Acid",
+      "taxon": "wikidata:Q275620",
+      "scientific_name": "Annona squamosa",
+      "reference": "wikidata:Q100154130",
+      "doi": "10.1006/jfca.2000.0968"
+    },
+    {
+      "evidence_key": "befe8fbf628bf880b67a90c90f2c646681b6efd8e44786bc086bbf4efaf866b4",
+      "inchikey": "OYHQOLUKZRVURQ-HZJYTTRNSA-N",
+      "compound_name": "Linoleic Acid",
+      "taxon": "wikidata:Q159570",
+      "scientific_name": "Ailanthus altissima",
+      "reference": "wikidata:Q104247938",
+      "doi": "10.1016/s0031-9422(00)81073-0"
+    },
+    {
+      "evidence_key": "a52b90118abe4f216b141a44999ce9ad90a9363390d85ce43d31c8ef37d8ad09",
+      "inchikey": "WZRRJZYYGOOHRC-UQJCXHNCSA-N",
+      "compound_name": "Gibberellin A8",
+      "taxon": "wikidata:Q13189",
+      "scientific_name": "Prunus persica",
+      "reference": "wikidata:Q83269874",
+      "doi": "10.1104/pp.93.1.20"
+    },
+    {
+      "evidence_key": "c0553ab3ee22ab92243b594db8faa4cd304b435001cff6015e2456b02fb3495f",
+      "inchikey": "RYYVLZVUVIJVGH-UHFFFAOYSA-N",
+      "compound_name": "Caffeine",
+      "taxon": "wikidata:Q101815",
+      "scientific_name": "Camellia sinensis",
+      "reference": "wikidata:Q105248244",
+      "doi": "10.1016/s0031-9422(00)89724-1"
+    },
+    {
+      "evidence_key": "161c6245c6e0509a3b2a757e9e173f9188f7f09ff5562f6c215aa0527291c6e0",
+      "inchikey": "YZKRBPTVUADSAG-LETRWZBTSA-N",
+      "compound_name": "(3S,4S,5R,6R)-3,4,5,6-tetrahydroxy-6-(hydroxymethyl)-3,4,5-tris(3,4,5-trihydroxybenzoyl)-1,7-bis(3,4,5-trihydroxyphenyl)heptane-1,2,7-trione",
+      "taxon": "wikidata:Q159528",
+      "scientific_name": "Eucalyptus globulus",
+      "reference": "wikidata:Q59275037",
+      "doi": "10.1002/pca.2396"
+    },
+    {
+      "evidence_key": "2f80b4333b14af8c1bad83ef5e45d345ca7fd961cc9073d253710b342e08be44",
+      "inchikey": "UNCDMWKTFLUPHZ-UHFFFAOYSA-N",
+      "compound_name": "Colupulone",
+      "taxon": "wikidata:Q104212",
+      "scientific_name": "Humulus lupulus",
+      "reference": "wikidata:Q41716765",
+      "doi": "10.1021/jf5042728"
+    },
+    {
+      "evidence_key": "cf830025a9a5fb3a9955a31e5e12439366081fd315048c340d5195d86adcedd9",
+      "inchikey": "ICYHRFZZQCYWNF-UHFFFAOYSA-N",
+      "compound_name": "Heptaphylline",
+      "taxon": "wikidata:Q244731",
+      "scientific_name": "Murraya koenigii",
+      "reference": "wikidata:Q104394214",
+      "doi": "10.1021/np50070a025"
+    },
+    {
+      "evidence_key": "57edd38335182ae61b799719463dd2a8cf531a552538d37f3ea7284430476352",
+      "inchikey": "GUPIXAPMSOUQDQ-UHFFFAOYSA-N",
+      "compound_name": "4-(6-Hydroxy-7,7,12,16-tetramethyl-15-pentacyclo[9.7.0.01,3.03,8.012,16]octadecanyl)pentanal",
+      "taxon": "wikidata:Q3060409",
+      "scientific_name": "Euphorbia portlandica",
+      "reference": "wikidata:Q57834962",
+      "doi": "10.1021/np060046r"
+    },
+    {
+      "evidence_key": "7087dbcfcadcd001d53521df83597e7eeb30458273b35756881c3fe64fffd4ce",
+      "inchikey": "HJGURBGBPIKRER-UHFFFAOYSA-N",
+      "compound_name": "Licoflavone A",
+      "taxon": "wikidata:Q1196166",
+      "scientific_name": "Glycyrrhiza uralensis",
+      "reference": "wikidata:Q42932022",
+      "doi": "10.1016/j.bmcl.2010.07.110"
+    },
+    {
+      "evidence_key": "ebeeb78204bfdf9f2de7e00ff16743b9a7b75e969e68f30039290cea58ce1e0c",
+      "inchikey": "DSSYKIVIOFKYAU-UHFFFAOYSA-N",
+      "compound_name": "Camphor",
+      "taxon": "wikidata:Q27079",
+      "scientific_name": "Tanacetum vulgare",
+      "reference": "wikidata:Q104247130",
+      "doi": "10.1016/0031-9422(75)85347-7"
+    },
+    {
+      "evidence_key": "07c2a46756eba4a84f3288fa61e063014f862a62ca48706df4bff7ee668780d7",
+      "inchikey": "RKWHWFONKJEUEF-GQUPQBGVSA-O",
+      "compound_name": "Kuromanin",
+      "taxon": "wikidata:Q13188",
+      "scientific_name": "Punica granatum",
+      "reference": "wikidata:Q46864824",
+      "doi": "10.1021/jf000404a"
+    },
+    {
+      "evidence_key": "882f1c3dfa339eda1e40e4c8f9ad18c358fea8acfb4e7259d7c2faffe99d6d13",
+      "inchikey": "GYJHTGZQPKPEOT-SNVBAGLBSA-N",
+      "compound_name": "(3S)-3,7-dimethylocta-1,7-dien-3-ol",
+      "taxon": "wikidata:Q35625",
+      "scientific_name": "Zingiber officinale",
+      "reference": "wikidata:Q28272751",
+      "doi": "10.1016/j.phytochem.2005.08.001"
+    },
+    {
+      "evidence_key": "e8cb7d2f55360d19ecabb22cb34c9003c4555ac0d5f1ce653b7ccaf84363ecbd",
+      "inchikey": "GUMSHIGGVOJLBP-SLRPQMTOSA-N",
+      "compound_name": "Methylhesperidin",
+      "taxon": "wikidata:Q125337",
+      "scientific_name": "Citrus reticulata",
+      "reference": "wikidata:Q91895001",
+      "doi": "10.1016/j.jpba.2019.03.056"
+    },
+    {
+      "evidence_key": "3bc53c45af1cac6f3b1b5ca538e4d45c5bc805f8acba532a6759f10759e52fc1",
+      "inchikey": "CSWLXNNNLVVXKD-ZIBVGKFXSA-N",
+      "compound_name": "Precorrin-2",
+      "taxon": "wikidata:Q158695",
+      "scientific_name": "Arabidopsis thaliana",
+      "reference": "wikidata:Q31127849",
+      "doi": "10.1074/jbc.m411360200"
+    },
+    {
+      "evidence_key": "ac44ce4e4c81a2f04f2b82d622568d817442872d333506e42c808c973b212032",
+      "inchikey": "AROTXIUFXQZGLT-UHFFFAOYSA-N",
+      "compound_name": "5,7-Dihydroxy-6-(4-hydroxy-3-methylbut-2-enyl)-3-(4-hydroxyphenyl)chromen-4-one",
+      "taxon": "wikidata:Q159751",
+      "scientific_name": "Lupinus luteus",
+      "reference": "wikidata:Q104917467",
+      "doi": "10.1080/00021369.1986.10867638"
+    },
+    {
+      "evidence_key": "7e8e5247cee82cecc267d30cb2ab26d667c28dcba2958d4991bf8ecf357c9d55",
+      "inchikey": "MZSGWZGPESCJAN-MOBFUUNNSA-N",
+      "compound_name": "(2R)-2-((E)-3-(4-((E)-1-carboxy-2-(3,4-dihydroxyphenyl)ethenoxy)-3-hydroxyphenyl)prop-2-enoyl)oxy-3-(3,4-dihydroxyphenyl)propanoic acid",
+      "taxon": "wikidata:Q1111359",
+      "scientific_name": "Salvia officinalis",
+      "reference": "wikidata:Q34505052",
+      "doi": "10.1016/s0031-9422(01)00415-0"
+    },
+    {
+      "evidence_key": "cfbe854cb3b159fbbd422b9ddb638cf8936bc8064b756585602b76a53f27e832",
+      "inchikey": "GALKHYQRVDSODB-YZBXJARYSA-N",
+      "compound_name": "[(1S,2R,4R,5R,6S,8R,10S,11S,12R,14R,15S,19R,20R,21S)-21-acetyloxy-6-(furan-3-yl)-4,12,19,20-tetrahydroxy-5,11,15-trimethyl-3-oxo-9,17-dioxahexacyclo[13.3.3.01,14.02,11.05,10.08,10]henicosan-16-yl] 2-methylpropanoate",
+      "taxon": "wikidata:Q162171",
+      "scientific_name": "Melia azedarach",
+      "reference": "wikidata:Q104403073",
+      "doi": "10.1016/0031-9422(95)00558-7"
+    },
+    {
+      "evidence_key": "a266209cc48101fa14acd177c8fb5992b4d3a4a8b389d1e16de51c2e75cc55fd",
+      "inchikey": "QXRLQTRFEMAPRP-MDZDMXLPSA-N",
+      "compound_name": "1,6-Dihydroxy-3,7-dimethoxy-2-(3-methyl-2-butenyl)-8-(3-hydroxy-3-methyl-1E-butenyl)-xanthone",
+      "taxon": "wikidata:Q170662",
+      "scientific_name": "Garcinia mangostana",
+      "reference": "wikidata:Q42170837",
+      "doi": "10.1248/cpb.51.857"
+    },
+    {
+      "evidence_key": "fb5f164b0985b46b58b367a21398f3e84c62a70ed84a2965c1bf6bee544b88a0",
+      "inchikey": "SFJOMLIUSIKKRA-MYYUVRNCSA-N",
+      "compound_name": "Senecrassidiol",
+      "taxon": "wikidata:Q182881",
+      "scientific_name": "Panax ginseng",
+      "reference": "wikidata:Q40877695",
+      "doi": "10.5142/jgr.2012.36.1.1"
+    },
+    {
+      "evidence_key": "a0089fc182109183035d5d81c763ebd463276cc5f26286c4e3dbd6a4b333c383",
+      "inchikey": "VELLLVVRYUFTRI-UDEBZQQRSA-N",
+      "compound_name": "3,5,8-trimethoxy-1-[(2S,3R,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxyxanthen-9-one",
+      "taxon": "wikidata:Q12203350",
+      "scientific_name": "Chrozophora plicata",
+      "reference": "wikidata:Q104918390",
+      "doi": "10.1016/0031-9422(88)80803-3"
+    },
+    {
+      "evidence_key": "435d8ab24442e365294729f7f0ce07647098d6a8ab1720951d1e2325cfcab1a4",
+      "inchikey": "RSDDHGSKLOSQFK-UHFFFAOYSA-N",
+      "compound_name": "2H-1-Benzopyran-2-one, 7-[[(2E)-3,7-dimethyl-2,6-octadienyl]oxy]-",
+      "taxon": "wikidata:Q859433",
+      "scientific_name": "Poncirus trifoliata",
+      "reference": "wikidata:Q39122734",
+      "doi": "10.1007/s10753-013-9695-y"
+    },
+    {
+      "evidence_key": "f1903d9e788853d146dbfabe0020821df67dfe78799889237ba1a2a33ee9a74e",
+      "inchikey": "RHMXXJGYXNZAPX-UHFFFAOYSA-N",
+      "compound_name": "Emodin",
+      "taxon": "wikidata:Q2724545",
+      "scientific_name": "Senna sophera",
+      "reference": "wikidata:Q83605032",
+      "doi": "10.1021/np50057a005"
+    },
+    {
+      "evidence_key": "8b9ba4af7a83f1c517f622c779e5bf32981c0ebc84846272aa84923ebf366d62",
+      "inchikey": "IJQRCAZPGFDXPF-MRXNPFEDSA-N",
+      "compound_name": "1,6-dihydroxy-2-[(2R)-2-hydroxy-3-methylbut-3-enyl]-3,7-dimethoxy-8-(3-methylbut-2-enyl)xanthen-9-one",
+      "taxon": "wikidata:Q170662",
+      "scientific_name": "Garcinia mangostana",
+      "reference": "wikidata:Q44019659",
+      "doi": "10.1016/s0031-9422(02)00142-5"
+    },
+    {
+      "evidence_key": "09abc0b54e294c3bac955b88b28980d2634727741f1c72c2f46bdb4d1c43928a",
+      "inchikey": "LPEPZZAVFJPLNZ-UHFFFAOYSA-N",
+      "compound_name": "2,3-Dihydro-5,7-dihydroxy-2-(4-hydroxyphenyl)-8-(3-methyl-2-buten-1-yl)-4H-1-benzopyran-4-one",
+      "taxon": "wikidata:Q5572787",
+      "scientific_name": "Glycyrrhiza inflata",
+      "reference": "wikidata:Q44034711",
+      "doi": "10.1248/cpb.51.1147"
+    },
+    {
+      "evidence_key": "43424ae2bb957939dc46b2f7f2a3e2c7ac8a865e51c714de408bbebe408a49ba",
+      "inchikey": "GNRIZKKCNOBBMO-UHFFFAOYSA-N",
+      "compound_name": "Mangostin",
+      "taxon": "wikidata:Q170662",
+      "scientific_name": "Garcinia mangostana",
+      "reference": "wikidata:Q36948035",
+      "doi": "10.1021/np8000255"
+    },
+    {
+      "evidence_key": "9d898ebae7a71681d60370fc23af660f4d8dc76c4649c6efac05f2aaf5fc33e2",
+      "inchikey": "KNBDAYPNFRHTOM-GOZZSVHWSA-N",
+      "compound_name": "calycosin-7-O-glycoside-6''-O-malonate",
+      "taxon": "wikidata:Q15532251",
+      "scientific_name": "Astragalus membranaceus",
+      "reference": "wikidata:Q28144991",
+      "doi": "10.1016/s0021-9673(00)00149-7"
+    },
+    {
+      "evidence_key": "74f0f1e0a89a27828bc9b5fc9a6df9f0a370b5ea19d67b0bb7cb7a3f250660bd",
+      "inchikey": "ULFQWNWPHHCZAJ-UHFFFAOYSA-N",
+      "compound_name": "Pummeline",
+      "taxon": "wikidata:Q80024",
+      "scientific_name": "Citrus maxima",
+      "reference": "wikidata:Q40464321",
+      "doi": "10.1055/s-2005-837758"
+    },
+    {
+      "evidence_key": "80cceafa94e4296c65c1caa000f42b085456899f294918ada7dc2ddd80c7bcb9",
+      "inchikey": "SYPGJEURLIGNPE-UHFFFAOYSA-N",
+      "compound_name": "Methyl 4-chloro-1H-indole-3-acetate",
+      "taxon": "wikidata:Q131342",
+      "scientific_name": "Vicia faba",
+      "reference": "wikidata:Q50935587",
+      "doi": "10.1104/pp.69.2.522"
+    },
+    {
+      "evidence_key": "7935cd13c9a485864522485a57aa3f786fa876adc4e0775b67daac149f1e5fad",
+      "inchikey": "IKGXIBQEEMLURG-FNKLJWKFSA-N",
+      "compound_name": "2-(3,4-dihydroxyphenyl)-5,7-dihydroxy-3-[(2S,3R,4S,5S,6R)-3,4,5-trihydroxy-6-[[(2R,3S,4S,5R,6S)-3,4,5-trihydroxy-6-methyloxan-2-yl]oxymethyl]oxan-2-yl]oxychromen-4-one",
+      "taxon": "wikidata:Q101815",
+      "scientific_name": "Camellia sinensis",
+      "reference": "wikidata:Q115784386",
+      "doi": "10.1007/s00217-018-3201-6"
+    },
+    {
+      "evidence_key": "a0b87ec65f74b47538254a388023740bb72fac7defa4f925579fc212b56b774e",
+      "inchikey": "LVVKXRQZSRUVPY-HNNXBMFYSA-N",
+      "compound_name": "Coclaurine",
+      "taxon": "wikidata:Q1709343",
+      "scientific_name": "Annona muricata",
+      "reference": "wikidata:Q105023036",
+      "doi": "10.1007/s10600-011-9921-5"
+    },
+    {
+      "evidence_key": "703a19da79bc1cc822491f176cf4113901fbba24c1da3cbceb4a985f806a7fb5",
+      "inchikey": "LDCYZAJDBXYCGN-UHFFFAOYSA-N",
+      "compound_name": "2-ammonio-3-(5-hydroxy-1H-indol-3-yl)propanoate",
+      "taxon": "wikidata:Q23501",
+      "scientific_name": "Solanum lycopersicum",
+      "reference": "wikidata:Q115784773",
+      "doi": "10.1111/j.2042-7158.1959.tb10444.x"
+    },
+    {
+      "evidence_key": "3a335939acc9b3bf93b48c9cb6677308f2e0675191c567a101514ecb7c3f514e",
+      "inchikey": "CCPPLLJZDQAOHD-GJGKEFFFSA-N",
+      "compound_name": "Vernolic acid, cis-(+)-",
+      "taxon": "wikidata:Q161426",
+      "scientific_name": "Oryza sativa",
+      "reference": "wikidata:Q104387846",
+      "doi": "10.1016/s0040-4039(00)86236-x"
+    },
+    {
+      "evidence_key": "2941b3d8cd04edde1a64a9f1ef599b15577c17bb267585866bb8612d9fec7932",
+      "inchikey": "HKMBLJVHVBJAIH-UHFFFAOYSA-N",
+      "compound_name": "Bullatalicin",
+      "taxon": "wikidata:Q158986",
+      "scientific_name": "Annona cherimola",
+      "reference": "wikidata:Q105029666",
+      "doi": "10.1021/np970156l"
+    },
+    {
+      "evidence_key": "55380201d95ffd7551e5e75e7309caa1302f1dbe970c009ee62f0956f75c97fc",
+      "inchikey": "KNKVHLASDDREQS-UHFFFAOYSA-N",
+      "compound_name": "Koenoline",
+      "taxon": "wikidata:Q244731",
+      "scientific_name": "Murraya koenigii",
+      "reference": "wikidata:Q104388582",
+      "doi": "10.1248/cpb.41.2096"
+    },
+    {
+      "evidence_key": "12269eeb3e7be06957f08a2c667fb5b335a8fc81aa41b8dc8a37bbf032d3137e",
+      "inchikey": "MMRGGLJWHXYKLZ-ALKYXNQTSA-N",
+      "compound_name": "(4R,4aS,4bS,8R,8aS,10aR)-7-Ethenyl-1,3,4,4a,4b,8,8a,9,10,10a-decahydro-4-hydroxy-1,1,4a,8-tetramethyl-2,5-phenanthrenedione",
+      "taxon": "wikidata:Q161426",
+      "scientific_name": "Oryza sativa",
+      "reference": "wikidata:Q60286887",
+      "doi": "10.1016/s0031-9422(96)00534-1"
+    },
+    {
+      "evidence_key": "235893c192202d8ddd28fef1501305fbc441524467ea5be8f57f3c43b4f4185f",
+      "inchikey": "WUTXIOAKRFKQHK-IOVBSTNJSA-N",
+      "compound_name": "(3S,4S)-4-[(Z)-1-Carboxy-3-[[(1R,19R,21S,22R,23R)-6,7,8,11,12,13,22-heptahydroxy-3,16-dioxo-21-(3,4,5-trihydroxybenzoyl)oxy-2,17,20-trioxatetracyclo[17.3.1.04,9.010,15]tricosa-4,6,8,10,12,14-hexaen-23-yl]oxy]-3-oxoprop-1-en-2-yl]-5,6,7-trihydroxy-1-oxo-3,4-dihydroisochromene-3-carboxylic acid",
+      "taxon": "wikidata:Q3020630",
+      "scientific_name": "Macaranga tanarius",
+      "reference": "wikidata:Q104387283",
+      "doi": "10.1248/cpb.38.1218"
+    },
+    {
+      "evidence_key": "7878c2385f7eaa68c214f28b1487af735df75937481e664fedf4c866b867fe8b",
+      "inchikey": "DUBPGEJGGVZKDD-PFKOEMKTSA-N",
+      "compound_name": "6''-O-Acetylglycitin",
+      "taxon": "wikidata:Q11006",
+      "scientific_name": "Glycine max",
+      "reference": "wikidata:Q71598381",
+      "doi": "10.1016/0731-7085(95)01619-8"
+    },
+    {
+      "evidence_key": "93c5a380b8dc5d303a2b939d77185c39f5dcff9bd39357aaff3060cc6a6dc0ad",
+      "inchikey": "KPXIBWGPZSPABK-UHFFFAOYSA-N",
+      "compound_name": "6-Hydroxy-9b-methyl-7-propan-2-yl-3,3b,4,5,10,11-hexahydronaphtho[2,1-e][2]benzofuran-1-one",
+      "taxon": "wikidata:Q1424919",
+      "scientific_name": "Tripterygium wilfordii",
+      "reference": "wikidata:Q104923777",
+      "doi": "10.1016/j.cclet.2010.01.033"
+    },
+    {
+      "evidence_key": "67459608b6e94d74fd4419ae0ba894ffdee7bb6ede1432de32efd4e5c3adbebd",
+      "inchikey": "DIDVBISMWJGFOF-UHFFFAOYSA-N",
+      "compound_name": "Citracridone I",
+      "taxon": "wikidata:Q21004587",
+      "scientific_name": "Citrus grandis",
+      "reference": "wikidata:Q104958646",
+      "doi": "10.1016/s0031-9422(00)84044-3"
+    },
+    {
+      "evidence_key": "8d5458da76054e5167b609017d42a452407531b3ab249c1375387c1ea68ac608",
+      "inchikey": "FHHSEFRSDKWJKJ-UHFFFAOYSA-N",
+      "compound_name": "Nepetin",
+      "taxon": "wikidata:Q122679",
+      "scientific_name": "Rosmarinus officinalis",
+      "reference": "wikidata:Q104386806",
+      "doi": "10.1055/s-2007-969135"
+    },
+    {
+      "evidence_key": "51cdc4043a1247e4f789d293ff79dc52b8ed2ce747208a8451fd9bed5b31f6d4",
+      "inchikey": "RAFZYSUICBQABU-PYDDKJGSSA-N",
+      "compound_name": "(2E,7R,11R)-3,7,11,15-Tetramethyl-2-hexadecenal",
+      "taxon": "wikidata:Q5763748",
+      "scientific_name": "Artemisia capillaris",
+      "reference": "wikidata:Q31988449",
+      "doi": "10.1016/s0968-0896(00)00225-x"
+    },
+    {
+      "evidence_key": "d6ba9666b35915a362b43f2fa4b58156a9b4af6072d23f9834b0cfe165cfe9e6",
+      "inchikey": "ZVKXPPXCNUMUOR-VXUVUQTASA-N",
+      "compound_name": "(8a(2)R)-Neochrome",
+      "taxon": "wikidata:Q166843",
+      "scientific_name": "Psidium guajava",
+      "reference": "wikidata:Q33880535",
+      "doi": "10.1021/jf980405r"
+    },
+    {
+      "evidence_key": "2e13402e3d076e3dabbc7498f81ba9cccb6d00d85619bd9988aeb1e5118fa418",
+      "inchikey": "NODGUBIGZKATOM-UHFFFAOYSA-N",
+      "compound_name": "Pseudohypericin",
+      "taxon": "wikidata:Q158289",
+      "scientific_name": "Hypericum perforatum",
+      "reference": "wikidata:Q104388438",
+      "doi": "10.1002/1099-1565(200011/12)11:6<387::aid-pca541>3.0.co;2-g"
+    },
+    {
+      "evidence_key": "daeae221cc825f1f20732bf49a39b99a3fc117599714f2ab84de8ba2b5c9cad8",
+      "inchikey": "CIUHLXZTZWTVFL-UHFFFAOYSA-N",
+      "compound_name": "Dihydrosanguinarine",
+      "taxon": "wikidata:Q156807",
+      "scientific_name": "Chelidonium majus",
+      "reference": "wikidata:Q104960351",
+      "doi": "10.1002/pca.2800030306"
+    },
+    {
+      "evidence_key": "5c07ac6bdf3d7ae74dda4c6fac4183ce68e652db6f43ce9878cc35137c900136",
+      "inchikey": "NVEQFIOZRFFVFW-UHFFFAOYSA-N",
+      "compound_name": "4,12,12-Trimethyl-9-methylene-5-oxatricyclo(8.2.0.04,6)dodecane",
+      "taxon": "wikidata:Q238591",
+      "scientific_name": "Murraya paniculata",
+      "reference": "wikidata:Q77180998",
+      "doi": "10.1016/s0031-9422(98)00305-7"
+    },
+    {
+      "evidence_key": "873308b82a83ca5d7ce90b45f379115b1e2f1ff018f18954624ec0a3a370be6b",
+      "inchikey": "BIHNBOKNHXYFQJ-UHFFFAOYSA-N",
+      "compound_name": "2-(4-Methyl-1,3-pentadien-1-yl)-9,10-anthracenedione",
+      "taxon": "wikidata:Q2763698",
+      "scientific_name": "Sesamum indicum",
+      "reference": "wikidata:Q46329030",
+      "doi": "10.1271/bbb.80373"
+    },
+    {
+      "evidence_key": "e39a5472d8afd267e1f991e5e8e6815e64c380e87e678a5d47ea12e55931bb5c",
+      "inchikey": "KEAYESYHFKHZAL-UHFFFAOYSA-N",
+      "compound_name": "Sodium",
+      "taxon": "wikidata:Q50837010",
+      "scientific_name": "Chamomilla recutita",
+      "reference": "wikidata:Q104936157",
+      "doi": "10.1556/aalim.29.2000.1.5"
+    },
+    {
+      "evidence_key": "554b4fc1a2b0ecebcb49c11f45484c40327d381f30d5538569364659dda48890",
+      "inchikey": "DRSITEVYZGOOQG-UHFFFAOYSA-N",
+      "compound_name": "Cohumulone",
+      "taxon": "wikidata:Q104212",
+      "scientific_name": "Humulus lupulus",
+      "reference": "wikidata:Q44230653",
+      "doi": "10.1016/s0031-9422(02)00376-x"
+    },
+    {
+      "evidence_key": "0dd4f9ea33929063dcec6e9a69962bcdf9fbf2ddfee3dc0721be8c12d105c1da",
+      "inchikey": "WKOLLVMJNQIZCI-UHFFFAOYSA-N",
+      "compound_name": "Vanillic Acid",
+      "taxon": "wikidata:Q1345646",
+      "scientific_name": "Codiaeum variegatum",
+      "reference": "wikidata:Q68562326",
+      "doi": "10.1016/0378-8741(90)90043-s"
+    },
+    {
+      "evidence_key": "1a566fc98a27db0b391e7ed23fa3119c6a417cbe68362fd51e7cef97d30ff56c",
+      "inchikey": "RSDDHGSKLOSQFK-RVDMUPIBSA-N",
+      "compound_name": "Auraptene",
+      "taxon": "wikidata:Q859433",
+      "scientific_name": "Poncirus trifoliata",
+      "reference": "wikidata:Q39683686",
+      "doi": "10.1248/cpb.58.971"
+    },
+    {
+      "evidence_key": "16b8010eb72fa35b36ec1bb4c01622ed5902f7c02c1302bdeabeefbf64d5c57f",
+      "inchikey": "FPNDMJFSLCQGMU-KPBAMNMISA-N",
+      "compound_name": "[(1S,2S)-1-(7-methoxy-1,3-dihydro-2-benzofuran-5-yl)-1-[(Z)-2-methylbut-2-enoyl]oxypropan-2-yl] (Z)-2-methylbut-2-enoate",
+      "taxon": "wikidata:Q30056",
+      "scientific_name": "Daucus carota",
+      "reference": "wikidata:Q104992810",
+      "doi": "10.1007/s10600-010-9479-7"
+    },
+    {
+      "evidence_key": "2d54201ed8bb5a1cfc3c9d2d762eb760a3c7a9fb19695ca27239250065d3984c",
+      "inchikey": "WRHGORWNJGOVQY-KKUMJFAQSA-N",
+      "compound_name": "gamma-Cadinene",
+      "taxon": "wikidata:Q159528",
+      "scientific_name": "Eucalyptus globulus",
+      "reference": "wikidata:Q104383651",
+      "doi": "10.1021/jf60222a026"
+    },
+    {
+      "evidence_key": "5f64fab713b418719cbfcedd38eec2dc983ae28675c9f22de412cdb306f2f26a",
+      "inchikey": "XMGQYMWWDOXHJM-JTQLQIEISA-N",
+      "compound_name": "(+)-Limonene",
+      "taxon": "wikidata:Q2717605",
+      "scientific_name": "Garcinia dulcis",
+      "reference": "wikidata:Q115783973",
+      "doi": "10.1002/ffj.1187"
+    },
+    {
+      "evidence_key": "ca6927133664adc09a963ccce3a8459c120af1616da94877867ee12a42825797",
+      "inchikey": "SNICXCGAKADSCV-JTQLQIEISA-N",
+      "compound_name": "Nicotine",
+      "taxon": "wikidata:Q181095",
+      "scientific_name": "Nicotiana tabacum",
+      "reference": "wikidata:Q104384692",
+      "doi": "10.1016/0378-8741(88)90069-4"
+    },
+    {
+      "evidence_key": "4975ade9415f84b4cff8e904eb38b028c568333d305d3494fae5297148055a0c",
+      "inchikey": "JARKCYVAAOWBJS-UHFFFAOYSA-N",
+      "compound_name": "Hexanal",
+      "taxon": "wikidata:Q15520533",
+      "scientific_name": "Astragalus mongholicus",
+      "reference": "wikidata:Q104249255",
+      "doi": "10.1080/00021369.1987.10868496"
+    },
+    {
+      "evidence_key": "29536ee117abf8695f650680b7a17356097538b1e6e51b55f10e760b47acc0b9",
+      "inchikey": "ATHGHQPFGPMSJY-UHFFFAOYSA-N",
+      "compound_name": "Spermidine",
+      "taxon": "wikidata:Q156106",
+      "scientific_name": "Medicago sativa",
+      "reference": "wikidata:Q80188866",
+      "doi": "10.1094/mpmi-19-0998"
+    },
+    {
+      "evidence_key": "5cc3ba8737f922c39e68f58c1bc3e68f107b3196308380c7ba6faa567b539116",
+      "inchikey": "PFRGXCVKLLPLIP-UHFFFAOYSA-N",
+      "compound_name": "Diallyl Disulfide",
+      "taxon": "wikidata:Q23400",
+      "scientific_name": "Allium sativum",
+      "reference": "wikidata:Q39520212",
+      "doi": "10.1002/tox.20737"
+    },
+    {
+      "evidence_key": "e00a34cfc3a18ee80ba459dda0bb43fa2aaa4ffa8e314ce6742e0bd32b812d6c",
+      "inchikey": "DRMOIHOBUYFDKF-UHFFFAOYSA-N",
+      "compound_name": "15-(1,3-benzodioxol-5-yl)-N-(2-methylpropyl)pentadeca-2,4,14-trienamide",
+      "taxon": "wikidata:Q7504329",
+      "scientific_name": "Piper retrofractum",
+      "reference": "wikidata:Q46741627",
+      "doi": "10.1016/j.bmcl.2008.01.101"
+    },
+    {
+      "evidence_key": "bcb78005cc8cfee6a25264ae55d9f16a30192547afc60bf58e27757f78d3cc67",
+      "inchikey": "UZIOUZHBUYLDHW-XUBRWZAZSA-N",
+      "compound_name": "Ginsenoside Rf",
+      "taxon": "wikidata:Q182881",
+      "scientific_name": "Panax ginseng",
+      "reference": "wikidata:Q50519782",
+      "doi": "10.1016/s0014-2999(98)00898-x"
+    },
+    {
+      "evidence_key": "7ea7d02711980989959c4000f2211e3b5eecf2d4351febd72f0f8c66688b91ec",
+      "inchikey": "ICKWICRCANNIBI-UHFFFAOYSA-N",
+      "compound_name": "2,4-Di-tert-butylphenol",
+      "taxon": "wikidata:Q156106",
+      "scientific_name": "Medicago sativa",
+      "reference": "wikidata:Q60359670",
+      "doi": "10.1007/s11104-010-0583-z"
+    },
+    {
+      "evidence_key": "755d7f2191cfb406a462fa12bb20c6698c20886f75cc5647a6f4aeae433cdbba",
+      "inchikey": "WUADCCWRTIWANL-UHFFFAOYSA-N",
+      "compound_name": "Biochanin A",
+      "taxon": "wikidata:Q156635",
+      "scientific_name": "Trifolium pratense",
+      "reference": "wikidata:Q33424442",
+      "doi": "10.1016/s0021-9673(01)01231-6"
+    },
+    {
+      "evidence_key": "4b4d165d072a3b6479f1b51626ed34dac4175515101e80d9a6d1c05bc6e7bb89",
+      "inchikey": "ZUVZYHLJLPPRFY-IGJVIKARSA-N",
+      "compound_name": "2-[(1R,2R,3S,4R)-2-formyl-4-methyl-3-(3-oxobutyl)cyclohexyl]prop-2-enoic Acid",
+      "taxon": "wikidata:Q1308044",
+      "scientific_name": "Artemisia annua",
+      "reference": "wikidata:Q73880219",
+      "doi": "10.1016/s0031-9422(03)00294-2"
+    },
+    {
+      "evidence_key": "29891ffc5999549e1bdea6b3073684386f07b48db67c69fd08d0a83bb2c54728",
+      "inchikey": "PFTAWBLQPZVEMU-DZGCQCFKSA-N",
+      "compound_name": "Catechin",
+      "taxon": "wikidata:Q30046",
+      "scientific_name": "Vitis vinifera",
+      "reference": "wikidata:Q53756554",
+      "doi": "10.1002/jssc.200500003"
+    },
+    {
+      "evidence_key": "b26d87ecad39c730d61ecfb2a6600773eeeb1965bc024c7176c918355767a6c4",
+      "inchikey": "NSBYGUHECONSDC-UHFFFAOYSA-N",
+      "compound_name": "Phenol, 3-[2-(4-hydroxyphenyl)ethyl]-5-methoxy-",
+      "taxon": "wikidata:Q26726",
+      "scientific_name": "Cannabis sativa",
+      "reference": "wikidata:Q105132454",
+      "doi": "10.1039/p19820001455"
+    },
+    {
+      "evidence_key": "ea92c5714f31326b915bda3e2b843663697f42b75848371e2c204a981ea6cd72",
+      "inchikey": "SWPKMTGYQGHLJS-RNVIBTMRSA-N",
+      "compound_name": "Licochalcone E",
+      "taxon": "wikidata:Q5572787",
+      "scientific_name": "Glycyrrhiza inflata",
+      "reference": "wikidata:Q40414264",
+      "doi": "10.1248/cpb.53.694"
+    },
+    {
+      "evidence_key": "7abc67a289867a8f2808b85282bdfbe5c4ac35d26f496778abedd93fb82ca07c",
+      "inchikey": "CWVRJTMFETXNAD-JUHZACGLSA-N",
+      "compound_name": "Chlorogenic Acid",
+      "taxon": "wikidata:Q25408",
+      "scientific_name": "Achillea millefolium",
+      "reference": "wikidata:Q69756725",
+      "doi": "10.1248/yakushi1947.106.10_894"
+    },
+    {
+      "evidence_key": "ca798a4dc32649885b3291275d23a8fd644cf7153e7d3699e2ccf465dc139044",
+      "inchikey": "QEBNYNLSCGVZOH-NFAWXSAZSA-N",
+      "compound_name": "Valencene",
+      "taxon": "wikidata:Q104212",
+      "scientific_name": "Humulus lupulus",
+      "reference": "wikidata:Q48221525",
+      "doi": "10.1002/jsfa.8889"
+    },
+    {
+      "evidence_key": "babd3008a16010604a995c4d7abd19027e0fcc81b02290ec65b7223da85165d3",
+      "inchikey": "VEZXFTKZUMARDU-UHFFFAOYSA-N",
+      "compound_name": "Gamma-mangostin",
+      "taxon": "wikidata:Q170662",
+      "scientific_name": "Garcinia mangostana",
+      "reference": "wikidata:Q42170837",
+      "doi": "10.1248/cpb.51.857"
+    },
+    {
+      "evidence_key": "371818c0eff5d45e6636c164f4db4b57722dd581ba9322afccf0c02440b3fd24",
+      "inchikey": "BANPEMKDTXIFRE-GEWOQGKUSA-N",
+      "compound_name": "[(1R,3S,6R,8R)-8-hydroxy-3-methyl-5-oxo-2,9-dioxatricyclo[4.3.1.03,8]decan-10-yl]methyl benzoate",
+      "taxon": "wikidata:Q163076",
+      "scientific_name": "Paeonia lactiflora",
+      "reference": "wikidata:Q57216691",
+      "doi": "10.1248/yakushi1947.116.2_138"
+    },
+    {
+      "evidence_key": "2fde66635ac001dce3f374b1a4455eacd89e55085b754b2ceef10ca3e456da75",
+      "inchikey": "PGWPRNGBVSFHFT-PPVCUWEUSA-N",
+      "compound_name": "(2S,3S,4S,5R,6S)-6-[[(3S,4aR,6aR,6bS,7R,8S,8aR,9R,10R,12aS,14aR,14bR)-7,8-dihydroxy-8a-(hydroxymethyl)-4,4,6a,6b,11,11,14b-heptamethyl-9,10-bis[[(E)-2-methylbut-2-enoyl]oxy]-1,2,3,4a,5,6,7,8,9,10,12,12a,14,14a-tetradecahydropicen-3-yl]oxy]-4-[(2S,3R,4S,5S)-4,5-dihydroxy-3-[(2S,3R,4S,5R)-3,4,5-trihydroxyoxan-2-yl]oxyoxan-2-yl]oxy-3-hydroxy-5-[(2S,3R,4S,5R,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxyoxane-2-carboxylic acid",
+      "taxon": "wikidata:Q101815",
+      "scientific_name": "Camellia sinensis",
+      "reference": "wikidata:Q33364898",
+      "doi": "10.1248/cpb.56.1297"
+    },
+    {
+      "evidence_key": "12c34c58b0d2c9c7c131a60668eb60c2355297d34dbe1fbcf902b16cbe71cfc7",
+      "inchikey": "WGAYWVXZSTXSBK-KRYHZZBUSA-N",
+      "compound_name": "(1R,9S,10R)-3-hydroxy-4,11,12-trimethoxy-17-methyl-17-azatetracyclo[7.5.3.01,10.02,7]heptadeca-2(7),3,5,11-tetraen-13-one",
+      "taxon": "wikidata:Q10938127",
+      "scientific_name": "Stephania cephalantha",
+      "reference": "wikidata:Q104389118",
+      "doi": "10.1248/cpb.42.2452"
+    },
+    {
+      "evidence_key": "4c3d508fedc9e2d7b1cd321967ed1a36cf73a5106540c91e3af42131de8dad26",
+      "inchikey": "REFJWTPEDVJJIY-UHFFFAOYSA-N",
+      "compound_name": "Quercetin",
+      "taxon": "wikidata:Q157307",
+      "scientific_name": "Morus alba",
+      "reference": "wikidata:Q104958498",
+      "doi": "10.1016/j.foodchem.2011.09.040"
+    },
+    {
+      "evidence_key": "60002564faf36b06db6112c5bf68169ca907ae434033fcb1caf7a7d3a4d14382",
+      "inchikey": "GRWFGVWFFZKLTI-UHFFFAOYSA-N",
+      "compound_name": "(+-)-alpha-Pinene",
+      "taxon": "wikidata:Q122679",
+      "scientific_name": "Rosmarinus officinalis",
+      "reference": "wikidata:Q104374424",
+      "doi": "10.1080/10412905.1993.9698216"
+    },
+    {
+      "evidence_key": "190c180e1ea95ad65a5fb3b6cd1f18809e86c7005a56ad523e864a91c3124c03",
+      "inchikey": "PBQNNOWXXBNMLW-VGBIGFRDSA-N",
+      "compound_name": "Nonioside G",
+      "taxon": "wikidata:Q234238",
+      "scientific_name": "Morinda citrifolia",
+      "reference": "wikidata:Q79273721",
+      "doi": "10.1055/s-2006-951706"
+    },
+    {
+      "evidence_key": "c022456a851cb7a61e8dbac191e95dca283e443d679989c38f221087fbee7712",
+      "inchikey": "ZZWPMFROUHHAKY-OUUKCGNVSA-O",
+      "compound_name": "Peonidin-3-glucoside",
+      "taxon": "wikidata:Q161426",
+      "scientific_name": "Oryza sativa",
+      "reference": "wikidata:Q80257193",
+      "doi": "10.1016/j.cbi.2006.08.003"
+    },
+    {
+      "evidence_key": "0200c343fefc9980779f603a4fb8a1e5291ddac3a92bc533124dd98a93c039a7",
+      "inchikey": "JDCPEKQWFDWQLI-LUQKBWBOSA-N",
+      "compound_name": "Ginsenoside Rc",
+      "taxon": "wikidata:Q182881",
+      "scientific_name": "Panax ginseng",
+      "reference": "wikidata:Q104383773",
+      "doi": "10.1007/bf00630114"
+    },
+    {
+      "evidence_key": "89e4040a97e6cd976e54d0fb76a2ede59dd65980d43d1c35e85bdcc32d948f69",
+      "inchikey": "NCGTXICVVMZCBN-UHFFFAOYSA-N",
+      "compound_name": "[2,4,7-Triacetyloxy-1-(acetyloxymethyl)-5,9,11,11-tetramethyl-8-oxo-10-oxatetracyclo[7.6.1.03,7.012,16]hexadec-13-en-15-yl] benzoate",
+      "taxon": "wikidata:Q15387087",
+      "scientific_name": "Euphorbia decipiens",
+      "reference": "wikidata:Q58022294",
+      "doi": "10.1002/chin.200313173"
+    },
+    {
+      "evidence_key": "58e1b3fa85e350b8610f2220db6d60de828747027645f41896956751b87098d5",
+      "inchikey": "DVWSXZIHSUZZKJ-UHFFFAOYSA-N",
+      "compound_name": "9,12,15-Octadecatrienoic acid, methyl ester, (9Z,12Z,15Z)-",
+      "taxon": "wikidata:Q28298",
+      "scientific_name": "Apium graveolens",
+      "reference": "wikidata:Q91258026",
+      "doi": "10.1016/j.foodchem.2019.125649"
+    },
+    {
+      "evidence_key": "ddb9bd1a3abd3e987e5ab8c430bdbfdd35eccb2da9e9b0e7048741e4d2ff71c2",
+      "inchikey": "BIXTXZXWPUQSJC-HWKANZROSA-N",
+      "compound_name": "3-Benzo[1,3]dioxol-5-yl-1-(4-methyl-piperidin-1-yl)-propenone",
+      "taxon": "wikidata:Q43084",
+      "scientific_name": "Piper nigrum",
+      "reference": "wikidata:Q44551490",
+      "doi": "10.1016/j.bmcl.2012.09.056"
+    },
+    {
+      "evidence_key": "2acac179e41aa93027a19bb0f9c3039dd602cd3cd216544d21d2dd4ee873d64c",
+      "inchikey": "ULSUXBXHSYSGDT-UHFFFAOYSA-N",
+      "compound_name": "Tangeretin",
+      "taxon": "wikidata:Q875262",
+      "scientific_name": "Citrus unshiu",
+      "reference": "wikidata:Q105158806",
+      "doi": "10.1016/s0040-4020(01)98305-x"
+    },
+    {
+      "evidence_key": "b931dd1139f29f32ad1e097771fc43d77b8451612ec85fa4fc203371cf6690ca",
+      "inchikey": "QKZVLGNPEUWYDR-VJUCLAPESA-N",
+      "compound_name": "(2R,3R,4S,5S,6R)-2-[[6-hydroxy-1,1,4a,10a,10b-pentamethyl-7-[(2Z)-6-methylhepta-2,5-dien-2-yl]-2,3,4,4b,5,6,6a,7,8,9,10,11,12,12a-tetradecahydrochrysen-2-yl]oxy]-6-(hydroxymethyl)oxane-3,4,5-triol",
+      "taxon": "wikidata:Q182881",
+      "scientific_name": "Panax ginseng",
+      "reference": "wikidata:Q50453523",
+      "doi": "10.1016/j.jpba.2014.12.030"
+    },
+    {
+      "evidence_key": "37b5f5b45a78eeb673e800be15e8f7443468736846f5b65f1e36adf743c93eaa",
+      "inchikey": "CFCHRLUZDGKQII-UHFFFAOYSA-N",
+      "compound_name": "4H-1-Benzopyran-4-one, 3,5,6,7,8-pentahydroxy-2-(4-methoxyphenyl)-",
+      "taxon": "wikidata:Q146212",
+      "scientific_name": "Brassica oleracea",
+      "reference": "wikidata:Q45149258",
+      "doi": "10.1016/j.phytochem.2004.08.031"
+    },
+    {
+      "evidence_key": "0eb663f5355ece07836bec6f452c96b31c18bc94e522e5f18fe093b8d0caac15",
+      "inchikey": "GSEIQBKXVVCZSV-DXMVGZJGSA-N",
+      "compound_name": "[(1S,3R,13S,14S,17S,18R,19R,20R,21S,22R,23R,24R)-18,19,21,22-tetraacetyloxy-20-(acetyloxymethyl)-25-hydroxy-3,13,14,25-tetramethyl-6,15-dioxo-2,5,16-trioxa-11-azapentacyclo[15.7.1.01,20.03,23.07,12]pentacosa-7(12),8,10-trien-24-yl] furan-3-carboxylate",
+      "taxon": "wikidata:Q1424919",
+      "scientific_name": "Tripterygium wilfordii",
+      "reference": "wikidata:Q57747623",
+      "doi": "10.1016/s0031-9422(98)00618-9"
+    },
+    {
+      "evidence_key": "54dc90fa92b11e0a63d8d3c3422559743d6e800b56a645b0c3cf0c6dbf5f0645",
+      "inchikey": "JHLKAIJXPRFWJH-UHFFFAOYSA-N",
+      "compound_name": "Horhammerinine",
+      "taxon": "wikidata:Q161093",
+      "scientific_name": "Catharanthus roseus",
+      "reference": "wikidata:Q104383884",
+      "doi": "10.1002/chin.198107333"
+    },
+    {
+      "evidence_key": "1dc3fb651ad2cf70ace76990b44e061769ead2a186042e438d0f8abd947ea1e1",
+      "inchikey": "YMCXDPKFRCHLPK-UHFFFAOYSA-N",
+      "compound_name": "5-Acetonyl-7-Hydroxy-2-Methylchromone",
+      "taxon": "wikidata:Q161117",
+      "scientific_name": "Cassia fistula",
+      "reference": "wikidata:Q104247874",
+      "doi": "10.21608/bfsa.1985.75705"
+    },
+    {
+      "evidence_key": "bfba37a753985e2da05b79261b03161b8189b6b83af089543185e92cacbf37cc",
+      "inchikey": "QAIPRVGONGVQAS-DUXPYHPUSA-N",
+      "compound_name": "Caffeic Acid",
+      "taxon": "wikidata:Q47685",
+      "scientific_name": "Coffea arabica",
+      "reference": "wikidata:Q61959937",
+      "doi": "10.1080/10826079708005561"
+    },
+    {
+      "evidence_key": "f20c0821191d0cba48b225d077e965da8c800f5f66a6e2c33565a99f3003c1ec",
+      "inchikey": "OVSQVDMCBVZWGM-LVWULRLVSA-N",
+      "compound_name": "2-(3,4-dihydroxyphenyl)-5,7-dihydroxy-3-((2S,3R,4R,5R,6S)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl)oxychromen-4-one",
+      "taxon": "wikidata:Q165137",
+      "scientific_name": "Prunus avium",
+      "reference": "wikidata:Q30702067",
+      "doi": "10.1021/jf0115894"
+    },
+    {
+      "evidence_key": "ab3b3f67b9ac643c043b958d06f15e5f842787c8611890271c67ba6eb8a7f144",
+      "inchikey": "XSRJYLAAFZNEGM-HPLZOGFXSA-N",
+      "compound_name": "cis-(1R,2S)-2-[(1E,3E,5E,7E,9E,11E,13E,15E,17E)-18-[(1S,2R)-1,2-dihydroxy-2,6,6-trimethylcyclohexyl]-3,7,12,16-tetramethyloctadeca-1,3,5,7,9,11,13,15,17-nonaenyl]-1,3,3-trimethylcyclohexane-1,2-diol",
+      "taxon": "wikidata:Q37937",
+      "scientific_name": "Ipomoea batatas",
+      "reference": "wikidata:Q80232769",
+      "doi": "10.1016/j.phytochem.2007.03.019"
+    },
+    {
+      "evidence_key": "7919c9688201c53b95989cb532c1470e0796137df89c9e2f2dfd53ffd48708e8",
+      "inchikey": "WPVMLODCRMLWMB-UHFFFAOYSA-N",
+      "compound_name": "5,7-Dihydroxy-2-[8-hydroxy-2,2-dimethyl-7-(3-methylbut-2-enyl)chromen-6-yl]-2,3-dihydrochromen-4-one",
+      "taxon": "wikidata:Q2746574",
+      "scientific_name": "Erythrina abyssinica",
+      "reference": "wikidata:Q40801966",
+      "doi": "10.1016/s0367-326x(00)00142-8"
+    },
+    {
+      "evidence_key": "e8eec103ae79dce0351759f4f015211e4bfe10d418e4d71118be72bb6cf70054",
+      "inchikey": "USMNOWBWPHYOEA-OYNCUSHFSA-N",
+      "compound_name": "(+)-alpha-Thujone",
+      "taxon": "wikidata:Q27079",
+      "scientific_name": "Tanacetum vulgare",
+      "reference": "wikidata:Q104968676",
+      "doi": "10.1039/j39690000541"
+    },
+    {
+      "evidence_key": "876f8e3c802ba2d32f373c19145afe97d0386c392732deddd6f96ca520ff6f83",
+      "inchikey": "KZNIFHPLKGYRTM-UHFFFAOYSA-N",
+      "compound_name": "Apigenin",
+      "taxon": "wikidata:Q159570",
+      "scientific_name": "Ailanthus altissima",
+      "reference": "wikidata:Q81883233",
+      "doi": "10.1021/np0500272"
+    },
+    {
+      "evidence_key": "09a2170100942e5e232ee36560f58d25a32d4e9b20436a1c141c2ec54e69ba60",
+      "inchikey": "DMASLKHVQRHNES-FKKUPVFPSA-N",
+      "compound_name": "Cryptoxanthin",
+      "taxon": "wikidata:Q23501",
+      "scientific_name": "Solanum lycopersicum",
+      "reference": "wikidata:Q33465793",
+      "doi": "10.1021/acs.jafc.5b02910"
+    },
+    {
+      "evidence_key": "6217f5f400c621796fa68641d27973ded1e314a80bfbdccc6d028d1c7e256c50",
+      "inchikey": "CDQGQFPAQVLTLZ-BEFAXECRSA-N",
+      "compound_name": "(2R,3S)-2-(3,4-dimethoxyphenyl)-3-(hydroxymethyl)-5-(3-hydroxypropyl)-2,3-dihydro-1-benzofuran-7-ol",
+      "taxon": "wikidata:Q101815",
+      "scientific_name": "Camellia sinensis",
+      "reference": "wikidata:Q84532334",
+      "doi": "10.1248/cpb.58.939"
+    },
+    {
+      "evidence_key": "4ae63cbd39a380906156bf61f925320024831748f7bb07a6b2139c3e3b5c5444",
+      "inchikey": "PLLRCYPRRCRXHG-KQCVGMHHSA-N",
+      "compound_name": "Olean-13(18)-ene-3beta,11alpha-diol",
+      "taxon": "wikidata:Q1424919",
+      "scientific_name": "Tripterygium wilfordii",
+      "reference": "wikidata:Q28377854",
+      "doi": "10.1016/s0031-9422(00)00007-8"
+    },
+    {
+      "evidence_key": "6527417a846cad96239b72b260b04227ec34be9bb55c31f8613512839a6a4154",
+      "inchikey": "DSCFFEYYQKSRSV-FEPQRWDDSA-N",
+      "compound_name": "Ononitol, (+)-",
+      "taxon": "wikidata:Q11006",
+      "scientific_name": "Glycine max",
+      "reference": "wikidata:Q104376042",
+      "doi": "10.1021/jf00123a066"
+    },
+    {
+      "evidence_key": "af6e94424a8be76d135cc7f61841166e5c085597482f06538f4e10e7354357d3",
+      "inchikey": "JYVLIDXNZAXMDK-UHFFFAOYSA-N",
+      "compound_name": "2-Pentanol",
+      "taxon": "wikidata:Q23501",
+      "scientific_name": "Solanum lycopersicum",
+      "reference": "wikidata:Q46231949",
+      "doi": "10.1016/j.ijfoodmicro.2008.10.017"
+    },
+    {
+      "evidence_key": "131bc2101749ced574404604d992f2105495dd2a1f0c6c9273c5d7b6c873630b",
+      "inchikey": "MGJLSBDCWOSMHL-MIUGBVLSSA-N",
+      "compound_name": "Ononin",
+      "taxon": "wikidata:Q156635",
+      "scientific_name": "Trifolium pratense",
+      "reference": "wikidata:Q104385002",
+      "doi": "10.1016/s0021-9673(96)00578-x"
+    },
+    {
+      "evidence_key": "f9d7d8a3ef8ab2db38c67b2be31deed0bb968ac3f0ee453f909e054523bcbf3b",
+      "inchikey": "ZHXRTJYHLGJEEE-UHFFFAOYSA-N",
+      "compound_name": "Maoyancaosu",
+      "taxon": "wikidata:Q148882",
+      "scientific_name": "Euphorbia esula",
+      "reference": "wikidata:Q104396837",
+      "doi": "10.1016/b978-0-12-395539-5.50005-8"
+    },
+    {
+      "evidence_key": "6ebb7c7af184659c34d13c759ca0326e75a29cf9dc960c69418a8bd0bd0f028e",
+      "inchikey": "QIQXTHQIDYTFRH-UHFFFAOYSA-N",
+      "compound_name": "Stearic Acid",
+      "taxon": "wikidata:Q1308044",
+      "scientific_name": "Artemisia annua",
+      "reference": "wikidata:Q104910881",
+      "doi": "10.1007/s11418-007-0175-2"
+    },
+    {
+      "evidence_key": "af604182d97fba0926840464436a87cb7567d06fdb2c7029fa41ed354036aa6c",
+      "inchikey": "MOYAFQVGZZPNRA-UHFFFAOYSA-N",
+      "compound_name": "Terpinolene",
+      "taxon": "wikidata:Q3004810",
+      "scientific_name": "Croton nepetifolius",
+      "reference": "wikidata:Q103817403",
+      "doi": "10.1021/np50017a019"
+    },
+    {
+      "evidence_key": "f44221e028dbfe5891347f4ee3995963b5984961e612c179c6a01847e6a3c062",
+      "inchikey": "GZVRDNACRGJZNW-UHFFFAOYSA-N",
+      "compound_name": "Hallacridone",
+      "taxon": "wikidata:Q25062",
+      "scientific_name": "Ruta graveolens",
+      "reference": "wikidata:Q104852034",
+      "doi": "10.1007/bf00055511"
+    },
+    {
+      "evidence_key": "fb08af747a1942d9ebbc422b53022e35df7dfa4f28426961b8729f82fe33905d",
+      "inchikey": "XMOCLSLCDHWDHP-IUODEOHRSA-N",
+      "compound_name": "Epigallocatechin",
+      "taxon": "wikidata:Q25237",
+      "scientific_name": "Pisum sativum",
+      "reference": "wikidata:Q62073235",
+      "doi": "10.1007/s00217-004-0938-x"
+    },
+    {
+      "evidence_key": "9e24083803020217a705efe26c09d429b300d8d86f4cff090530be0ba297f5d7",
+      "inchikey": "YVZIPERWMPDEIZ-XDBACSEOSA-N",
+      "compound_name": "Molvizarin",
+      "taxon": "wikidata:Q158986",
+      "scientific_name": "Annona cherimola",
+      "reference": "wikidata:Q104251523",
+      "doi": "10.1007/bf02941807"
+    },
+    {
+      "evidence_key": "f4a4e84c2fc92f9348a6f2822ba12bcaa7a49bafc3afe4c2e73567201aad0e07",
+      "inchikey": "XRHHDQSPFPQKMS-UHFFFAOYSA-N",
+      "compound_name": "Sudachitin",
+      "taxon": "wikidata:Q102165594",
+      "scientific_name": "Mentha piperita",
+      "reference": "wikidata:Q105144960",
+      "doi": "10.1007/bf00598369"
+    },
+    {
+      "evidence_key": "9df24726ac07d90826024c30f01fb9cc7f9ee04f0b7d1466f27b54cb5338381d",
+      "inchikey": "LMOYPFJLEKSDTA-UHFFFAOYSA-N",
+      "compound_name": "Prop-2-enoxy-propyl-sulfanylidene-lambda4-sulfane",
+      "taxon": "wikidata:Q23400",
+      "scientific_name": "Allium sativum",
+      "reference": "wikidata:Q79567221",
+      "doi": "10.1055/s-2006-960087"
+    },
+    {
+      "evidence_key": "523693d8933d1ca5abf92827b9a1c400b2ebe47dfe48bd795f2a657ff9dd1094",
+      "inchikey": "CZMRCDWAGMRECN-UGDNZRGBSA-N",
+      "compound_name": "Sucrose",
+      "taxon": "wikidata:Q13189",
+      "scientific_name": "Prunus persica",
+      "reference": "wikidata:Q104384752",
+      "doi": "10.1016/s0031-9422(00)85491-6"
+    },
+    {
+      "evidence_key": "2a92d33c82ff041df9470000a3d3f282eb63574fbb7e0485b252c7efe8417b9a",
+      "inchikey": "LXCFILQKKLGQFO-UHFFFAOYSA-N",
+      "compound_name": "Methylparaben",
+      "taxon": "wikidata:Q1551608",
+      "scientific_name": "Andrographis paniculata",
+      "reference": "wikidata:Q33185634",
+      "doi": "10.1021/jf0258712"
+    },
+    {
+      "evidence_key": "22cd49c71ffae133f84af1451f026c8a5d5c0b4181bcd54f67bebc3711597692",
+      "inchikey": "BJEPYKJPYRNKOW-REOHCLBHSA-N",
+      "compound_name": "L-Malic Acid",
+      "taxon": "wikidata:Q42339",
+      "scientific_name": "Phaseolus vulgaris",
+      "reference": "wikidata:Q42110256",
+      "doi": "10.3390/metabo4030599"
+    },
+    {
+      "evidence_key": "6f2f48fc40dd47a869282aa3d8f6a5f2906582b24018230eb0e7d771f6a3ecc2",
+      "inchikey": "QUQPHWDTPGMPEX-REDIAKJPSA-N",
+      "compound_name": "(2S)-5-hydroxy-2-(3-hydroxy-4-methoxyphenyl)-7-[(2S,3R,4S,5S,6R)-3,4,5-trihydroxy-6-[[(2R,3R,4S,5R,6S)-3,4,5-trihydroxy-6-methyloxan-2-yl]oxymethyl]oxan-2-yl]oxy-2,3-dihydrochromen-4-one",
+      "taxon": "wikidata:Q150064",
+      "scientific_name": "Citrus medica",
+      "reference": "wikidata:Q104253336",
+      "doi": "10.1016/0031-9422(93)85237-l"
+    },
+    {
+      "evidence_key": "e7f6b98a4c6725cc375bcb9ee9d58d390c4969a99cc1b8bf76ea1be37f3660ba",
+      "inchikey": "YZXBAPSDXZZRGB-DOFZRALJSA-N",
+      "compound_name": "Arachidonic Acid",
+      "taxon": "wikidata:Q161117",
+      "scientific_name": "Cassia fistula",
+      "reference": "wikidata:Q51384280",
+      "doi": "10.5962/bhl.title.108605"
+    },
+    {
+      "evidence_key": "42444de74836fb0652c93e209e980e7d3ae2771b0c435d78fa4c38467c623e56",
+      "inchikey": "RMCRQBAILCLJGU-HIBKWJPLSA-N",
+      "compound_name": "Didymin",
+      "taxon": "wikidata:Q20686225",
+      "scientific_name": "Citrus deliciosa",
+      "reference": "wikidata:Q104385863",
+      "doi": "10.1016/0021-9673(94)89051-x"
+    },
+    {
+      "evidence_key": "90d6e021d7096adc425d299ce14e8489afb2e195430427105f33a6f730ebc5fe",
+      "inchikey": "OHMFSKZMPVONKQ-JEBINUAUSA-N",
+      "compound_name": "[(2R)-1-[(9Z,12Z,15Z)-octadeca-9,12,15-trienoyl]oxy-3-[(2R,3R,4S,5R,6R)-3,4,5-trihydroxy-6-[[(2S,3R,4S,5R,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxymethyl]oxan-2-yl]oxypropan-2-yl] (9Z,12Z)-octadeca-9,12-dienoate",
+      "taxon": "wikidata:Q1380",
+      "scientific_name": "Capsicum annuum",
+      "reference": "wikidata:Q33422975",
+      "doi": "10.1021/jf001192k"
+    },
+    {
+      "evidence_key": "d788f5b04d7aed6f00e1ea913336908c75e23ece40150c2d0ac60b3489cca845",
+      "inchikey": "YHHGYGZDQNWNCN-WPTDIIRDSA-N",
+      "compound_name": "[(1S,2S,3aR,5S,5aR,6S,9R,9aR,10R,10aR)-1,3a,5,9-tetraacetyloxy-9a-(hydroxymethyl)-2,5-dimethyl-4-oxo-6-prop-1-en-2-yl-1,2,3,5a,6,9,10,10a-octahydrobenzo[f]azulen-10-yl] benzoate",
+      "taxon": "wikidata:Q104667603",
+      "scientific_name": "Euphorbia polycaulis",
+      "reference": "wikidata:Q105031275",
+      "doi": "10.1016/s0040-4020(97)10365-9"
+    },
+    {
+      "evidence_key": "f3694af7686886c28e37796308f1489c1047fdc0cd2f10f0401b8b2831f80cfc",
+      "inchikey": "VLFQGDGCZKMBDA-UHFFFAOYSA-N",
+      "compound_name": "4-[(3-Ethenyl-3-methyl-6-prop-1-en-2-yloxan-2-yl)-hydroxymethyl]phenol",
+      "taxon": "wikidata:Q104084086",
+      "scientific_name": "Cullen corylifolia",
+      "reference": "wikidata:Q78296057",
+      "doi": "10.1016/j.tet.2005.12.041"
+    },
+    {
+      "evidence_key": "cde11a3afc8c92b4dca6fb63b9772776d35fd630edecf7e96f74d2b372e4efe4",
+      "inchikey": "RQAMSFTXEFSBPK-UHFFFAOYSA-N",
+      "compound_name": "Alpinumisoflavone",
+      "taxon": "wikidata:Q161372",
+      "scientific_name": "Lupinus albus",
+      "reference": "wikidata:Q104384975",
+      "doi": "10.1515/znc-1983-3-407"
+    },
+    {
+      "evidence_key": "6266ef7fdbc2f5f9706f4a3aa5114c567e957a06358c2e751a508dcc0c148ccb",
+      "inchikey": "BRKXSFGVJFNJSV-UHFFFAOYSA-N",
+      "compound_name": "(1-Acetyloxy-7,8-dihydroxy-4a,6a,7,10b-tetramethyl-2'-oxospiro[1,2,5,6,8,9,10,10a-octahydrobenzo[f]chromene-3,4'-oxolane]-6-yl) benzoate",
+      "taxon": "wikidata:Q4115797",
+      "scientific_name": "Scutellaria barbata",
+      "reference": "wikidata:Q111734818",
+      "doi": "10.1246/cl.1987.987"
+    },
+    {
+      "evidence_key": "eb45a3fbda401be195e105cba312c5596805d8de2017a954ba3b02416360db82",
+      "inchikey": "MIJYXULNPSFWEK-UHFFFAOYSA-N",
+      "compound_name": "3-Hydroxyolean-12-en-28-oic acid",
+      "taxon": "wikidata:Q5851932",
+      "scientific_name": "Euphorbia sulcata",
+      "reference": "wikidata:Q44565411",
+      "doi": "10.1016/s0031-9422(03)00158-4"
+    },
+    {
+      "evidence_key": "3370a4d93e01d07b8b4999d313e7dea9bca84fdd6e9c5d9fed3d68c2c1cfe633",
+      "inchikey": "JZRWCGZRTZMZEH-UHFFFAOYSA-N",
+      "compound_name": "Thiamine",
+      "taxon": "wikidata:Q10998",
+      "scientific_name": "Solanum tuberosum",
+      "reference": "wikidata:Q104919043",
+      "doi": "10.1007/bf02854349"
+    },
+    {
+      "evidence_key": "53e595bb811a0d0bc22ea0c6a204147076917b4d64b2f48e86d851b9fd8447fa",
+      "inchikey": "BQPPJGMMIYJVBR-OHYAYQHGSA-N",
+      "compound_name": "[(3S,5R,10S,13R,14R,17R)-4,4,10,13,14-pentamethyl-17-[(2S)-6-methylhept-5-en-2-yl]-2,3,5,6,7,11,12,15,16,17-decahydro-1H-cyclopenta[a]phenanthren-3-yl] acetate",
+      "taxon": "wikidata:Q419654",
+      "scientific_name": "Euphorbia antiquorum",
+      "reference": "wikidata:Q104944495",
+      "doi": "10.1002/chin.197118330"
+    },
+    {
+      "evidence_key": "af098aa08f9b09e82366e0d7755624d1468413a575ed24893903275a213bacd6",
+      "inchikey": "XCXFDOLZQKIYBP-RBJVUHLPSA-N",
+      "compound_name": "(2S)-4-[(2S)-2-hydroxy-12-[(2R,5R)-5-[(2R,5S)-5-[(1S)-1-hydroxydecyl]oxolan-2-yl]oxolan-2-yl]dodecyl]-2-methyl-2H-furan-5-one",
+      "taxon": "wikidata:Q1709343",
+      "scientific_name": "Annona muricata",
+      "reference": "wikidata:Q44391663",
+      "doi": "10.1055/s-2003-38485"
+    },
+    {
+      "evidence_key": "5ef16967a1da321c78059a5760860cd77789990fac8f412b9b05fc4f494811af",
+      "inchikey": "BQTYHFZQSAKNQU-UHFFFAOYSA-N",
+      "compound_name": "CID 76189740",
+      "taxon": "wikidata:Q2561734",
+      "scientific_name": "Aconitum carmichaelii",
+      "reference": "wikidata:Q83462110",
+      "doi": "10.1016/j.legalmed.2012.01.006"
+    },
+    {
+      "evidence_key": "42cdeff6766d8afd5f051acf3cdf2d3125ef0f4f382848c025f6292ebb4f8ad2",
+      "inchikey": "BMSAJSJGGFAPBJ-UHFFFAOYSA-N",
+      "compound_name": "",
+      "taxon": "wikidata:Q13188",
+      "scientific_name": "Punica granatum",
+      "reference": "wikidata:Q115784819",
+      "doi": "10.1007/s00044-012-0397-z"
+    },
+    {
+      "evidence_key": "e70ad7c98c3e931d17ccb3d87405563ec59af76808d4747059de58e27663b019",
+      "inchikey": "OENHQHLEOONYIE-JLTXGRSLSA-N",
+      "compound_name": "Beta-Carotene",
+      "taxon": "wikidata:Q1380",
+      "scientific_name": "Capsicum annuum",
+      "reference": "wikidata:Q83266713",
+      "doi": "10.1104/pp.86.4.1286"
+    },
+    {
+      "evidence_key": "d2a3ac71ea3dcfcf5d4caec53bff0e4909bf872463ebbdda2d06a4b9ea807d9b",
+      "inchikey": "KRZBCHWVBQOTNZ-RDJMKVHDSA-N",
+      "compound_name": "isochlorogenic acid A",
+      "taxon": "wikidata:Q25408",
+      "scientific_name": "Achillea millefolium",
+      "reference": "wikidata:Q69756725",
+      "doi": "10.1248/yakushi1947.106.10_894"
+    },
+    {
+      "evidence_key": "f0d35658a0801c42338aeaf2175b0725a8c7b301c2c8032635de3378a54a003e",
+      "inchikey": "QDVFBKSBZKWYFT-GRMMTJMMSA-N",
+      "compound_name": "[(1R,3S,4S,5R,6R,8R,9R,11R,13R,14R,15S)-9,11-diacetyloxy-13-hydroxy-3,8,12,12,15-pentamethyl-16-oxo-7,17-dioxatetracyclo[12.2.1.01,5.06,8]heptadecan-4-yl] benzoate",
+      "taxon": "wikidata:Q148889",
+      "scientific_name": "Euphorbia helioscopia",
+      "reference": "wikidata:Q104252951",
+      "doi": "10.1246/bcsj.58.3112"
+    },
+    {
+      "evidence_key": "33249b36fcaa40a9ba269830a81e2a4fd4eb0474407741e12354e832872e19ef",
+      "inchikey": "ZDXPYRJPNDTMRX-VKHMYHEASA-N",
+      "compound_name": "L-Glutamine",
+      "taxon": "wikidata:Q150064",
+      "scientific_name": "Citrus medica",
+      "reference": "wikidata:Q104386613",
+      "doi": "10.1034/j.1399-3054.1990.790104.x"
+    },
+    {
+      "evidence_key": "c20f6fe1c0173a13a204c0e94aeca5faeccc3bd4c63e5f83cb57d56fde8dac01",
+      "inchikey": "QAJHAMGOPUEFRR-UHFFFAOYSA-N",
+      "compound_name": "Glyceryl hexacosanoate",
+      "taxon": "wikidata:Q35625",
+      "scientific_name": "Zingiber officinale",
+      "reference": "wikidata:Q64898863",
+      "doi": "10.1021/acs.jafc.8b03600"
+    },
+    {
+      "evidence_key": "42d2cd9c44373ae0e35f2e0c1eb849286e39322b077b0d53bdb4462f31bc3785",
+      "inchikey": "HTBWBWWADZJXID-UHFFFAOYSA-N",
+      "compound_name": "Schisandrin derivative",
+      "taxon": "wikidata:Q900986",
+      "scientific_name": "Schisandra chinensis",
+      "reference": "wikidata:Q39849701",
+      "doi": "10.1055/s-0029-1185685"
+    },
+    {
+      "evidence_key": "97cfda2af21cbe3b3afe8dcee6fb93cf04185d8a843395417f96a1cad90c5c1f",
+      "inchikey": "COGPRPSWSKLKTF-GBJTYRQASA-N",
+      "compound_name": "(+)-Epicubenol",
+      "taxon": "wikidata:Q101815",
+      "scientific_name": "Camellia sinensis",
+      "reference": "wikidata:Q35469883",
+      "doi": "10.1016/j.chroma.2014.10.058"
+    },
+    {
+      "evidence_key": "9fd14c926e5230272fa3d48dd824affae034de6e340afd9eea8fb09d367430f0",
+      "inchikey": "YXQGLAPCZDYVLL-UHFFFAOYSA-N",
+      "compound_name": "1,11-Dihydro-5-hydroxy-11-methyl-2-(2-methyl-2-oxiranyl)furo(2,3-c)acridin-6(2H)-one",
+      "taxon": "wikidata:Q25062",
+      "scientific_name": "Ruta graveolens",
+      "reference": "wikidata:Q105193121",
+      "doi": "10.1016/s0176-1617(11)80612-7"
+    },
+    {
+      "evidence_key": "9022b5c0e28edc210db5eb153213bae605bad3844511716982052886a10ce2bf",
+      "inchikey": "LNTHITQWFMADLM-UHFFFAOYSA-N",
+      "compound_name": "Gallic Acid",
+      "taxon": "wikidata:Q30046",
+      "scientific_name": "Vitis vinifera",
+      "reference": "wikidata:Q59158234",
+      "doi": "10.1021/jf9601628"
+    },
+    {
+      "evidence_key": "1e0323111802661449f46479bf8f66ba3132f0c07f43183ed95c1959ee92abc6",
+      "inchikey": "SHPPXMGVUDNKLV-KMFFXDMSSA-N",
+      "compound_name": "Lonicerin",
+      "taxon": "wikidata:Q161083",
+      "scientific_name": "Lonicera japonica",
+      "reference": "wikidata:Q79825698",
+      "doi": "10.1016/j.fitote.2006.04.011"
+    },
+    {
+      "evidence_key": "d3aa867929f897f57f7a06f4e92fcc80e7694724ffe45b23f528164e0b8ebcad",
+      "inchikey": "RODXRVNMMDRFIK-UHFFFAOYSA-N",
+      "compound_name": "Scopoletin",
+      "taxon": "wikidata:Q859433",
+      "scientific_name": "Poncirus trifoliata",
+      "reference": "wikidata:Q43630344",
+      "doi": "10.1248/cpb.56.839"
+    },
+    {
+      "evidence_key": "a33912aa5dda3270c7c85ee27efe3fb81e51ccdf74c176002a0e0a4f3fc00fdc",
+      "inchikey": "PMBZSEOAOIYRMW-FYPHCDFOSA-N",
+      "compound_name": "(2S)-7-methoxy-2-[(2S,3R,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-4H-1,4-benzoxazin-3-one",
+      "taxon": "wikidata:Q11575",
+      "scientific_name": "Zea mays",
+      "reference": "wikidata:Q105006840",
+      "doi": "10.1016/0040-4039(94)88287-8"
+    },
+    {
+      "evidence_key": "01d3332fa07a1d3c3c0c89fdf57c806bfc89f26fd42ed5390a7449acfdbd52a0",
+      "inchikey": "NDJKXXJCMXVBJW-UHFFFAOYSA-N",
+      "compound_name": "Heptadecane",
+      "taxon": "wikidata:Q803769",
+      "scientific_name": "Scutellaria baicalensis",
+      "reference": "wikidata:Q104374312",
+      "doi": "10.1271/bbb1961.51.1449"
+    },
+    {
+      "evidence_key": "bbbace45aeb01a25bf6a382b2c50315b51057c74ca8c9b391ecdd9c19a27a9d7",
+      "inchikey": "RODXRVNMMDRFIK-UHFFFAOYSA-N",
+      "compound_name": "Scopoletin",
+      "taxon": "wikidata:Q162171",
+      "scientific_name": "Melia azedarach",
+      "reference": "wikidata:Q46434177",
+      "doi": "10.1021/jf0482461"
+    },
+    {
+      "evidence_key": "20e8a73d4a5bd89febb362d9d1c3c57ef15ca07dddcc2d5b681658d057c45bca",
+      "inchikey": "HIXDQWDOVZUNNA-UHFFFAOYSA-N",
+      "compound_name": "Gonzalitosin I",
+      "taxon": "wikidata:Q5763748",
+      "scientific_name": "Artemisia capillaris",
+      "reference": "wikidata:Q31988449",
+      "doi": "10.1016/s0968-0896(00)00225-x"
+    },
+    {
+      "evidence_key": "58352e9152f2cdd05e4f5c73ce0d00e2199899ac88815ad8e76c1c6fdad63d52",
+      "inchikey": "BLGXFZZNTVWLAY-SCYLSFHTSA-N",
+      "compound_name": "Yohimbine",
+      "taxon": "wikidata:Q1145301",
+      "scientific_name": "Rauvolfia serpentina",
+      "reference": "wikidata:Q104383881",
+      "doi": "10.1093/jaoac/66.4.867"
+    },
+    {
+      "evidence_key": "6164bef033510fe9958995a11f67e778ebd907bd761298317eee604ecde81af1",
+      "inchikey": "DEQQLMVYUMXFCZ-RUAYFKEMSA-N",
+      "compound_name": "[(1S,2R,4S,5R,6R,7R,9R,12R)-4,5-diacetyloxy-7-benzoyloxy-2,6,10,10-tetramethyl-11-oxatricyclo[7.2.1.01,6]dodecan-12-yl] pyridine-3-carboxylate",
+      "taxon": "wikidata:Q1424919",
+      "scientific_name": "Tripterygium wilfordii",
+      "reference": "wikidata:Q104935582",
+      "doi": "10.1016/0031-9422(91)84210-j"
+    },
+    {
+      "evidence_key": "40a7d196da36f3a645c3b8ae1764be913bdca3b30bdbdf8dffec5c8939a6b6e9",
+      "inchikey": "DDUFDNJZOAGELN-LFCPLDRDSA-N",
+      "compound_name": "3-[[(2R,3S,4R,5R,6S)-3-acetyloxy-4,5-dihydroxy-6-[5-hydroxy-2-(4-hydroxyphenyl)-4-oxochromen-7-yl]oxyoxan-2-yl]methoxy]-3-oxopropanoic acid",
+      "taxon": "wikidata:Q50837010",
+      "scientific_name": "Chamomilla recutita",
+      "reference": "wikidata:Q125033349",
+      "doi": "10.1016/j.bse.2006.02.002"
+    },
+    {
+      "evidence_key": "e8b4c1617866e1bc1233b86d138d5de46be18bbf69f52c89caa0f7e9991847ff",
+      "inchikey": "WMBWREPUVVBILR-WIYYLYMNSA-N",
+      "compound_name": "Epigallocatechin Gallate",
+      "taxon": "wikidata:Q36177",
+      "scientific_name": "Euphorbia hirta",
+      "reference": "wikidata:Q53593172",
+      "doi": "10.1016/j.jep.2015.02.044"
+    },
+    {
+      "evidence_key": "55d51018f788d5514f83d39e63d4d962b2ba541aa616451c3a3b9a93c0cc0381",
+      "inchikey": "WIFKOYIANVGHDF-UHFFFAOYSA-N",
+      "compound_name": "6-Methoxybenzo[f][1]benzofuran-4,9-dione",
+      "taxon": "wikidata:Q332469",
+      "scientific_name": "Lantana camara",
+      "reference": "wikidata:Q104977387",
+      "doi": "10.1016/0031-9422(91)85284-7"
+    },
+    {
+      "evidence_key": "eda8fa21e4da85861bf1d8523af5828911d30617cd2131e41116f682958516bf",
+      "inchikey": "NQPDZGIKBAWPEJ-UHFFFAOYSA-N",
+      "compound_name": "Pentanoic Acid",
+      "taxon": "wikidata:Q3919027",
+      "scientific_name": "Mangifera indica",
+      "reference": "wikidata:Q115784051",
+      "doi": "10.3136/fstr.7.200"
+    },
+    {
+      "evidence_key": "aca86dfa502395b428bcc9d9b6b313823061f1c1c9e21153746480a369b46b9a",
+      "inchikey": "FCQZRAVPZFRUNA-AVALRIAPSA-N",
+      "compound_name": "(Z)-1-[(S)-methylsulfinyl]sulfanylprop-1-ene",
+      "taxon": "wikidata:Q23485",
+      "scientific_name": "Allium cepa",
+      "reference": "wikidata:Q104993287",
+      "doi": "10.1016/s0031-9422(00)97987-1"
+    },
+    {
+      "evidence_key": "a2168e3f8402b7dc6ccb13d8235dbb6e4ef321022793eb2ac316e2c590f07a9c",
+      "inchikey": "KAZSKMJFUPEHHW-DHZHZOJOSA-N",
+      "compound_name": "Licochalcone A",
+      "taxon": "wikidata:Q5572787",
+      "scientific_name": "Glycyrrhiza inflata",
+      "reference": "wikidata:Q34979173",
+      "doi": "10.1248/yakushi1947.111.6_311"
+    },
+    {
+      "evidence_key": "b2f8588b8e497ca2898ee6fb45fc4d26b6102ce9fd1a4033180b2f5806d760fc",
+      "inchikey": "IPEHJNRNYPOFII-AZUAARDMSA-N",
+      "compound_name": "Sugiol",
+      "taxon": "wikidata:Q1111359",
+      "scientific_name": "Salvia officinalis",
+      "reference": "wikidata:Q104861706",
+      "doi": "10.1016/s0031-9422(98)00471-3"
+    },
+    {
+      "evidence_key": "19505448c7a8cf68f1f3d4bf190f9629c015d8821beb1660f6ea33081b034fad",
+      "inchikey": "CKLJMWTZIZZHCS-REOHCLBHSA-N",
+      "compound_name": "CID 44367445",
+      "taxon": "wikidata:Q133481",
+      "scientific_name": "Gossypium hirsutum",
+      "reference": "wikidata:Q115784763",
+      "doi": "10.1021/jf60193a038"
+    },
+    {
+      "evidence_key": "beab706f33171da3b46f825f88700c155e30d9a4a0b93cb78b130a9623ee2453",
+      "inchikey": "MFEIKQPHQINPRI-UHFFFAOYSA-N",
+      "compound_name": "3-Ethylpyridine",
+      "taxon": "wikidata:Q181095",
+      "scientific_name": "Nicotiana tabacum",
+      "reference": "wikidata:Q104250028",
+      "doi": "10.1016/s0031-9422(00)82932-5"
+    },
+    {
+      "evidence_key": "9b18b42d64d520f82ba0cdb19afc08b2224372bbd69e0c5a8a5199ed4789932f",
+      "inchikey": "QYGOLDXOFKERFE-FBDROOCVSA-N",
+      "compound_name": "5,6,7,8-tetrahydroxy-2-(4-hydroxyphenyl)-3-[(2S,3R,4S,5S,6R)-3,4,5-trihydroxy-6-[[(2R,3R,4R,5R,6S)-3,4,5-trihydroxy-6-methyloxan-2-yl]oxymethyl]oxan-2-yl]oxychromen-4-one",
+      "taxon": "wikidata:Q852660",
+      "scientific_name": "Withania somnifera",
+      "reference": "wikidata:Q104385783",
+      "doi": "10.1016/s0031-9422(00)89563-1"
+    },
+    {
+      "evidence_key": "1751082b1f09bf62e224de92d7ed9b8f54612e9139808a884291c6f57e239604",
+      "inchikey": "VMOJIHDTVZTGDO-UHFFFAOYSA-N",
+      "compound_name": "Cadalene",
+      "taxon": "wikidata:Q158289",
+      "scientific_name": "Hypericum perforatum",
+      "reference": "wikidata:Q115783956",
+      "doi": "10.1002/(sici)1099-1026(199707)12:4<285::aid-ffj649>3.0.co;2-w"
+    },
+    {
+      "evidence_key": "078f82fe8b9cd16ed62e1ffc0a71204becb8e908dfe4d33a90f8b5b664adecee",
+      "inchikey": "ZQSIJRDFPHDXIC-UHFFFAOYSA-N",
+      "compound_name": "Daidzein",
+      "taxon": "wikidata:Q11006",
+      "scientific_name": "Glycine max",
+      "reference": "wikidata:Q77966895",
+      "doi": "10.1021/np980566p"
+    },
+    {
+      "evidence_key": "208261d40718ab47d8cbf7162cd82e7d8de5ab62dc6a546678a9e72c9c14964b",
+      "inchikey": "CSHSRZCXBAWUSN-UHFFFAOYSA-N",
+      "compound_name": "4-(4-Hexadecoxysulfonylphenoxy)benzenesulfonic acid",
+      "taxon": "wikidata:Q23400",
+      "scientific_name": "Allium sativum",
+      "reference": "wikidata:Q39520212",
+      "doi": "10.1002/tox.20737"
+    },
+    {
+      "evidence_key": "3e208e803255b08cbaf534b3f39be1d164ae5adb73c6af30243e32cff25d9a7e",
+      "inchikey": "JBDMZGKDLMGOFR-DFEKUIMESA-N",
+      "compound_name": "Brucein D",
+      "taxon": "wikidata:Q7691623",
+      "scientific_name": "Brucea javanica",
+      "reference": "wikidata:Q104913823",
+      "doi": "10.1246/bcsj.58.2673"
+    },
+    {
+      "evidence_key": "2c5f1a9c82f3ec9162cb83dab5bc6f33409cdf0f56bbb26192e190ec7f1f44eb",
+      "inchikey": "AFSDNFLWKVMVRB-UHFFFAOYSA-N",
+      "compound_name": "Ellagic Acid",
+      "taxon": "wikidata:Q159528",
+      "scientific_name": "Eucalyptus globulus",
+      "reference": "wikidata:Q46023029",
+      "doi": "10.1271/bbb.80832"
+    },
+    {
+      "evidence_key": "afde6fb781b7e3a7b5614f227eaab00b71740b1284765b37be665408e8f5d95d",
+      "inchikey": "FBSKJMQYURKNSU-ZLSOWSIRSA-N",
+      "compound_name": "Verbascoside",
+      "taxon": "wikidata:Q803769",
+      "scientific_name": "Scutellaria baicalensis",
+      "reference": "wikidata:Q104936037",
+      "doi": "10.1016/s0031-9422(96)00443-8"
+    },
+    {
+      "evidence_key": "e9ce7c1fb35eb7d1400fc03e4fde210cc8260894eedf122fe90f90e5d61cdee7",
+      "inchikey": "XCJIFDKCCHFANV-XHEJPGTASA-N",
+      "compound_name": "(3S)-5-[[(1R,3aS,4R,5Z,9E,12aS)-4-acetyloxy-1-(2-hydroxypropan-2-yl)-3a,10-dimethyl-2,3,4,7,8,11,12,12a-octahydro-1H-cyclopenta[11]annulen-6-yl]methoxy]-3-hydroxy-3-methyl-5-oxopentanoic acid",
+      "taxon": "wikidata:Q12203350",
+      "scientific_name": "Chrozophora plicata",
+      "reference": "wikidata:Q104918238",
+      "doi": "10.1016/0031-9422(94)00917-i"
+    },
+    {
+      "evidence_key": "6a48d662ac6f6b38e5a575fdb15161b9abe00c265fffe4a6423b790820109cbf",
+      "inchikey": "FBVWSXCVYVNYII-XPKHVHIMSA-N",
+      "compound_name": "(1S,3R,5R,7S,10S,11E)-1,10-dihydroxy-3,6,6,10,14-pentamethyltricyclo[10.3.0.05,7]pentadeca-11,14-diene-2,13-dione",
+      "taxon": "wikidata:Q74644",
+      "scientific_name": "Jatropha curcas",
+      "reference": "wikidata:Q44888304",
+      "doi": "10.1248/cpb.52.608"
+    },
+    {
+      "evidence_key": "2386d660294a53fe3587e969201ddab6120f2027865c8961cb04582264f0a122",
+      "inchikey": "RXGUTQNKCXHALN-BJMVGYQFSA-N",
+      "compound_name": "Paprazine",
+      "taxon": "wikidata:Q26726",
+      "scientific_name": "Cannabis sativa",
+      "reference": "wikidata:Q67881070",
+      "doi": "10.1016/0091-3057(91)90348-6"
+    },
+    {
+      "evidence_key": "ab829869458356306a62fe50cb89556a2572d4f78ee4428a1ff35ce7c85ebb00",
+      "inchikey": "ZFZIDBSKEIJNRS-XBXARRHUSA-N",
+      "compound_name": "Kukulkanin B",
+      "taxon": "wikidata:Q171497",
+      "scientific_name": "Helianthus annuus",
+      "reference": "wikidata:Q59621627",
+      "doi": "10.1016/s0031-9422(99)00141-7"
+    },
+    {
+      "evidence_key": "f6e06cade65c0394315d20968e1f1e480904ace7f7cffc638208d7794d61d0d7",
+      "inchikey": "CQLRUIIRRZYHHS-LFXZADKFSA-N",
+      "compound_name": "Isorhamnetin 3-O-glucoside",
+      "taxon": "wikidata:Q166843",
+      "scientific_name": "Psidium guajava",
+      "reference": "wikidata:Q40530972",
+      "doi": "10.1016/j.phytochem.2004.06.009"
+    },
+    {
+      "evidence_key": "149c269250cb808cc314af751e4bf36f8286c55d1fd53053d174caadb26921ec",
+      "inchikey": "YZGCYNMNFASAOK-UHFFFAOYSA-N",
+      "compound_name": "Tetrahydrocannabinolic acid",
+      "taxon": "wikidata:Q26726",
+      "scientific_name": "Cannabis sativa",
+      "reference": "wikidata:Q46317376",
+      "doi": "10.1093/pcp/pcn150"
+    },
+    {
+      "evidence_key": "59b874990ecb48ae5945b9099ed0dc0c85c572546cf0fcbff28c11aa6b2b6b9d",
+      "inchikey": "FYCCCUNGXGKNJV-UHFFFAOYSA-N",
+      "compound_name": "Chalepensin",
+      "taxon": "wikidata:Q25062",
+      "scientific_name": "Ruta graveolens",
+      "reference": "wikidata:Q104849832",
+      "doi": "10.1016/s0007-0785(05)80516-2"
+    },
+    {
+      "evidence_key": "ccc9fb44d83431efd17afd4b7f65725b6c6f513ab266cca0077ac66d9c8fe034",
+      "inchikey": "LLEMOWNGBBNAJR-UHFFFAOYSA-N",
+      "compound_name": "(1,1'-Biphenyl)-2-ol",
+      "taxon": "wikidata:Q5763748",
+      "scientific_name": "Artemisia capillaris",
+      "reference": "wikidata:Q43185762",
+      "doi": "10.1016/j.fct.2010.01.017"
+    },
+    {
+      "evidence_key": "0a0ab5b2a3dbadc1b4931667bea0d9dac55b401ba4fb89ee5ea12c957f8a05a7",
+      "inchikey": "UPFLQTJZQNQRBT-UHFFFAOYSA-N",
+      "compound_name": "",
+      "taxon": "wikidata:Q157307",
+      "scientific_name": "Morus alba",
+      "reference": "wikidata:Q90919757",
+      "doi": "10.1016/j.phytochem.2018.08.001"
+    },
+    {
+      "evidence_key": "9c650d496189df4be030bd92c6e091af1cd8f1e83d0d7e024be979d2b005a38b",
+      "inchikey": "XMLSXPIVAXONDL-PLNGDYQASA-N",
+      "compound_name": "Jasmone",
+      "taxon": "wikidata:Q125337",
+      "scientific_name": "Citrus reticulata",
+      "reference": "wikidata:Q43277788",
+      "doi": "10.1016/j.phytochem.2009.07.031"
+    },
+    {
+      "evidence_key": "d7961bcbd48df8f3c6494c55a8f4df2fe610d5dc174abc5c6700810661d1edd6",
+      "inchikey": "OXNJNKIMPIRBQC-YRRQLQLVSA-N",
+      "compound_name": "Sundiversifolide",
+      "taxon": "wikidata:Q171497",
+      "scientific_name": "Helianthus annuus",
+      "reference": "wikidata:Q43561357",
+      "doi": "10.1016/s0031-9422(00)00416-7"
+    },
+    {
+      "evidence_key": "313ccb77e25f1f0dc1f85cc04a011a51fd0628c5dab6a348b1eb18ac66a2971a",
+      "inchikey": "QAIPRVGONGVQAS-DUXPYHPUSA-N",
+      "compound_name": "Caffeic Acid",
+      "taxon": "wikidata:Q1111359",
+      "scientific_name": "Salvia officinalis",
+      "reference": "wikidata:Q28371562",
+      "doi": "10.1021/jf990761p"
+    },
+    {
+      "evidence_key": "31c1d8528118d8d2aae04f49f79bba94a3f09c5a0359ffed0194dfd7266433e2",
+      "inchikey": "YFLYOZWZPSYMPX-UHFFFAOYSA-N",
+      "compound_name": "11-hydroxy-1-(hydroxymethyl)-3,3,5a,5b,10,11,13b-heptamethyl-4,5,6,7,8,9,10,11a,13,13a-decahydro-3aH-cyclopenta[a]chrysene-7a-carboxylic acid",
+      "taxon": "wikidata:Q1076038",
+      "scientific_name": "Perilla frutescens",
+      "reference": "wikidata:Q105027306",
+      "doi": "10.1007/s11418-006-0015-9"
+    },
+    {
+      "evidence_key": "7af96921edef58e6486d5ad755700ffefe1f02dadb4684d2c2752b06e2bbdbff",
+      "inchikey": "YKYOIMJLSMZUBA-VAWYXSNFSA-N",
+      "compound_name": "N-Isobutylundeca-2(E)-en-8,10-diynamide",
+      "taxon": "wikidata:Q1062627",
+      "scientific_name": "Echinacea angustifolia",
+      "reference": "wikidata:Q36627223",
+      "doi": "10.1021/jf063711a"
+    },
+    {
+      "evidence_key": "a2042b61473b7a4252f054e64c57b606928928ce1db796f790dff98d6617bcb7",
+      "inchikey": "LUKBXSAWLPMMSZ-UHFFFAOYSA-N",
+      "compound_name": "5-(2-(4-Hydroxyphenyl)Ethenyl)Benzene-1,3-Diol",
+      "taxon": "wikidata:Q30046",
+      "scientific_name": "Vitis vinifera",
+      "reference": "wikidata:Q105146361",
+      "doi": "10.1016/s0031-9422(00)91470-5"
+    },
+    {
+      "evidence_key": "b71dc76cfc94e597f5cda33414f309408e64c0566ec0f5e794b0468300aaf763",
+      "inchikey": "MJNRBOGIPLCVIM-LJEOTECVSA-N",
+      "compound_name": "Deacetylsalannin",
+      "taxon": "wikidata:Q170461",
+      "scientific_name": "Azadirachta indica",
+      "reference": "wikidata:Q39580257",
+      "doi": "10.1021/np100783k"
+    },
+    {
+      "evidence_key": "04bce3947685f95bc3a5881f50f85dda218a2bd75f4a133b356a2f25bbf7b2f6",
+      "inchikey": "OBVNUYXMOLOYPW-NSRPKCEFSA-N",
+      "compound_name": "Funkioside C",
+      "taxon": "wikidata:Q1380",
+      "scientific_name": "Capsicum annuum",
+      "reference": "wikidata:Q104397566",
+      "doi": "10.1007/bf00598758"
+    },
+    {
+      "evidence_key": "895c3049e9603e8e697057d86d933da518e19d161a6cbadd36b5eb0edc0f16ab",
+      "inchikey": "NXGCALZRYMGMQP-UHFFFAOYSA-N",
+      "compound_name": "1-Hydroxy-6-methoxy-3-methylanthracene-9,10-dione",
+      "taxon": "wikidata:Q157555",
+      "scientific_name": "Digitalis purpurea",
+      "reference": "wikidata:Q104950878",
+      "doi": "10.1039/j39710002007"
+    },
+    {
+      "evidence_key": "b7611c073014877bf7273d54b6c696136655b576b157ff65d102e087b6e74f25",
+      "inchikey": "UAHWPYUMFXYFJY-UHFFFAOYSA-N",
+      "compound_name": "Myrcene",
+      "taxon": "wikidata:Q38859",
+      "scientific_name": "Ocimum basilicum",
+      "reference": "wikidata:Q115783906",
+      "doi": "10.1080/10412905.1990.9697878"
+    },
+    {
+      "evidence_key": "4873ff9b2f2b0560f1aa9b97a90457a702e7f7e4053907d6fd1b7696261d2746",
+      "inchikey": "FUCYIEXQVQJBKY-UHFFFAOYSA-N",
+      "compound_name": "Naphthalene, 1,2,3,5,6,8a-hexahydro-4,7-dimethyl-1-(1-methylethyl)-, (1S-cis)-",
+      "taxon": "wikidata:Q24853223",
+      "scientific_name": "Murraya exotica",
+      "reference": "wikidata:Q109724929",
+      "doi": "10.1002/ffj.1058"
+    },
+    {
+      "evidence_key": "d543d50a54ac8a6d073a4ff91892d02256da66cf6898263e7d34708ace06db72",
+      "inchikey": "VYPAPFHUHDWCBI-QQAPFUPGSA-N",
+      "compound_name": "Lantadene B",
+      "taxon": "wikidata:Q332469",
+      "scientific_name": "Lantana camara",
+      "reference": "wikidata:Q41261824",
+      "doi": "10.1055/s-2006-959371"
+    },
+    {
+      "evidence_key": "93e9a96de13a50039d93cd84f6f7012c393e7ab8d524a0854e4aac04198ae1be",
+      "inchikey": "BRVXVMOWTHQKHC-NHTJSLHDSA-N",
+      "compound_name": "3aH-Cyclopentacyclododecene-1,3a,4,9,11-pentol, 1,2,3,4,5,8,9,10,11,13a-decahydro-2,5,8,8,12-pentamethyl-, 4,9,11-triacetate 1-benzoate, (1S-(1R*,2R*,3aS*,4R*,5R*,6E,9S*,11S*,12E,13aR*))-",
+      "taxon": "wikidata:Q148889",
+      "scientific_name": "Euphorbia helioscopia",
+      "reference": "wikidata:Q104252951",
+      "doi": "10.1246/bcsj.58.3112"
+    },
+    {
+      "evidence_key": "3f7f52ecad032b721fdb0a5b8e33152939d77ecf9a98d1510a73f6fceebd1cfc",
+      "inchikey": "NWOAUZRIIYJJIS-AVQBUJNVSA-N",
+      "compound_name": "Macaflavanone B",
+      "taxon": "wikidata:Q3020630",
+      "scientific_name": "Macaranga tanarius",
+      "reference": "wikidata:Q82248665",
+      "doi": "10.1021/np800380d"
+    },
+    {
+      "evidence_key": "cdb02dde9276c03bfbc323f76b9cfe1dde752ce9873d4090611a359e9bd577b7",
+      "inchikey": "DLIKSSGEMUFQOK-HGAFHURDSA-N",
+      "compound_name": "(2S)-5-hydroxy-2-(4-hydroxyphenyl)-7-[(2S,3R,4S,5R,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-2,3-dihydrochromen-4-one",
+      "taxon": "wikidata:Q13189",
+      "scientific_name": "Prunus persica",
+      "reference": "wikidata:Q83269874",
+      "doi": "10.1104/pp.93.1.20"
+    },
+    {
+      "evidence_key": "aad2418ba3f2a576b3f5886c1b100bc33c593cc503090c2d7060e2e79964d43a",
+      "inchikey": "NGSWKAQJJWESNS-ZZXKWVIFSA-N",
+      "compound_name": "P-Coumaric Acid",
+      "taxon": "wikidata:Q23501",
+      "scientific_name": "Solanum lycopersicum",
+      "reference": "wikidata:Q80078129",
+      "doi": "10.1104/pp.106.078428"
+    },
+    {
+      "evidence_key": "7dd7cdbf7df6e4686dd8538f8486e8ac9146ecaaafb6168fd580ae1cc1eb2b7f",
+      "inchikey": "WQLVFSAGQJTQCK-VKROHFNGSA-N",
+      "compound_name": "Diosgenin",
+      "taxon": "wikidata:Q133205",
+      "scientific_name": "Trigonella foenum-graecum",
+      "reference": "wikidata:Q80089660",
+      "doi": "10.1055/s-2007-969911"
+    },
+    {
+      "evidence_key": "3ab2ca13795e6b2b8bab5ba71016bfb091e1f7c09047fd72b1a0cc109e679358",
+      "inchikey": "SKOLRLSBMUGVOY-GBJTYRQASA-N",
+      "compound_name": "Aloperine",
+      "taxon": "wikidata:Q31795573",
+      "scientific_name": "Sophora flavescens",
+      "reference": "wikidata:Q82893042",
+      "doi": "10.1111/j.1742-7843.2010.00653.x"
+    },
+    {
+      "evidence_key": "a6b15d643bd4d8ad3fac2450f4dbebf23f77a6e19f130150d73d4dbe7dac396b",
+      "inchikey": "ZVSCENGNXWPDPL-UHFFFAOYSA-N",
+      "compound_name": "beta,beta-Dimethylbenzeneethanol",
+      "taxon": "wikidata:Q257106",
+      "scientific_name": "Glycyrrhiza glabra",
+      "reference": "wikidata:Q104374846",
+      "doi": "10.1021/jf60214a042"
+    },
+    {
+      "evidence_key": "ed7555c8306bbec6152e8ed5390b05365b1ad21674d66b216b26a5969feb6dc6",
+      "inchikey": "FUSADYLVRMROPL-UXBLZVDNSA-N",
+      "compound_name": "Desmethylxanthohumol",
+      "taxon": "wikidata:Q104212",
+      "scientific_name": "Humulus lupulus",
+      "reference": "wikidata:Q33869008",
+      "doi": "10.1016/s0278-6915(99)00019-8"
+    },
+    {
+      "evidence_key": "8547d1991e509e08b2848872ecb561c1901ee021c940d9f4e9fdc879f97a73fe",
+      "inchikey": "PBDROKLULCIDPL-JVDYUZQSSA-N",
+      "compound_name": "[(1R,3R,6S,8S,9S)-1-[(2S,3R,4S,5S,6R)-6-(benzoyloxymethyl)-3,4,5-trihydroxyoxan-2-yl]oxy-8-methoxy-6-methyl-4-oxo-7-oxatricyclo[4.3.0.03,9]nonan-9-yl]methyl 4-hydroxybenzoate",
+      "taxon": "wikidata:Q163076",
+      "scientific_name": "Paeonia lactiflora",
+      "reference": "wikidata:Q44492618",
+      "doi": "10.1021/np020608g"
+    },
+    {
+      "evidence_key": "1da65264840b77ed6c43e4600086c58c6ff3ee5c940990f8df851c051a717bd5",
+      "inchikey": "XFZJEEAOWLFHDH-AVFWISQGSA-N",
+      "compound_name": "Procyanidin B3",
+      "taxon": "wikidata:Q13189",
+      "scientific_name": "Prunus persica",
+      "reference": "wikidata:Q61912644",
+      "doi": "10.1021/jf000549h"
+    },
+    {
+      "evidence_key": "30af8304692d89056b6e7aa720a6815f6cae6ddf04ad7274f05d58bb78576d0a",
+      "inchikey": "MDDPZOZWEZNMTK-AWEZNQCLSA-N",
+      "compound_name": "Apigeniflavan",
+      "taxon": "wikidata:Q161117",
+      "scientific_name": "Cassia fistula",
+      "reference": "wikidata:Q104838275",
+      "doi": "10.1248/cpb.36.39"
+    },
+    {
+      "evidence_key": "d212f36866c25392da7e07f30cbbdff1092bbb8dd0fcbe1105e51d24b016b8f3",
+      "inchikey": "VCBQFQQHNFVJQI-VUASIYQVSA-N",
+      "compound_name": "(1S,4R,5R,8R,9S,13S)-4,8,12-trimethyl-2-oxatricyclo[7.3.1.05,13]tridec-11-en-3-one",
+      "taxon": "wikidata:Q1308044",
+      "scientific_name": "Artemisia annua",
+      "reference": "wikidata:Q105020441",
+      "doi": "10.1002/chin.200401163"
+    },
+    {
+      "evidence_key": "b9abda842584100fbbea55bd5ef0aa64547413dea93341c5dcf69a30bf32847f",
+      "inchikey": "XFZJEEAOWLFHDH-UKWJTHFESA-N",
+      "compound_name": "Procyanidin B1",
+      "taxon": "wikidata:Q4115136",
+      "scientific_name": "Cinnamomum burmanni",
+      "reference": "wikidata:Q104978465",
+      "doi": "10.1248/cpb.34.643"
+    },
+    {
+      "evidence_key": "4532424fed036303288edbfed76a6765555064951740bc3937b07d84555a9ddb",
+      "inchikey": "XPFTVTFOOTVHIA-UHFFFAOYSA-N",
+      "compound_name": "cis-3-HEXENYLVALERATE",
+      "taxon": "wikidata:Q50837010",
+      "scientific_name": "Chamomilla recutita",
+      "reference": "wikidata:Q115783880",
+      "doi": "10.1080/0972060x.2014.895210"
+    },
+    {
+      "evidence_key": "40c9bee6c2ee11d4aecad65ce182027b9109e5b4bd46423bbf3cb2830c5b8354",
+      "inchikey": "GVOIABOMXKDDGU-YUURSNASSA-N",
+      "compound_name": "Capsorubin",
+      "taxon": "wikidata:Q1380",
+      "scientific_name": "Capsicum annuum",
+      "reference": "wikidata:Q74337440",
+      "doi": "10.1021/jf991020r"
+    },
+    {
+      "evidence_key": "edb8dc7ddc6df8d7a7f404316d831d33ce9306309556affc16c3fd9bbf335f7d",
+      "inchikey": "KAKXHEGQPGREER-UHFFFAOYSA-N",
+      "compound_name": "(7,15-Dihydroxy-16-methoxy-12,12-dimethyl-6-methylidene-17-oxapentacyclo[7.6.2.15,8.01,11.02,8]octadecan-18-yl) acetate",
+      "taxon": "wikidata:Q15332588",
+      "scientific_name": "Isodon rubescens",
+      "reference": "wikidata:Q33521651",
+      "doi": "10.1248/cpb.58.56"
+    },
+    {
+      "evidence_key": "3a5e009e0f9cf1488d5b96fa81a6e889be1f35c373db1caa3bf94c7b8e6a4910",
+      "inchikey": "YLRXAIKMLINXQY-ZDUSSCGKSA-O",
+      "compound_name": "(+)-Magnoflorine",
+      "taxon": "wikidata:Q164268",
+      "scientific_name": "Thalictrum minus",
+      "reference": "wikidata:Q111226113",
+      "doi": "10.1007/bf00579510"
+    },
+    {
+      "evidence_key": "ba537580b8dd71c38ac288968a7fe60f682a5c00a498c8489c1742cb5b2eb716",
+      "inchikey": "XLTFNNCXVBYBSX-UHFFFAOYSA-N",
+      "compound_name": "Wogonin",
+      "taxon": "wikidata:Q803769",
+      "scientific_name": "Scutellaria baicalensis",
+      "reference": "wikidata:Q70817082",
+      "doi": "10.1055/s-2007-969712"
+    },
+    {
+      "evidence_key": "5613520c695a45fe7e0630624117699d3629c5772eafffbe945533bcf6cb2954",
+      "inchikey": "CWVRJTMFETXNAD-JUHZACGLSA-N",
+      "compound_name": "Chlorogenic Acid",
+      "taxon": "wikidata:Q23400",
+      "scientific_name": "Allium sativum",
+      "reference": "wikidata:Q91094965",
+      "doi": "10.3390/molecules24213958"
+    },
+    {
+      "evidence_key": "d33de9d602fbb7523e7ba952c0ea048caa50683a5f48013b046bc70e9a1aa17c",
+      "inchikey": "AAUWBAWSKVOBFL-UHFFFAOYSA-N",
+      "compound_name": "3(2H)-Furanone, 2-hexyl-5-methyl-",
+      "taxon": "wikidata:Q23485",
+      "scientific_name": "Allium cepa",
+      "reference": "wikidata:Q64122618",
+      "doi": "10.3390/molecules24050928"
+    },
+    {
+      "evidence_key": "970d53ab2611c8247d45ee088c4499e9691a806c4812edf06d4f370708eec3de",
+      "inchikey": "MNTMKESYFRNNRE-URDASZRZSA-N",
+      "compound_name": "Akebia saponin F",
+      "taxon": "wikidata:Q161083",
+      "scientific_name": "Lonicera japonica",
+      "reference": "wikidata:Q68066957",
+      "doi": "10.1248/cpb.36.4769"
+    },
+    {
+      "evidence_key": "10e524d8107a9d98e2a5f5b5c18dd00d0717c23e5a1f90a40c29c3a6e2abfde4",
+      "inchikey": "BBJBSCHGUMCQQR-HXUWFJFHSA-N",
+      "compound_name": "(2R)-6-[2,4-dihydroxy-3-(3-methylbut-2-enyl)phenyl]-4-hydroxy-2-(2-hydroxypropan-2-yl)-2,3-dihydrofuro[3,2-g]chromen-5-one",
+      "taxon": "wikidata:Q161372",
+      "scientific_name": "Lupinus albus",
+      "reference": "wikidata:Q104914071",
+      "doi": "10.1016/0031-9422(89)80140-2"
+    },
+    {
+      "evidence_key": "79d2ceb48afbaf1a61983761a0aa814f96f5a6c1f1c69dfaaf80e1df77aa1c30",
+      "inchikey": "URFCJEUYXNAHFI-ZDUSSCGKSA-N",
+      "compound_name": "(+)-Pinocembrin",
+      "taxon": "wikidata:Q1196166",
+      "scientific_name": "Glycyrrhiza uralensis",
+      "reference": "wikidata:Q104974047",
+      "doi": "10.1007/bf02329609"
+    },
+    {
+      "evidence_key": "1a932c1fd32a0d9939343e23d6d9ab6d4b676391ddd48cb4443d94b2f79490ab",
+      "inchikey": "WPGPCDVQHXOMQP-UHFFFAOYSA-N",
+      "compound_name": "2-Methyl-5-(propan-2-yl)cyclohex-2-en-1-one",
+      "taxon": "wikidata:Q257106",
+      "scientific_name": "Glycyrrhiza glabra",
+      "reference": "wikidata:Q104989038",
+      "doi": "10.1271/nogeikagaku1924.61.1119"
+    },
+    {
+      "evidence_key": "574b7b6b02e8bd01c03c23b9e39124e40e4b9026a52241b0ca9df7a7c473cd0d",
+      "inchikey": "YNPRPJJXZAYRPA-DHUJRADRSA-N",
+      "compound_name": "",
+      "taxon": "wikidata:Q1709343",
+      "scientific_name": "Annona muricata",
+      "reference": "wikidata:Q72988421",
+      "doi": "10.1021/np000061a"
+    },
+    {
+      "evidence_key": "c6aeff982cee10168a85407be211270611c7b8d73267b3ac3bdfb225b111f26e",
+      "inchikey": "NZLKHAMETKWZND-UDXQQELJSA-N",
+      "compound_name": "methyl (1R,12S,13S,15R,20R)-12-ethyl-4-hydroxy-5,6-dimethoxy-14-oxa-8,17-diazahexacyclo[10.7.1.01,9.02,7.013,15.017,20]icosa-2,4,6,9-tetraene-10-carboxylate",
+      "taxon": "wikidata:Q45150",
+      "scientific_name": "Tabernaemontana divaricata",
+      "reference": "wikidata:Q44556906",
+      "doi": "10.1039/b301167d"
+    },
+    {
+      "evidence_key": "a63f7d956b941966928f9b20dce6365a70b65886b87233ea5425b27b29c5dbac",
+      "inchikey": "WIEQHVMDWSCIBE-FPLXBDGTSA-N",
+      "compound_name": "",
+      "taxon": "wikidata:Q12230503",
+      "scientific_name": "Euphorbia petiolata",
+      "reference": "wikidata:Q79658620",
+      "doi": "10.1055/s-2006-957873"
+    },
+    {
+      "evidence_key": "861f4e3dea4ca6cdc39f5b030612ca5f63c08181c7ed0dc4c799110386c1b5f8",
+      "inchikey": "ROHFNLRQFUQHCH-YFKPBYRVSA-N",
+      "compound_name": "L-Leucine",
+      "taxon": "wikidata:Q161426",
+      "scientific_name": "Oryza sativa",
+      "reference": "wikidata:Q33206722",
+      "doi": "10.1111/j.1365-313x.2004.02187.x"
+    },
+    {
+      "evidence_key": "5aeb51ec44a970075fe192f8c15921c397485685078aee0ef18113f947f5d757",
+      "inchikey": "VEBAELRAUOUPCY-BTCYELEUSA-N",
+      "compound_name": "[(1R,3S,4R,5R,7S,8S,9R,10E,12S,13S,14S)-13-acetyloxy-9-hydroxy-8-methoxy-3,6,6,10,14-pentamethyl-2-oxo-16-oxatetracyclo[10.3.1.01,12.05,7]hexadec-10-en-4-yl] acetate",
+      "taxon": "wikidata:Q8846375",
+      "scientific_name": "Euphorbia nivulia",
+      "reference": "wikidata:Q73209216",
+      "doi": "10.1248/cpb.51.431"
+    },
+    {
+      "evidence_key": "88c9c09aebc9c5b3e46193d527200770416c6c2e5ad95975d1ae61044338e432",
+      "inchikey": "SGNBVLSWZMBQTH-PODYLUTMSA-N",
+      "compound_name": "Campesterol",
+      "taxon": "wikidata:Q164223",
+      "scientific_name": "Euphorbia lathyris",
+      "reference": "wikidata:Q91514409",
+      "doi": "10.3390/molecules24234322"
+    },
+    {
+      "evidence_key": "df57ba818bbce4315bd2eae3ef148f9b8059e6e68a492e949e53d8380bc7215b",
+      "inchikey": "HSNZZMHEPUFJNZ-SHUUEZRQSA-N",
+      "compound_name": "D-Sedoheptulose",
+      "taxon": "wikidata:Q131584",
+      "scientific_name": "Papaver somniferum",
+      "reference": "wikidata:Q105033160",
+      "doi": "10.3891/acta.chem.scand.24-1262"
+    },
+    {
+      "evidence_key": "fc1ea7c0a136301f261224b6b915ced1208c383f1fe6cc7c5caabd480a39e009",
+      "inchikey": "CDDWAYFUFNQLRZ-KJVHGCRFSA-N",
+      "compound_name": "Soyasapogenol A",
+      "taxon": "wikidata:Q11006",
+      "scientific_name": "Glycine max",
+      "reference": "wikidata:Q104954256",
+      "doi": "10.1021/np50004a009"
+    }
+  ],
+  "responses": [
+    {
+      "file": "openalex-00.json",
+      "url": "https://api.openalex.org/works?filter=doi%3A10.1002%2F%28sici%291099-1026%28199707%2912%3A4%3C285%3A%3Aaid-ffj649%3E3.0.co%3B2-w%7C10.1002%2F%28sici%291099-1573%28199702%2911%3A1%3C22%3A%3Aaid-ptr951%3E3.0.co%3B2-3%7C10.1002%2F1099-1565%28200011%2F12%2911%3A6%3C387%3A%3Aaid-pca541%3E3.0.co%3B2-g%7C10.1002%2Fchin.197118330%7C10.1002%2Fchin.198107333%7C10.1002%2Fchin.200313173%7C10.1002%2Fchin.200401163%7C10.1002%2Fffj.1058%7C10.1002%2Fffj.1187%7C10.1002%2Fjlac.19576030117%7C10.1002%2Fjsfa.8889%7C10.1002%2Fjssc.200500003%7C10.1002%2Fjssc.200800253%7C10.1002%2Fpca.2396%7C10.1002%2Fpca.2407%7C10.1002%2Fpca.2800030306%7C10.1002%2Frcm.4195%7C10.1002%2Ftox.20737%7C10.1006%2Fjfca.2000.0968%7C10.1007%2Fbf00055511%7C10.1007%2Fbf00391272%7C10.1007%2Fbf00570721%7C10.1007%2Fbf00579167%7C10.1007%2Fbf00579510%7C10.1007%2Fbf00598369%7C10.1007%2Fbf00598758%7C10.1007%2Fbf00630114%7C10.1007%2Fbf02329609%7C10.1007%2Fbf02854349%7C10.1007%2Fbf02941807%7C10.1007%2Fs00044-012-0397-z%7C10.1007%2Fs00216-002-1300-4%7C10.1007%2Fs00217-004-0938-x%7C10.1007%2Fs00217-018-3201-6%7C10.1007%2Fs10600-010-9479-7%7C10.1007%2Fs10600-011-9921-5%7C10.1007%2Fs10753-013-9695-y%7C10.1007%2Fs11104-010-0583-z%7C10.1007%2Fs11418-006-0015-9%7C10.1007%2Fs11418-007-0159-2%7C10.1007%2Fs11418-007-0175-2%7C10.1016%2F0021-9673%2894%2989051-x%7C10.1016%2F0031-9422%2875%2985347-7%7C10.1016%2F0031-9422%2888%2980803-3%7C10.1016%2F0031-9422%2889%2980140-2%7C10.1016%2F0031-9422%2891%2984209-b%7C10.1016%2F0031-9422%2891%2984210-j%7C10.1016%2F0031-9422%2891%2985284-7%7C10.1016%2F0031-9422%2892%2980055-j%7C10.1016%2F0031-9422%2893%2985237-l&per-page=50&select=doi%2Ctitle%2Cabstract_inverted_index",
+      "retrievedUtc": "2026-12-27T21:13:22.966822+00:00",
+      "sha256": "ec4b7642943ea900c69b4cb84bda154ea2382c0d75b9020df758f796ca7744b5",
+      "md5": "02df06be92a33bc1e597f25ca98ac211",
+      "bytes": 48445
+    },
+    {
+      "file": "openalex-01.json",
+      "url": "https://api.openalex.org/works?filter=doi%3A10.1016%2F0031-9422%2894%2900917-i%7C10.1016%2F0031-9422%2895%2900558-7%7C10.1016%2F0040-4039%2894%2988287-8%7C10.1016%2F0091-3057%2891%2990348-6%7C10.1016%2F0305-1978%2888%2990095-6%7C10.1016%2F0378-8741%2888%2990047-5%7C10.1016%2F0378-8741%2888%2990069-4%7C10.1016%2F0378-8741%2890%2990043-s%7C10.1016%2F0731-7085%2895%2901619-8%7C10.1016%2Fb978-0-12-395539-5.50005-8%7C10.1016%2Fj.bmc.2004.06.014%7C10.1016%2Fj.bmcl.2008.01.101%7C10.1016%2Fj.bmcl.2008.03.028%7C10.1016%2Fj.bmcl.2010.07.110%7C10.1016%2Fj.bmcl.2012.09.056%7C10.1016%2Fj.bse.2006.02.002%7C10.1016%2Fj.cbi.2006.08.003%7C10.1016%2Fj.cclet.2010.01.033%7C10.1016%2Fj.chroma.2014.10.058%7C10.1016%2Fj.fct.2010.01.017%7C10.1016%2Fj.fitote.2006.04.011%7C10.1016%2Fj.foodchem.2006.01.045%7C10.1016%2Fj.foodchem.2006.08.014%7C10.1016%2Fj.foodchem.2011.09.040%7C10.1016%2Fj.foodchem.2019.02.022%7C10.1016%2Fj.foodchem.2019.125649%7C10.1016%2Fj.ijfoodmicro.2008.10.017%7C10.1016%2Fj.jep.2015.02.044%7C10.1016%2Fj.jpba.2014.12.030%7C10.1016%2Fj.jpba.2019.03.056%7C10.1016%2Fj.jplph.2018.10.006%7C10.1016%2Fj.legalmed.2012.01.006%7C10.1016%2Fj.lfs.2005.05.095%7C10.1016%2Fj.lwt.2018.05.011%7C10.1016%2Fj.phytochem.2004.06.009%7C10.1016%2Fj.phytochem.2004.08.029%7C10.1016%2Fj.phytochem.2004.08.031%7C10.1016%2Fj.phytochem.2005.08.001%7C10.1016%2Fj.phytochem.2007.03.019%7C10.1016%2Fj.phytochem.2009.07.031%7C10.1016%2Fj.phytochem.2016.12.003%7C10.1016%2Fj.phytochem.2018.08.001%7C10.1016%2Fj.plaphy.2015.04.008%7C10.1016%2Fj.tet.2005.12.041%7C10.1016%2Fs0007-0785%2805%2980516-2%7C10.1016%2Fs0014-2999%2898%2900898-x%7C10.1016%2Fs0021-9673%2800%2900149-7%7C10.1016%2Fs0021-9673%2801%2901231-6%7C10.1016%2Fs0021-9673%2896%2900578-x%7C10.1016%2Fs0031-9422%2800%2900007-8&per-page=50&select=doi%2Ctitle%2Cabstract_inverted_index",
+      "retrievedUtc": "2026-12-27T21:13:22.767308+00:00",
+      "sha256": "ad2385c2bf2a7d97493480192c4d2387d6eee998d4905453ea1e7178440716bb",
+      "md5": "535f9c2b2118acb2eba3eded9a1bdde7",
+      "bytes": 19693
+    },
+    {
+      "file": "openalex-02.json",
+      "url": "https://api.openalex.org/works?filter=doi%3A10.1016%2Fs0031-9422%2800%2900416-7%7C10.1016%2Fs0031-9422%2800%2980486-0%7C10.1016%2Fs0031-9422%2800%2981073-0%7C10.1016%2Fs0031-9422%2800%2982932-5%7C10.1016%2Fs0031-9422%2800%2983650-x%7C10.1016%2Fs0031-9422%2800%2984044-3%7C10.1016%2Fs0031-9422%2800%2984129-1%7C10.1016%2Fs0031-9422%2800%2984813-x%7C10.1016%2Fs0031-9422%2800%2985491-6%7C10.1016%2Fs0031-9422%2800%2989563-1%7C10.1016%2Fs0031-9422%2800%2989724-1%7C10.1016%2Fs0031-9422%2800%2991470-5%7C10.1016%2Fs0031-9422%2800%2995152-5%7C10.1016%2Fs0031-9422%2800%2997987-1%7C10.1016%2Fs0031-9422%2801%2900415-0%7C10.1016%2Fs0031-9422%2802%2900142-5%7C10.1016%2Fs0031-9422%2802%2900376-x%7C10.1016%2Fs0031-9422%2802%2900618-0%7C10.1016%2Fs0031-9422%2803%2900158-4%7C10.1016%2Fs0031-9422%2803%2900294-2%7C10.1016%2Fs0031-9422%2803%2900461-8%7C10.1016%2Fs0031-9422%2896%2900443-8%7C10.1016%2Fs0031-9422%2896%2900534-1%7C10.1016%2Fs0031-9422%2896%2900843-6%7C10.1016%2Fs0031-9422%2897%2900288-4%7C10.1016%2Fs0031-9422%2898%2900072-7%7C10.1016%2Fs0031-9422%2898%2900172-1%7C10.1016%2Fs0031-9422%2898%2900305-7%7C10.1016%2Fs0031-9422%2898%2900471-3%7C10.1016%2Fs0031-9422%2898%2900486-5%7C10.1016%2Fs0031-9422%2898%2900618-9%7C10.1016%2Fs0031-9422%2899%2900141-7%7C10.1016%2Fs0040-4020%2801%2998305-x%7C10.1016%2Fs0040-4020%2897%2910365-9%7C10.1016%2Fs0040-4039%2800%2986236-x%7C10.1016%2Fs0176-1617%2811%2980612-7%7C10.1016%2Fs0278-6915%2899%2900019-8%7C10.1016%2Fs0308-8146%2899%2900099-0%7C10.1016%2Fs0367-326x%2800%2900142-8%7C10.1016%2Fs0925-5214%2802%2900250-8%7C10.1016%2Fs0968-0896%2800%2900225-x%7C10.1021%2Facs.jafc.5b02910%7C10.1021%2Facs.jafc.8b03600%7C10.1021%2Fjf00023a054%7C10.1021%2Fjf000404a%7C10.1021%2Fjf000549h%7C10.1021%2Fjf00093a051%7C10.1021%2Fjf001192k%7C10.1021%2Fjf00123a066%7C10.1021%2Fjf0104681&per-page=50&select=doi%2Ctitle%2Cabstract_inverted_index",
+      "retrievedUtc": "2026-12-27T21:13:22.762871+00:00",
+      "sha256": "978e2968f1f41cfa0edf63afe499025b94a555d9b24a91a9194661a363e3fceb",
+      "md5": "c2a8c94c123d068308f2faac590b7def",
+      "bytes": 33113
+    },
+    {
+      "file": "openalex-03.json",
+      "url": "https://api.openalex.org/works?filter=doi%3A10.1021%2Fjf011064b%7C10.1021%2Fjf0115138%7C10.1021%2Fjf0115894%7C10.1021%2Fjf020028p%7C10.1021%2Fjf0258712%7C10.1021%2Fjf030278l%7C10.1021%2Fjf0402633%7C10.1021%2Fjf0482461%7C10.1021%2Fjf0484069%7C10.1021%2Fjf052649z%7C10.1021%2Fjf063711a%7C10.1021%2Fjf203017f%7C10.1021%2Fjf5042728%7C10.1021%2Fjf60193a038%7C10.1021%2Fjf60214a042%7C10.1021%2Fjf60222a026%7C10.1021%2Fjf9601628%7C10.1021%2Fjf980405r%7C10.1021%2Fjf990761p%7C10.1021%2Fjf991020r%7C10.1021%2Fnp000061a%7C10.1021%2Fnp0105578%7C10.1021%2Fnp020608g%7C10.1021%2Fnp0500272%7C10.1021%2Fnp0580614%7C10.1021%2Fnp060046r%7C10.1021%2Fnp070454a%7C10.1021%2Fnp100150n%7C10.1021%2Fnp100783k%7C10.1021%2Fnp50004a009%7C10.1021%2Fnp50008a001%7C10.1021%2Fnp50017a019%7C10.1021%2Fnp50041a032%7C10.1021%2Fnp50057a005%7C10.1021%2Fnp50070a025%7C10.1021%2Fnp8000255%7C10.1021%2Fnp800380d%7C10.1021%2Fnp900067k%7C10.1021%2Fnp900305j%7C10.1021%2Fnp970156l%7C10.1021%2Fnp980566p%7C10.1034%2Fj.1399-3054.1990.790104.x%7C10.1039%2Fb301167d%7C10.1039%2Fc3an00016h%7C10.1039%2Fj39690000541%7C10.1039%2Fj39710002007%7C10.1039%2Fp19820001455%7C10.1055%2Fs-0028-1097667%7C10.1055%2Fs-0029-1185685%7C10.1055%2Fs-2003-38485&per-page=50&select=doi%2Ctitle%2Cabstract_inverted_index",
+      "retrievedUtc": "2026-12-27T21:13:23.627498+00:00",
+      "sha256": "e207deb330bf173d670f18655f5e248e119b87a7ff8d24ed154b208e8d36515f",
+      "md5": "4cef67d8183d8bf6c5144587b84fd349",
+      "bytes": 88379
+    },
+    {
+      "file": "openalex-04.json",
+      "url": "https://api.openalex.org/works?filter=doi%3A10.1055%2Fs-2005-837758%7C10.1055%2Fs-2006-951706%7C10.1055%2Fs-2006-957873%7C10.1055%2Fs-2006-959371%7C10.1055%2Fs-2006-959538%7C10.1055%2Fs-2006-960087%7C10.1055%2Fs-2006-962657%7C10.1055%2Fs-2007-969135%7C10.1055%2Fs-2007-969580%7C10.1055%2Fs-2007-969712%7C10.1055%2Fs-2007-969911%7C10.1071%2Fbt9680089%7C10.1074%2Fjbc.m411360200%7C10.1080%2F00021369.1978.10863028%7C10.1080%2F00021369.1986.10867638%7C10.1080%2F00021369.1987.10868496%7C10.1080%2F0972060x.2014.895210%7C10.1080%2F10412905.1990.9697878%7C10.1080%2F10412905.1993.9698216%7C10.1080%2F10412905.1995.9698515%7C10.1080%2F10575630008041237%7C10.1080%2F1071576021000006707%7C10.1080%2F10826079708005561%7C10.1093%2Fjaoac%2F66.4.867%7C10.1093%2Fpcp%2Fpcn150%7C10.1094%2Fmpmi-19-0998%7C10.1104%2Fpp.106.078428%7C10.1104%2Fpp.69.2.522%7C10.1104%2Fpp.86.4.1286%7C10.1104%2Fpp.93.1.20%7C10.1111%2Fj.1365-313x.2004.02187.x%7C10.1111%2Fj.1742-4658.2006.05446.x%7C10.1111%2Fj.1742-7843.2010.00653.x%7C10.1111%2Fj.2042-7158.1959.tb10444.x%7C10.1246%2Fbcsj.58.2673%7C10.1246%2Fbcsj.58.3112%7C10.1246%2Fcl.1987.987%7C10.1248%2Fcpb.21.1192%7C10.1248%2Fcpb.34.643%7C10.1248%2Fcpb.36.39%7C10.1248%2Fcpb.36.4769%7C10.1248%2Fcpb.37.1934%7C10.1248%2Fcpb.38.1218%7C10.1248%2Fcpb.41.2096%7C10.1248%2Fcpb.41.714%7C10.1248%2Fcpb.42.2452%7C10.1248%2Fcpb.51.1147%7C10.1248%2Fcpb.51.431%7C10.1248%2Fcpb.51.857%7C10.1248%2Fcpb.52.608&per-page=50&select=doi%2Ctitle%2Cabstract_inverted_index",
+      "retrievedUtc": "2026-12-27T21:13:23.766081+00:00",
+      "sha256": "e2091010a7b8c19ea49019793666cff9fdd27fa7d822ba56ec15c198535c2cac",
+      "md5": "39a382c4f0e669bae9d757825697585d",
+      "bytes": 87568
+    },
+    {
+      "file": "openalex-05.json",
+      "url": "https://api.openalex.org/works?filter=doi%3A10.1248%2Fcpb.53.694%7C10.1248%2Fcpb.55.571%7C10.1248%2Fcpb.56.1297%7C10.1248%2Fcpb.56.839%7C10.1248%2Fcpb.58.56%7C10.1248%2Fcpb.58.939%7C10.1248%2Fcpb.58.971%7C10.1248%2Fcpb.59.359%7C10.1248%2Fyakushi1947.106.10_894%7C10.1248%2Fyakushi1947.111.6_311%7C10.1248%2Fyakushi1947.116.2_138%7C10.1271%2Fbbb.80373%7C10.1271%2Fbbb.80832%7C10.1271%2Fbbb1961.49.909%7C10.1271%2Fbbb1961.51.1449%7C10.1271%2Fnogeikagaku1924.61.1119%7C10.1351%2Fpac199466102327%7C10.1371%2Fjournal.pone.0096214%7C10.1515%2Fznc-1983-3-407%7C10.1556%2Faalim.29.2000.1.5%7C10.21608%2Fbfsa.1985.75705%7C10.3109%2F13880209309082938%7C10.3136%2Ffstr.7.200%7C10.3390%2Fmetabo4030599%7C10.3390%2Fmolecules22071114%7C10.3390%2Fmolecules24050928%7C10.3390%2Fmolecules24213958%7C10.3390%2Fmolecules24234322%7C10.3724%2Fsp.j.1238.2012.00106%7C10.38212%2F2224-6614.2818%7C10.3891%2Facta.chem.scand.24-1262%7C10.4038%2Fjnsfsr.v19i2.8157%7C10.4268%2Fcjcmm20142423%7C10.5142%2Fjgr.2012.36.1.1%7C10.5897%2Fjmpr11.972%7C10.5962%2Fbhl.title.108605&per-page=50&select=doi%2Ctitle%2Cabstract_inverted_index",
+      "retrievedUtc": "2026-12-27T21:13:23.707629+00:00",
+      "sha256": "8d01ab0ffbb9035f756f13e7128ff64714e0911e9383db2262dd527affbfc51d",
+      "md5": "121cb37b501e35ad634dd5e6ca8196b1",
+      "bytes": 66544
+    },
+    {
+      "file": "europepmc-00.json",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1002%2F%28sici%291099-1026%28199707%2912%3A4%3C285%3A%3Aaid-ffj649%3E3.0.co%3B2-w%22+OR+DOI%3A%2210.1002%2F%28sici%291099-1573%28199702%2911%3A1%3C22%3A%3Aaid-ptr951%3E3.0.co%3B2-3%22+OR+DOI%3A%2210.1002%2F1099-1565%28200011%2F12%2911%3A6%3C387%3A%3Aaid-pca541%3E3.0.co%3B2-g%22+OR+DOI%3A%2210.1002%2Fchin.197118330%22+OR+DOI%3A%2210.1002%2Fchin.198107333%22+OR+DOI%3A%2210.1002%2Fchin.200313173%22+OR+DOI%3A%2210.1002%2Fchin.200401163%22+OR+DOI%3A%2210.1002%2Fffj.1058%22+OR+DOI%3A%2210.1002%2Fffj.1187%22+OR+DOI%3A%2210.1002%2Fjlac.19576030117%22+OR+DOI%3A%2210.1002%2Fjsfa.8889%22+OR+DOI%3A%2210.1002%2Fjssc.200500003%22+OR+DOI%3A%2210.1002%2Fjssc.200800253%22+OR+DOI%3A%2210.1002%2Fpca.2396%22+OR+DOI%3A%2210.1002%2Fpca.2407%22+OR+DOI%3A%2210.1002%2Fpca.2800030306%22+OR+DOI%3A%2210.1002%2Frcm.4195%22+OR+DOI%3A%2210.1002%2Ftox.20737%22+OR+DOI%3A%2210.1006%2Fjfca.2000.0968%22+OR+DOI%3A%2210.1007%2Fbf00055511%22+OR+DOI%3A%2210.1007%2Fbf00391272%22+OR+DOI%3A%2210.1007%2Fbf00570721%22+OR+DOI%3A%2210.1007%2Fbf00579167%22+OR+DOI%3A%2210.1007%2Fbf00579510%22+OR+DOI%3A%2210.1007%2Fbf00598369%22&resultType=core&format=json&pageSize=100",
+      "retrievedUtc": "2026-12-27T21:13:26.063114+00:00",
+      "sha256": "bcb382d4da7c5aaaacbd6a8417015413cd7247821a382ae021ff645a534a3414",
+      "md5": "f2264eb0188745cf17c503562f46e13e",
+      "bytes": 55273
+    },
+    {
+      "file": "europepmc-01.json",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1007%2Fbf00598758%22+OR+DOI%3A%2210.1007%2Fbf00630114%22+OR+DOI%3A%2210.1007%2Fbf02329609%22+OR+DOI%3A%2210.1007%2Fbf02854349%22+OR+DOI%3A%2210.1007%2Fbf02941807%22+OR+DOI%3A%2210.1007%2Fs00044-012-0397-z%22+OR+DOI%3A%2210.1007%2Fs00216-002-1300-4%22+OR+DOI%3A%2210.1007%2Fs00217-004-0938-x%22+OR+DOI%3A%2210.1007%2Fs00217-018-3201-6%22+OR+DOI%3A%2210.1007%2Fs10600-010-9479-7%22+OR+DOI%3A%2210.1007%2Fs10600-011-9921-5%22+OR+DOI%3A%2210.1007%2Fs10753-013-9695-y%22+OR+DOI%3A%2210.1007%2Fs11104-010-0583-z%22+OR+DOI%3A%2210.1007%2Fs11418-006-0015-9%22+OR+DOI%3A%2210.1007%2Fs11418-007-0159-2%22+OR+DOI%3A%2210.1007%2Fs11418-007-0175-2%22+OR+DOI%3A%2210.1016%2F0021-9673%2894%2989051-x%22+OR+DOI%3A%2210.1016%2F0031-9422%2875%2985347-7%22+OR+DOI%3A%2210.1016%2F0031-9422%2888%2980803-3%22+OR+DOI%3A%2210.1016%2F0031-9422%2889%2980140-2%22+OR+DOI%3A%2210.1016%2F0031-9422%2891%2984209-b%22+OR+DOI%3A%2210.1016%2F0031-9422%2891%2984210-j%22+OR+DOI%3A%2210.1016%2F0031-9422%2891%2985284-7%22+OR+DOI%3A%2210.1016%2F0031-9422%2892%2980055-j%22+OR+DOI%3A%2210.1016%2F0031-9422%2893%2985237-l%22&resultType=core&format=json&pageSize=100",
+      "retrievedUtc": "2026-12-27T21:13:24.744604+00:00",
+      "sha256": "fdafeafaa9c55062f15fba30d39f5b6213cb3d85f63ef64f7ea1c2fe8ef8fc90",
+      "md5": "2c807e3d891dc37822b634408fc65837",
+      "bytes": 17685
+    },
+    {
+      "file": "europepmc-02.json",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1016%2F0031-9422%2894%2900917-i%22+OR+DOI%3A%2210.1016%2F0031-9422%2895%2900558-7%22+OR+DOI%3A%2210.1016%2F0040-4039%2894%2988287-8%22+OR+DOI%3A%2210.1016%2F0091-3057%2891%2990348-6%22+OR+DOI%3A%2210.1016%2F0305-1978%2888%2990095-6%22+OR+DOI%3A%2210.1016%2F0378-8741%2888%2990047-5%22+OR+DOI%3A%2210.1016%2F0378-8741%2888%2990069-4%22+OR+DOI%3A%2210.1016%2F0378-8741%2890%2990043-s%22+OR+DOI%3A%2210.1016%2F0731-7085%2895%2901619-8%22+OR+DOI%3A%2210.1016%2Fb978-0-12-395539-5.50005-8%22+OR+DOI%3A%2210.1016%2Fj.bmc.2004.06.014%22+OR+DOI%3A%2210.1016%2Fj.bmcl.2008.01.101%22+OR+DOI%3A%2210.1016%2Fj.bmcl.2008.03.028%22+OR+DOI%3A%2210.1016%2Fj.bmcl.2010.07.110%22+OR+DOI%3A%2210.1016%2Fj.bmcl.2012.09.056%22+OR+DOI%3A%2210.1016%2Fj.bse.2006.02.002%22+OR+DOI%3A%2210.1016%2Fj.cbi.2006.08.003%22+OR+DOI%3A%2210.1016%2Fj.cclet.2010.01.033%22+OR+DOI%3A%2210.1016%2Fj.chroma.2014.10.058%22+OR+DOI%3A%2210.1016%2Fj.fct.2010.01.017%22+OR+DOI%3A%2210.1016%2Fj.fitote.2006.04.011%22+OR+DOI%3A%2210.1016%2Fj.foodchem.2006.01.045%22+OR+DOI%3A%2210.1016%2Fj.foodchem.2006.08.014%22+OR+DOI%3A%2210.1016%2Fj.foodchem.2011.09.040%22+OR+DOI%3A%2210.1016%2Fj.foodchem.2019.02.022%22&resultType=core&format=json&pageSize=100",
+      "retrievedUtc": "2026-12-27T21:13:25.285002+00:00",
+      "sha256": "b828746ee307debaf463f54bf3709fca8d5a6ee0c975e882c92ab554df144af2",
+      "md5": "e06bfdbc24733609bdb4b1065b90c2c3",
+      "bytes": 85136
+    },
+    {
+      "file": "europepmc-03.json",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1016%2Fj.foodchem.2019.125649%22+OR+DOI%3A%2210.1016%2Fj.ijfoodmicro.2008.10.017%22+OR+DOI%3A%2210.1016%2Fj.jep.2015.02.044%22+OR+DOI%3A%2210.1016%2Fj.jpba.2014.12.030%22+OR+DOI%3A%2210.1016%2Fj.jpba.2019.03.056%22+OR+DOI%3A%2210.1016%2Fj.jplph.2018.10.006%22+OR+DOI%3A%2210.1016%2Fj.legalmed.2012.01.006%22+OR+DOI%3A%2210.1016%2Fj.lfs.2005.05.095%22+OR+DOI%3A%2210.1016%2Fj.lwt.2018.05.011%22+OR+DOI%3A%2210.1016%2Fj.phytochem.2004.06.009%22+OR+DOI%3A%2210.1016%2Fj.phytochem.2004.08.029%22+OR+DOI%3A%2210.1016%2Fj.phytochem.2004.08.031%22+OR+DOI%3A%2210.1016%2Fj.phytochem.2005.08.001%22+OR+DOI%3A%2210.1016%2Fj.phytochem.2007.03.019%22+OR+DOI%3A%2210.1016%2Fj.phytochem.2009.07.031%22+OR+DOI%3A%2210.1016%2Fj.phytochem.2016.12.003%22+OR+DOI%3A%2210.1016%2Fj.phytochem.2018.08.001%22+OR+DOI%3A%2210.1016%2Fj.plaphy.2015.04.008%22+OR+DOI%3A%2210.1016%2Fj.tet.2005.12.041%22+OR+DOI%3A%2210.1016%2Fs0007-0785%2805%2980516-2%22+OR+DOI%3A%2210.1016%2Fs0014-2999%2898%2900898-x%22+OR+DOI%3A%2210.1016%2Fs0021-9673%2800%2900149-7%22+OR+DOI%3A%2210.1016%2Fs0021-9673%2801%2901231-6%22+OR+DOI%3A%2210.1016%2Fs0021-9673%2896%2900578-x%22+OR+DOI%3A%2210.1016%2Fs0031-9422%2800%2900007-8%22&resultType=core&format=json&pageSize=100",
+      "retrievedUtc": "2026-12-27T21:13:26.826857+00:00",
+      "sha256": "a1ceb342859fb0cfe117f4500fcec4392f49046bbd02cb71fd38254a7f997b4c",
+      "md5": "25ab811de5e848f3a02e817be840041e",
+      "bytes": 138445
+    },
+    {
+      "file": "europepmc-04.json",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1016%2Fs0031-9422%2800%2900416-7%22+OR+DOI%3A%2210.1016%2Fs0031-9422%2800%2980486-0%22+OR+DOI%3A%2210.1016%2Fs0031-9422%2800%2981073-0%22+OR+DOI%3A%2210.1016%2Fs0031-9422%2800%2982932-5%22+OR+DOI%3A%2210.1016%2Fs0031-9422%2800%2983650-x%22+OR+DOI%3A%2210.1016%2Fs0031-9422%2800%2984044-3%22+OR+DOI%3A%2210.1016%2Fs0031-9422%2800%2984129-1%22+OR+DOI%3A%2210.1016%2Fs0031-9422%2800%2984813-x%22+OR+DOI%3A%2210.1016%2Fs0031-9422%2800%2985491-6%22+OR+DOI%3A%2210.1016%2Fs0031-9422%2800%2989563-1%22+OR+DOI%3A%2210.1016%2Fs0031-9422%2800%2989724-1%22+OR+DOI%3A%2210.1016%2Fs0031-9422%2800%2991470-5%22+OR+DOI%3A%2210.1016%2Fs0031-9422%2800%2995152-5%22+OR+DOI%3A%2210.1016%2Fs0031-9422%2800%2997987-1%22+OR+DOI%3A%2210.1016%2Fs0031-9422%2801%2900415-0%22+OR+DOI%3A%2210.1016%2Fs0031-9422%2802%2900142-5%22+OR+DOI%3A%2210.1016%2Fs0031-9422%2802%2900376-x%22+OR+DOI%3A%2210.1016%2Fs0031-9422%2802%2900618-0%22+OR+DOI%3A%2210.1016%2Fs0031-9422%2803%2900158-4%22+OR+DOI%3A%2210.1016%2Fs0031-9422%2803%2900294-2%22+OR+DOI%3A%2210.1016%2Fs0031-9422%2803%2900461-8%22+OR+DOI%3A%2210.1016%2Fs0031-9422%2896%2900443-8%22+OR+DOI%3A%2210.1016%2Fs0031-9422%2896%2900534-1%22+OR+DOI%3A%2210.1016%2Fs0031-9422%2896%2900843-6%22+OR+DOI%3A%2210.1016%2Fs0031-9422%2897%2900288-4%22&resultType=core&format=json&pageSize=100",
+      "retrievedUtc": "2026-12-27T21:13:26.560664+00:00",
+      "sha256": "9dcee3d5888597f154531679a087086377238c8551cad1dd57a6e08fdc7eb541",
+      "md5": "f550e98b8357f61010a97b8bea4493c2",
+      "bytes": 37851
+    },
+    {
+      "file": "europepmc-05.json",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1016%2Fs0031-9422%2898%2900072-7%22+OR+DOI%3A%2210.1016%2Fs0031-9422%2898%2900172-1%22+OR+DOI%3A%2210.1016%2Fs0031-9422%2898%2900305-7%22+OR+DOI%3A%2210.1016%2Fs0031-9422%2898%2900471-3%22+OR+DOI%3A%2210.1016%2Fs0031-9422%2898%2900486-5%22+OR+DOI%3A%2210.1016%2Fs0031-9422%2898%2900618-9%22+OR+DOI%3A%2210.1016%2Fs0031-9422%2899%2900141-7%22+OR+DOI%3A%2210.1016%2Fs0040-4020%2801%2998305-x%22+OR+DOI%3A%2210.1016%2Fs0040-4020%2897%2910365-9%22+OR+DOI%3A%2210.1016%2Fs0040-4039%2800%2986236-x%22+OR+DOI%3A%2210.1016%2Fs0176-1617%2811%2980612-7%22+OR+DOI%3A%2210.1016%2Fs0278-6915%2899%2900019-8%22+OR+DOI%3A%2210.1016%2Fs0308-8146%2899%2900099-0%22+OR+DOI%3A%2210.1016%2Fs0367-326x%2800%2900142-8%22+OR+DOI%3A%2210.1016%2Fs0925-5214%2802%2900250-8%22+OR+DOI%3A%2210.1016%2Fs0968-0896%2800%2900225-x%22+OR+DOI%3A%2210.1021%2Facs.jafc.5b02910%22+OR+DOI%3A%2210.1021%2Facs.jafc.8b03600%22+OR+DOI%3A%2210.1021%2Fjf00023a054%22+OR+DOI%3A%2210.1021%2Fjf000404a%22+OR+DOI%3A%2210.1021%2Fjf000549h%22+OR+DOI%3A%2210.1021%2Fjf00093a051%22+OR+DOI%3A%2210.1021%2Fjf001192k%22+OR+DOI%3A%2210.1021%2Fjf00123a066%22+OR+DOI%3A%2210.1021%2Fjf0104681%22&resultType=core&format=json&pageSize=100",
+      "retrievedUtc": "2026-12-27T21:13:27.691438+00:00",
+      "sha256": "876ec85194e3d0191c6deacd6f17bd802810127cb41b313434336a099b5d4e34",
+      "md5": "e5f9391f5b240396e5b9ef4896960f45",
+      "bytes": 72820
+    },
+    {
+      "file": "europepmc-06.json",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1021%2Fjf011064b%22+OR+DOI%3A%2210.1021%2Fjf0115138%22+OR+DOI%3A%2210.1021%2Fjf0115894%22+OR+DOI%3A%2210.1021%2Fjf020028p%22+OR+DOI%3A%2210.1021%2Fjf0258712%22+OR+DOI%3A%2210.1021%2Fjf030278l%22+OR+DOI%3A%2210.1021%2Fjf0402633%22+OR+DOI%3A%2210.1021%2Fjf0482461%22+OR+DOI%3A%2210.1021%2Fjf0484069%22+OR+DOI%3A%2210.1021%2Fjf052649z%22+OR+DOI%3A%2210.1021%2Fjf063711a%22+OR+DOI%3A%2210.1021%2Fjf203017f%22+OR+DOI%3A%2210.1021%2Fjf5042728%22+OR+DOI%3A%2210.1021%2Fjf60193a038%22+OR+DOI%3A%2210.1021%2Fjf60214a042%22+OR+DOI%3A%2210.1021%2Fjf60222a026%22+OR+DOI%3A%2210.1021%2Fjf9601628%22+OR+DOI%3A%2210.1021%2Fjf980405r%22+OR+DOI%3A%2210.1021%2Fjf990761p%22+OR+DOI%3A%2210.1021%2Fjf991020r%22+OR+DOI%3A%2210.1021%2Fnp000061a%22+OR+DOI%3A%2210.1021%2Fnp0105578%22+OR+DOI%3A%2210.1021%2Fnp020608g%22+OR+DOI%3A%2210.1021%2Fnp0500272%22+OR+DOI%3A%2210.1021%2Fnp0580614%22&resultType=core&format=json&pageSize=100",
+      "retrievedUtc": "2026-12-27T21:13:28.174834+00:00",
+      "sha256": "5740853bd65189e424c258f5ae5a025514defe633f47ff7fb221b2230d5992a5",
+      "md5": "9250f73bb6f58a83b162a8623333834a",
+      "bytes": 118418
+    },
+    {
+      "file": "europepmc-07.json",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1021%2Fnp060046r%22+OR+DOI%3A%2210.1021%2Fnp070454a%22+OR+DOI%3A%2210.1021%2Fnp100150n%22+OR+DOI%3A%2210.1021%2Fnp100783k%22+OR+DOI%3A%2210.1021%2Fnp50004a009%22+OR+DOI%3A%2210.1021%2Fnp50008a001%22+OR+DOI%3A%2210.1021%2Fnp50017a019%22+OR+DOI%3A%2210.1021%2Fnp50041a032%22+OR+DOI%3A%2210.1021%2Fnp50057a005%22+OR+DOI%3A%2210.1021%2Fnp50070a025%22+OR+DOI%3A%2210.1021%2Fnp8000255%22+OR+DOI%3A%2210.1021%2Fnp800380d%22+OR+DOI%3A%2210.1021%2Fnp900067k%22+OR+DOI%3A%2210.1021%2Fnp900305j%22+OR+DOI%3A%2210.1021%2Fnp970156l%22+OR+DOI%3A%2210.1021%2Fnp980566p%22+OR+DOI%3A%2210.1034%2Fj.1399-3054.1990.790104.x%22+OR+DOI%3A%2210.1039%2Fb301167d%22+OR+DOI%3A%2210.1039%2Fc3an00016h%22+OR+DOI%3A%2210.1039%2Fj39690000541%22+OR+DOI%3A%2210.1039%2Fj39710002007%22+OR+DOI%3A%2210.1039%2Fp19820001455%22+OR+DOI%3A%2210.1055%2Fs-0028-1097667%22+OR+DOI%3A%2210.1055%2Fs-0029-1185685%22+OR+DOI%3A%2210.1055%2Fs-2003-38485%22&resultType=core&format=json&pageSize=100",
+      "retrievedUtc": "2026-12-27T21:13:28.523200+00:00",
+      "sha256": "f58d7d413fdeaac4ad29040bb218ec26e1c02392ffd0b032f4366a085183f6d4",
+      "md5": "20e564e58702135e44850e23f240ba88",
+      "bytes": 85689
+    },
+    {
+      "file": "europepmc-08.json",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1055%2Fs-2005-837758%22+OR+DOI%3A%2210.1055%2Fs-2006-951706%22+OR+DOI%3A%2210.1055%2Fs-2006-957873%22+OR+DOI%3A%2210.1055%2Fs-2006-959371%22+OR+DOI%3A%2210.1055%2Fs-2006-959538%22+OR+DOI%3A%2210.1055%2Fs-2006-960087%22+OR+DOI%3A%2210.1055%2Fs-2006-962657%22+OR+DOI%3A%2210.1055%2Fs-2007-969135%22+OR+DOI%3A%2210.1055%2Fs-2007-969580%22+OR+DOI%3A%2210.1055%2Fs-2007-969712%22+OR+DOI%3A%2210.1055%2Fs-2007-969911%22+OR+DOI%3A%2210.1071%2Fbt9680089%22+OR+DOI%3A%2210.1074%2Fjbc.m411360200%22+OR+DOI%3A%2210.1080%2F00021369.1978.10863028%22+OR+DOI%3A%2210.1080%2F00021369.1986.10867638%22+OR+DOI%3A%2210.1080%2F00021369.1987.10868496%22+OR+DOI%3A%2210.1080%2F0972060x.2014.895210%22+OR+DOI%3A%2210.1080%2F10412905.1990.9697878%22+OR+DOI%3A%2210.1080%2F10412905.1993.9698216%22+OR+DOI%3A%2210.1080%2F10412905.1995.9698515%22+OR+DOI%3A%2210.1080%2F10575630008041237%22+OR+DOI%3A%2210.1080%2F1071576021000006707%22+OR+DOI%3A%2210.1080%2F10826079708005561%22+OR+DOI%3A%2210.1093%2Fjaoac%2F66.4.867%22+OR+DOI%3A%2210.1093%2Fpcp%2Fpcn150%22&resultType=core&format=json&pageSize=100",
+      "retrievedUtc": "2026-12-27T21:13:29.273017+00:00",
+      "sha256": "edec0d2a2a9f29a0c1bd00c5110042f2839a025746eccb86392fb597e1f190e5",
+      "md5": "18323abd9fe2db43332bb29ebb0b7c64",
+      "bytes": 69130
+    },
+    {
+      "file": "europepmc-09.json",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1094%2Fmpmi-19-0998%22+OR+DOI%3A%2210.1104%2Fpp.106.078428%22+OR+DOI%3A%2210.1104%2Fpp.69.2.522%22+OR+DOI%3A%2210.1104%2Fpp.86.4.1286%22+OR+DOI%3A%2210.1104%2Fpp.93.1.20%22+OR+DOI%3A%2210.1111%2Fj.1365-313x.2004.02187.x%22+OR+DOI%3A%2210.1111%2Fj.1742-4658.2006.05446.x%22+OR+DOI%3A%2210.1111%2Fj.1742-7843.2010.00653.x%22+OR+DOI%3A%2210.1111%2Fj.2042-7158.1959.tb10444.x%22+OR+DOI%3A%2210.1246%2Fbcsj.58.2673%22+OR+DOI%3A%2210.1246%2Fbcsj.58.3112%22+OR+DOI%3A%2210.1246%2Fcl.1987.987%22+OR+DOI%3A%2210.1248%2Fcpb.21.1192%22+OR+DOI%3A%2210.1248%2Fcpb.34.643%22+OR+DOI%3A%2210.1248%2Fcpb.36.39%22+OR+DOI%3A%2210.1248%2Fcpb.36.4769%22+OR+DOI%3A%2210.1248%2Fcpb.37.1934%22+OR+DOI%3A%2210.1248%2Fcpb.38.1218%22+OR+DOI%3A%2210.1248%2Fcpb.41.2096%22+OR+DOI%3A%2210.1248%2Fcpb.41.714%22+OR+DOI%3A%2210.1248%2Fcpb.42.2452%22+OR+DOI%3A%2210.1248%2Fcpb.51.1147%22+OR+DOI%3A%2210.1248%2Fcpb.51.431%22+OR+DOI%3A%2210.1248%2Fcpb.51.857%22+OR+DOI%3A%2210.1248%2Fcpb.52.608%22&resultType=core&format=json&pageSize=100",
+      "retrievedUtc": "2026-12-27T21:13:29.646011+00:00",
+      "sha256": "cb0cd9dfda0ca23ce9034c3e93be7938f2c1ab4a835348f8c451935189f3f2ac",
+      "md5": "d49cbfb41d12e0e014489c738e21fa34",
+      "bytes": 68534
+    },
+    {
+      "file": "europepmc-10.json",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1248%2Fcpb.53.694%22+OR+DOI%3A%2210.1248%2Fcpb.55.571%22+OR+DOI%3A%2210.1248%2Fcpb.56.1297%22+OR+DOI%3A%2210.1248%2Fcpb.56.839%22+OR+DOI%3A%2210.1248%2Fcpb.58.56%22+OR+DOI%3A%2210.1248%2Fcpb.58.939%22+OR+DOI%3A%2210.1248%2Fcpb.58.971%22+OR+DOI%3A%2210.1248%2Fcpb.59.359%22+OR+DOI%3A%2210.1248%2Fyakushi1947.106.10_894%22+OR+DOI%3A%2210.1248%2Fyakushi1947.111.6_311%22+OR+DOI%3A%2210.1248%2Fyakushi1947.116.2_138%22+OR+DOI%3A%2210.1271%2Fbbb.80373%22+OR+DOI%3A%2210.1271%2Fbbb.80832%22+OR+DOI%3A%2210.1271%2Fbbb1961.49.909%22+OR+DOI%3A%2210.1271%2Fbbb1961.51.1449%22+OR+DOI%3A%2210.1271%2Fnogeikagaku1924.61.1119%22+OR+DOI%3A%2210.1351%2Fpac199466102327%22+OR+DOI%3A%2210.1371%2Fjournal.pone.0096214%22+OR+DOI%3A%2210.1515%2Fznc-1983-3-407%22+OR+DOI%3A%2210.1556%2Faalim.29.2000.1.5%22+OR+DOI%3A%2210.21608%2Fbfsa.1985.75705%22+OR+DOI%3A%2210.3109%2F13880209309082938%22+OR+DOI%3A%2210.3136%2Ffstr.7.200%22+OR+DOI%3A%2210.3390%2Fmetabo4030599%22+OR+DOI%3A%2210.3390%2Fmolecules22071114%22&resultType=core&format=json&pageSize=100",
+      "retrievedUtc": "2026-12-27T21:13:29.968679+00:00",
+      "sha256": "dca59e63c6fb16217808c3f9caa2fb79923d2cc2da354a5e9b647b70ae021ab4",
+      "md5": "4b4d6d222a63551fa4f0110c367bd9d2",
+      "bytes": 88083
+    },
+    {
+      "file": "europepmc-11.json",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.3390%2Fmolecules24050928%22+OR+DOI%3A%2210.3390%2Fmolecules24213958%22+OR+DOI%3A%2210.3390%2Fmolecules24234322%22+OR+DOI%3A%2210.3724%2Fsp.j.1238.2012.00106%22+OR+DOI%3A%2210.38212%2F2224-6614.2818%22+OR+DOI%3A%2210.3891%2Facta.chem.scand.24-1262%22+OR+DOI%3A%2210.4038%2Fjnsfsr.v19i2.8157%22+OR+DOI%3A%2210.4268%2Fcjcmm20142423%22+OR+DOI%3A%2210.5142%2Fjgr.2012.36.1.1%22+OR+DOI%3A%2210.5897%2Fjmpr11.972%22+OR+DOI%3A%2210.5962%2Fbhl.title.108605%22&resultType=core&format=json&pageSize=100",
+      "retrievedUtc": "2026-12-27T21:13:30.546634+00:00",
+      "sha256": "e142ff4f667f8951dd8f09d5395dbc850f843a31ce6094bcd81d2f21610d91ab",
+      "md5": "874b47cabb66223fdb7ee103af361231",
+      "bytes": 42318
+    }
+  ]
+}

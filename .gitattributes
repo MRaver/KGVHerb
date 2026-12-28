@@ -1,0 +1,11 @@
+# Provenance in this repo is a SHA-256 over exact bytes, so git must not rewrite them.
+# Without this file no clone was reproducible: core.autocrlf=true changed src/VHO.owl,
+# and autocrlf=false changed the manifests (written with CRLF on Windows).
+
+# Code and documents: LF in the repo and in every checkout.
+* text=auto eol=lf
+
+# Hashed or generated data: stored and checked out byte for byte.
+src/VHO.owl -text
+data/** -text
+docs/phase2b_offline/** -text

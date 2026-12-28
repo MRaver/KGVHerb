@@ -13,6 +13,7 @@ from vietherb_ontology.neo4j_io import (
     check_payloads, write_terms, write_triples, export_snapshot)
 
 ROOT=Path(__file__).parents[1]
+ONTOLOGY=ROOT/'src'/'VHO.owl'
 FIXTURE='''@prefix t: <urn:test:> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
@@ -63,16 +64,16 @@ class PipelineTests(unittest.TestCase):
 
     def test_source_hash_rejected(self):
         with self.assertRaises(IntegrityError):
-            parse_source(ROOT/'VHO.owl','0'*64)
+            parse_source(ONTOLOGY,'0'*64)
 
     def test_baseline_roundtrip_and_counts(self):
-        graph,manifest=parse_source(ROOT/'VHO.owl',BASELINE_SHA256)
+        graph,manifest=parse_source(ONTOLOGY,BASELINE_SHA256)
         terms,triples=encode_graph(graph)
         self.assertEqual(len(triples),2646)
         self.assertEqual(sum(t['kind']=='iri' for t in terms),1288)
         self.assertEqual(sum(t['kind']=='literal' for t in terms),97)
         self.assertTrue(validate_roundtrip(graph,export_rows(terms,triples))[0]['passed'])
-        self.assertEqual(manifest,parse_source(ROOT/'VHO.owl',BASELINE_SHA256)[1])
+        self.assertEqual(manifest,parse_source(ONTOLOGY,BASELINE_SHA256)[1])
 
     def test_batches_deterministic_and_bounded(self):
         batches=plan_batches(self.terms,max_rows=2,max_bytes=1500)
@@ -125,7 +126,7 @@ class AdapterTests(unittest.TestCase):
     def test_writer_full_flow_with_session_double(self):
         from test_blockers import FakeDriver
         from vietherb_ontology.import_plan import build_plan
-        plan=build_plan(ROOT/'VHO.owl',expected_sha256=BASELINE_SHA256)
+        plan=build_plan(ONTOLOGY,expected_sha256=BASELINE_SHA256)
         driver=FakeDriver()
         writer=Neo4jWriter(driver,database='vietherb-test',enabled=True)
         self.assertTrue(writer.import_plan(plan,run_id='run1')['passed'])

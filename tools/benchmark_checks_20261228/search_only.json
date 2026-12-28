@@ -1,0 +1,32 @@
+{
+  "recorded": {
+    "pairs": 1322,
+    "ruleSaysYes": 1.0,
+    "asked": 1000,
+    "bm25FindsATextWithBoth": {
+      "1": 0.781,
+      "5": 0.886,
+      "10": 0.907
+    }
+  },
+  "silent": {
+    "pairs": 7318,
+    "ruleSaysYes": 0.0036,
+    "asked": 1000
+  },
+  "unrecorded": {
+    "pairs": 459,
+    "ruleSaysYes": 1.0,
+    "asked": 459,
+    "bm25FindsATextWithBoth": {
+      "1": 0.634,
+      "5": 0.749,
+      "10": 0.797
+    }
+  },
+  "aucOfTheBestScore": {
+    "silent": 0.718,
+    "unrecorded": 0.697
+  },
+  "texts": 5135
+}

@@ -1,0 +1,98 @@
+{
+  "inputs": {
+    "layer2Plan": "f142415b65fe516c95c256f2d99bfc4c579976044f815335cfc2a8303ad853a8",
+    "firstRanksOfEachPool": null,
+    "ontologySha256": "2f7083f9fc1758edfadd45bf3b721661c585f1c2d3c750d509d94af78976aa73",
+    "pilotPapersSha256": "cce71c46c9574bd23858e80d03794b280a41f9af001462b4bfcf69c487fdc3b5"
+  },
+  "types": {
+    "G1a": {
+      "candidates": 7690,
+      "settled": 3107,
+      "settledWithShortNames": 967,
+      "subjects": 185,
+      "guessScore": 0.03,
+      "meanAnswerSize": [
+        4.2,
+        3.3
+      ]
+    },
+    "G1b": {
+      "candidates": 4045,
+      "settled": 753,
+      "settledWithShortNames": 333,
+      "subjects": 146,
+      "guessScore": 0.42,
+      "meanAnswerSize": [
+        4.1,
+        2.6
+      ]
+    },
+    "G1c": {
+      "candidates": 885,
+      "settled": 211,
+      "settledWithShortNames": 69,
+      "subjects": 53,
+      "guessScore": 0.33,
+      "meanAnswerSize": [
+        4.8,
+        2.8
+      ]
+    },
+    "G2": {
+      "candidates": 2372,
+      "settled": 777,
+      "settledWithShortNames": 777,
+      "subjects": 777,
+      "guessScore": 0.03,
+      "meanAnswerSize": [
+        2.7,
+        2.4
+      ]
+    },
+    "G3": {
+      "candidates": 3342,
+      "settled": 813,
+      "settledWithShortNames": 757,
+      "subjects": 103,
+      "guessScore": 0.38,
+      "meanAnswerSize": [
+        1.7,
+        1.4
+      ]
+    },
+    "G4": {
+      "candidates": 1082,
+      "settled": 323,
+      "settledWithShortNames": 323,
+      "subjects": 318,
+      "guessScore": 0.29,
+      "meanAnswerSize": [
+        2.6,
+        2.3
+      ]
+    },
+    "G5": {
+      "candidates": 2299,
+      "settled": 134,
+      "settledWithShortNames": 134,
+      "subjects": 98,
+      "guessScore": 0.26,
+      "meanAnswerSize": [
+        12.7,
+        8.4
+      ]
+    },
+    "G6": {
+      "candidates": 6800,
+      "settled": 2214,
+      "settledWithShortNames": 706,
+      "subjects": 125,
+      "guessScore": 0.05,
+      "meanAnswerSize": [
+        5.7,
+        4.2
+      ]
+    }
+  }
+}
