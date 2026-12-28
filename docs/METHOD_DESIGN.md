@@ -181,6 +181,7 @@ Các điểm này quyết tạm theo đề xuất để làm tiếp. Người d�
 | So hệ với nhãn của người đọc, trên từng bài | Xong: `vietherb_graphrag.compare_labels` |
 | Nhóm G: prompt lập kế hoạch, code chạy kế hoạch, hai mốc so sánh | Xong: `vietherb_graphrag.lists` và `vietherb_graphrag.lookup`, xem mục 11 |
 | Nhóm G: text-to-Cypher | Có prompt (`list-cypher`) và code chạy câu Cypher: `vietherb_graphrag.cypher`. Chưa nạp đồ thị phẳng, chưa có điểm |
+| Câu liệt kê có bản ghi trích dẫn nhầm (đề xuất thêm) | Có code và 33 câu thử: `vietherb_graphrag.cited`, `vietherb_graphrag.citations`, xem mục 12. Chưa có điểm |
 | Nhóm K1: câu mà KG không ghi | Đã rút 30 câu: `vietherb_benchmark.refusals`. Chưa chạy hệ nào |
 
 Tên và nhóm hợp chất đã có trong Neo4j từ 2026-12-29 ([KG_LAYER2_SCHEMA.md](KG_LAYER2_SCHEMA.md), mục 5b). Còn một việc phải xin phép vì có ghi vào Neo4j: tạo bản đồ thị phẳng cho text-to-Cypher.
@@ -267,3 +268,40 @@ Có 6 mục mà gần hết các model đều khác người đọc. Người g�
 **Vì sao nhóm này cần đồ thị:** đáp án của 72 câu có 287 mục. Chỉ 82 mục (29%) được một tóm tắt nêu cùng với cây.
 
 **Điều phải nhớ khi đọc điểm:** câu hỏi sinh từ mẫu, và ví dụ trong prompt lập kế hoạch có cùng dạng với G6. Điểm cao của `list-graph` trên câu mẫu chưa nói gì về câu do người viết lại.
+
+## 12. Đề xuất thêm: câu liệt kê khi KG có bản ghi trích dẫn nhầm (2026-12-29)
+
+**Đây là đề xuất, chờ người dùng quyết.** Ý này có sau khi lượt thử nhóm V cho thấy rủi ro ở mục 4, nên phải ghi rõ là thêm về sau, không phải dự đoán viết trước. Tiêu chí ở mục 5 giữ nguyên.
+
+**Vì sao đáng thử.** Ở câu có/không (nhóm V), LLM được đọc bài nên tự nhận ra bài nói về loài khác. Ở câu liệt kê và câu đếm (nhóm G), đáp án do code lấy thẳng từ đồ thị, không ai đọc bài được dẫn. Bản ghi có trích dẫn nhầm vì vậy đi thẳng vào câu trả lời. Text-to-Cypher cũng bị như thế.
+
+**Có bao nhiêu câu trả lời bị ảnh hưởng?** Tính trên mọi câu có thể sinh, về các loài của phần test. "Mục bị nghi" là mục mà mọi bài được dẫn đều chỉ nêu loài khác cùng chi, theo phép so tên.
+
+| Loại câu | Số câu | Câu trả lời có ít nhất một mục bị nghi | Tỷ lệ mục bị nghi |
+|---|---|---|---|
+| G1a | 1.909 | 60 (3,1%) | 2,8% |
+| G1b | 1.111 | 41 (3,7%) | 1,9% |
+| G2 | 1.437 | 64 (4,5%) | 2,0% |
+| G4 | 565 | 34 (6,0%) | 3,1% |
+| G5 (câu đếm) | 1.772 | 225 (12,7%) | 2,6% |
+| G6 | 1.551 | 48 (3,1%) | 2,6% |
+
+**Các hệ** (`vietherb_graphrag.cited`). Mọi hệ nhận cùng các bản ghi khớp câu hỏi và chọn mục nào được giữ:
+
+| Hệ | Cách làm |
+|---|---|
+| `cited-all` | Giữ hết, như code hoặc câu Cypher trả về |
+| `cited-plain` | Một prompt có bản ghi và tóm tắt của các bài được dẫn |
+| `cited-joint` | Như trên, thêm lời dặn khi nào một bản ghi được tính |
+| `cited-read` | LLM đọc riêng từng bài; code bỏ mục khi mọi bài của nó chỉ nghiên cứu cây khác |
+| `cited-names` | Không gọi LLM: bỏ theo phép so tên |
+
+**Câu thử:** 33 câu về các loài để thử (12 G1b, 7 G2, 14 G4), mỗi câu có ít nhất một mục bị nghi và một mục không bị nghi. Tổng cộng 83 bản ghi, 65 bài. Đã soạn notebook cho bốn model; chưa có điểm.
+
+**Phải nhớ khi đọc điểm:**
+- Câu được chọn bằng phép so tên, nên `cited-names` đúng theo định nghĩa. Nó là mốc, không phải đối thủ. Tập này không nói gì về các trích dẫn nhầm mà phép so tên bỏ sót.
+- Mọi câu thử đều có mục bị nghi, còn ngoài thực tế chỉ 3–13% câu trả lời có. Phải báo cáo cả hai con số.
+- Chỉ được viết "tóm tắt chỉ nêu loài khác". Muốn nói bản ghi của LOTUS sai thì phải có thêm một nguồn độc lập.
+- Agent đã đọc thử 22 bài đứng sau các mục bị nghi của 33 câu này: 20 bài chỉ nghiên cứu cây khác, 2 bài không rõ. Đây là nhãn để thử, không phải nhãn chuẩn.
+
+**Nếu dùng cho bài báo:** phần test chỉ đủ khoảng 94 câu loại này khi mỗi cây hoặc chất chỉ được hỏi một lần (18 G1b, 50 G2, 26 G4), và các bài được dẫn phải do người đọc gán nhãn. Tiêu chí thành công phải viết ra trước khi chạy.

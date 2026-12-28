@@ -12,8 +12,8 @@ Cập nhật: **2026-12-29**. File này chỉ giữ trạng thái hiện tại. 
 | 80 loài pilot | Đã chọn (2026-12-28): 48 Thầu dầu, 32 họ khác, đều thấy ghi nhận ở Việt Nam ([BOOK_NAMES_GUIDE.md](annotation/BOOK_NAMES_GUIDE.md) mục 4) |
 | Tên Việt từ sách | 0/80 loài. Nơi mượn sách ở [BOOK_NAMES_GUIDE.md](annotation/BOOK_NAMES_GUIDE.md) |
 | Benchmark | Bản thiết kế, câu mẫu, code rút câu và chấm điểm. Danh sách đọc của nhóm V đã rút và dịch: 230 mục (V1, V2) và 40 bài (V3), chưa mục nào có nhãn. Nhóm G đã rút 160 câu mẫu, chưa viết lại. Nhóm K đã có 30 câu K1, chưa có K2 và K3 ([BENCHMARK_DESIGN.md](BENCHMARK_DESIGN.md)) |
-| Phương pháp GraphRAG | Tám hệ trong `vietherb_graphrag`, notebook chạy model mở trên Kaggle ([METHOD_DESIGN.md](METHOD_DESIGN.md)). Đã chạy thử 4 model mở trên câu về các loài để thử: 97 câu nhóm V (mục 10) và 72 câu nhóm G (mục 11). Trên nhóm V chưa thấy hệ đề xuất hơn RAG văn bản, và ba trong bốn model tự nhận ra bài nói về loài khác nên bước kiểm không thêm gì (mục 10). Text-to-Cypher: có prompt và code, chưa nạp đồ thị phẳng. Chưa có kết quả nào trên tập chính thức |
-| Test offline | **435 passed**, 38 module, 0 lỗi (2026-12-29; mỗi module một tiến trình) |
+| Phương pháp GraphRAG | Tám hệ trong `vietherb_graphrag`, notebook chạy model mở trên Kaggle ([METHOD_DESIGN.md](METHOD_DESIGN.md)). Đã chạy thử 4 model mở trên câu về các loài để thử: 97 câu nhóm V (mục 10) và 72 câu nhóm G (mục 11). Trên nhóm V chưa thấy hệ đề xuất hơn RAG văn bản, và ba trong bốn model tự nhận ra bài nói về loài khác nên bước kiểm không thêm gì (mục 10). Text-to-Cypher: có prompt và code, chưa nạp đồ thị phẳng. Có một đề xuất thêm, chờ người dùng quyết: đo bản ghi trích dẫn nhầm ở câu liệt kê (mục 12). Chưa có kết quả nào trên tập chính thức |
+| Test offline | **444 passed**, 39 module, 0 lỗi (2026-12-29; mỗi module một tiến trình) |
 
 **Nhớ khi dùng dữ liệu:** ở khoảng 5–6% bản ghi LOTUS của 300 loài, bài được dẫn chỉ nêu loài khác cùng chi ([PAPER_SPECIES_CHECK.md](PAPER_SPECIES_CHECK.md)). Nhóm hợp chất là do mô hình NPClassifier đoán.
 
@@ -24,7 +24,8 @@ Cập nhật: **2026-12-29**. File này chỉ giữ trạng thái hiện tại. 
 3. **Duyệt 15 loài** chưa chốt tên: [TAXON_REVIEW_20261228.md](annotation/TAXON_REVIEW_20261228.md).
 4. Đổi mật khẩu Neo4j tạm của user `neo4j`.
 5. Đọc paper: [danh sách](literature/README.md), [bản đọc song song](literature/compact/README.md). Khi đọc bản tạp chí của VietMedKG (DOI 10.1145/3744740), kiểm số mẫu và metric của phần đánh giá trước khi viết nhận xét về họ.
-6. Tải metadata ScienceDB (nguồn tên Việt thứ hai, [KG_LAYER2_PILOT.md](KG_LAYER2_PILOT.md)).
+6. Quyết có lấy câu liệt kê có bản ghi trích dẫn nhầm làm một phần của bài không ([METHOD_DESIGN.md](METHOD_DESIGN.md) mục 12).
+7. Tải metadata ScienceDB (nguồn tên Việt thứ hai, [KG_LAYER2_PILOT.md](KG_LAYER2_PILOT.md)).
 
 ## 3. Quyết định đang áp dụng (2026-12-28)
 
