@@ -1,5 +1,6 @@
 import io
 import json
+import re
 import unittest
 from urllib.error import HTTPError, URLError
 from urllib.parse import parse_qs, urlparse
@@ -146,6 +147,15 @@ class TextTests(unittest.TestCase):
         self.assertTrue(f.names_compound('Glabrocoumarone A', 'glabrocoumarone a'))
         self.assertFalse(f.names_compound('glabrocoumarone B', 'glabrocoumarone a'))
         self.assertFalse(f.names_compound('anything', '()-'))
+
+    def test_a_name_is_found_as_the_text_writes_it(self):
+        def found(name, text):
+            return (re.search(f.written(name), text, re.IGNORECASE) or [None])[0]
+        self.assertEqual(found('(+)-beta-Amyrin', 'some β-amyrin'), 'β-amyrin')
+        self.assertEqual(found('Nymphaeol A', 'nymphaeol-A (1)'), 'nymphaeol-A')
+        self.assertEqual(found('(6)-Gingerol', 'the [6]-gingerol'), '[6]-gingerol')
+        self.assertEqual(found('3-beta-Hydroxy', '3ß-hydroxy'), '3ß-hydroxy')
+        self.assertIsNone(found('()-', 'anything'))
 
     def test_taxon_full_abbreviated_or_genus_only(self):
         name = 'Croton tiglium'

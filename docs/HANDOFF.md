@@ -7,19 +7,19 @@ Cập nhật: **2026-12-29**. File này chỉ giữ trạng thái hiện tại. 
 | Hạng mục | Trạng thái |
 |---|---|
 | Tầng 1 (VHO) | Đã import vào `vietherb-test`, `VALIDATED` (2026-12-10). Snapshot `ec3062c9…`, 2646 triple, thiếu/thừa/lệch 0/0/0 |
-| Tầng 2 (LOTUS, GBIF, Wikidata) | Plan **300 loài** đã import, `VALIDATED` (2026-12-28), khớp file gốc. Fingerprint `7e2b51cf…`: 38.554 entity, 47.267 assertion, 76.292 evidence. Đây chưa phải pilot 80 loài |
-| Tầng 2 mở rộng (`--extended`) | Plan `f142415b…` có thêm tên hợp chất, nhóm hợp chất, đủ mã GBIF. **Chưa import**: cần thêm 2 constraint và người dùng cho phép ([KG_LAYER2_SCHEMA.md](KG_LAYER2_SCHEMA.md) §5b) |
+| Tầng 2 (LOTUS, GBIF, Wikidata) | Plan **300 loài** đã import, `VALIDATED` (2026-12-28), khớp file gốc. Fingerprint `7e2b51cf…`: 38.554 entity, 47.267 assertion, 76.292 evidence. Đây là 300 loài, gồm cả 80 loài pilot |
+| Tầng 2 mở rộng (`--extended`) | Plan `f142415b…` có thêm tên hợp chất, nhóm hợp chất, đủ mã GBIF: 64.032 entity, 149.657 assertion, 178.682 evidence. Đã import 2026-12-29 thành snapshot thứ hai `2ef2a061…`, `VALIDATED`. Truy vấn phải lọc theo khóa snapshot ([KG_LAYER2_SCHEMA.md](KG_LAYER2_SCHEMA.md) §5b) |
 | 80 loài pilot | Đã chọn (2026-12-28): 48 Thầu dầu, 32 họ khác, đều thấy ghi nhận ở Việt Nam ([BOOK_NAMES_GUIDE.md](annotation/BOOK_NAMES_GUIDE.md) mục 4) |
 | Tên Việt từ sách | 0/80 loài. Nơi mượn sách ở [BOOK_NAMES_GUIDE.md](annotation/BOOK_NAMES_GUIDE.md) |
-| Benchmark | Bản thiết kế, câu mẫu, code rút câu và chấm điểm. Danh sách đọc của nhóm V đã rút và dịch: 230 mục, 202 bài, chưa mục nào có nhãn. Nhóm G đã rút 160 câu mẫu, chưa viết lại. Nhóm K chưa chọn câu ([BENCHMARK_DESIGN.md](BENCHMARK_DESIGN.md)) |
+| Benchmark | Bản thiết kế, câu mẫu, code rút câu và chấm điểm. Danh sách đọc của nhóm V đã rút và dịch: 230 mục (V1, V2) và 40 bài (V3), chưa mục nào có nhãn. Nhóm G đã rút 160 câu mẫu, chưa viết lại. Nhóm K đã có 30 câu K1, chưa có K2 và K3 ([BENCHMARK_DESIGN.md](BENCHMARK_DESIGN.md)) |
 | Phương pháp GraphRAG | Tám hệ trong `vietherb_graphrag`, notebook chạy model mở trên Kaggle ([METHOD_DESIGN.md](METHOD_DESIGN.md)). Đã chạy thử 4 model mở trên câu về các loài để thử: 97 câu nhóm V (mục 10) và 72 câu nhóm G (mục 11). Trên nhóm V chưa thấy hệ đề xuất hơn RAG văn bản. Chưa có kết quả nào trên tập chính thức |
-| Test offline | **405 passed**, 34 module, 0 lỗi (2026-12-29; mỗi module một tiến trình) |
+| Test offline | **421 passed**, 37 module, 0 lỗi (2026-12-29; mỗi module một tiến trình) |
 
 **Nhớ khi dùng dữ liệu:** ở khoảng 5–6% bản ghi LOTUS của 300 loài, bài được dẫn chỉ nêu loài khác cùng chi ([PAPER_SPECIES_CHECK.md](PAPER_SPECIES_CHECK.md)). Nhóm hợp chất là do mô hình NPClassifier đoán.
 
 ## 2. Đang chờ người dùng
 
-1. **Gán nhãn 230 mục của nhóm V:** bấm đúp `doc-nhom-v.bat`, theo [hướng dẫn](annotation/SOURCE_LABEL_GUIDE.md). Nhãn lưu ở `nhan/`, Git bỏ qua, nên phải tự chép `nhan/chi-nhan/` ra USB hoặc chỗ riêng tư. Xong nhóm V thì viết lại 160 câu nhóm G: bấm đúp `viet-lai-cau-hoi.bat`.
+1. **Gán nhãn 230 mục của nhóm V:** bấm đúp `doc-nhom-v.bat`, theo [hướng dẫn](annotation/SOURCE_LABEL_GUIDE.md). Nhãn lưu ở `nhan/`, Git bỏ qua, nên phải tự chép `nhan/chi-nhan/` ra USB hoặc chỗ riêng tư. Tiếp theo là 40 bài của V3 (`doc-nhom-v3.bat`), rồi viết lại 160 câu nhóm G (`viet-lai-cau-hoi.bat`).
 2. **Ghi tên Việt của 80 loài từ sách**, nếu thư viện có sách: bấm đúp `ghi-ten-cay.bat`, làm theo [hướng dẫn](annotation/BOOK_NAMES_GUIDE.md). Việc này không còn chặn các bước khác.
 3. **Duyệt 15 loài** chưa chốt tên: [TAXON_REVIEW_20261228.md](annotation/TAXON_REVIEW_20261228.md).
 4. Đổi mật khẩu Neo4j tạm của user `neo4j`.
@@ -35,7 +35,7 @@ Các điểm còn mở được quyết tạm để làm tiếp; mọi mục đ�
 - **80 loài không phụ thuộc sách** (người dùng quyết). Đổi lại, "cây thuốc" chỉ chắc với loài có trong sách, nên phải báo cáo riêng số loài đó.
 - **Dữ liệu công dụng** (Dr. Duke, CC0) là phần phụ, chưa đưa vào KG ([USES_DATA.md](USES_DATA.md)).
 
-**Bước tiếp của agent:** câu nhóm K, danh sách 40 bài của G1a. Khi ghi sách xong thì khóa bảng (`book_sheet freeze`). Import plan `--extended` vẫn cần người dùng cho phép.
+**Bước tiếp của agent:** câu K3 (phải quyết trước cách hệ trả lời câu nằm ngoài dữ liệu, [BENCHMARK_DESIGN.md](BENCHMARK_DESIGN.md) mục 5); text-to-Cypher (cần bản đồ thị phẳng, phải xin phép vì có ghi vào Neo4j). Khi ghi sách xong thì khóa bảng (`book_sheet freeze`).
 
 **Phép khớp tên chất đã sửa** trước khi rút danh sách nhóm V (BENCHMARK_DESIGN mục 5). Chất chỉ được nhắc như phần aglycone của một saponin tính là `không`; điều này đã ghi trong hướng dẫn gán nhãn và trong định nghĩa chung của các prompt.
 
@@ -67,7 +67,7 @@ Các điểm còn mở được quyết tạm để làm tiếp; mọi mục đ�
 
 - Repo `D:\KGVHerb`, branch `Phase2-Preflight`. GitHub đã đổi tên repo thành `MRaver/KGVHerb`; remote ở máy vẫn ghi tên cũ và được chuyển hướng.
 - `venv`: Python 3.15.2, RDFLib 7.6.0, neo4j driver 6.4.1.
-- Neo4j Desktop 2.3.1, Enterprise 2026.10.2, `bolt://127.0.0.1:7687`, data `D:\Neo4jData`. Database `vietherb-test`: store `record-aligned-1.1`, 5 constraint của tầng 1 và 11 của tầng 2.
+- Neo4j Desktop 2.3.1, Enterprise 2026.10.2, `bolt://127.0.0.1:7687`, data `D:\Neo4jData`. Database `vietherb-test`: store `record-aligned-1.1`, 5 constraint của tầng 1 và 13 của tầng 2.
 - MCP `neo4j-vietherb` chỉ đọc: gói `mcp-neo4j-cypher` 0.6.0 trong `D:\Tools\neo4j-mcp-py\venv`, chạy qua `tools/neo4j_mcp_launch.py`, user `kgv_reader`, mật khẩu ở biến `KGV_NEO4J_READER_PASSWORD`. Cần APOC core trong `plugins/`. Import không dùng APOC.
 - `DROP DATABASE` xóa luôn quyền của role `kgv_read`; tạo lại database thì phải cấp lại.
 

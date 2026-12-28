@@ -64,10 +64,9 @@ let rows, at = 0, done = 0
 function grow() { const n = $('note'); n.style.height = 'auto'; n.style.height = n.scrollHeight + 2 + 'px' }
 function marked(box, text, row) {
   const plants = [row.plant, row.plant_in_text].filter(Boolean).flatMap(p => { const [g, ...s] = p.split(' '); return [p, g[0] + '. ' + s.join(' ')] })
-  const compounds = [row.compound, row.compound.replace(/^\([^)]*\)-/, '')].filter(c => c.length > 2)
   const any = names => names.sort((a, b) => b.length - a.length).map(s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')
   // a compound inside a longer word is another compound (oxymatrine is not matrine); a plural is fine
-  const all = new RegExp(`(${any(plants)}|(?<![\\p{L}\\p{N}])(?:${any(compounds)})(?=s?(?![\\p{L}\\p{N}])))`, 'giu')
+  const all = new RegExp(`(${any(plants)}|(?<![\\p{L}\\p{N}])(?:${row.pattern})(?=s?(?![\\p{L}\\p{N}])))`, 'giu')
   box.replaceChildren(...text.split(all).map((part, i) => {
     if (i % 2 === 0) return document.createTextNode(part)
     const m = document.createElement('mark')

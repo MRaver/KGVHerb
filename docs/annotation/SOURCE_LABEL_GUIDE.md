@@ -23,6 +23,8 @@ Ghi vào cột `answer` một trong ba nhãn: `có`, `không`, `không rõ`.
 4. "Constituents … determined by GC-MS" nghĩa là máy đo thấy chất đó trong cây: `có`. Chất dùng để đo thì đi với standard, reagent, equivalents.
 5. Nhiều cây và nhiều chất mà không nói chất nào của cây nào thì `không rõ`, kể cả khi bài nói cây được hỏi có vài chất trong số đó.
 
+**Bảng V3 (40 bài, `doc-nhom-v3.bat`)** dùng cùng ba nhãn, nhưng hỏi về mọi chất của một bài: đánh dấu từng chất mà bài nhắc tên, rồi ghi thêm chất bài nói tìm thấy trong cây mà bảng chưa có. Chỉ ghi tên của một chất cụ thể, viết đúng như trong bài; bỏ qua tên cả nhóm như flavonoids, tannins.
+
 ## 2. Ba nhãn
 
 **`có`**: tóm tắt nói rõ đã tìm thấy, phân lập hoặc đo được chất trong cây. Tính cả:

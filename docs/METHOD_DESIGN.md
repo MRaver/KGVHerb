@@ -180,7 +180,7 @@ Các điểm này quyết tạm theo đề xuất để làm tiếp. Người d�
 | Nhóm G: prompt lập kế hoạch, code chạy kế hoạch, hai mốc so sánh | Xong: `vietherb_graphrag.lists` và `vietherb_graphrag.lookup`, xem mục 11 |
 | Nhóm G: text-to-Cypher | Chưa làm |
 
-Hai việc phải xin phép vì có ghi vào Neo4j: import tên và nhóm hợp chất ([KG_LAYER2_SCHEMA.md](KG_LAYER2_SCHEMA.md), mục 5b), và tạo bản đồ thị phẳng cho text-to-Cypher.
+Tên và nhóm hợp chất đã có trong Neo4j từ 2026-12-29 ([KG_LAYER2_SCHEMA.md](KG_LAYER2_SCHEMA.md), mục 5b). Còn một việc phải xin phép vì có ghi vào Neo4j: tạo bản đồ thị phẳng cho text-to-Cypher.
 
 ## 10. Lượt thử đầu tiên (2026-12-28)
 

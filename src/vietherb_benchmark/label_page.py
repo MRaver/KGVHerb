@@ -15,6 +15,7 @@ import webbrowser
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
+from vietherb_benchmark.feasibility import written
 from vietherb_benchmark.text_pairs import LABELS
 
 PAGE = Path(__file__).with_name('label_page.html')
@@ -107,7 +108,7 @@ def handler(port, page, rows, store):
 
 
 def labels(path, pairs, port):
-    return handler(port, PAGE, lambda: [{**r, 'pairs': pairs.get(r['item'])} for r in read(path)],
+    return handler(port, PAGE, lambda: [{**r, 'pairs': pairs.get(r['item']), 'pattern': written(r['compound'])} for r in read(path)],
                    lambda given: save(path, given['item'], given['answer'], given['note']))
 
 

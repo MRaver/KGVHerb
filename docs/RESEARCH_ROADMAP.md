@@ -62,7 +62,7 @@ Bài thuộc mảng NLP/IR, không phải y sinh lâm sàng. Câu hỏi nghiên 
 | 8 | P6 | Viết báo cáo NCKH | — |
 
 **P4 làm sớm được một phần, không cần chờ ghi sách.** Câu nhóm G gọi cây bằng tên khoa học, nên có thể dựng và thử hệ hỏi đáp trên đó trước. Nên thử sớm nhất điều có thể làm hỏng ý tưởng: LLM mạnh có tự nhận ra bài được dẫn nói về loài khác không ([METHOD_DESIGN.md](METHOD_DESIGN.md), mục 4). Hai điều kiện:
-- KG phải có tên và nhóm hợp chất, tức là import plan mở rộng của tầng 2 (cần người dùng cho phép);
+- KG phải có tên và nhóm hợp chất: đã có từ 2026-12-29, khi import plan mở rộng của tầng 2;
 - chọn LLM để chạy thử.
 
 ### Track song song L — Literature review

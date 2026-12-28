@@ -26,7 +26,7 @@ class NameTests(unittest.TestCase):
     def test_compounds(self):
         n = names()
         for item, expected in (('rutin', RUTIN[:14]), (' β-Crotin ', CROTIN[:14]), ('beta crotin', CROTIN[:14]),
-                               (RUTIN_FLAT, RUTIN[:14]), ('Rutinose', 'unknown:Rutinose')):
+                               (RUTIN_FLAT, RUTIN[:14]), ('Rutinose', 'unknown:rutinose')):
             self.assertEqual(n.entity('compounds', item), expected)
 
     def test_a_loose_spelling_that_fits_two_compounds_counts_as_the_one_asked_for(self):
@@ -42,7 +42,7 @@ class NameTests(unittest.TestCase):
                                ('Croton argyratus', Q2), ('Q3', Q3), ('wikidata:Q3', Q3),
                                ('Ricinus hybridus', Q3), ('Ricinus x hybridus', Q3),
                                ('Croton argyratus var. hosei', Q2),
-                               ('Croton argyratus var. alba', 'unknown:Croton argyratus var. alba')):
+                               ('Croton argyratus var. alba', 'unknown:croton argyratus var alba')):
             self.assertEqual(n.entity('taxa', item), expected, item)
 
     def test_references(self):

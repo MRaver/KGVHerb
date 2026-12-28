@@ -1,6 +1,6 @@
 # KG Layer 2 — schema assertion-level provenance (P2e) — v1 draft
 
-Cập nhật 2026-12-28. Builder (§5) và writer Neo4j (§6) đã chạy trên server thật: plan của 300 loài nằm trong `vietherb-test`, trạng thái `VALIDATED`. Phần mở rộng (tên chất, nhóm chất) đã build và kiểm offline, **chưa import** (§5b). Tài liệu này không chứa số liệu thực nghiệm.
+Cập nhật 2026-12-29. Builder (§5) và writer Neo4j (§6) đã chạy trên server thật: plan của 300 loài nằm trong `vietherb-test`, trạng thái `VALIDATED`. Phần mở rộng (tên chất, nhóm chất) là một snapshot thứ hai, cũng `VALIDATED` (§5b). Tài liệu này không chứa số liệu thực nghiệm.
 
 ## 1. Nguyên tắc
 
@@ -139,11 +139,11 @@ entity ∈ Taxon | Compound | Reference | VernacularName | ExternalId | VhoClass
 - Fingerprint v2: `7e2b51cf5e5ba737…`; v1: `6db9d86cf32aba58…`. Trước khi đổi key evidence sang `l2-evidence-v2` (cùng ngày), hai giá trị này là `2af694cdcc54786a…` và `10a53f96b97dd164…`. Các số đếm trong bảng không đổi.
 - Lệnh build mặc định dùng v2. Muốn build lại v1 thì thêm `--sheet data/annotation/book-names-sheet-v1.csv --gbif-snapshot gbif-pilot-20261214`.
 
-## 5b. Plan mở rộng (2026-12-28, chưa import)
+## 5b. Plan mở rộng (đã import 2026-12-29)
 
 Thêm cờ `--extended` thì plan có thêm tên chất, nhóm chất và đủ mọi mã GBIF. Benchmark cần phần này để hỏi theo tên chất và theo nhóm chất.
 
-| | Plan đang ở trong database | Plan mở rộng |
+| | Plan mặc định | Plan mở rộng |
 |---|---|---|
 | Entity | 38.554 | 64.032 |
 | `CompoundName` / `ChemicalClass` / `VhoClass` | 0 / 0 / 71 | 24.962 / 486 / 98 |
@@ -160,7 +160,10 @@ Thêm cờ `--extended` thì plan có thêm tên chất, nhóm chất và đủ 
 - **Thiếu ở nguồn:** 864 chất không có tên và 14 chất không có dòng metadata nào.
 - **Đã kiểm** bằng cách đọc riêng file gốc của LOTUS: 77.389/77.389 cặp chất–nhóm khớp, tên khớp, mã GBIF khớp.
 
-**Muốn import** thì phải chạy file 2 constraint ở §4 rồi chạy `integration_runner` với `--extended --execute-writes`. Việc này ghi thêm một snapshot mới bên cạnh snapshot cũ và **cần người dùng cho phép**.
+**Đã import vào `vietherb-test`** (2026-12-29, 02:39–02:44, người dùng cho phép): thêm 2 constraint ở §4 rồi chạy `integration_runner` với `--extended --execute-writes`.
+- Snapshot `2ef2a06125384a02…`, 945 lô. Entity, nguồn, assertion, evidence đều khớp plan: thiếu, thừa, sai khác 0/0/0. Lần import thứ hai không tạo thêm gì, số node và quan hệ của tầng 1 giữ nguyên. Hai lượt chạy đều `VALIDATED`.
+- Snapshot cũ `2ed6f3d9…` vẫn còn và vẫn `VALIDATED`. Hai snapshot dùng chung node, nên **mọi truy vấn phải lọc theo khóa của snapshot**; đếm node mà không lọc sẽ ra số của plan mở rộng.
+- Đối chiếu câu hỏi: 40 câu mẫu cho mỗi loại G1a, G1b, G1c, G2, G3, G4, G5, G6, database trả lời giống phép tính từ plan ở cả 320 câu ([kết quả](../data/profiles/graph-questions-check-20261229.json)). 160 câu nhóm G của benchmark cũng khớp cả 160.
 
 ## 6. Writer Neo4j
 
@@ -208,7 +211,6 @@ $env:PYTHONPATH='src'
 
 ## 7. Chưa làm
 
-- Import plan mở rộng (§5b), chờ người dùng cho phép. Đến lúc đó, snapshot trong database vẫn chỉ giữ mã GBIF đầu tiên của 3 loài có hai mã, và node `Compound` chỉ có InChIKey.
 - Dùng kết quả duyệt 15 loài ở [TAXON_REVIEW_20261228.md](annotation/TAXON_REVIEW_20261228.md) (trạng thái `reviewed-accepted`), sau khi người dùng duyệt.
 - Lưu kết quả kiểm trích dẫn ([PAPER_SPECIES_CHECK.md](PAPER_SPECIES_CHECK.md)) thành chứng cứ dẫn xuất, nếu người dùng muốn.
 - Adapter cho ScienceDB (chờ dữ liệu). Adapter cho sách đã có, chờ người dùng ghi bảng.

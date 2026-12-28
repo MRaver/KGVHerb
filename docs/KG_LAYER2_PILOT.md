@@ -338,7 +338,7 @@ Ba mã thiếu là do LOTUS ghi hai mã GBIF cho cùng một loài, còn code ch
 - *Euphorbia burmanni*: 3068433 và 4924295 (GBIF đã xóa năm 2016);
 - *Datura inoxia*: 2928745 và 2928755 (tên được chấp nhận).
 
-Không liên kết loài nào sai vì chuyện này. Trong toàn bộ LOTUS, 54 trên 27.543 thực vật có mã GBIF mang hai mã. Đã sửa trong plan mở rộng (`--extended`, chưa import; [KG_LAYER2_SCHEMA.md](KG_LAYER2_SCHEMA.md) mục 5b). Plan mặc định giữ nguyên để vẫn tái lập đúng snapshot đã import.
+Không liên kết loài nào sai vì chuyện này. Trong toàn bộ LOTUS, 54 trên 27.543 thực vật có mã GBIF mang hai mã. Đã sửa trong plan mở rộng (`--extended`, đã import 2026-12-29; [KG_LAYER2_SCHEMA.md](KG_LAYER2_SCHEMA.md) mục 5b). Plan mặc định giữ nguyên để vẫn tái lập đúng snapshot đã import.
 
 ### Bài báo được dẫn có nêu đúng loài không? (2026-12-28)
 

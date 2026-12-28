@@ -15,6 +15,8 @@ Both files are JSON Lines. A question has: id, type, question, parameters, subje
 about: the unit of the dev/test split and of the comparison), asksFor, gold, papers ({entity:
 references that state it}). asksFor is 'compounds', 'taxa', 'number' or 'yes'; gold is null when
 the right answer is "no record found". For 'yes' the only entity in papers and citations is 'yes'.
+A compound that a reader found in a text (text_lists.py) may stand in gold by its name, and `ignore`
+may hold compounds that count neither for nor against an answer.
 An answer has: id, answer (names or ids, a number, true, or null for "no record found") and, if
 the system cites, citations ({item as written in the answer: DOIs or Wikidata ids}). `unreadable`
 marks a reply of a model that had no answer in the form asked for. Such a reply is wrong on every
@@ -39,6 +41,7 @@ from .metrics import abstention_scores, average, citation_scores, compare, set_s
 
 SYNONYMS = gq.ROOT / 'data/annotation/pilot-synonyms-20261228.tsv'
 PRESENCE = gq.ROOT / 'data/derived/vietnam-presence-20261228.tsv'
+SKELETON = re.compile('[A-Z]{14}')      # the first block of an InChIKey
 TRIAL_FROM = 101        # rank in pool B; the pilot needs 32 plants of this pool
 TYPES = tuple(t for t in gq.TEMPLATES if t != 'G3')     # too easy to guess, see BENCHMARK_DESIGN
 
@@ -78,7 +81,7 @@ class Names:
             ids = table.get((kind, key))
             if ids:
                 return min(ids & set(wanted) or ids)
-        return f'unknown:{item}'
+        return f'unknown:{keys[1] or item}'
 
     def reference(self, cited):
         cited = re.sub(r'^(https?://)?(dx\.)?(doi\.org/|www\.wikidata\.org/(entity|wiki)/)|^doi:\s*', '',
@@ -234,10 +237,12 @@ def score_one(question, reply, names):
     else:
         if not isinstance(answer, list):
             raise IntegrityError(f"{question['id']}: the answer must be a list")
-        wanted = {gq.skeleton(x) if kind == 'compounds' else x for x in gold or ()}
-        items = {item: names.entity(kind, item, wanted) for item in answer}
-        found = set(items.values())
-        out['unknown'] = sum(x.startswith('unknown:') for x in found)
+        def meant(x):
+            return x if kind == 'taxa' or SKELETON.fullmatch(x) else names.entity(kind, x)
+        wanted, ignored = set(map(meant, gold or ())), set(map(meant, question.get('ignore', ())))
+        items = {item: names.entity(kind, item, wanted | ignored) for item in answer}
+        found = set(items.values()) - ignored
+        out['unknown'] = sum(x.startswith('unknown:') for x in found - wanted)
         right = gold is not None
         if right:
             s = set_scores(wanted, found)
@@ -249,7 +254,7 @@ def score_one(question, reply, names):
                     entity = items.get(item) or names.entity(kind, item, wanted)
                     if entity in cited:
                         cited[entity] |= {names.reference(r) for r in refs}
-                c = citation_scores(cited, question['papers'])
+                c = citation_scores(cited, {meant(x): refs for x, refs in question['papers'].items()})
                 out.update(citationPrecision=c['precision'], citationRecall=c['recall'])
         else:
             out['f1'] = None

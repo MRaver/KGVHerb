@@ -175,6 +175,13 @@ Nhờ phần để thử, cả 420 câu đều là câu test, đúng như bảng
 
 **Câu mẫu của nhóm G đã rút** (2026-12-28): 160 câu, gồm G1a, G1b, G2, G4, G5 mỗi loại 20 câu về 80 loài pilot, và 60 câu G6 (35 câu về pilot, 25 câu về cây khác của phần test). Trong mỗi loại, mỗi cây hoặc mỗi chất chỉ được hỏi một lần. Không câu nào về loài để thử. Đáp án cả 160 câu khớp với phép tính lại từ file gốc của LOTUS. Còn phải viết lại bằng lời tự nhiên. SHA-256 của file câu mẫu bắt đầu bằng `9f512e6d6fe3a899`.
 
+**Câu K1 đã rút** (2026-12-29): 30 câu, mỗi cây và mỗi chất chỉ được hỏi một lần, từ 13.584 cặp dùng được của 73 cây pilot (`vietherb_benchmark.refusals`). Một cặp dùng được khi:
+- chất được ghi nhận ở một cây cùng họ, trong bài nêu cả hai tên, nên câu hỏi không vô lý;
+- KG không có bản ghi nào cho cặp đó, tính cả mọi dạng lập thể và tên khác của cùng một cây;
+- không tóm tắt nào về cây đó nhắc tên chất, kể cả khi tên nằm trong một tên dài hơn. Nhờ vậy không câu nào cần người đọc kiểm lại.
+
+Câu chữ giống hệt nhóm V, nên hệ không đoán được loại câu từ cách hỏi. Kiểm lại bằng cách khác: Neo4j không có bản ghi nào cho cả 30 cặp, và tìm thẳng tên chất cùng tên cây (kể cả tên chi viết tắt) trong mọi tóm tắt đã tải cũng không thấy cặp nào. Phép tìm chỉ dùng tên chất có trong KG: bài gọi chất bằng một tên khác thì không thấy được. SHA-256 của file câu bắt đầu bằng `90dfbf9bf63e54a2`.
+
 **Phép khớp tên chất đã sửa trước khi rút**, vì 70 mục đọc thử cho thấy ba lỗi:
 - "X peroxide", "X acetate", "X …oside" không còn được tính là nêu chất X;
 - tên đứng ngay trước tên enzym, kể cả khi có ngoặc viết tắt ở giữa, không được tính ("cyclic adenosine monophosphate (cAMP) phosphodiesterase");
@@ -203,7 +210,11 @@ Trong mỗi loại, một cây có tối đa bốn cặp, một chất hai cặp
 
 **Khâu tìm tóm tắt tính riêng.** Mọi hệ dùng chung một phép tìm (mục 4). Muốn biết khâu tìm làm mất bao nhiêu điểm thì chạy thêm một bản RAG văn bản chỉ dùng BM25.
 
-**Câu G1a của nhóm V:** 158 bài nêu đủ mọi chất LOTUS ghi cho cây, nhưng chỉ thuộc 37 cây. Lấy 40 câu thì mỗi cây tối đa hai câu. Đáp án là các chất người đọc thấy trong tóm tắt, không chép danh sách của LOTUS.
+**Câu G1a của nhóm V** (gọi là loại **V3** trong code): hỏi một bài tìm thấy những chất nào trong một cây. Bài được chọn khi tiêu đề và tóm tắt nêu đủ mọi chất LOTUS ghi cho cây đó, nên cả hệ đọc văn bản lẫn hệ tra đồ thị đều trả lời được.
+- Đã rút 40 bài về 26 cây (2026-12-29), mỗi cây tối đa hai bài, từ 120 bài đủ điều kiện của 80 loài pilot. Không bài nào nằm trong danh sách 230 mục hay các mục đọc thử. SHA-256 của danh sách bắt đầu bằng `b5d59a1c7724f867`.
+- Người đọc đánh dấu `có`, `không`, `không rõ` cho từng chất mà bài nhắc tên (153 chất trong 40 bài), rồi tự ghi thêm chất mà chương trình không nhận ra. Trang không cho biết LOTUS ghi chất nào. Nút ghi tên chất đúng như bài viết ("β-amyrin"), và mỗi câu tiếng Anh có bản dịch bên cạnh.
+- Đáp án là các chất người đọc thấy, không chép danh sách của LOTUS. Chất `không rõ` không tính điểm cho hệ nào.
+- Giới hạn: chất do người đọc tự ghi được so theo tên. Hệ nào gọi nó bằng một tên khác sẽ bị tính là sai, nên phải soát các tên này trước khi chấm.
 
 **Câu nhóm G phải do người viết lại.** Từ câu mẫu và đáp án có sẵn, người viết hỏi lại bằng lời của mình, như khi hỏi thật. Đáp án không đổi, nên không phải gán nhãn lại. Câu mẫu vẫn giữ làm mốc: hệ nào không gần 100% ở các loại một bước thì đang sai ở khâu nhận tên hoặc khâu lập truy vấn. Viết bằng trang `viet-lai-cau-hoi.bat`, làm sau khi đọc xong nhóm V: câu mẫu cho biết KG ghi gì về một cây, có thể ảnh hưởng tới nhãn. Trang chỉ hiện số mục của đáp án, không hiện đáp án.
 
@@ -228,7 +239,7 @@ Trong mỗi loại, một cây có tối đa bốn cặp, một chất hai cặp
 **Đáp án chuẩn**
 - **Nhóm V:** một người (bạn) đọc tóm tắt và trả lời "nguồn có nói chất C có trong cây T không?". Cặp trả lời "không rõ" thì bỏ. Làm thử 50 mục về các loài để thử (10 cặp có bản ghi, 34 cặp không có bản ghi, 6 cặp V2), sửa hướng dẫn chỗ chưa rõ, rồi mới làm tiếp. Các cặp V2 trộn chung trong danh sách, nên cũng cho biết phép kiểm tự động "loài khác" đúng bao nhiêu.
 - **Nhóm G:** đáp án là kết quả của truy vấn viết tay trên một snapshot cố định, chỉ lấy câu ổn định. Truy vấn được kiểm bằng cách tính lại đáp án độc lập từ file gốc (mục 7), và bạn đọc lại danh sách truy vấn. Đọc nguồn của một mẫu nhỏ để ước lượng tỷ lệ bản ghi sai.
-- **Nhóm K:** với K1, tìm tên chất trong mọi tóm tắt đã có về cây đó. Có chỗ nào nêu thì người kiểm đọc và loại câu nếu cần.
+- **Nhóm K:** với K1, chỉ lấy cặp mà không tóm tắt nào về cây đó nhắc tên chất (đã làm, xem trên). K3 chưa viết: các hệ hiện chưa có cách nói "câu này nằm ngoài dữ liệu" cho câu hỏi không xin danh sách, con số hay có/không.
 
 **Kiểm nhãn nhóm V khi chỉ có một người gán nhãn**
 1. **Tự đọc lại.** Ít nhất 14 ngày sau, đọc lại 20% số mục, rút ngẫu nhiên có seed, không xem nhãn cũ. Với 230 cặp V1 và V2 là 46 cặp, với G1a là 8 bài. Báo cáo κ kèm số mục, gọi đúng tên là **độ nhất quán của cùng một người** (*intra-annotator*), không gọi là đồng thuận giữa hai người. 46 cặp thì số này còn thô: giống nhau 39/46 (85%) có khoảng tin cậy 95% là 72–92%.
@@ -272,13 +283,14 @@ Câu về công dụng (U1) là phần phụ, chỉ thêm khi phần chính đã
 
 ## 7. Việc kỹ thuật
 
-| Việc | Tình trạng (2026-12-28) |
+| Việc | Tình trạng (2026-12-29) |
 |---|---|
-| Tên và nhóm của hợp chất trong KG | Đã build và kiểm offline, chưa import. Cần bạn cho phép ([KG_LAYER2_SCHEMA.md](KG_LAYER2_SCHEMA.md), mục 5b) |
+| Tên và nhóm của hợp chất trong KG | Xong, đã import 2026-12-29 ([KG_LAYER2_SCHEMA.md](KG_LAYER2_SCHEMA.md), mục 5b) |
 | Câu mẫu, truy vấn và phép chọn câu ổn định cho nhóm G | Xong: `vietherb_benchmark.graph_questions` |
+| Rút 40 bài cho V3, trang đọc, ghép thành câu hỏi | Xong: `vietherb_benchmark.text_lists` |
 | Trang viết lại 160 câu nhóm G | Xong: `vietherb_benchmark.question_page`. Câu phải giữ đúng tên cây, tên chất và DOI |
 | Đối chiếu với file gốc của LOTUS | 1.184 câu ổn định của 80 loài (mọi loại trừ G1c): khớp cả 1.184 |
-| Đối chiếu với database thật | 200 câu G1a, G2, G3, G4, G6: khớp cả 200. G1b, G1c, G5 phải chờ import |
+| Đối chiếu với database thật | 320 câu của tám loại (G1a–G6): khớp cả 320. 160 câu nhóm G của benchmark: khớp cả 160 |
 | Công thức chấm điểm và kiểm định | Xong: `vietherb_benchmark.metrics`, đã tính lại đúng các ví dụ trong bài gốc |
 | Khung chấm: file câu hỏi → câu trả lời của một hệ → điểm và so sánh hai hệ | Xong: `vietherb_benchmark.evaluate`. Thử với 238 câu: trả đúng đáp án thì được 1,00, đoán bừa 0,19, luật tra cứu 0,85 (sai gần hết 37 câu G6). Đây là phép thử khung chấm, không phải kết quả nghiên cứu |
 | Luật tra cứu, mốc so sánh cho nhóm G | Xong: `vietherb_benchmark.lookup` |
@@ -296,7 +308,7 @@ $env:PYTHONPATH='src'
 .\venv\Scripts\python.exe -B -m vietherb_benchmark.feasibility match --id benchmark-text-probe-20261228
 .\venv\Scripts\python.exe -B -m vietherb_benchmark.graph_questions counts --id graph-questions-20261228
 .\venv\Scripts\python.exe -B -m vietherb_benchmark.graph_questions counts --id graph-questions-first80-20261228 --first 48 32
-.\venv\Scripts\python.exe -B -m vietherb_benchmark.graph_questions check --id graph-questions-check-20261228   # chỉ đọc database
+.\venv\Scripts\python.exe -B -m vietherb_benchmark.graph_questions check --extended-snapshot --id graph-questions-check-20261229   # chỉ đọc database
 .\venv\Scripts\python.exe -B -m vietherb_benchmark.graph_questions examples --first 48 32 --per-type 8
 .\venv\Scripts\python.exe -B tools\benchmark_checks_20261228\settled_against_raw.py
 .\venv\Scripts\python.exe -B tools\benchmark_checks_20261228\lookup_scores.py        # luật tra cứu trên mọi câu ổn định
@@ -327,6 +339,20 @@ Rút câu mẫu của nhóm G:
 ```powershell
 .\venv\Scripts\python.exe -B -m vietherb_benchmark.evaluate questions --benchmark --questions .tmp\nhom-g.jsonl
 .\venv\Scripts\python.exe -B tools\benchmark_checks_20261228\settled_against_raw.py --questions .tmp\nhom-g.jsonl
+```
+
+Rút 40 bài của V3, đọc bằng trang web chạy ở máy, rồi ghép thành câu hỏi:
+
+```powershell
+.\venv\Scripts\python.exe -B -m vietherb_benchmark.text_lists draw --sheet nhan\nhom-v3.csv --shown nhan\nhom-v.csv nhan\doc-thu-1.csv nhan\doc-thu-2.csv
+.\doc-nhom-v3.bat
+.\venv\Scripts\python.exe -B -m vietherb_benchmark.text_lists questions --sheet nhan\nhom-v3.csv --questions nhan\nhom-v3-cau-hoi.jsonl
+```
+
+Rút 30 câu K1:
+
+```powershell
+.\venv\Scripts\python.exe -B -m vietherb_benchmark.refusals --questions nhan\nhom-k1.jsonl
 ```
 
 Viết lại câu nhóm G trên trang web chạy ở máy, rồi ghép lời mới vào file câu hỏi:
