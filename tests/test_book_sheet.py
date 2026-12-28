@@ -17,7 +17,6 @@ from vietherb_ontology.pipeline import IntegrityError
 BOOK = {'book_id': 'demo1', 'title': 'Sách giả', 'authors': 'Tác giả X', 'edition': 'Lần 2',
         'year': '2004', 'publisher': 'NXB Y', 'isbn': '', 'note': ''}
 BOOK2 = {**BOOK, 'book_id': 'demo2', 'title': 'Sách giả 2', 'edition': '', 'year': '2012'}
-QUOTAS = {'A': 2, 'B': 1}
 
 
 def row(pool, rank, qid, name, **annotation):
@@ -82,7 +81,7 @@ class ReadTableTests(unittest.TestCase):
 
 class RowTests(unittest.TestCase):
     def errors(self, *annotations, books=('demo1', 'demo2')):
-        return bs.check_rows(sheet(*annotations), set(books), QUOTAS)
+        return bs.check_rows(sheet(*annotations), set(books))
 
     def test_names_of_one_and_of_several_books(self):
         self.assertEqual(bs.row_names(yes(' Tên  một ;Tên hai; ')),
@@ -101,11 +100,10 @@ class RowTests(unittest.TestCase):
 
     def test_clean_rows(self):
         self.assertEqual(self.errors(*DONE), ([], []))
-        self.assertEqual(self.errors({}), ([], []))
+        self.assertEqual(self.errors({}, {}, yes()), ([], []))      # any order
 
     def test_errors(self):
         cases = {
-            'gap': (yes(), {}, yes()),
             'names without in_book': (dict(yes(), in_book=''),),
             'unknown mark': (dict(yes(), in_book='x'),),
             'n with a name': (dict(yes(), in_book='n'),),
@@ -119,7 +117,7 @@ class RowTests(unittest.TestCase):
             with self.subTest(name):
                 errors, _ = self.errors(*annotations)
                 self.assertEqual(len(errors), 1, errors)
-                self.assertTrue(errors[0].startswith(('A-1 ', 'Pool A')))
+                self.assertTrue(errors[0].startswith('A-1 '))
 
     def test_warnings_do_not_block(self):
         cases = {'undecided without note': {'in_book': '?'},
@@ -138,39 +136,13 @@ class RowTests(unittest.TestCase):
                     [{**BOOK, 'authors': ''}]):
             self.assertEqual(len(bs.check_books(bad)), 1)
 
-    def test_progress_and_selection_stop_at_the_quota(self):
-        rows = sheet(*DONE)
-        state = bs.progress(rows, QUOTAS)
-        self.assertTrue(state['A']['finished'] and state['B']['finished'])
-        self.assertEqual([r['qid'] for r in bs.select_pilot(rows, QUOTAS)], ['Q1', 'Q3', 'Q5'])
-        state = bs.progress(sheet(yes()), QUOTAS)
-        self.assertEqual((state['A']['next'], state['B']['next']), ('A-2 Cc dd', 'B-1 Ii jj'))
-        no = {'in_book': 'n'}
-        short = bs.progress(sheet(yes(), no, no, no, no, no), QUOTAS)  # pool used up below quota
-        self.assertTrue(short['A']['finished'] and not short['A']['quotaReached'])
-
-    def test_pool_b_makes_up_for_what_pool_a_lacks(self):
-        no = {'in_book': 'n'}
-        for a, b in (([yes()] * 48, 32), ([no] * 5 + [yes()] * 48 + [{}], 32), ([yes()] * 30 + [no], 50),
-                     ([no], 80), ([yes()] * 47 + [{}], None), ([{}], None)):
-            rows = [row('A', i, f'Q{i}', 'Aa bb', **x) for i, x in enumerate(a, start=1)]
-            self.assertEqual(bs.quotas_of(rows), {'A': 48, 'B': b})
-        state = bs.progress(sheet(yes(), {}, {}, {}, yes()))
-        self.assertEqual((state['B']['quota'], state['B']['quotaReached'], state['B']['next']), (None, False, 'B-2 Kk ll'))
-
-    def test_check_does_not_say_stop_in_pool_b_while_pool_a_is_unfinished(self):
-        from unittest import mock
-        out = io.StringIO()
-        with mock.patch.object(bs, 'load', lambda: (sheet(yes(), {}, {}, {}, yes()), [], [], [])), \
-                contextlib.redirect_stdout(out):
-            self.assertEqual(bs.main(['check']), 0)
-        self.assertIn('Pool B: đã ghi 1/2 dòng (y 1, n 0, ? 0); ghi xong pool A mới biết cần bao nhiêu dòng y; '
-                      'ghi tiếp B-2', out.getvalue())
+    def test_progress_names_the_next_species(self):
+        self.assertEqual(bs.progress(sheet(*DONE)), {'rows': 6, 'annotated': 4, 'y': 3, 'n': 1, '?': 0, 'next': 'Gg hh'})
+        self.assertIsNone(bs.progress(sheet(*[yes()] * 6))['next'])
+        self.assertEqual([r['qid'] for r in bs.in_book(sheet(*DONE))], ['Q1', 'Q3', 'Q5'])
 
 
 class FreezeTests(unittest.TestCase):
-    """Uses the real quotas (48 + 32) on an invented sheet."""
-
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
@@ -180,7 +152,7 @@ class FreezeTests(unittest.TestCase):
         self.sheet = self.annotation / 'sheet.csv'
         self.books = self.annotation / 'books.csv'
         self.rows = [row(pool, rank, f'Q{base + rank}', f'Aa b{pool.lower()}x', **yes(f'Tên {pool}'))
-                     for pool, size, base in (('A', 49, 100), ('B', 32, 200))
+                     for pool, size, base in (('A', 48, 100), ('B', 32, 200))
                      for rank in range(1, size + 1)]
         self.rows[0] = row('A', 1, 'Q101', 'Aa bax', in_book='n')
         self.rows[1].update(yes('Tên hai [demo1]; Tên ba [demo2]', 'demo1; demo2', '4; 7',
@@ -206,26 +178,17 @@ class FreezeTests(unittest.TestCase):
     def test_freeze_pins_bytes_and_pilot(self):
         m = self.freeze()
         self.assertEqual(len(m['pilotQids']), 80)
-        self.assertNotIn('Q101', m['pilotQids'])
+        self.assertIn('Q101', m['pilotQids'])       # not in the book, still in the pilot
         self.assertEqual([b['book_id'] for b in m['books']], ['demo1', 'demo2'])
         path = self.root / 'data/manifests/book-names-20270101.json'
         self.assertNotIn(b'\r', path.read_bytes())
-        manifest, pilot = bs.load_frozen(path, self.annotation)
-        self.assertEqual([r['qid'] for r in pilot], manifest['pilotQids'])
+        manifest, found = bs.load_frozen(path, self.annotation)
+        self.assertEqual([r['qid'] for r in found], manifest['pilotQids'][1:])
         with self.assertRaises(IntegrityError):  # never overwritten
             self.freeze()
         self.books.write_bytes(self.books.read_bytes() + b'\r\n')
         with self.assertRaises(IntegrityError):  # the frozen bytes are gone
             bs.load_frozen(path, self.annotation)
-
-    def test_freeze_records_the_quotas_when_pool_a_falls_short(self):
-        self.rows[1] = row('A', 2, 'Q102', 'Aa bax', in_book='n')
-        self.write(self.rows)
-        m = self.freeze()       # 47 of pool A, then all 32 rows of pool B: one too few
-        self.assertEqual((m['quotas'], len(m['pilotQids'])), ({'A': 48, 'B': 33}, 79))
-        self.assertIn('so that both give 80', m['quotaRule'])
-        _, pilot = bs.load_frozen(self.root / 'data/manifests/book-names-20270101.json', self.annotation)
-        self.assertEqual(len(pilot), 79)
 
     def test_freeze_is_refused_while_unfinished_wrong_or_tampered(self):
         blank = dict.fromkeys(('in_book', 'vietnamese_names', 'book_id', 'page',
@@ -251,7 +214,7 @@ class FreezeTests(unittest.TestCase):
         self.assertEqual((len(qids), source), (80, 'book-names-20270101'))
         b = Builder()
         stats = adapters.book_names(b, *books)
-        self.assertEqual(stats, {'taxa': 80, 'entries': 81, 'entriesWithoutName': 0, 'names': 81})
+        self.assertEqual(stats, {'taxa': 79, 'entries': 80, 'entriesWithoutName': 0, 'names': 80})
         plan = verify_plan(b.build())
         self.assertEqual({s['artifact'] for s in plan.sources}, {'book:demo1', 'book:demo2'})
         self.assertEqual({(e['evidenceType'], e['status']) for e in plan.evidences},
@@ -279,12 +242,12 @@ class FreezeTests(unittest.TestCase):
 
     def test_without_a_snapshot_every_row_is_provisional_pilot(self):
         qids, books, source = build.select_pilot(self.sheet)
-        self.assertEqual((len(qids), books, source), (81, None, 'sheet.csv'))
+        self.assertEqual((len(qids), books, source), (80, None, 'sheet.csv'))
 
 
 class CompareTests(unittest.TestCase):
     def test_counts(self):
-        pilot = bs.select_pilot(sheet(*DONE), QUOTAS)
+        found = bs.in_book(sheet(*DONE))
         wikidata = [
             {'qid': 'Q1', 'category': 'vietnameseCandidate', 'value': 'tên một (cây)'},
             {'qid': 'Q1', 'category': 'vietnameseCandidate', 'value': 'Tên lạ'},
@@ -292,7 +255,7 @@ class CompareTests(unittest.TestCase):
             {'qid': 'Q5', 'category': 'asciiReview', 'value': 'Tên bốn'},
             {'qid': 'Q5', 'category': 'scientificName', 'value': 'Ii jj'},
             {'qid': 'Q2', 'category': 'vietnameseCandidate', 'value': 'ngoài pilot'}]
-        r = bs.compare(pilot, wikidata)
+        r = bs.compare(found, wikidata)
         self.assertEqual((r['taxa'], r['taxaWithBookName'], r['taxaWithCandidate']), (3, 3, 2))
         self.assertEqual((r['bookNames'], r['candidateNames'], r['sharedNames']), (5, 3, 1))
         self.assertEqual((r['taxaWithSharedName'], r['taxaWithCandidateButNoneShared']), (1, 1))

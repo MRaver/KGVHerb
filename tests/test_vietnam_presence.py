@@ -1,6 +1,8 @@
+import csv
 import unittest
 
 from vietherb_enrichment import vietnam_presence as vp
+from vietherb_enrichment.book_sheet import SHEET
 from vietherb_ontology.pipeline import IntegrityError
 
 
@@ -74,6 +76,25 @@ class PresenceTests(unittest.TestCase):
         self.assertEqual(got['rankWhenFullIfAllPresentAreInTheBook'], 5)
         self.assertEqual(got['sameWithUndecided'], 4)
         self.assertIsNone(vp.feasibility(rows, {'A': 4})['A']['rankWhenFullIfAllPresentAreInTheBook'])
+
+    def test_the_pilot_takes_the_first_present_species_of_each_pool(self):
+        species = [{'pool': pool, 'rank': str(n), 'organism_name': name} for pool, n, name in (
+            ('A', 10, 'Zz a'), ('A', 2, 'Mm b'), ('A', 1, 'Aa c'), ('A', 11, 'Bb d'), ('B', 1, 'Cc e'), ('B', 2, 'Dd f'))]
+        presence = [{'row': row, 'in_vietnam': kind} for row, kind in (
+            ('A-10', 'present'), ('A-2', 'present'), ('A-1', 'undecided'), ('A-11', 'present'), ('B-1', 'absent'), ('B-2', 'present'))]
+        got = vp.pilot(species, presence, {'A': 2, 'B': 1})
+        self.assertEqual([r['organism_name'] for r in got], ['Dd f', 'Mm b', 'Zz a'])
+        with self.assertRaises(IntegrityError):
+            vp.pilot(species, presence, {'A': 2, 'B': 2})
+
+    def test_the_sheet_in_use_is_the_pilot_of_the_rule(self):
+        with open(vp.SPECIES, encoding='utf-8-sig', newline='') as fh:
+            species = list(csv.DictReader(fh))
+        with open(vp.ROOT / 'data/derived/vietnam-presence-20261228.tsv', encoding='utf-8', newline='') as fh:
+            expected = [r['qid'] for r in vp.pilot(species, list(csv.DictReader(fh, delimiter='\t')))]
+        with open(SHEET, encoding='utf-8-sig', newline='') as fh:
+            self.assertEqual([r['qid'] for r in csv.DictReader(fh)], expected)
+        self.assertEqual(len(expected), 80)
 
 
 if __name__ == '__main__':

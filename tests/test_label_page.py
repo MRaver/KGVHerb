@@ -25,6 +25,8 @@ class LabelPage(unittest.TestCase):
     def test_only_the_label_and_the_note_change(self):
         self.assertEqual(label_page.save(self.sheet, '1', 'không rõ', ' hai cây \r\nmột chất\n'), 1)
         self.assertEqual(self.sheet.read_bytes().decode(), SHEET.replace('z",,', 'z",không rõ,"hai cây\nmột chất"'))
+        copy = self.sheet.parent / 'chi-nhan' / 's.csv'
+        self.assertEqual(copy.read_bytes().decode(), '\ufeffitem,compound,plant,answer,note\r\n1,A,P q,không rõ,"hai cây\nmột chất"\r\n2,B,P r,,cũ\r\n')
         self.assertEqual(label_page.save(self.sheet, '1', '', ''), 0)
         self.assertEqual(self.sheet.read_bytes().decode(), SHEET)
 
@@ -37,7 +39,7 @@ class LabelPage(unittest.TestCase):
     def test_the_server_saves_and_refuses_other_sites(self):
         server = HTTPServer(('127.0.0.1', 0), None)
         port = server.server_port
-        server.RequestHandlerClass = label_page.handler(self.sheet, port, {'1': [['T', 'D']]})
+        server.RequestHandlerClass = label_page.labels(self.sheet, {'1': [['T', 'D']]}, port)
         threading.Thread(target=server.serve_forever, daemon=True).start()
         self.addCleanup(server.server_close)
         self.addCleanup(server.shutdown)

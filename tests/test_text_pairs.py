@@ -44,6 +44,12 @@ class CompoundNameTests(unittest.TestCase):
                            ('Adenosine', "adenosine 3', 5'-cyclic monophosphate (cAMP)"),
                            ('Isolimonexic acid', 'the new isolimonexic acid methyl ether'),
                            ('Raffinose', 'raffinose family oligosaccharides'),
+                           ('Ergosterol', 'clerosterol, ergosterol peroxide (6)'),
+                           ('Caryophyllene', 'spathulenol and caryophyllene oxide (4%)'),
+                           ('Lupeol', 'lupeol acetate, betulin'),
+                           ('Quercetin', 'quercetin rhamnoside and quercetin glucuronide'),
+                           ('Adenosine monophosphate', 'Cyclic adenosine monophosphate (cAMP) levels'),
+                           ('Adenosine monophosphate', 'adenosine monophosphate (AMP) phosphodiesterase inhibitors'),
                            ('Farnesyl pyrophosphate', 'farnesyl pyrophosphate synthetase (geranyl transferase)')):
             self.assertFalse(found(name, text), (name, text))
 
@@ -61,6 +67,8 @@ class CompoundNameTests(unittest.TestCase):
                            ('Caffeine', 'TRANS-CAFFEINE. Caffeine'),
                            ('Galacturonic Acid', 'the galacturonic acid content'),
                            ('Rutin', 'ethanol, rutin. Rings of trees'),
+                           ('Linalool', 'linalool oxidation; linalool (12%) and lipase inhibition'),
+                           ('Lupeol acetate', 'lupeol acetate and lupeol'),
                            ('Vanillyl alcohol', 'capsiate; vanillyl alcohol')):
             self.assertTrue(found(name, text), (name, text))
 
@@ -76,10 +84,14 @@ class CompoundNameTests(unittest.TestCase):
 
     def test_solvents_and_class_names_are_generic(self):
         classes = tp.class_words(['Flavonols', 'Carbazole alkaloids', 'Phenylpropanoids (C6-C3)'])
-        for name in ('Flavonol', 'Carbazole', 'Methanol', 'Ethyl Acetate', 'Lead'):
+        for name in ('Flavonol', 'Carbazole', 'Methanol', 'Ethyl Acetate', 'Lead', 'Saponin', 'Ginsenosides'):
             self.assertTrue(tp.is_generic(name, classes), name)
         for name in ('Quercetin', 'Mahanimbine', 'Aflatoxin B1'):
             self.assertFalse(tp.is_generic(name, classes), name)
+
+    def test_the_name_of_a_genus_is_generic(self):
+        self.assertTrue(tp.is_generic('Senna', set(), {'Senna', 'Cassia'}))
+        self.assertFalse(tp.is_generic('Sennoside A', set(), {'Senna', 'Cassia'}))
 
 
 class PlantNameTests(unittest.TestCase):
@@ -154,6 +166,12 @@ class PairTests(unittest.TestCase):
         texts = {('r', 'pilot'): ('1', 'Rutin'), ('r', 'other'): ('1', 'Rutin'), ('q', 'other'): ('2', 'Quercetin')}
         self.assertEqual(tp.in_parts(texts, {'other'}), {'trial': {('q', 'other'): ('2', 'Quercetin')},
                                                          'benchmark': {('r', 'pilot'): ('1', 'Rutin')}})
+
+    def test_questions_on_a_plant_come_from_the_pilot_and_traps_from_every_plant_of_the_test(self):
+        kind = {('q', 'pilot'): 'recorded', ('r', 'pilot'): 'unrecorded', ('q', 'far'): 'recorded',
+                ('r', 'far'): 'otherSpecies', ('s', 'pilot'): 'otherSpecies'}
+        self.assertEqual(set(tp.for_the_benchmark(dict.fromkeys(kind, ('1', 'x')), kind, {'pilot'})),
+                         {('q', 'pilot'), ('r', 'pilot'), ('r', 'far'), ('s', 'pilot')})
 
     def test_counts(self):
         got = tp.counts(self.together, self.PAPERS, self.CLOSE)

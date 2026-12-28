@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi">
+<meta charset="utf-8">
+<title>Viết lại câu hỏi</title>
+<style>
+  body { font: 17px/1.6 system-ui, sans-serif; max-width: 860px; margin: 0 auto; padding: 20px 20px 60px; color: #1d2320; background: #fbfaf7 }
+  .bar { display: flex; gap: 10px; align-items: center; font-size: 15px } .bar span { flex: 1 }
+  button { font: inherit; padding: 8px 16px; border: 1px solid #a9b0aa; border-radius: 8px; background: #fff; cursor: pointer }
+  h1 { font-size: 21px; margin: 22px 0 6px }
+  article { background: #fff; border: 1px solid #dcdfda; border-radius: 10px; padding: 14px 18px; overflow-wrap: anywhere }
+  .names button { padding: 4px 12px; margin: 8px 8px 0 0; background: #eef5ec }
+  textarea, input { display: block; font: inherit; width: 100%; box-sizing: border-box; padding: 10px 12px; margin-top: 10px; border: 1px solid #a9b0aa; border-radius: 8px; background: #fff }
+  textarea { font-size: 19px; resize: vertical }
+  .small { font-size: 15px; color: #555d57 }
+  #said { color: #8a4b00; min-height: 1.6em; margin: 8px 0 0 } #said.good { color: #1f5c45 }
+  #state { min-height: 1.6em; margin: 0 } #state.bad { color: #a32020; font-weight: 600 }
+  li { margin-bottom: 4px }
+</style>
+<div class="bar"><span id="count"></span><button id="back">← Trước</button><button id="next">Sau →</button><button id="gap">Tới câu chưa xong</button></div>
+<h1 id="what"></h1>
+<article><span class="small">Câu mẫu do máy viết:</span><br><span id="template"></span></article>
+<div class="names" id="names"></div>
+<textarea id="question" rows="3" aria-label="Câu viết lại" placeholder="Hỏi lại bằng lời của bạn"></textarea>
+<input id="note" aria-label="Ghi chú" placeholder="Ghi chú nếu cần (không bắt buộc)">
+<p id="said"></p>
+<p id="state" class="small"></p>
+<ul class="small">
+  <li>Hãy hỏi như đang hỏi một người quen về cây thuốc. Câu dài, ngắn, đảo thứ tự đều được. Không cần chữ “Theo KGVHerb”.</li>
+  <li>Ý phải giữ nguyên: không thêm điều kiện, không bớt điều kiện. Đáp án của câu mẫu sẽ dùng để chấm câu của bạn.</li>
+  <li>Tên cây, tên chất và mã DOI phải chép đúng. Bấm vào tên ở trên là nó tự vào chỗ con trỏ. Cứ dùng tên khoa học của cây, bản có tên Việt sẽ làm sau.</li>
+  <li>Tên nhóm chất và tên họ cây thì gọi bằng tiếng Việt cũng được, nếu bạn chắc.</li>
+  <li>Đừng viết 160 câu theo cùng một khuôn. Đừng nhờ AI viết hộ: bộ câu hỏi này cần lời của người thật.</li>
+  <li>Enter là lưu và sang câu sau. Shift + Enter là xuống dòng.</li>
+</ul>
+<script>
+const $ = id => document.getElementById(id)
+const WHAT = {
+  G1a: 'Bài báo này tìm thấy những chất nào trong cây này?', G1b: 'Cây này có những chất nào thuộc nhóm chất này?',
+  G2: 'Chất này có ở những cây nào?', G4: 'Trong họ cây này, những cây nào có chất này?',
+  G5: 'Cây này có bao nhiêu chất thuộc nhóm này? (hỏi số lượng)',
+  G6: 'Lấy những bài báo thấy chất này trong cây này. Các bài đó còn thấy chất nào khác trong cây?' }
+let rows = [], at = 0, last = Promise.resolve(true)
+const finished = r => r.question && !r.errors.length
+function say(r) {
+  $('said').textContent = !r.question ? '' : [...r.errors, ...r.warnings].join(' · ') || 'Được rồi.'
+  $('said').className = finished(r) && !r.warnings.length ? 'good' : ''
+  $('count').textContent = `Câu ${at + 1}/${rows.length} (${r.id}) · xong ${rows.filter(finished).length}`
+}
+function show(i) {
+  at = Math.max(0, Math.min(rows.length - 1, i))
+  const r = rows[at]
+  $('what').textContent = WHAT[r.type] || ''
+  $('template').textContent = r.template + (r.type == 'G5' ? '' : ` (đáp án có ${r.size} mục)`)
+  $('question').value = r.question; $('note').value = r.note
+  $('names').replaceChildren(...[...JSON.parse(r.names), ...JSON.parse(r.groups)].map(name => {
+    const b = document.createElement('button')
+    b.textContent = name; b.onmousedown = e => e.preventDefault()
+    b.onclick = () => { const q = $('question'); q.setRangeText(name, q.selectionStart, q.selectionEnd, 'end'); q.focus() }
+    return b
+  }))
+  say(r); $('question').focus()
+}
+function save() {
+  const r = rows[at], question = $('question').value, note = $('note').value
+  if (question == r.question && note == r.note) return last
+  Object.assign(r, { question, note })
+  return last = last.then(async () => {
+    let answer
+    try { answer = await fetch('/', { method: 'POST', body: JSON.stringify({ id: r.id, question, note }) }) }
+    catch { return bad('CHƯA LƯU: cửa sổ chương trình đã đóng') }
+    if (!answer.ok) return bad('CHƯA LƯU: ' + await answer.text())
+    Object.assign(r, await answer.json())
+    $('state').textContent = 'Đã lưu ' + new Date().toLocaleTimeString('vi'); $('state').className = 'small'
+    say(rows[at]); return true
+  })
+  function bad(text) { r.question = r.note = null; $('state').textContent = text; $('state').className = 'bad'; return false }
+}
+async function go(i, stop) {      // a question with an error stays on the screen once, so that it is seen
+  const r = rows[at]
+  if (await save() && !(stop && r.question && r.errors.length)) show(i())
+}
+const gap = () => { const n = rows.length; for (let k = 1; k <= n; k++) if (!finished(rows[(at + k) % n])) return (at + k) % n; return at }
+$('back').onclick = () => go(() => at - 1)
+$('next').onclick = () => go(() => at + 1)
+$('gap').onclick = () => go(gap)
+$('question').onchange = $('note').onchange = save
+$('question').onkeydown = e => { if (e.key == 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); go(() => at + 1, true) } }
+fetch('/rows').then(r => r.json()).then(got => { rows = got; at = rows.length - 1; show(gap()) })
+</script>
+</html>

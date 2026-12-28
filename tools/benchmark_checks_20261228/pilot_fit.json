@@ -1,0 +1,48 @@
+{
+ "V": {
+  "recorded, pilot": {
+   "pairs": 749,
+   "withinTheLimits": 230
+  },
+  "recorded, test part": {
+   "pairs": 1791,
+   "withinTheLimits": 497
+  },
+  "unrecorded, pilot": {
+   "pairs": 405,
+   "withinTheLimits": 156
+  },
+  "unrecorded, test part": {
+   "pairs": 899,
+   "withinTheLimits": 372
+  },
+  "otherSpecies, pilot": {
+   "pairs": 29,
+   "withinTheLimits": 26
+  },
+  "otherSpecies, test part": {
+   "pairs": 74,
+   "withinTheLimits": 61
+  }
+ },
+ "G": {
+  "pilot": {
+   "G1a": 52,
+   "G1b": 39,
+   "G1c": 12,
+   "G2": 74,
+   "G4": 50,
+   "G5": 30,
+   "G6": 35
+  },
+  "test part": {
+   "G1a": 114,
+   "G1b": 94,
+   "G1c": 30,
+   "G2": 403,
+   "G4": 190,
+   "G5": 67,
+   "G6": 82
+  }
+ }
+}

@@ -1,13 +1,16 @@
 """Check, freeze and compare the blind book-name annotation (P2c-2).
 
-check   : validate books.csv and the sheet, show progress per pool and what to
-          do next. Read-only; run it as often as wanted while annotating.
-freeze  : once both pools reached their stopping point and nothing is wrong,
-          write an immutable manifest pinning the bytes of both files and the
-          pilot selection. Layer 2 reads book names only through it.
+check   : validate books.csv and the sheet, show progress and the next row.
+          Read-only; run it as often as wanted while annotating.
+freeze  : once every row is annotated and nothing is wrong, write an immutable
+          manifest pinning the bytes of both files. Layer 2 reads book names
+          only through it.
 compare : only after freeze: how the Wikidata candidates relate to the book
           names of the pilot taxa. Refused before, so that nobody sees
           Wikidata names while annotating.
+
+The sheet holds the pilot species, chosen before any book was opened
+(vietnam_presence.pilot): a species that is not in the book stays in the pilot.
 
 Messages of `check` are in Vietnamese because the annotator reads them.
 See docs/annotation/BOOK_NAMES_GUIDE.md for the annotation rules.
@@ -29,10 +32,9 @@ from .acquire import _hashes
 from .pilot_pool import SHEET_COLUMNS, generated_digest
 
 ROOT = Path(__file__).resolve().parents[2]
-SHEET = ROOT / 'data/annotation/book-names-sheet-v2.csv'
+SHEET = ROOT / 'data/annotation/book-names-sheet-v3.csv'
 BOOKS = ROOT / 'data/annotation/books.csv'
 BOOK_COLUMNS = ('book_id', 'title', 'authors', 'edition', 'year', 'publisher', 'isbn', 'note')
-QUOTAS = {'A': 48, 'B': 32}
 BOOK_ID = re.compile(r'[a-z0-9][a-z0-9-]*')
 PAGE = re.compile(r'\d{1,4}([-–]\d{1,4})?(, ?\d{1,4}([-–]\d{1,4})?)*')
 _TAG = re.compile(r'^(.*?)\s*\[([^\[\]]*)\]$')
@@ -132,18 +134,9 @@ def row_names(row):
     return out
 
 
-def check_rows(rows, book_ids, quotas=QUOTAS):
+def check_rows(rows, book_ids):
     """(errors, warnings) for the annotation columns; errors block freeze."""
     errors, warnings = [], []
-    order = {p: [r for r in rows if r['pool'] == p] for p in quotas}
-    for pool, pool_rows in order.items():
-        filled = [bool(r['in_book']) for r in pool_rows]
-        last = max((i for i, f in enumerate(filled) if f), default=-1)
-        gaps = [pool_rows[i]['rank'] for i in range(last) if not filled[i]]
-        if gaps:
-            errors.append(f'Pool {pool}: bỏ trống rank {", ".join(gaps[:10])}'
-                          f'{"…" if len(gaps) > 10 else ""} trong khi đã ghi tới rank '
-                          f'{pool_rows[last]["rank"]}. Phải đi đúng thứ tự.')
     for r in rows:
         where = f'{r["pool"]}-{r["rank"]} {r["organism_name"]}'
         extra = [c for c in ('vietnamese_names', 'book_id', 'page') if r[c]]
@@ -166,6 +159,9 @@ def check_rows(rows, book_ids, quotas=QUOTAS):
             if unknown:
                 errors.append(f'{where}: book_id "{"; ".join(unknown)}" chưa khai trong books.csv'
                               if any(unknown) else f'{where}: thiếu book_id')
+                continue
+            if not r['page']:
+                errors.append(f'{where}: thiếu số trang (page)')
                 continue
             bad = [p.strip() for p in r['page'].split(';') if not PAGE.fullmatch(p.strip())]
             if bad:
@@ -194,36 +190,15 @@ def check_rows(rows, book_ids, quotas=QUOTAS):
     return errors, warnings
 
 
-def quotas_of(rows):
-    """Pool A ends at 48 rows with in_book = y or with its last row; what it lacks is added to
-    the 32 of pool B, so that both give 80. None for B while A is unfinished: not known yet."""
-    marks = [r['in_book'] for r in rows if r['pool'] == 'A']
-    lacking = max(QUOTAS['A'] - marks.count('y'), 0)
-    return {'A': QUOTAS['A'], 'B': None if lacking and not all(marks) else QUOTAS['B'] + lacking}
+def progress(rows):
+    """Counts, and the next row to annotate."""
+    marks = collections.Counter(r['in_book'] for r in rows if r['in_book'])
+    return {'rows': len(rows), 'annotated': sum(marks.values()), 'y': marks['y'], 'n': marks['n'], '?': marks['?'],
+            'next': next((r['organism_name'] for r in rows if not r['in_book']), None)}
 
 
-def progress(rows, quotas=None):
-    """Per pool: counts, whether to stop, and the next row to annotate."""
-    out, quotas = {}, quotas or quotas_of(rows)
-    for pool, quota in quotas.items():
-        pool_rows = [r for r in rows if r['pool'] == pool]
-        marks = collections.Counter(r['in_book'] for r in pool_rows if r['in_book'])
-        nxt = next((r for r in pool_rows if not r['in_book']), None)
-        reached = quota is not None and marks['y'] >= quota
-        out[pool] = {'rows': len(pool_rows), 'annotated': sum(marks.values()), 'y': marks['y'],
-                     'n': marks['n'], '?': marks['?'], 'quota': quota,
-                     'finished': reached or nxt is None, 'quotaReached': reached,
-                     'next': None if reached or nxt is None else
-                     f'{pool}-{nxt["rank"]} {nxt["organism_name"]}'}
-    return out
-
-
-def select_pilot(rows, quotas=None):
-    """The first quota rows with in_book = y of each pool, by rank."""
-    out, quotas = [], quotas or quotas_of(rows)
-    for pool, quota in quotas.items():
-        out += [r for r in rows if r['pool'] == pool and r['in_book'] == 'y'][:quota]
-    return out
+def in_book(rows):
+    return [r for r in rows if r['in_book'] == 'y']
 
 
 def load(sheet=SHEET, books=BOOKS):
@@ -252,18 +227,16 @@ def freeze(snapshot_id, sheet=SHEET, books=BOOKS, manifest_dir=ROOT / 'data/mani
     if errors:
         raise IntegrityError(f'Còn {len(errors)} lỗi trong bảng; chạy lệnh check để xem')
     state = progress(rows)
-    if not all(p['finished'] for p in state.values()):
-        raise IntegrityError('Chưa ghi tới điểm dừng của cả hai pool')
-    pilot = select_pilot(rows)
-    used = {b for r in pilot for _, b, _ in row_names(r)}
+    if state['next']:
+        raise IntegrityError(f"Còn {state['rows'] - state['annotated']} loài chưa ghi, ví dụ {state['next']}")
+    used = {b for r in in_book(rows) for _, b, _ in row_names(r)}
     manifest = {
         'snapshot': snapshot_id, 'source': 'reference-book', 'frozenUtc': now().isoformat(),
         'license': 'not stated by this project; only names and page numbers were recorded',
         'files': {Path(p).name: _hashes(p)['sha256'] for p in (sheet, books)},
-        'annotators': 1, 'selectionRule': ' '.join(select_pilot.__doc__.split()),
-        'quotaRule': ' '.join(quotas_of.__doc__.split()), 'quotas': quotas_of(rows), 'progress': state, 'warnings': len(warnings),
+        'annotators': 1, 'progress': state, 'warnings': len(warnings),
         'books': [b for b in book_rows if b['book_id'] in used],
-        'pilotQids': [r['qid'] for r in pilot]}
+        'pilotQids': [r['qid'] for r in rows]}
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n',
                    encoding='utf-8', newline='\n')
@@ -271,7 +244,8 @@ def freeze(snapshot_id, sheet=SHEET, books=BOOKS, manifest_dir=ROOT / 'data/mani
 
 
 def load_frozen(manifest_path, annotation_dir=ROOT / 'data/annotation'):
-    """(manifest, pilot rows), after checking that both files are still the frozen bytes."""
+    """(manifest, rows of the species found in a book), after checking that both files are
+    still the frozen bytes. The pilot is manifest['pilotQids']."""
     manifest = json.loads(Path(manifest_path).read_text(encoding='utf-8'))
     paths = {name: Path(annotation_dir) / name for name in manifest['files']}
     for name, path in paths.items():
@@ -279,14 +253,13 @@ def load_frozen(manifest_path, annotation_dir=ROOT / 'data/annotation'):
             raise IntegrityError(f'{name} đã đổi sau khi freeze; cần freeze lại bằng mã mới')
     sheet = next(p for n, p in paths.items() if n != BOOKS.name)
     rows, _, errors, _ = load(sheet, paths[BOOKS.name])
-    pilot = select_pilot(rows, manifest['quotas'])
-    if errors or [r['qid'] for r in pilot] != manifest['pilotQids']:
+    if errors or [r['qid'] for r in rows] != manifest['pilotQids']:
         raise IntegrityError('Frozen sheet no longer gives the frozen pilot')
-    return manifest, pilot
+    return manifest, in_book(rows)
 
 
-def compare(pilot, wikidata_rows):
-    """Wikidata candidates vs names attested by the book(s), for the pilot taxa.
+def compare(found, wikidata_rows):
+    """Wikidata candidates vs names attested by the book(s), for the pilot taxa found there.
 
     Names are compared by tone_key after dropping a trailing '(…)' (Wikipedia
     disambiguator). A Wikidata name absent from the book is 'not attested here',
@@ -297,7 +270,7 @@ def compare(pilot, wikidata_rows):
         if row['category'] in wd:
             wd[row['category']][row['qid']].add(tone_key(_PAREN.sub('', row['value'])))
     c, taxa = collections.Counter(), []
-    for r in pilot:
+    for r in found:
         book = {tone_key(_PAREN.sub('', n)) for n, _, _ in row_names(r)}
         cand = wd['vietnameseCandidate'][r['qid']]
         ascii_ = wd['asciiReview'][r['qid']]
@@ -333,13 +306,9 @@ def main(argv=None):
                 print(f'{title}: {len(items)}')
                 for item in items:
                     print(f'  - {item}')
-            for pool, p in progress(rows).items():
-                todo = (f'ghi tiếp {p["next"]}' if p['next'] else
-                        'đủ số, dừng' if p['quotaReached'] else 'hết pool')
-                need = (f'cần {p["quota"]} dòng y' if p['quota'] else
-                        'ghi xong pool A mới biết cần bao nhiêu dòng y')
-                print(f'Pool {pool}: đã ghi {p["annotated"]}/{p["rows"]} dòng '
-                      f'(y {p["y"]}, n {p["n"]}, ? {p["?"]}); {need}; {todo}')
+            p = progress(rows)
+            print(f'Đã ghi {p["annotated"]}/{p["rows"]} loài (y {p["y"]}, n {p["n"]}, ? {p["?"]}); '
+                  + (f'ghi tiếp {p["next"]}' if p['next'] else 'đã xong'))
             return 1 if errors else 0
         if not args.snapshot:
             parser.error('--snapshot is required')
@@ -348,10 +317,10 @@ def main(argv=None):
             print(json.dumps({k: m[k] for k in ('snapshot', 'files', 'progress')},
                              ensure_ascii=False, indent=2))
             return 0
-        _, pilot = load_frozen(ROOT / 'data/manifests' / f'{args.snapshot}.json')
+        _, found = load_frozen(ROOT / 'data/manifests' / f'{args.snapshot}.json')
         with open(ROOT / 'data/derived' / f'{args.wikidata_snapshot}.tsv', encoding='utf-8',
                   newline='') as fh:
-            result = compare(pilot, csv.DictReader(fh, delimiter='\t'))
+            result = compare(found, csv.DictReader(fh, delimiter='\t'))
         out = ROOT / 'data/profiles' / f'{args.snapshot}-vs-{args.wikidata_snapshot}.json'
         out.write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n',
                        encoding='utf-8', newline='\n')

@@ -24,10 +24,14 @@
   .small { font-size: 15px; color: #555d57 }
   #state { min-height: 1.6em } #state.bad { color: #a32020; font-weight: 600 }
   li { margin-bottom: 4px }
+  .steps { font-size: 16px; margin: 0 0 14px; padding-left: 22px }
 </style>
 <div class="bar"><span id="count"></span><button id="back">← Trước</button><button id="next">Sau →</button><button id="gap">Tới mục chưa làm</button></div>
 <h1>Bài này có nói đã tìm thấy chất <mark class="compound" id="compound"></mark> trong cây <mark class="plant" id="plant"></mark> không?</h1>
-<p class="small" id="alias"></p>
+<ol class="steps">
+  <li>Bài nói về cây nào? Phải đúng cây <b id="same"></b>. So cả hai chữ. Khác loài thì chọn Không, dù chữ đầu của tên giống nhau. <span id="alias"></span></li>
+  <li>Chất đó có lấy từ cây này ra không? Hay nó là thuốc thử, chất so sánh, chất cho vào?</li>
+</ol>
 <p class="small" id="only">Bài này chỉ có tiêu đề, không có tóm tắt.</p>
 <article id="text"></article>
 <div class="labels"><button data-label="có">1 · Có</button><button data-label="không">2 · Không</button><button data-label="không rõ">3 · Không rõ</button></div>
@@ -35,9 +39,10 @@
 <p id="state" class="small"></p>
 <ul class="small">
   <li><b>Có</b>: bài nói rõ đã tìm thấy, phân lập hoặc đo được chất trong cây đó, ở bất kỳ bộ phận nào, kể cả trong tinh dầu hay dịch chiết lấy từ cây. Một lần tìm thấy là đủ, không cần cây lúc nào cũng có.</li>
-  <li><b>Không</b>: chất được nhắc với vai trò khác (thuốc thử, chất so sánh, thứ cho vào), chất của cây khác, bài chỉ nói về loài khác, hoặc cây chỉ có este, glycoside, dẫn xuất của chất.</li>
+  <li><b>Không</b>: chất được nhắc với vai trò khác (thuốc thử, chất so sánh, thứ cho vào), chất của cây khác, bài chỉ nói về loài khác, hoặc cây chỉ có este, glycoside, dẫn xuất của chất (chất chỉ được nhắc như aglycone, tức phần gốc của một saponin, cũng vậy).</li>
   <li><b>Không rõ</b>: bài gợi ý nhưng không nói thẳng; nhiều cây nhiều chất mà không nói chất nào của cây nào; chỉ nói enzym hoặc gen; chỉ có trong sản phẩm đã chế biến; tên chất được dùng như tên của cả một nhóm chất.</li>
-  <li><b>Phần đầu của tên chất</b>: (+), (-), (+-), (R), (S), (E), (Z), cis, trans, D-, L- là dạng không gian của chất. Bài không ghi dạng nào thì cứ xét như bình thường. Bài ghi rõ một dạng khác với đề (đề hỏi cis, bài nói trans) thì chọn Không rõ. Còn alpha, beta, gamma, các con số, và phần đuôi như glucoside, acetate thì luôn phải khớp.</li>
+  <li><b>Phần đầu của tên chất</b>: (+), (-), (+-), (R), (S), (E), (Z), cis, trans, D-, L- là dạng không gian của chất. Bài không ghi dạng nào thì cứ xét như bình thường. Bài ghi rõ một dạng khác với đề (đề hỏi cis, bài nói trans) thì chọn Không rõ. Còn alpha, beta, gamma, các con số, và phần đuôi như glucoside, acetate, peroxide thì luôn phải khớp.</li>
+  <li><b>Chất nằm trong một cụm dài hơn</b>: X inhibitor, X receptor hay X đi với một chữ có đuôi -ase là nói về thứ khác, không phải X trong cây. Còn "constituents determined by GC-MS" là máy đo thấy chất đó trong cây.</li>
   <li>Bản dịch chỉ để dễ đọc, do máy dịch từng câu. Chỗ nào hai bên khác nhau thì theo bản tiếng Anh. Tên cây, tên chất giữ nguyên.</li>
   <li>Chỉ dựa vào chữ trong khung. Đừng hỏi AI xem nên chọn gì. Tô màu chỉ là tìm chữ giống hệt: không có màu chưa chắc là không nhắc tới.</li>
   <li>Phím tắt: 1, 2, 3 để chọn, ← và → để chuyển mục.</li>
@@ -47,7 +52,7 @@
   <li><b>dịch chiết</b> (extract): nước ngâm hoặc nấu ra từ cây bằng nước, cồn hay dung môi khác. <b>tinh dầu</b> (essential oil): phần dầu thơm lấy từ cây.</li>
   <li><b>GC, HPLC, TLC, sắc ký</b>: cách tách hỗn hợp thành từng chất. <b>MS, NMR, phổ</b>: cách đo để biết đó là chất gì.</li>
   <li><b>ức chế, hoạt tính, IC50, LC50, EC50</b>: đo xem một chất tác dụng mạnh hay yếu. Số càng nhỏ thì tác dụng càng mạnh.</li>
-  <li><b>đối chứng, chất chuẩn</b> (control, standard): chất có sẵn, đem ra để so sánh.</li>
+  <li><b>đối chứng, chất chuẩn</b> (control, standard): chất có sẵn, đem ra để so sánh. <b>chất nội chuẩn</b> (internal standard): chất được thêm vào mẫu với lượng biết trước.</li>
   <li><b>in vitro</b>: làm trong ống nghiệm. <b>in vivo</b>: làm trên con vật sống.</li>
   <li>Tên kết thúc bằng <b>-ase</b> là enzyme: chất xúc tác, giúp biến chất này thành chất khác.</li>
   <li><b>glycoside, este, dẫn xuất</b> (derivative): chất gốc đã gắn thêm một phần khác. <b>tổng hợp</b>: tạo ra chất. <b>sinh tổng hợp</b>: sinh vật tự tạo ra chất.</li>
@@ -76,8 +81,8 @@ function show(i) {
   const row = rows[at]
   done = rows.filter(r => r.answer).length
   $('count').textContent = `Mục ${at + 1}/${rows.length} · đã làm ${done}`
-  $('plant').textContent = row.plant; $('compound').textContent = row.compound
-  $('alias').textContent = row.plant_in_text ? `Trong bài, cây này được gọi là: ${row.plant_in_text}` : ''
+  $('plant').textContent = $('same').textContent = row.plant; $('compound').textContent = row.compound
+  $('alias').textContent = row.plant_in_text ? `Bài này gọi nó là ${row.plant_in_text}: tên khác của cùng một loài, đã tra sẵn, tính là đúng cây.` : ''
   const pairs = row.pairs || [[row.title], [row.abstract]].filter(p => p[0])
   $('text').replaceChildren(...pairs.map(p => {
     const line = document.createElement('div')

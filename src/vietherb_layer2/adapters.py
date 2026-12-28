@@ -259,7 +259,7 @@ def book_citation(book):
     return '. '.join(p for p in parts if p)
 
 
-def book_names(builder, pilot_rows, manifest, manifest_sha256):
+def book_names(builder, rows, manifest, manifest_sha256):
     """Entries and Vietnamese names read in printed books, from a frozen sheet
     (book_sheet.load_frozen); one L2Source per book.
 
@@ -271,7 +271,7 @@ def book_names(builder, pilot_rows, manifest, manifest_sha256):
     """
     books = {b['book_id']: b for b in manifest['books']}
     c = collections.Counter()
-    for row in pilot_rows:
+    for row in rows:
         lotus_taxon = builder.taxon('wikidata', row['qid'], scientificName=row['organism_name'])
         pages = dict(zip((b.strip() for b in row['book_id'].split(';')),
                          (p.strip() for p in row['page'].split(';'))))

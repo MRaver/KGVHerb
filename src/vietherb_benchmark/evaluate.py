@@ -3,7 +3,8 @@
     questions  draw settled questions of group G (graph_questions) into a file, at most one per
                plant or compound and type: material for developing a method, not the benchmark.
                With --trial, only about plants that will hardly be in the pilot, so that no
-               question of the test is used up
+               question of the test is used up. With --benchmark, group G as it was designed: about
+               the 80 pilot species, and for G6 also about the other plants that are not for the trial
     run        answers of a reference system. `gold` returns the answer in the file and must
                score 1, which tests this module; `guess` names the commonest compounds or plants
                and is the floor to compare every result with; `lookup` joins the names it finds
@@ -27,6 +28,7 @@ import random
 import re
 from pathlib import Path
 
+from vietherb_enrichment.book_sheet import SHEET as PILOT
 from vietherb_layer2.model import INCHIKEY
 from vietherb_ontology.pipeline import IntegrityError
 
@@ -39,6 +41,9 @@ SYNONYMS = gq.ROOT / 'data/annotation/pilot-synonyms-20261228.tsv'
 PRESENCE = gq.ROOT / 'data/derived/vietnam-presence-20261228.tsv'
 TRIAL_FROM = 101        # rank in pool B; the pilot needs 32 plants of this pool
 TYPES = tuple(t for t in gq.TEMPLATES if t != 'G3')     # too easy to guess, see BENCHMARK_DESIGN
+
+
+SIZES = {'G1a': 20, 'G1b': 20, 'G2': 20, 'G4': 20, 'G5': 20, 'G6': 60}      # BENCHMARK_DESIGN, section 5
 
 
 # --- names -------------------------------------------------------------------
@@ -148,6 +153,23 @@ def draw(facts, others, twins, per_type, types=TYPES, exclude=(), seed=gq.SEED, 
                 used.add(about)
                 chosen.append(as_question(f'{type_}-{len(chosen) + 1:03}', type_, p, about, facts))
         out += chosen
+    return out
+
+
+def load_pilot():
+    with open(PILOT, encoding='utf-8-sig', newline='') as fh:
+        return {f"wikidata:{r['qid']}" for r in csv.DictReader(fh)}
+
+
+def draw_benchmark(facts, others, twins, pilot, trial, sizes=SIZES):
+    """`sizes` questions of each type about the pilot. A type that has fewer is filled up with
+    questions about the other plants that are not for the trial, on other subjects."""
+    out, most = [], max(sizes.values())
+    own = draw(facts, others, twins, most, sizes, plants=pilot)
+    rest = draw(facts, others, twins, most, sizes, exclude={q['subject'] for q in own}, plants=facts.of_taxon.keys() - trial)
+    for type_, n in sizes.items():
+        chosen = [q for q in [*own, *rest] if q['type'] == type_][:n]
+        out += [{**q, 'id': f'{type_}-{i:03}'} for i, q in enumerate(chosen, start=1)]
     return out
 
 
@@ -301,16 +323,20 @@ def main(argv=None):
     parser.add_argument('--first', nargs=2, type=int, metavar=('A', 'B'),
                         help='only the first rows of each pool, e.g. 48 32')
     parser.add_argument('--trial', action='store_true', help='questions: only about plants outside the pilot')
+    parser.add_argument('--benchmark', action='store_true', help='questions: group G of the benchmark')
     args = parser.parse_args(argv)
-    if args.trial and args.first:
-        parser.error('--trial needs all plants of the sheet, without --first')
+    if (args.trial or args.benchmark) and args.first or args.trial and args.benchmark:
+        parser.error('--trial and --benchmark need all plants of the sheet, without --first, and exclude each other')
     if (args.command != 'questions' and not args.answers) or (args.command == 'run' and not args.system):
         parser.error('run needs --system and --answers; score needs --answers')
     plan, facts, others = gq.load(True, args.first)
     if args.command == 'questions':
         twins = twin_groups(plan)
-        questions = draw(facts, others, twins, args.per_type,
-                         plants=load_trial_plants(twins) if args.trial else None)
+        if args.benchmark:
+            questions = draw_benchmark(facts, others, twins, load_pilot(), load_trial_plants(twins))
+        else:
+            questions = draw(facts, others, twins, args.per_type,
+                             plants=load_trial_plants(twins) if args.trial else None)
         write_lines(args.questions, questions)
         result = collections.Counter(q['type'] for q in questions)
     else:

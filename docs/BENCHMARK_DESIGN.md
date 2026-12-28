@@ -155,11 +155,32 @@ Hai dòng còn lại phải đọc mới biết: chất là của cây khác tro
 | K: nên từ chối hoặc hỏi lại | K1 (30), K3 (20), và K2 nếu sách cho đủ tên | 50 | Khả năng từ chối |
 
 **KG của benchmark là KG đang có, 300 loài, chia làm ba phần:**
-- **80 loài pilot**, có tên Việt trong sách. Mọi câu hỏi về cây ở V1, G và K lấy từ đây.
-- **Khoảng 80 loài còn lại của phần test.** Chỉ dùng thêm cho V2, vì riêng pilot không đủ cặp. Các câu này chỉ có bản tên khoa học.
-- **141 loài để thử**, gần như chắc không vào pilot: loài nhóm A không thấy ghi nhận ở Việt Nam, và nhóm B từ dòng 101. Dùng cho 50 mục gán nhãn thử, để chỉnh prompt và chọn tham số. Chúng cho tối đa khoảng 265 cặp có bản ghi, 180 cặp không có bản ghi, 24 cặp V2, và 29–66 câu mỗi loại của nhóm G.
+- **80 loài pilot**, đã chọn ngày 2026-12-28 từ các loài thấy ghi nhận ở Việt Nam (`book-names-sheet-v3.csv`). Loài nào có trong sách thì có thêm bản câu hỏi bằng tên Việt. Câu hỏi về cây ở V1, K và các loại một bước của G lấy từ đây.
+- **Khoảng 80 loài còn lại của phần test.** Chỉ dùng thêm cho V2 và G6, vì riêng pilot không đủ (bảng dưới). Các câu này chỉ có bản tên khoa học.
+- **141 loài để thử**, không loài nào thuộc pilot: loài nhóm A không thấy ghi nhận ở Việt Nam, và nhóm B từ dòng 101. Dùng cho 50 mục gán nhãn thử, để chỉnh prompt và chọn tham số. Chúng cho tối đa khoảng 265 cặp có bản ghi, 180 cặp không có bản ghi, 24 cặp V2, và 29–66 câu mỗi loại của nhóm G.
 
-Nhờ phần để thử, cả 420 câu đều là câu test, đúng như bảng khả năng phát hiện bên dưới giả định. Tóm tắt đã dùng để thử không xuất hiện lại trong phần test. Nếu sách có một loài thuộc phần để thử thì loài đó vẫn vào pilot, và các mục thử về nó bị bỏ. Trường hợp này dễ gặp hơn với quy tắc dừng đã chọn, vì pool B có thể phải ghi quá dòng 100 ([QUOTA_CHECK_20261228.md](annotation/QUOTA_CHECK_20261228.md)).
+**80 loài đã chọn có đủ câu không?** Đã đếm trên chính 80 loài đó (`tools/benchmark_checks_20261228/pilot_fit.py`). V đếm số cặp cần đọc, trong giới hạn mỗi cây bốn cặp, mỗi chất hai, mỗi bài hai. G đếm số câu ổn định, mỗi chủ thể một câu.
+
+| | Cần | Riêng 80 loài | Cả phần test |
+|---|---|---|---|
+| V1: cặp có bản ghi | 50 | 230 | 497 |
+| V1: cặp không có bản ghi | 120 | 156 | 372 |
+| V2: cặp chỉ nêu loài khác | khoảng 60 | 26 | 61 |
+| G1a, G1b, G2, G4, G5 | 20 mỗi loại | 52, 39, 74, 50, 30 | 114, 94, 403, 190, 67 |
+| G6 | 60 | **35** | 82 |
+
+Nhờ phần để thử, cả 420 câu đều là câu test, đúng như bảng khả năng phát hiện bên dưới giả định. Tóm tắt đã dùng để thử không xuất hiện lại trong phần test. 80 loài pilot và 141 loài để thử không trùng loài nào.
+
+**Danh sách đọc của nhóm V đã rút** (2026-12-28, 23:40): 50 cặp có bản ghi, 120 cặp không có bản ghi, 60 cặp V2, trộn lẫn. Tất cả là 230 mục, 202 bài, 70 cây; 11 mục chỉ có tiêu đề. V1 lấy từ 80 loài pilot, V2 từ cả phần test. Không bài nào trùng với các mục đã đọc thử. Lệnh ở mục 8. File có tóm tắt nên không commit; SHA-256 của danh sách bắt đầu bằng `487ebdd1578911a0`.
+
+**Câu mẫu của nhóm G đã rút** (2026-12-28): 160 câu, gồm G1a, G1b, G2, G4, G5 mỗi loại 20 câu về 80 loài pilot, và 60 câu G6 (35 câu về pilot, 25 câu về cây khác của phần test). Trong mỗi loại, mỗi cây hoặc mỗi chất chỉ được hỏi một lần. Không câu nào về loài để thử. Đáp án cả 160 câu khớp với phép tính lại từ file gốc của LOTUS. Còn phải viết lại bằng lời tự nhiên. SHA-256 của file câu mẫu bắt đầu bằng `9f512e6d6fe3a899`.
+
+**Phép khớp tên chất đã sửa trước khi rút**, vì 70 mục đọc thử cho thấy ba lỗi:
+- "X peroxide", "X acetate", "X …oside" không còn được tính là nêu chất X;
+- tên đứng ngay trước tên enzym, kể cả khi có ngoặc viết tắt ở giữa, không được tính ("cyclic adenosine monophosphate (cAMP) phosphodiesterase");
+- tên trùng tên chi (*Senna*, *Glycine*) và mười mấy tên nhóm chất (saponin, pectin, silymarin…) không được hỏi.
+
+Sau khi sửa, 300 loài có 6.119 cặp được tóm tắt nêu cùng nhau, trước là 6.265 (có bản ghi 3.805, trước 3.818; bản ghi ở bài khác 938, trước 954; không có bản ghi 1.376, trước 1.493). Bảng trên đã đếm theo luật mới. Các số khác của nhóm V trong tài liệu này đo theo luật cũ.
 
 **Cách lấy câu V1**
 1. Trộn khoảng 50 cặp có bản ghi với 120 cặp không có bản ghi. Cặp nào cũng có **đúng một** tóm tắt nêu cả hai tên. Nhờ vậy nhãn của tóm tắt đó cũng là đáp án của câu hỏi, và chỉ có một bài để trích dẫn. Nếu một cặp có nhiều tóm tắt thì phải đọc hết mới được kết luận "không".
@@ -184,7 +205,7 @@ Trong mỗi loại, một cây có tối đa bốn cặp, một chất hai cặp
 
 **Câu G1a của nhóm V:** 158 bài nêu đủ mọi chất LOTUS ghi cho cây, nhưng chỉ thuộc 37 cây. Lấy 40 câu thì mỗi cây tối đa hai câu. Đáp án là các chất người đọc thấy trong tóm tắt, không chép danh sách của LOTUS.
 
-**Câu nhóm G phải do người viết lại.** Từ câu mẫu và đáp án có sẵn, người viết hỏi lại bằng lời của mình, như khi hỏi thật. Đáp án không đổi, nên không phải gán nhãn lại. Câu mẫu vẫn giữ làm mốc: hệ nào không gần 100% ở các loại một bước thì đang sai ở khâu nhận tên hoặc khâu lập truy vấn.
+**Câu nhóm G phải do người viết lại.** Từ câu mẫu và đáp án có sẵn, người viết hỏi lại bằng lời của mình, như khi hỏi thật. Đáp án không đổi, nên không phải gán nhãn lại. Câu mẫu vẫn giữ làm mốc: hệ nào không gần 100% ở các loại một bước thì đang sai ở khâu nhận tên hoặc khâu lập truy vấn. Viết bằng trang `viet-lai-cau-hoi.bat`, làm sau khi đọc xong nhóm V: câu mẫu cho biết KG ghi gì về một cây, có thể ảnh hưởng tới nhãn. Trang chỉ hiện số mục của đáp án, không hiện đáp án.
 
 **Tên Việt là một điều kiện riêng.** Mỗi câu có nêu tên cây (mọi loại trừ G2 và G4) có hai bản: một bản gọi cây bằng tên khoa học, một bản bằng tên Việt. Chênh lệch giữa hai bản đo phần khó của việc nối tên Việt với loài.
 - Nếu câu hỏi dùng đúng cái tên mà KG đã lấy từ sách, thì khớp chuỗi là nối được ngay, trừ tên chỉ nhiều loài. Vì vậy một phần câu phải gọi cây bằng tên KG **không** có.
@@ -202,7 +223,7 @@ Trong mỗi loại, một cây có tối đa bốn cặp, một chất hai cặp
 - Đây là số lạc quan, vì nó coi các câu là độc lập.
 - V2 vì vậy chỉ thấy được chênh lệch lớn, từ khoảng 30 điểm.
 - Đáp án nhóm G tính từ KG và đã đối chiếu tự động với file gốc. Công người chỉ là viết lại 160 câu hỏi. Nhóm V tốn hơn: đọc khoảng 230 tóm tắt cho V1 và V2, 40 bài cho G1a, rồi đọc lại 20%.
-- 80 loài đủ cho 20 câu mỗi loại một bước mà mỗi cây hoặc mỗi chất chỉ được hỏi một lần. G6 chỉ có 37 cây, nên mỗi cây tối đa hai câu, lấy từ hai bài khác nhau (có 68 câu như vậy).
+- 80 loài đủ cho 20 câu mỗi loại một bước mà mỗi cây hoặc mỗi chất chỉ được hỏi một lần. G6 chỉ có 35 cây như vậy, nên 25 câu còn lại hỏi về cây khác của phần test, cũng mỗi cây một câu.
 
 **Đáp án chuẩn**
 - **Nhóm V:** một người (bạn) đọc tóm tắt và trả lời "nguồn có nói chất C có trong cây T không?". Cặp trả lời "không rõ" thì bỏ. Làm thử 50 mục về các loài để thử (10 cặp có bản ghi, 34 cặp không có bản ghi, 6 cặp V2), sửa hướng dẫn chỗ chưa rõ, rồi mới làm tiếp. Các cặp V2 trộn chung trong danh sách, nên cũng cho biết phép kiểm tự động "loài khác" đúng bao nhiêu.
@@ -255,13 +276,14 @@ Câu về công dụng (U1) là phần phụ, chỉ thêm khi phần chính đã
 |---|---|
 | Tên và nhóm của hợp chất trong KG | Đã build và kiểm offline, chưa import. Cần bạn cho phép ([KG_LAYER2_SCHEMA.md](KG_LAYER2_SCHEMA.md), mục 5b) |
 | Câu mẫu, truy vấn và phép chọn câu ổn định cho nhóm G | Xong: `vietherb_benchmark.graph_questions` |
+| Trang viết lại 160 câu nhóm G | Xong: `vietherb_benchmark.question_page`. Câu phải giữ đúng tên cây, tên chất và DOI |
 | Đối chiếu với file gốc của LOTUS | 1.184 câu ổn định của 80 loài (mọi loại trừ G1c): khớp cả 1.184 |
 | Đối chiếu với database thật | 200 câu G1a, G2, G3, G4, G6: khớp cả 200. G1b, G1c, G5 phải chờ import |
 | Công thức chấm điểm và kiểm định | Xong: `vietherb_benchmark.metrics`, đã tính lại đúng các ví dụ trong bài gốc |
 | Khung chấm: file câu hỏi → câu trả lời của một hệ → điểm và so sánh hai hệ | Xong: `vietherb_benchmark.evaluate`. Thử với 238 câu: trả đúng đáp án thì được 1,00, đoán bừa 0,19, luật tra cứu 0,85 (sai gần hết 37 câu G6). Đây là phép thử khung chấm, không phải kết quả nghiên cứu |
 | Luật tra cứu, mốc so sánh cho nhóm G | Xong: `vietherb_benchmark.lookup` |
 | Bảng đồng nghĩa của các loài pilot | Xong: `data/annotation/pilot-synonyms-20261228.tsv` |
-| Phân loại các cặp được tóm tắt nêu cùng nhau, rút danh sách đọc, so hai lượt đọc | Xong: `vietherb_benchmark.text_pairs`. Phân loại 6.265 cặp của 300 loài khớp với phép tính lại từ dòng gốc; 147 cặp V2 cũng vậy. Rút được riêng từ các loài để thử |
+| Phân loại các cặp được tóm tắt nêu cùng nhau, rút danh sách đọc, so hai lượt đọc | Xong: `vietherb_benchmark.text_pairs`. Phân loại 6.265 cặp của 300 loài (luật khớp tên cũ) khớp với phép tính lại từ dòng gốc; 147 cặp V2 cũng vậy. Danh sách đọc chính thức đã rút (mục 5) |
 | Hướng dẫn gán nhãn cho nhóm V | Có bản nháp với 20 ví dụ thật: [SOURCE_LABEL_GUIDE.md](annotation/SOURCE_LABEL_GUIDE.md). Câu 2 và 3 ở mục 6 đã quyết tạm |
 | Baseline tìm kiếm BM25 | Xong: `vietherb_benchmark.bm25`, kiểm bằng ví dụ tính tay. Đo trên các cặp có thể thành câu hỏi: `tools/benchmark_checks_20261228/search_for_the_one_text.py` |
 
@@ -279,9 +301,10 @@ $env:PYTHONPATH='src'
 .\venv\Scripts\python.exe -B tools\benchmark_checks_20261228\settled_against_raw.py
 .\venv\Scripts\python.exe -B tools\benchmark_checks_20261228\lookup_scores.py        # luật tra cứu trên mọi câu ổn định
 .\venv\Scripts\python.exe -B tools\benchmark_checks_20261228\multistep_types.py      # các loại câu nhiều bước đã thử
-.\venv\Scripts\python.exe -B -m vietherb_benchmark.text_pairs counts --id text-pairs-20261228
+.\venv\Scripts\python.exe -B -m vietherb_benchmark.text_pairs counts --id text-pairs-v2-20261228
 .\venv\Scripts\python.exe -B tools\benchmark_checks_20261228\search_only.py
 .\venv\Scripts\python.exe -B tools\benchmark_checks_20261228\search_for_the_one_text.py   # vì sao mọi hệ dùng chung phép tìm
+.\venv\Scripts\python.exe -B tools\benchmark_checks_20261228\pilot_fit.py          # 80 loài đã chọn có đủ câu không
 .\venv\Scripts\python.exe -B tools\benchmark_checks_20261228\cue_words.py          # mẹo từ khóa cho nhóm V
 .\venv\Scripts\python.exe -B tools\benchmark_checks_20261228\what_the_name_rule_misses.py
 ```
@@ -291,6 +314,27 @@ Rút danh sách đọc rồi so hai lượt đọc, ví dụ lần đầu với 
 ```powershell
 .\venv\Scripts\python.exe -B -m vietherb_benchmark.text_pairs sample --part trial --id doc-thu --sizes 10 34 6 --seed 7
 .\venv\Scripts\python.exe -B -m vietherb_benchmark.text_pairs agree --sheets .tmp\lan-1.csv .tmp\lan-2-sheet.csv --key .tmp\doc-thu-key.csv
+```
+
+Rút danh sách đọc chính thức của nhóm V. `--shown` là các bảng đã đọc thử, để không rút lại bài nào trong đó:
+
+```powershell
+.\venv\Scripts\python.exe -B -m vietherb_benchmark.text_pairs sample --part benchmark --id nhom-v --sizes 50 120 60 --shown .tmp\doc-thu-sheet.final-20261228.csv .tmp\more20b-sheet.csv
+```
+
+Rút câu mẫu của nhóm G:
+
+```powershell
+.\venv\Scripts\python.exe -B -m vietherb_benchmark.evaluate questions --benchmark --questions .tmp\nhom-g.jsonl
+.\venv\Scripts\python.exe -B tools\benchmark_checks_20261228\settled_against_raw.py --questions .tmp\nhom-g.jsonl
+```
+
+Viết lại câu nhóm G trên trang web chạy ở máy, rồi ghép lời mới vào file câu hỏi:
+
+```powershell
+.\venv\Scripts\python.exe -B -m vietherb_benchmark.question_page sheet --questions nhan\nhom-g-cau-mau.jsonl --sheet nhan\nhom-g.csv
+.\viet-lai-cau-hoi.bat
+.\venv\Scripts\python.exe -B -m vietherb_benchmark.question_page apply --questions nhan\nhom-g-cau-mau.jsonl --sheet nhan\nhom-g.csv --out nhan\nhom-g-viet-lai.jsonl
 ```
 
 Chấm một hệ (hai file đều là JSON Lines, định dạng ghi ở đầu `evaluate.py`):
@@ -303,7 +347,7 @@ Chấm một hệ (hai file đều là JSON Lines, định dạng ghi ở đầu
 ```
 
 - Kết quả nằm ở `data/profiles/benchmark-*.json`, `data/profiles/graph-questions-*.json` và cạnh từng script. Từng bản ghi của mẫu 300 nằm ở `data/derived/benchmark-text-probe-20261228.tsv`.
-- Số của nhóm G lấy từ `graph-questions-*.json`; số của V1 và K1 lấy từ `benchmark-counts-*.json` và `text-pairs-20261228.json`. Danh sách mọi cặp nằm ở `data/derived/text-pairs-20261228.tsv`.
+- Số của nhóm G lấy từ `graph-questions-*.json`; số của V1 và K1 lấy từ `benchmark-counts-*.json` và `text-pairs-20261228.json` (luật khớp tên cũ) hoặc `text-pairs-v2-20261228.json` (luật mới). Danh sách mọi cặp nằm ở hai file `.tsv` cùng tên trong `data/derived/`.
 - Tóm tắt lấy từ hai snapshot `pilot-papers-20261228` (OpenAlex) và `pilot-papers-europepmc-20261228`, ưu tiên Europe PMC. Lệnh tải: `paper_species fetch --source`.
 - Nhãn của 32 cặp V2: `tools/benchmark_checks_20261228/other_species_reading.tsv`. File có 59 dòng, vì lần đọc đầu dùng điều kiện rộng hơn; cột `kept_by_final_rules` đánh dấu 32 cặp được tính.
 - Nhãn của các cặp đọc thử khác: `tools/benchmark_checks_20261228/named_together_reading.tsv`. File có 140 dòng; 125 dòng được tính, vì 2 cặp bị đọc hai lần và 13 cặp bị quy tắc khớp tên cuối cùng loại. Cột `reading` là lượt đọc đầu; cột `by_guide` là nhãn theo bản nháp hướng dẫn, dùng cho bảng ở mục 3.

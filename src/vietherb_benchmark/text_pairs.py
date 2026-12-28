@@ -31,7 +31,8 @@ classes are left out. Stereoisomers count as one compound.
             How to read: docs/annotation/SOURCE_LABEL_GUIDE.md; its examples are not drawn.
             --part trial takes plants that will hardly be in the pilot, so that trying out the
             guide and the method uses up no question of the test. --part benchmark takes the
-            other plants; the pilot is not chosen yet, so for now it only shows what would fit.
+            plants of the pilot, and for otherSpecies every plant that is not for the trial. Texts
+            of the sheets in --shown are not drawn again.
     reread  a seeded fifth of a finished sheet, blank again and in another order, in .tmp: for
             the same reader to answer at least 14 days later
     agree   compares two sheets, of two readers or of one reader twice: kappa, where they
@@ -51,7 +52,8 @@ import re
 from pathlib import Path
 
 from vietherb_enrichment.acquire import _hashes
-from vietherb_enrichment.book_sheet import read_table
+from vietherb_enrichment.book_sheet import SHEET as PILOT, read_table
+from vietherb_enrichment.pilot_pool import SHEET_COLUMNS
 from vietherb_enrichment.vho_taxa import VHO_NS, rank_heuristic
 from vietherb_ontology.pipeline import IntegrityError
 
@@ -81,7 +83,10 @@ pentane cyclohexane cyclopentane heptane chloroform dichloromethane benzene tolu
 acetonitrile pyridine tetrahydrofuran water methane oxygen nitrogen hydrogen carbon sodium potassium
 calcium magnesium iron copper zinc lead manganese cadmium mercury silver gold nickel cobalt
 aluminum chlorine iodine phosphorus sulfur'''.split()) | {
-    'ethyl acetate', 'acetic acid', 'formic acid', 'hydrogen peroxide', 'carbon dioxide', 'ammonia'}
+    'ethyl acetate', 'acetic acid', 'formic acid', 'hydrogen peroxide', 'carbon dioxide', 'ammonia'} | {
+    # groups or mixtures that LOTUS lists under one structure
+    'saponin', 'triglyceride', 'proanthocyanidin', 'procyanidin', 'ellagitannin', 'ginsenosides', 'pectin',
+    'silymarin', 'hexose', 'acetal', 'benzofuran', 'isoflavan', '7-o-beta-d-glucopyranoside'}
 
 _H = r'‐‑‒–−\-'         # hyphens and dashes, for use inside [...]
 _STEREO = re.compile(rf"(?:\((?:alpha|beta|[0-9rsez,'\s+±/{_H}])+\)|\b(?:dl?|l|r|s|e|z|cis|trans|rac|ent))[{_H}]\s?$")
@@ -93,7 +98,8 @@ _LONGER = re.compile(rf"""
     | \s(?:\w*yl\s)?(?:alkaloid|(?:mono|sesqui|di|tri)terpen|terpenoid|steroid|derivative|analog|glycoside
         |glucoside|ester|ether|skeleton|moiet|nucle|dinucle|ring|unit|residue|backbone|type|famil|pathway
         |(?:mono|di|tri)phosphate)[a-z]*\b                  # indole alkaloids, limonexic acid methyl ether
-    | [\s{_H}]+(?:[\w-]+\s+)?[\w-]*(?:{_ENZYME})ases?\b       # glutathione S-transferase
+    | \s(?:(?:hydroper|per|ep|di)?oxide|(?:mono|di|tri|tetra)?acetate|\w*oside|glucuronide)s?\b      # ergosterol peroxide
+    | (?:\s?\([^()]{{1,15}}\))?[\s{_H}]+(?:[\w-]+\s+)?[\w-]*(?:{_ENZYME})ases?\b     # glutathione (GSH) S-transferase
     """, re.VERBOSE)
 
 
@@ -104,14 +110,15 @@ def stands_alone(text, start, end):
     before = text[max(0, start - 40):start]
     while (shorter := _STEREO.sub('', before)) != before:
         before = shorter
-    # feruloyl octopamine
-    return not re.search(rf'(?:[{_H}\])]|yl\s)$', before) and not _LONGER.match(text, end)
+    # feruloyl octopamine, cyclic adenosine monophosphate
+    return not re.search(rf'(?:[{_H}\])]|yl\s|\bcyclic\s)$', before) and not _LONGER.match(text, end)
 
 
-def is_generic(name, class_names):
-    """A solvent or element, or the name of a whole class ('Flavonol', 'Abietane')."""
+def is_generic(name, class_names, genera=()):
+    """A solvent or element, the name of a whole class ('Flavonol', 'Abietane') or of a genus: a
+    text that names the plant Senna sophera does not name the compound 'Senna'."""
     word = plain(name).strip()
-    return word in NOT_ASKED or word.removesuffix('s') in class_names
+    return word in NOT_ASKED or word.removesuffix('s') in class_names or word.capitalize() in genera
 
 
 def class_words(names):
@@ -242,6 +249,12 @@ def in_parts(texts, trial):
     kept = {doi for doi, _ in benchmark.values()}
     return {'trial': {pair: x for pair, x in texts.items() if pair[1] in trial and x[0] not in kept},
             'benchmark': benchmark}
+
+
+def for_the_benchmark(texts, kind, pilot):
+    """What the reading list is drawn from: questions about a plant are about the pilot; records
+    whose paper is about another species are too few there and come from every plant of the test."""
+    return {pair: x for pair, x in texts.items() if kind[pair] == 'otherSpecies' or pair[1] in pilot}
 
 
 def silent_partners(pairs, papers, close):
@@ -400,8 +413,9 @@ class Pool:
         self.texts = {d: t for d, t in texts.items() if d in cited}
         classes = class_words(e['name'] for e in plan.entities if e['kind'] == 'ChemicalClass')
         names = {(gq.skeleton(c), facts.name[c]) for c in facts.of_compound if facts.readable([c])}
-        self.asked = CompoundNames(sorted(n for n in names if not is_generic(n[1], classes)))
-        self.generic = sorted({n for _, n in names if is_generic(n, classes)})
+        generic = {n for _, n in names if is_generic(n, classes, known)}
+        self.asked = CompoundNames(sorted(n for n in names if n[1] not in generic))
+        self.generic = sorted(generic)
         self.plants = PlantNames(plant_names({t: facts.name[t] for t in facts.of_taxon}), known)
         text = {d: '. '.join(t) for d, t in self.texts.items()}
         compounds_in, plants_in = functools.cache(self.asked), functools.cache(self.plants)
@@ -470,6 +484,8 @@ def main(argv=None):
     parser.add_argument('--seed', type=int, default=SEED, help='for sample and reread')
     parser.add_argument('--sheets', nargs='+', type=Path, metavar='CSV', default=[],
                         help='two for agree, one or two for questions, one for reread')
+    parser.add_argument('--shown', nargs='+', type=Path, metavar='CSV', default=[],
+                        help='for sample: sheets that were read before')
     parser.add_argument('--key', type=Path, help='for agree and questions')
     parser.add_argument('--questions', type=Path, help='for questions: the file to write, JSON Lines')
     args = parser.parse_args(argv)
@@ -529,7 +545,9 @@ def main(argv=None):
         print(json.dumps(result, ensure_ascii=False, indent=2))
         return
     pool = _pool(None)
-    text = pool.parts(_examples())[args.part]
+    text = pool.parts(_examples() | {r['doi'] for p in args.shown for r in read_table(p, SHEET)})[args.part]
+    if args.part == 'benchmark':
+        text = for_the_benchmark(text, pool.kind, {f"wikidata:{r['qid']}" for r in read_table(PILOT, SHEET_COLUMNS)})
     chosen = draw({p: (pool.kind[p], doi) for p, (doi, _) in text.items()}, dict(zip(DRAWN, args.sizes)), args.seed)
     sheet, key = ((ROOT / '.tmp' / f'{args.id}-{part}.csv').open('x', encoding='utf-8-sig', newline='')
                   for part in ('sheet', 'key'))

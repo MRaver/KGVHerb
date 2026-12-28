@@ -155,6 +155,12 @@ class QuestionFileTests(unittest.TestCase):
                          {Q1, Q2, QUERCETIN[:14]})
         self.assertEqual(ev.draw(self.facts, self.others, {}, 5, plants=set()), [])
 
+    def test_the_benchmark_takes_the_pilot_first_and_no_trial_plant(self):
+        def ask(pilot, trial, sizes):
+            return [(q['id'], q['subject']) for q in ev.draw_benchmark(self.facts, self.others, {}, pilot, trial, sizes)]
+        self.assertEqual(ask({Q2}, set(), {'G1a': 1, 'G1b': 2}), [('G1a-001', Q2), ('G1b-001', Q2), ('G1b-002', Q1)])
+        self.assertEqual(ask({Q2}, {Q1}, {'G1a': 2, 'G2': 1}), [('G1a-001', Q2)])
+
     def test_plants_for_the_trial(self):
         rows = [{'row': row, 'qid': f'Q{i}', 'in_vietnam': found} for i, (row, found) in enumerate(
             (('A-1', 'present'), ('A-2', 'absent'), ('A-3', 'undecided'), ('A-140', 'absent'),

@@ -4,6 +4,7 @@
 
 # Code and documents: LF in the repo and in every checkout.
 * text=auto eol=lf
+*.bat text eol=crlf
 
 # Hashed or generated data: stored and checked out byte for byte.
 src/VHO.owl -text

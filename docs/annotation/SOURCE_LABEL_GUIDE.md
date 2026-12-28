@@ -1,6 +1,6 @@
 # Hướng dẫn gán nhãn: tóm tắt có nói cây có chất không?
 
-Bản nháp 2026-12-28, dùng cho nhóm V của benchmark. Hai điểm đã quyết tạm, người dùng có thể đổi: dùng ba nhãn dưới đây, và được dùng tên đồng nghĩa của cây ([BENCHMARK_DESIGN.md](../BENCHMARK_DESIGN.md), mục 6, câu 2 và 3). Làm thử 50 mục rồi sửa lại hướng dẫn này.
+Bản nháp 2026-12-28, dùng cho nhóm V của benchmark. Hai điểm đã quyết tạm, người dùng có thể đổi: dùng ba nhãn dưới đây, và được dùng tên đồng nghĩa của cây ([BENCHMARK_DESIGN.md](../BENCHMARK_DESIGN.md), mục 6, câu 2 và 3). Đã sửa sau 70 mục làm thử ngày 2026-12-28.
 
 ## 1. Việc cần làm
 
@@ -15,6 +15,13 @@ Ghi vào cột `answer` một trong ba nhãn: `có`, `không`, `không rõ`.
 - Hiện chỉ có một người gán nhãn. Làm một mình, không hỏi LLM hay xem câu trả lời của LLM cho tới khi xong. Có thêm người thì mỗi người làm riêng, không hỏi nhau cho tới khi cả hai xong.
 - Phân vân thì ghi `không rõ`. Cặp đó chỉ bị bỏ khỏi bộ câu, không ai bị tính là sai.
 - Mỗi mục dài trung bình khoảng 160 từ tiếng Anh.
+
+**Năm lỗi dễ mắc**, rút từ 50 mục làm thử ngày 2026-12-28. Đọc lại trước mỗi buổi:
+1. So **cả hai chữ** của tên loài trước, rồi mới tìm chất. *Euphorbia iberica* khác *Euphorbia paralias*: tìm thấy chất trong loài kia vẫn là `không`.
+2. Tên dài hơn là chất khác: ergosterol khác ergosterol peroxide.
+3. Ngay sau tên chất có "inhibitor", "receptor" hay một chữ kết thúc bằng "-ase" thì câu đang nói về thứ khác. Trong cụm tiếng Anh, chữ cuối mới là chữ chính: "cAMP phosphodiesterase inhibitors present in" cây X nghĩa là cây X có **chất ức chế**, không phải có cAMP.
+4. "Constituents … determined by GC-MS" nghĩa là máy đo thấy chất đó trong cây: `có`. Chất dùng để đo thì đi với standard, reagent, equivalents.
+5. Nhiều cây và nhiều chất mà không nói chất nào của cây nào thì `không rõ`, kể cả khi bài nói cây được hỏi có vài chất trong số đó.
 
 ## 2. Ba nhãn
 
@@ -34,7 +41,7 @@ Ghi vào cột `answer` một trong ba nhãn: `có`, `không`, `không rõ`.
 - thứ người thí nghiệm cho vào: hormone, chất kích thích, đường trong môi trường nuôi;
 - chất của cây khác trong cùng bài, hoặc cả bài chỉ nói về loài khác, kể cả loài cùng chi;
 - chất mang ra so sánh;
-- cây chỉ có este, glycoside hoặc dẫn xuất của chất, và tóm tắt không nói có chính chất đó.
+- cây chỉ có este, glycoside hoặc dẫn xuất của chất, và tóm tắt không nói có chính chất đó. Tính cả khi bài phân lập một saponin rồi nhắc chất được hỏi như phần gốc của saponin đó (aglycone, sapogenin).
 
 **`không rõ`**: tóm tắt gợi ý nhưng không nói thẳng:
 - chỉ nói enzym hoặc gen của cây tạo ra hay biến đổi chất, dù ở trong cây, trong ống nghiệm hay trong vi khuẩn;
@@ -79,6 +86,9 @@ Chữ trong ngoặc kép là nguyên văn. Các bài này sẽ không xuất hi�
 | treated with, supplemented with, elicited with, administered, fed, …-induced | thứ được cho vào: `không` |
 | equivalents (GAE, TE), scavenging, assay, positive control | phép thử: `không` |
 | esters of, derivatives of | chỉ có dẫn xuất: `không` |
+| aglycone, sapogenin | phần gốc sau khi bỏ đường. Bài chỉ nói X là aglycone của một saponin: `không`; bài phân lập được chính X: `có` |
+| X peroxide, X glucoside, X acetate | tên dài hơn là chất khác X: `không` |
+| X inhibitor, X receptor, X …ase | nói về thứ tác động lên X, không phải X trong cây: `không` |
 | catalyzes, converts, …transferase, biosynthetic pathway, precursor | enzym hoặc chất trung gian: `không rõ` |
 | transgenic, overexpressing, expressed in *E. coli* / yeast | gen chuyển sang sinh vật khác: `không rõ` |
 | "A and B … X and Y, respectively" | ghép theo thứ tự: X của A, Y của B |
@@ -106,6 +116,7 @@ Bảng này chỉ để gợi ý. Cả câu văn mới quyết định nhãn, kh
    **Bản dịch bên cạnh.** Thêm `--translation .tmp\doc-thu-vi.json` thì mỗi câu tiếng Anh có câu tiếng Việt nằm cạnh. Quy tắc khi dùng:
    - Nhãn là về bản tiếng Anh. Hai bên khác nhau thì theo bản tiếng Anh.
    - Tên cây và tên chất giữ nguyên, không dịch. Tên tiếng Việt của loài phải giữ kín tới khi khóa bảng ghi sách.
+   - Cụm danh từ dài phải dịch ra nghĩa, không để nguyên. "cAMP phosphodiesterase inhibitors" dịch là "các chất ức chế enzym phân huỷ cAMP". Bản dịch thử để nguyên cụm này và người đọc đã hiểu nhầm (mục 38).
    - Người dịch chỉ dịch từng câu, không nói nên chọn nhãn nào. LLM dùng để dịch không được là model đang chạy các hệ. Bản dịch của 50 mục thử do Claude Opus 5.6 làm ngày 2026-12-28.
    - Khi báo cáo phải ghi rõ: người gán nhãn đọc bản tiếng Anh kèm bản dịch máy. Đây là một giới hạn, vì lỗi dịch có thể kéo theo lỗi nhãn.
    - Bản dịch cũng là nội dung của tóm tắt, nên chỉ để trong `.tmp`, không đưa lên GitHub.
@@ -127,7 +138,8 @@ Bảng này chỉ để gợi ý. Cả câu văn mới quyết định nhãn, kh
    ```
 
    Lệnh in ra Cohen's κ, các mục lệch nhau và các mục giống nhau. Ghi sai chữ nhãn thì lệnh báo lỗi và chỉ ra mục đó.
-7. Mục nào lệch thì đọc lại tóm tắt rồi quyết nhãn cuối. **Không sửa nhãn lần đầu** để κ đẹp hơn, và không đổi nhãn chỉ vì LLM trả lời khác. Ghi nhãn cuối vào một file riêng và báo cáo cả hai.
+7. **Danh sách chính thức** của nhóm V (230 mục, [BENCHMARK_DESIGN.md](../BENCHMARK_DESIGN.md) mục 5) mở bằng cách bấm đúp `doc-nhom-v.bat` ở thư mục gốc. Bảng, bản dịch và file loại cặp nằm ở thư mục `nhan/`, Git bỏ qua. Không mở `nhom-v-key.csv` trước khi đọc xong cả hai lượt. Mỗi lần bấm nhãn, trang ghi thêm một bản không có tóm tắt vào `nhan/chi-nhan/`. Sau mỗi buổi chép thư mục đó ra USB hoặc chỗ riêng tư: commit và push không sao lưu nhãn.
+8. Mục nào lệch thì đọc lại tóm tắt rồi quyết nhãn cuối. **Không sửa nhãn lần đầu** để κ đẹp hơn, và không đổi nhãn chỉ vì LLM trả lời khác. Ghi nhãn cuối vào một file riêng và báo cáo cả hai.
 8. Tạo file câu hỏi từ nhãn cuối. Mục `không rõ` bị bỏ; còn mục trống thì lệnh dừng:
 
    ```powershell

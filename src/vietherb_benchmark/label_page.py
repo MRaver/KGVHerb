@@ -4,7 +4,8 @@ python -m vietherb_benchmark.label_page --sheet .tmp/doc-thu-sheet.csv [--transl
 
 A translation helps with reading; the label is about the English text, which stays beside it. Its file is
 {item: [[sentence, its translation], ...]}, the title first. Serves one page on this computer only (127.0.0.1). Every click is written to the sheet at once: only the
-columns `answer` and `note` change. No key and no guess of a model is shown.
+columns `answer` and `note` change. A copy without the abstracts goes to the folder chi-nhan beside the
+sheet. No key and no guess of a model is shown.
 """
 import argparse
 import csv
@@ -40,16 +41,31 @@ def save(path, item, answer, note):
     rows = read(path)
     [row] = [r for r in rows if r['item'] == item]
     row['answer'], row['note'] = answer, '\n'.join(line.rstrip() for line in note.strip().splitlines())
-    new = Path(f'{path}.new')
-    with new.open('w', encoding='utf-8-sig', newline='') as fh:
-        w = csv.DictWriter(fh, list(rows[0]))
-        w.writeheader()
-        w.writerows(rows)
-    os.replace(new, path)
+    write(path, rows, list(rows[0]))
+    labels_only(path, rows)
     return sum(bool(r['answer']) for r in rows)
 
 
-def handler(path, port, pairs):
+def labels_only(path, rows):
+    """A second copy, small and free of abstracts, so it can be kept outside this computer."""
+    folder = Path(path).parent / 'chi-nhan'
+    folder.mkdir(exist_ok=True)
+    write(folder / Path(path).name, [{k: v for k, v in r.items() if k not in ('title', 'abstract')} for r in rows],
+          [k for k in rows[0] if k not in ('title', 'abstract')])
+
+
+def write(path, rows, columns):
+    """The whole file or nothing: a power cut in the middle must not cost any answers."""
+    new = Path(f'{path}.new')
+    with new.open('w', encoding='utf-8-sig', newline='') as fh:
+        w = csv.DictWriter(fh, columns)
+        w.writeheader()
+        w.writerows(rows)
+    os.replace(new, path)
+
+
+def handler(port, page, rows, store):
+    """page: HTML file; rows(): what the page shows; store(what the page sent): result for the page."""
     class Handler(BaseHTTPRequestHandler):
         def send(self, status, kind, body):
             self.send_response(status)
@@ -69,17 +85,16 @@ def handler(path, port, pairs):
         def do_GET(self):
             if self.ours():
                 if self.path == '/rows':
-                    self.send(200, 'application/json', json.dumps([{**r, 'pairs': pairs.get(r['item'])} for r in read(path)]))
+                    self.send(200, 'application/json', json.dumps(rows()))
                 elif self.path == '/':
-                    self.send(200, 'text/html', PAGE.read_text(encoding='utf-8'))
+                    self.send(200, 'text/html', page.read_text(encoding='utf-8'))
                 else:
                     self.send(404, 'text/plain', 'no')
 
         def do_POST(self):
             if self.ours():
                 try:
-                    given = json.loads(self.rfile.read(int(self.headers['Content-Length'])))
-                    self.send(200, 'application/json', json.dumps(save(path, given['item'], given['answer'], given['note'])))
+                    self.send(200, 'application/json', json.dumps(store(json.loads(self.rfile.read(int(self.headers['Content-Length']))))))
                 except PermissionError:
                     self.send(423, 'text/plain', 'File đang mở trong Excel. Đóng Excel rồi bấm lại.')
                 except (KeyError, TypeError, ValueError) as err:
@@ -91,6 +106,11 @@ def handler(path, port, pairs):
     return Handler
 
 
+def labels(path, pairs, port):
+    return handler(port, PAGE, lambda: [{**r, 'pairs': pairs.get(r['item'])} for r in read(path)],
+                   lambda given: save(path, given['item'], given['answer'], given['note']))
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument('--sheet', type=Path, required=True)
@@ -100,7 +120,7 @@ def main(argv=None):
     args = ap.parse_args(argv)
     rows = read(args.sheet)
     pairs = translated(rows, args.translation)
-    with HTTPServer(('127.0.0.1', args.port), handler(args.sheet, args.port, pairs)) as server:
+    with HTTPServer(('127.0.0.1', args.port), labels(args.sheet, pairs, args.port)) as server:
         print(f"{len(rows)} mục, đã có nhãn {sum(bool(r['answer']) for r in rows)}. Mở http://127.0.0.1:{args.port}", flush=True)
         if not args.no_browser:
             webbrowser.open(f'http://127.0.0.1:{args.port}')
