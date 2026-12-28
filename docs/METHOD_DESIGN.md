@@ -286,6 +286,8 @@ Có 6 mục mà gần hết các model đều khác người đọc. Người g�
 | G5 (câu đếm) | 1.772 | 225 (12,7%) | 2,6% |
 | G6 | 1.551 | 48 (3,1%) | 2,6% |
 
+**160 câu nhóm G đã rút không đo được chuyện này.** Chúng chỉ gồm câu ổn định, tức là câu có đáp án không đổi khi bỏ các bản ghi có bài không nêu đúng loài ([BENCHMARK_DESIGN.md](BENCHMARK_DESIGN.md), mục 2). Đã đếm lại: 0 trên 592 mục bị nghi. Muốn đo thì phải có một tập câu riêng.
+
 **Các hệ** (`vietherb_graphrag.cited`). Mọi hệ nhận cùng các bản ghi khớp câu hỏi và chọn mục nào được giữ:
 
 | Hệ | Cách làm |
@@ -302,6 +304,8 @@ Có 6 mục mà gần hết các model đều khác người đọc. Người g�
 - Câu được chọn bằng phép so tên, nên `cited-names` đúng theo định nghĩa. Nó là mốc, không phải đối thủ. Tập này không nói gì về các trích dẫn nhầm mà phép so tên bỏ sót.
 - Mọi câu thử đều có mục bị nghi, còn ngoài thực tế chỉ 3–13% câu trả lời có. Phải báo cáo cả hai con số.
 - Chỉ được viết "tóm tắt chỉ nêu loài khác". Muốn nói bản ghi của LOTUS sai thì phải có thêm một nguồn độc lập.
-- Agent đã đọc thử 22 bài đứng sau các mục bị nghi của 33 câu này: 20 bài chỉ nghiên cứu cây khác, 2 bài không rõ. Đây là nhãn để thử, không phải nhãn chuẩn.
+- Agent đã đọc thử bài đứng sau mọi mục của 33 câu này. Đây là nhãn để thử, không phải nhãn chuẩn.
+  - Mục bị nghi (37 mục, 22 bài): 20 bài chỉ nghiên cứu cây khác, 2 bài không rõ. Còn 35 mục chấm được.
+  - Mục không bị nghi (46 mục): 4 mục không rõ, vì tên cây trong bài là đồng nghĩa của nhiều loài, hoặc loài chưa chốt được tên. Còn 42 mục chấm được.
 
 **Nếu dùng cho bài báo:** phần test chỉ đủ khoảng 94 câu loại này khi mỗi cây hoặc chất chỉ được hỏi một lần (18 G1b, 50 G2, 26 G4), và các bài được dẫn phải do người đọc gán nhãn. Tiêu chí thành công phải viết ra trước khi chạy.
