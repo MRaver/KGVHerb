@@ -67,6 +67,7 @@ def classify(usages, vho_family):
 
     accepted        : an ACCEPTED usage in the VHO family
     synonym         : no such usage; the synonyms in the VHO family share one accepted usage
+                      (which the backbone may itself mark DOUBTFUL, as it does Euphorbia L.)
     severalAccepted : they lead to different accepted usages, or one is PROPARTE -> review
     otherFamily     : accepted or synonym usages exist, all in other plant families. Either
                       the family is drawn differently or the name is a homonym; not decided here

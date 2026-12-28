@@ -1,0 +1,108 @@
+{
+  "inputs": {
+    "layer2Plan": "e4a4ca4f8c035482965c9f511f12b5c87f514725e8d562e4d11fcf90ad52c5b9",
+    "lotusMetadataSha256": "09885dcfb3bc0e6d700fefcd5778e91446a1f9d5d2fbbcbf00eb5d2e83b68844",
+    "firstRanksOfEachPool": {
+      "A": 48,
+      "B": 32
+    },
+    "wikidataNamesSha256": "db4724e87f2da018c88626efd4ef7cd773a5d46fc9aa1e357a6eb75a9daaa6d0"
+  },
+  "compoundsOfATaxon": {
+    "taxa": 80,
+    "answerSize": {
+      "1-10": 5,
+      "11-20": 3,
+      "21-50": 17,
+      "51-200": 24,
+      ">200": 31
+    },
+    "taxaWithUpTo20": 8,
+    "ofThoseWithTwoVariantsOfOneSkeleton": 3
+  },
+  "compoundsOfATaxonInOnePaper": {
+    "taxonPaperPairs": 5964,
+    "answerSize": {
+      "1": 2125,
+      "2-10": 3168,
+      "11-20": 430,
+      ">20": 241
+    }
+  },
+  "compoundsOfOneClassInATaxon": {
+    "compoundsWithAnNpclassifierClass": 11093,
+    "taxonClassPairs": 3414,
+    "taxa": 80,
+    "answerSize": {
+      "1": 1404,
+      "2-10": 1637,
+      "11-20": 203,
+      ">20": 170
+    }
+  },
+  "taxaOfACompound": {
+    "compounds": 12282,
+    "withAShortName": 5430,
+    "answerSizeForShortNames": {
+      "1": 3926,
+      "2-5": 1204,
+      "6-20": 287,
+      ">20": 13
+    }
+  },
+  "papersOfACompoundInATaxon": {
+    "pairs": 18617,
+    "answerSize": {
+      "1": 14291,
+      "2": 2372,
+      "3-5": 1408,
+      ">5": 546
+    }
+  },
+  "compoundsSharedByTwoTaxa": {
+    "taxonPairs": 3160,
+    "answerSize": {
+      "0": 745,
+      "1-5": 1621,
+      "6-20": 471,
+      ">20": 323
+    }
+  },
+  "taxaOfAVhoFamilyWithACompound": {
+    "familiesWithTwoOrMoreTaxa": 5,
+    "familyCompoundPairs": 4141,
+    "answerSize": {
+      "1": 3426,
+      "2-5": 694,
+      "6-20": 21,
+      ">20": 0
+    }
+  },
+  "taxonOfAVietnameseName": {
+    "source": "Wikidata names, heuristic candidates; to be replaced by the book names",
+    "taxaWithAName": 37,
+    "names": 91,
+    "namesSharedByTwoPilotTaxa": 0
+  },
+  "noRecord": {
+    "pairsOfAShortNamedCompoundInTwoOrMoreTaxaWithATaxonThatLacksIt": 113938
+  },
+  "compoundNames": {
+    "compounds": 12282,
+    "withAName": 11852,
+    "withAShortName": 5430,
+    "shortNameLimit": 30
+  },
+  "stereoVariants": {
+    "skeletons": 8711,
+    "skeletonsWithSeveralInchikeys": 2327,
+    "compoundsInThem": 5898,
+    "shortNamedCompoundsThatGainTaxaIfVariantsAreMerged": 992
+  },
+  "vietnameseNamesSharedAcrossLotus": {
+    "names": 2368,
+    "sharedByTwoOrMoreOrganisms": 35,
+    "ofThoseTouchingAPilotTaxon": 2,
+    "organismsToAddForThose": 1
+  }
+}
