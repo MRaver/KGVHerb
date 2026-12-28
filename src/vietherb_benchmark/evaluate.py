@@ -9,7 +9,9 @@
                score 1, which tests this module; `guess` names the commonest compounds or plants
                and is the floor to compare every result with; `lookup` joins the names it finds
                in the question (lookup.py), so a method has to do better than that
-    score      scores of an answer file; with --against, also the paired comparison
+    score      scores of an answer file; with --against, also the paired comparison. Several files
+               are several runs of the same system: each gets its scores, and the comparison
+               takes the mean of the runs for each question
 
 Both files are JSON Lines. A question has: id, type, question, parameters, subject (what it is
 about: the unit of the dev/test split and of the comparison), asksFor, gold, papers ({entity:
@@ -292,7 +294,17 @@ def summarize(scores, questions):
 
 def points(score):
     """F1; for a question without an answer 1 when the system said so, else 0."""
+    if 'points' in score:       # from over_runs
+        return score['points']
     return float(score['outcome'] == 'abstained') if score['f1'] is None else score['f1']
+
+
+def over_runs(runs):
+    """The scores of several runs of one system -> one row per question, with the mean of its points.
+    A model does not repeat itself exactly, not even at temperature 0."""
+    if len({tuple(s['id'] for s in run) for run in runs}) != 1:
+        raise IntegrityError('Every run must be scored on the same questions')
+    return [{**rows[0], 'points': sum(map(points, rows)) / len(rows)} for rows in zip(*runs)]
 
 
 def compare_systems(first, second, answerable_only=False):
@@ -323,8 +335,9 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('command', choices=('questions', 'run', 'score'))
     parser.add_argument('--questions', type=Path, required=True, help='JSON Lines; written by `questions`')
-    parser.add_argument('--answers', type=Path, help='JSON Lines; written by `run`, read by `score`')
-    parser.add_argument('--against', type=Path, help='score: a second answer file to compare with')
+    parser.add_argument('--answers', type=Path, nargs='+',
+                        help='JSON Lines; written by `run`, read by `score`: one file for each run of the system')
+    parser.add_argument('--against', type=Path, nargs='+', help='score: the runs of a second system to compare with')
     parser.add_argument('--system', choices=('gold', 'guess', 'lookup'), help='run: which reference system')
     parser.add_argument('--per-type', type=int, default=10)
     parser.add_argument('--first', nargs=2, type=int, metavar=('A', 'B'),
@@ -336,6 +349,8 @@ def main(argv=None):
         parser.error('--trial and --benchmark need all plants of the sheet, without --first, and exclude each other')
     if (args.command != 'questions' and not args.answers) or (args.command == 'run' and not args.system):
         parser.error('run needs --system and --answers; score needs --answers')
+    if args.command == 'run' and len(args.answers) > 1:
+        parser.error('run writes one file')
     plan, facts, others = gq.load(True, args.first)
     if args.command == 'questions':
         twins = twin_groups(plan)
@@ -351,17 +366,24 @@ def main(argv=None):
     if args.command == 'run':
         replies = (answer_gold(questions) if args.system == 'gold' else answer_guess(questions, facts)
                    if args.system == 'guess' else answer_lookup(questions, facts, other_names()))
-        write_lines(args.answers, replies)
+        write_lines(args.answers[0], replies)
         result = {'answers': len(replies)}
     elif args.command == 'score':
         names = load_names(facts)
-        scores = score_all(questions, read_lines(args.answers), names)
-        result = {'layer2Plan': plan.fingerprint, 'scores': summarize(scores, questions)}
+        def scored(paths):
+            return [score_all(questions, read_lines(p), names) for p in paths]
+
+        def report(paths, runs):
+            return [{'file': p.name, 'points': round(sum(map(points, run)) / len(run), 3), 'scores': summarize(run, questions)}
+                    for p, run in zip(paths, runs)]
+        runs = scored(args.answers)
+        result = {'layer2Plan': plan.fingerprint, 'runs': report(args.answers, runs)}
         if args.against:
-            second = score_all(questions, read_lines(args.against), names)
-            result['against'] = summarize(second, questions)
-            result['difference'] = {'all': compare_systems(scores, second),
-                                    'withAnAnswer': compare_systems(scores, second, answerable_only=True)}
+            other_runs = scored(args.against)
+            first, second = over_runs(runs), over_runs(other_runs)
+            result['against'] = report(args.against, other_runs)
+            result['difference'] = {'all': compare_systems(first, second),
+                                    'withAnAnswer': compare_systems(first, second, answerable_only=True)}
     print(json.dumps(result, ensure_ascii=False, indent=2))
 
 

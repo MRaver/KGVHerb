@@ -84,6 +84,7 @@ Vì sao là 8 điểm: nếu hai hệ thật sự ngang nhau, và mỗi hệ đ�
 
 **Tái lập**
 - Chỉnh prompt chỉ trên các loài để thử. Lưu gói chứng cứ, SHA-256 của từng prompt và mọi câu trả lời thô.
+- **Mỗi hệ chạy ít nhất ba lần.** Điểm của một câu là trung bình của các lượt, rồi mới so hai hệ. Báo cáo cả điểm của từng lượt (`evaluate score` nhận nhiều file). Cách gộp này chốt ngày 2026-12-29, trước khi có lượt chạy chính thức nào.
 - **Model mở** dễ tái lập hơn: ghim phiên bản llama.cpp và file model bằng SHA-256, nhiệt độ 0, seed cố định. Chạy nhiều câu cùng lúc trên GPU vẫn có thể lệch chút ít, nên chạy lại một phần để đo.
 - **Model trả phí:** các model Claude hiện nay không nhận tham số nhiệt độ, và nhà cung cấp có thể ngừng một model. Vì vậy phải chạy lại một phần số câu và báo cáo độ dao động, kèm mã model và ngày chạy.
 - **Câu trả lời không đọc được** (sai định dạng, bị cắt giữa chừng, model từ chối) được đếm và báo cáo riêng cho từng hệ. Khung chấm tính chúng là **sai** ở mọi câu, kể cả câu bẫy, để không lẫn với "không tìm thấy". Với hệ đề xuất, câu trả lời bị coi là không đọc được khi có lượt đọc hỏng mà không lượt nào ra "có".

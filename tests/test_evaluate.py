@@ -102,6 +102,20 @@ class ScoreTests(unittest.TestCase):
         with self.assertRaises(IntegrityError):
             ev.compare_systems(never, always[::-1])
 
+    def test_the_runs_of_a_system_count_by_their_mean(self):
+        qs = [question(gold, 'yes', id_=str(i), subject=str(i)) for i, gold in enumerate([True, True, None])]
+        def run(*said):
+            return [ev.score_one(q, {'id': q['id'], 'answer': x}, names()) for q, x in zip(qs, said)]
+        runs = [run(True, True, True), run(True, None, None), run(True, None, None)]
+        rows = ev.over_runs(runs)
+        self.assertEqual([round(ev.points(r), 3) for r in rows], [1, 0.333, 0.667])
+        self.assertEqual(ev.over_runs(runs[:1])[0]['points'], ev.points(runs[0][0]))
+        never = run(None, None, None)
+        self.assertAlmostEqual(ev.compare_systems(rows, never)['difference'], (1 + 1 / 3 - 1 / 3) / 3)
+        self.assertAlmostEqual(ev.compare_systems(rows, never, answerable_only=True)['difference'], 2 / 3)
+        with self.assertRaises(IntegrityError):
+            ev.over_runs([runs[0], runs[1][::-1]])
+
     def test_a_reply_that_cannot_be_read_is_counted_and_never_right(self):
         for gold in (True, None):
             q = question(gold, 'yes')
