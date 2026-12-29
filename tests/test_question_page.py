@@ -55,6 +55,16 @@ class QuestionPageTests(unittest.TestCase):
         self.assertEqual(self.type('G1b-001', QUESTIONS[0]['question'].upper())['errors'], ['vẫn là câu mẫu'])
         self.assertEqual(self.type('G1b-001', ''), {'errors': [], 'warnings': []})
 
+    def test_many_questions_of_one_pattern_are_pointed_out(self):
+        rows = [{**self.rows[0], 'id': f'G1b-{i:03}', 'names': json.dumps([name]), 'question': ''}
+                for i, name in enumerate(('Zea mays', 'Morus alba', 'Zea', 'Salvia plebeia', 'Croton'))]
+        write(self.path, rows, qp.COLUMNS)
+        got = [self.type(r['id'], f'Trong {json.loads(r["names"])[0]} có Flavonols nào?') for r in rows]
+        self.assertEqual([len(g['warnings']) for g in got], [0, 0, 0, 1, 1])
+        self.assertIn('cùng khuôn với 3 câu khác (G1b-000, G1b-001, G1b-002', got[3]['warnings'][0])
+        self.assertEqual(self.type('G1b-004', 'Croton chứa Flavonols gì vậy?'), {'errors': [], 'warnings': []})
+        self.assertTrue(all(map(qp.finished, read(self.path))))     # a warning does not stop anybody
+
     def test_nothing_is_written_for_an_unknown_question(self):
         before = self.path.read_bytes()
         with self.assertRaises(ValueError):

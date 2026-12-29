@@ -1,4 +1,4 @@
-# Hướng dẫn ghi tên Việt từ sách (P2c-2) — v3 (2026-12-28)
+# Hướng dẫn ghi tên Việt từ sách (P2c-2) — v3.1 (2026-12-29)
 
 **Mục đích:** tạo một bộ tên Việt cho các loài pilot mà chính mình kiểm chứng được, có nguồn và số trang. Bộ này dùng để:
 1. đo xem tên Việt trên Wikidata (và ScienceDB) đúng bao nhiêu, thiếu bao nhiêu;
@@ -23,16 +23,26 @@ Gợi ý sách, ưu tiên cuốn bạn có sẵn hoặc mượn được ở th�
 
 ### Mượn sách ở đâu
 
-Tra mục lục Hệ thống Thư viện ĐHQG-HCM (`opac.vnulib.edu.vn`) ngày 2026-12-28. Tình trạng có thể đổi, nên tra lại trước khi đi. Theo [chính sách chung](https://www.vnulib.edu.vn/index.php/chinh-sach-pv-chung), sinh viên ĐHQG-HCM dùng thẻ sinh viên để đọc tại chỗ ở mọi thư viện trong hệ thống. Sách loại "mượn về" được [mượn 21 ngày, tối đa 5 cuốn](https://www.vnulib.edu.vn/index.php/muon-lien-thu-vien), miễn phí nếu nhận tại nơi giữ sách.
+Tra mục lục Hệ thống Thư viện ĐHQG-HCM (`opac.vnulib.edu.vn`) ngày 2026-12-29. Tình trạng có thể đổi, nên tra lại trước khi đi. Theo [chính sách chung](https://www.vnulib.edu.vn/index.php/chinh-sach-pv-chung), sinh viên ĐHQG-HCM dùng thẻ sinh viên để đọc tại chỗ ở mọi thư viện trong hệ thống. Sách loại "mượn về" được [mượn 21 ngày, tối đa 5 cuốn](https://www.vnulib.edu.vn/index.php/muon-lien-thu-vien), miễn phí nếu nhận tại nơi giữ sách.
 
 | Sách | Ở đâu | Ký hiệu | Đọc hay mượn |
 |---|---|---|---|
-| **Võ Văn Chi, *Từ điển cây thuốc Việt Nam*, 1999 (một tập)** | Trường ĐH KHXH&NV, phòng đọc Linh Xuân và phòng đọc Sài Gòn | 615 T550Đ 1999 | Đọc tại chỗ, đang sẵn |
+| **Võ Văn Chi, *Từ điển cây thuốc Việt Nam*, 1999 (một tập)** | Trường ĐH KHXH&NV, phòng đọc Linh Xuân và phòng đọc Sài Gòn (mỗi nơi một cuốn) | 615 T550Đ 1999 | Đọc tại chỗ, đang sẵn |
 | Võ Văn Chi, bộ mới, 2012, tập 1 và 2 | Trường ĐH Khoa học Tự nhiên, cơ sở Nguyễn Văn Cừ | 581.63403 VO- C TK | Đọc tại chỗ |
-| Như trên, riêng tập 2 | Trường ĐH KHXH&NV Linh Xuân; Thư viện Trung tâm, kho sách KTX | 615.103 T550Đ T.2-2012; 615.321 V8721C 2012 | KHXH&NV: đọc tại chỗ. Kho KTX: hỏi thư viện |
+| Như trên, riêng tập 2 | Trường ĐH KHXH&NV Linh Xuân; Thư viện Trung tâm, kho sách KTX | 615.103 T550Đ T.2-2012; 615.321 V8721C 2012 | KHXH&NV: đọc tại chỗ. Kho KTX: ghi "TL hệ thống", có vẻ là loại mượn về được, hỏi lại thư viện. Tập 1 của bộ này không thấy cuốn nào ngoài loại đọc tại chỗ |
+| **Đỗ Tất Lợi, *Những cây thuốc và vị thuốc Việt Nam*, 1981** | Trường ĐH KHXH&NV Linh Xuân, phòng mượn | 615.88 NH556C 1981 | **Mượn về 30 ngày**, đang sẵn |
 | Đỗ Tất Lợi, *Những cây thuốc và vị thuốc Việt Nam*, 2009 và 2005 | Trường ĐH Khoa học Tự nhiên, cơ sở Nguyễn Văn Cừ | 581.634 ĐO- L | Đọc tại chỗ |
 | Phạm Hoàng Hộ, *Cây cỏ Việt Nam*, tập II và III, 2000 | Như trên | 581.9597 PH- H | Có bản mượn về |
 | Phạm Hoàng Hộ, *Cây cỏ Việt Nam*, quyển I, 1999 | Như trên | 581.9597 PH- H TK | Đọc tại chỗ |
+
+**Giờ mở cửa** theo [trang của hệ thống thư viện](https://www.vnulib.edu.vn/index.php/cac-tv-he-thong-tv-qg), xem ngày 2026-12-29. Chủ nhật và ngày lễ nghỉ, trừ chi nhánh KTX chỉ nghỉ ngày lễ.
+
+| Nơi | Thứ Hai – thứ Sáu | Thứ Bảy |
+|---|---|---|
+| KHXH&NV Linh Xuân (phòng đọc và phòng mượn) | 8:00–20:00 | 8:00–17:00 |
+| KHXH&NV Sài Gòn, 10–12 Đinh Tiên Hoàng (phòng đọc) | 8:00–20:00 | 8:00–17:00 |
+| Khoa học Tự nhiên, 227 Nguyễn Văn Cừ, tòa I | tầng 9: 7:30–17:00; tầng 10: 7:30–18:00 | tầng 9: 7:30–17:00 |
+| Thư viện Trung tâm, chi nhánh KTX B, tòa C1–C2 | 14:00–21:00 | 8:00–16:00 (cả Chủ nhật) |
 
 Không dùng các bản PDF quét đăng trên mạng mà không có phép của nhà xuất bản.
 
@@ -104,6 +114,7 @@ Mọi thay đổi hướng dẫn thì tăng số phiên bản và ghi ngày.
 
 ## Lịch sử phiên bản
 
+- **v3.1 (2026-12-29):** thêm giờ mở cửa và cuốn Đỗ Tất Lợi 1981 mượn về được. Quy tắc ghi không đổi; bảng v3 chưa có dòng nào được ghi.
 - **v3 (2026-12-28):** 80 loài chọn trước, không phụ thuộc sách (người dùng quyết). Bảng mới `book-names-sheet-v3.csv`, trang ghi trên trình duyệt, cách ghi hai lượt. Quy tắc ghi mù không đổi. Lúc đổi, bảng v2 chưa có dòng nào được ghi.
 - **v2.2 (2026-12-28):** đổi quy tắc dừng sang phương án 1 của QUOTA_CHECK: ghi hết pool A, rồi ghi pool B cho đủ 80 loài. Thêm chỗ mượn sách, đề xuất dùng một cuốn, và cách kiểm khi chỉ có một người ghi. Quy tắc ghi mù và cách ghi từng dòng không đổi. Lúc sửa, bảng v2 chưa có dòng nào được ghi.
 - **v2.1 (2026-12-28):** quy tắc ghi và quy tắc chọn không đổi. Thêm cách ghi khi dùng hai cuốn sách, hai lưu ý cho Excel, lệnh `check` và `freeze`. Lúc sửa, bảng v2 chưa có dòng nào được ghi.

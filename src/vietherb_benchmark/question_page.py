@@ -22,6 +22,7 @@ from .label_page import handler, read, write
 
 PAGE = Path(__file__).with_name('question_page.html')
 COLUMNS = ('id', 'type', 'template', 'names', 'groups', 'size', 'question', 'note')
+SAME = 3        # so many other questions of one pattern are fine
 
 
 def make_rows(questions, facts):
@@ -37,8 +38,16 @@ def squash(text):
     return ' '.join(text.split())
 
 
-def remarks(row):
-    """Errors: the question cannot be used. Warnings: look again."""
+def pattern(row):
+    """The question without the names it is about."""
+    text = squash(row['question']).casefold()
+    for name in sorted(json.loads(row['names']) + json.loads(row['groups']), key=len, reverse=True):
+        text = text.replace(squash(name).casefold(), '_')
+    return text.rstrip(' ?.!')
+
+
+def remarks(row, rows=()):
+    """Errors: the question cannot be used. Warnings: look again. rows: the sheet, to find repeated patterns."""
     text = squash(row['question'])
     if not text:
         return {'errors': [], 'warnings': []}
@@ -46,7 +55,11 @@ def remarks(row):
     errors = [f'thiếu "{n}", phải chép đúng tên này' for n in gone['names']]
     if text.casefold() == squash(row['template']).casefold():
         errors.append('vẫn là câu mẫu')
-    return {'errors': errors, 'warnings': [f'không thấy "{n}": nếu đã gọi nhóm này bằng tiếng Việt thì được' for n in gone['groups']]}
+    warnings = [f'không thấy "{n}": nếu đã gọi nhóm này bằng tiếng Việt thì được' for n in gone['groups']]
+    same = [r['id'] for r in rows if r['id'] != row['id'] and r['question'] and pattern(r) == pattern(row)]
+    if len(same) >= SAME and not errors:
+        warnings.append(f'cùng khuôn với {len(same)} câu khác ({", ".join(same[:3])}…), thử hỏi kiểu khác')
+    return {'errors': errors, 'warnings': warnings}
 
 
 def finished(row):
@@ -58,7 +71,7 @@ def save(path, given):
     [row] = [r for r in rows if r['id'] == given['id']]
     row['question'], row['note'] = squash(given['question']), squash(given['note'])
     write(path, rows, COLUMNS)
-    return remarks(row)
+    return remarks(row, rows)
 
 
 def apply(questions, rows):
@@ -82,7 +95,7 @@ def main(argv=None):
     args = ap.parse_args(argv)
     if args.command == 'page':
         rows = read(args.sheet)
-        show = lambda: [{**r, **remarks(r)} for r in read(args.sheet)]
+        show = lambda: [{**r, **remarks(r, now)} for now in [read(args.sheet)] for r in now]
         with HTTPServer(('127.0.0.1', args.port), handler(args.port, PAGE, show, lambda given: save(args.sheet, given))) as server:
             print(f'{len(rows)} câu, đã viết lại {sum(map(finished, rows))}. Mở http://127.0.0.1:{args.port}', flush=True)
             if not args.no_browser:

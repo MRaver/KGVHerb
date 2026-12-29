@@ -42,7 +42,7 @@ const WHAT = {
 let rows = [], at = 0, last = Promise.resolve(true)
 const finished = r => r.question && !r.errors.length
 function say(r) {
-  $('said').textContent = !r.question ? '' : [...r.errors, ...r.warnings].join(' · ') || 'Được rồi.'
+  $('said').textContent = !r.question ? '' : [...r.errors, ...r.warnings, ...(r.warnings.length && !r.errors.length ? ['Để vậy thì bấm Enter lần nữa'] : [])].join(' · ') || 'Được rồi.'
   $('said').className = finished(r) && !r.warnings.length ? 'good' : ''
   $('count').textContent = `Câu ${at + 1}/${rows.length} (${r.id}) · xong ${rows.filter(finished).length}`
 }
@@ -75,9 +75,11 @@ function save() {
   })
   function bad(text) { r.question = r.note = null; $('state').textContent = text; $('state').className = 'bad'; return false }
 }
-async function go(i, stop) {      // a question with an error stays on the screen once, so that it is seen
+async function go(i, stop) {      // Enter stops at an error, and once at a warning, so that it is seen
   const r = rows[at]
-  if (await save() && !(stop && r.question && r.errors.length)) show(i())
+  if (!await save()) return
+  if (stop && r.question && (r.errors.length || r.warnings.length && r.seen != r.question)) { r.seen = r.question; return }
+  show(i())
 }
 const gap = () => { const n = rows.length; for (let k = 1; k <= n; k++) if (!finished(rows[(at + k) % n])) return (at + k) % n; return at }
 $('back').onclick = () => go(() => at - 1)
