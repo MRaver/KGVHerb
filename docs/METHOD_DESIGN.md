@@ -311,22 +311,26 @@ Có 6 mục mà gần hết các model đều khác người đọc. Người g�
 
 **Câu thử:** 33 câu về các loài để thử (12 G1b, 7 G2, 14 G4), mỗi câu có ít nhất một mục bị nghi và một mục không bị nghi. Tổng cộng 83 bản ghi, 65 bài.
 
-**Kết quả lượt thử, bốn model (một lượt chạy).** Mỗi ô: số mục trích dẫn nhầm bị loại trên 35 / số mục đúng được giữ trên 42. Loại càng nhiều và giữ càng nhiều càng tốt.
+**Kết quả lượt thử, bốn model.** Mỗi ô: số mục trích dẫn nhầm bị loại trên 35 / số mục đúng được giữ trên 42. Loại càng nhiều và giữ càng nhiều càng tốt. `cited-joint` và `cited-read` chạy hai lượt, ghi "lượt 1; lượt 2"; `cited-plain` và `cited-listed` mới một lượt.
 
 | Hệ | Qwen3.5-9B | gpt-oss-20b | Qwen4-35B | Qwen3.8-27B |
 |---|---|---|---|---|
 | `cited-all` | 0 / 42 | như bên trái | như bên trái | như bên trái |
 | `cited-plain` | 2 / 41 | 2 / 39 | 3 / 37 | 2 / 38 |
-| `cited-joint` | 4 / 40 | 4 / 39 | 14 / 31 | 8 / 38 |
-| `cited-read` | 20 / 42 | 28 / 42 | 20 / 42 | 35 / 42 |
+| `cited-joint` | 4 / 40; 4 / 40 | 4 / 39; 3 / 39 | 14 / 31; 15 / 33 | 8 / 38; 8 / 38 |
+| `cited-listed` | 33 / 41 | 35 / 42 | 33 / 42 | 35 / 42 |
+| `cited-read` | 20 / 42; 20 / 42 | 28 / 42; 27 / 42 | 20 / 42; 20 / 42 | 35 / 42; 35 / 42 |
 | `cited-names` | 35 / 42 | như bên trái | như bên trái | như bên trái |
 
 - **Đưa bài cho LLM đọc thôi thì chưa đủ.** Trong một prompt có đủ bản ghi và tóm tắt, cả bốn model vẫn giữ phần lớn mục trích dẫn nhầm, kể cả khi được dặn rõ lúc nào thì bỏ.
-- **Đọc riêng từng bài hơn hẳn `cited-joint` ở cả bốn model**: thêm 22–40 điểm phần trăm số mục xử lý đúng, p từ 0,0002 đến 0,0035 (gom theo cây). Không mục đúng nào bị loại nhầm.
-- **15 trong 35 mục là của một cây**, *Euphorbia fischeri*, mà bài được dẫn lại viết *E. fischeriana*. Mọi lỗi còn lại của `cited-read` đều ở cặp tên này: model coi hai tên là một. Bỏ cây đó ra thì `cited-read` loại được 20/20 mục ở cả bốn model, còn `cited-joint` loại 4, 4, 12 và 8 (theo thứ tự cột).
-- Kết quả này trái với nhóm V (mục 10), nơi bước kiểm không thêm gì. Khác nhau ở chỗ: nhóm V hỏi về một cặp cây–chất, còn ở đây một prompt có nhiều bản ghi cùng lúc.
+- **Bắt LLM ghi nhãn cho từng cặp cây–bài rồi để code quyết thì loại được phần lớn mục trích dẫn nhầm**, ở cả bốn model. `cited-read` hơn `cited-joint` 22–40 điểm phần trăm số mục xử lý đúng, p từ 0,0002 đến 0,0035 (lượt 1, gom theo cây), và không loại nhầm mục đúng nào.
+- **Đọc riêng từng bài không phải là lý do.** `cited-listed` gộp mọi bài vào một prompt, dùng cùng câu hỏi nhãn và cùng luật bỏ mục, mà loại được 33–35 mục, bằng hoặc hơn `cited-read` ở mọi model. Nó chỉ loại nhầm một mục đúng, ở Qwen3.5-9B. Vì vậy không được viết rằng lợi ích đến từ việc tách bài.
+- **15 trong 35 mục là của một cây**, *Euphorbia fischeri*, mà bài được dẫn lại viết *E. fischeriana*. Ở lượt 1, mọi lỗi còn lại của `cited-read` đều ở cặp tên này: model coi hai tên là một. Bỏ cây đó ra thì `cited-read` loại được 20/20 mục ở cả bốn model (lượt 2: gpt-oss-20b được 19), `cited-listed` cũng 20/20 ở cả bốn, còn `cited-joint` loại 4, 4, 12 và 8 ở lượt 1 (theo thứ tự cột). Khác biệt giữa `cited-listed` và `cited-read` vì vậy gần như chỉ nằm ở một cây, chưa đủ để nói cách nào hơn.
+- Kết quả này khác nhóm V (mục 10), nơi bước kiểm không thêm gì. Nhóm V hỏi về một cặp cây–chất, còn ở đây LLM phải xét nhiều bản ghi trong một câu trả lời. Đây là cách hiểu, chưa phải điều đã kiểm.
 
-**Chưa kết luận được vì:** nhãn do agent đọc, chỉ một lượt chạy, 33 câu về ít cây, và prompt được viết trên chính các loài này. `cited-listed` đang chạy.
+**Chưa kết luận được vì:** nhãn do agent đọc, mới một đến hai lượt chạy, 33 câu về ít cây, và prompt được viết trên chính các loài này.
+
+**Hệ quả cho thiết kế:** nếu lấy phần này vào bài, thành phần được đề xuất là "ghi nhãn từng trích dẫn, code quyết", không phải "đọc riêng từng bài". Lượt chính thức phải có cả `cited-listed` lẫn `cited-read`. Ở nhóm V cũng nên có một hệ gộp mọi bài mà bắt ghi nhãn, để `proposed-llm` được so công bằng.
 
 **Phải nhớ khi đọc điểm:**
 - Câu được chọn bằng phép so tên, nên `cited-names` đúng theo định nghĩa. Nó là mốc, không phải đối thủ. Tập này không nói gì về các trích dẫn nhầm mà phép so tên bỏ sót.

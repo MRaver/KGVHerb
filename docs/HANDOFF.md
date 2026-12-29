@@ -12,7 +12,7 @@ Cập nhật: **2026-12-29**. File này chỉ giữ trạng thái hiện tại. 
 | 80 loài pilot | Đã chọn (2026-12-28): 48 Thầu dầu, 32 họ khác, đều thấy ghi nhận ở Việt Nam ([BOOK_NAMES_GUIDE.md](annotation/BOOK_NAMES_GUIDE.md) mục 4) |
 | Tên Việt từ sách | 0/80 loài. Nơi mượn sách ở [BOOK_NAMES_GUIDE.md](annotation/BOOK_NAMES_GUIDE.md) |
 | Benchmark | Bản thiết kế, câu mẫu, code rút câu và chấm điểm. Danh sách đọc của nhóm V đã rút và dịch: 230 mục (V1, V2) và 40 bài (V3), chưa mục nào có nhãn. Nhóm G đã rút 160 câu mẫu, chưa viết lại. Nhóm K đã có 30 câu K1, chưa có K2 và K3 ([BENCHMARK_DESIGN.md](BENCHMARK_DESIGN.md)) |
-| Phương pháp GraphRAG | Tám hệ trong `vietherb_graphrag`, notebook chạy model mở trên Kaggle ([METHOD_DESIGN.md](METHOD_DESIGN.md)). Đã chạy thử 4 model mở trên câu về các loài để thử: 97 câu nhóm V (mục 10) và 72 câu nhóm G (mục 11). Trên nhóm V chưa thấy hệ đề xuất hơn RAG văn bản, và ba trong bốn model tự nhận ra bài nói về loài khác nên bước kiểm không thêm gì (mục 10). Text-to-Cypher: đã nạp đồ thị phẳng vào `vietherb-flat` và chấm; kém cách lập kế hoạch ở ba trong bốn model (mục 11). Ở câu liệt kê có bản ghi trích dẫn nhầm, đọc riêng từng bài hơn hẳn gộp mọi bài vào một prompt, ở cả bốn model (mục 12, đề xuất thêm, chờ người dùng quyết). Chưa có kết quả nào trên tập chính thức |
+| Phương pháp GraphRAG | Tám hệ trong `vietherb_graphrag`, notebook chạy model mở trên Kaggle ([METHOD_DESIGN.md](METHOD_DESIGN.md)). Đã chạy thử 4 model mở trên câu về các loài để thử: 97 câu nhóm V (mục 10) và 72 câu nhóm G (mục 11). Trên nhóm V chưa thấy hệ đề xuất hơn RAG văn bản, và ba trong bốn model tự nhận ra bài nói về loài khác nên bước kiểm không thêm gì (mục 10). Text-to-Cypher: đã nạp đồ thị phẳng vào `vietherb-flat` và chấm; kém cách lập kế hoạch ở ba trong bốn model (mục 11). Ở câu liệt kê có bản ghi trích dẫn nhầm, bắt LLM ghi nhãn từng trích dẫn rồi để code quyết thì hơn hẳn chỉ dặn trong prompt, ở cả bốn model; đọc riêng từng bài không hơn gộp mọi bài vào một prompt (mục 12, đề xuất thêm, chờ người dùng quyết). Chưa có kết quả nào trên tập chính thức |
 | Test offline | **448 passed**, 39 module, 0 lỗi (2026-12-29; mỗi module một tiến trình) |
 
 **Nhớ khi dùng dữ liệu:** ở khoảng 5–6% bản ghi LOTUS của 300 loài, bài được dẫn chỉ nêu loài khác cùng chi ([PAPER_SPECIES_CHECK.md](PAPER_SPECIES_CHECK.md)). Nhóm hợp chất là do mô hình NPClassifier đoán.
@@ -36,7 +36,7 @@ Các điểm còn mở được quyết tạm để làm tiếp; mọi mục đ�
 - **80 loài không phụ thuộc sách** (người dùng quyết). Đổi lại, "cây thuốc" chỉ chắc với loài có trong sách, nên phải báo cáo riêng số loài đó.
 - **Dữ liệu công dụng** (Dr. Duke, CC0) là phần phụ, chưa đưa vào KG ([USES_DATA.md](USES_DATA.md)).
 
-**Bước tiếp của agent:** câu K3 (phải quyết trước cách hệ trả lời câu nằm ngoài dữ liệu, [BENCHMARK_DESIGN.md](BENCHMARK_DESIGN.md) mục 5); chấm hệ đối chứng `cited-listed` ([METHOD_DESIGN.md](METHOD_DESIGN.md) mục 12). Khi ghi sách xong thì khóa bảng (`book_sheet freeze`).
+**Bước tiếp của agent:** câu K3 (phải quyết trước cách hệ trả lời câu nằm ngoài dữ liệu, [BENCHMARK_DESIGN.md](BENCHMARK_DESIGN.md) mục 5); thêm vào nhóm V một hệ gộp mọi bài mà bắt ghi nhãn, để so công bằng với `proposed-llm` ([METHOD_DESIGN.md](METHOD_DESIGN.md) mục 12). Khi ghi sách xong thì khóa bảng (`book_sheet freeze`).
 
 **Phép khớp tên chất đã sửa** trước khi rút danh sách nhóm V (BENCHMARK_DESIGN mục 5). Chất chỉ được nhắc như phần aglycone của một saponin tính là `không`; điều này đã ghi trong hướng dẫn gán nhãn và trong định nghĩa chung của các prompt.
 
