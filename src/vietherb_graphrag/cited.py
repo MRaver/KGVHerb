@@ -7,13 +7,17 @@ records (lists.py does that).
     cited-all     no model: every item, as a program or a Cypher query on the KG returns them
     cited-plain   one prompt with the records and the texts of the papers they cite
     cited-joint   the same, and the prompt says when a record counts
-    cited-read    reads each cited paper on its own; code drops an item when all of its papers
-                  studied other plants only
+    cited-listed  one prompt with all papers, but it asks for a label for every pair of plant and
+                  paper; code drops an item when all of its papers studied other plants only
+    cited-read    the same labels and the same rule, but each paper is read in a prompt of its own
     cited-names   no model: the same rule on the names of species that occur in the text
 
 Generators like those of systems.py, for the packs of citations.py. This file needs only the
 standard library. The prompts are drafts, to be improved on the trial plants only.
 """
+import json
+import re
+
 from .systems import USE_MATERIAL, last_object, squash
 
 STUDIED = '''
@@ -50,6 +54,19 @@ plants only" when the title and abstract show that only others were studied, suc
 of the same genus, and "not said" when they leave it open.
 Reply with one JSON object and nothing else:
 {{"studied": "the plants that the paper studied, as it names them, or none", "label": "yes", "other plants only" or "not said"}}
+'''
+LISTED = '''Read the titles and abstracts of some papers.
+
+{texts}
+
+Did the paper study the plant, in any part, variety or cell culture of it? Answer for each of these pairs:
+{pairs}
+
+For each pair, first name the plants that the paper studied. The label is "yes" when the plant of the
+pair is one of them, "other plants only" when the title and abstract show that only others were
+studied, such as another species of the same genus, and "not said" when they leave it open.
+Reply with one JSON object for every pair, each on its own line, and nothing else:
+{{"pair": number of the pair, "studied": "the plants that the paper studied, as it names them, or none", "label": "yes", "other plants only" or "not said"}}
 '''
 LABELS = 'yes', 'other plants only', 'not said'
 
@@ -103,18 +120,44 @@ def joint(pack, studied=STUDIED):
     return conclude(output, pack)
 
 
-def read(pack):
-    texts = {t['doi']: t for t in pack['texts']}
-    pairs = list(dict.fromkeys((r['plant'], p) for r in pack['records'] for p in r['papers'] if p in texts))
-    outputs = (yield [READ.format(title=texts[p]['title'], abstract=texts[p]['abstract'] or 'not available',
-                                  plant=called(pack, plant)) for plant, p in pairs]) if pairs else []
-    labels = {}
-    for pair, output in zip(pairs, outputs):
-        label = str(last_object(output, 'label').get('label', '')).strip().lower()
-        labels[pair] = label if label in LABELS else 'unreadable'
+def pairs_of(pack):
+    """Every plant with every paper that a record cites for it, when there is a text."""
+    shown = {t['doi'] for t in pack['texts']}
+    return list(dict.fromkeys((r['plant'], p) for r in pack['records'] for p in r['papers'] if p in shown))
+
+
+def by_labels(pack, pairs, replies):
+    """replies: one object for each pair, empty when the model gave none. An item stays unless every
+    paper is labelled "other plants only"; a label that cannot be read keeps it."""
+    said = [str(reply.get('label', '')).strip().lower() for reply in replies]
+    labels = {pair: x if x in LABELS else 'unreadable' for pair, x in zip(pairs, said, strict=True)}
     out = kept(pack, lambda r: any(labels.get((r['plant'], p)) != 'other plants only' for p in r['papers']))
     return {**out, 'read': [[*pair, label] for pair, label in labels.items()]}
 
 
+def read(pack):
+    texts, pairs = {t['doi']: t for t in pack['texts']}, pairs_of(pack)
+    outputs = (yield [READ.format(title=texts[p]['title'], abstract=texts[p]['abstract'] or 'not available',
+                                  plant=called(pack, plant)) for plant, p in pairs]) if pairs else []
+    return by_labels(pack, pairs, [last_object(output, 'label') for output in outputs])
+
+
+def listed(pack):
+    number, pairs = {t['doi']: i for i, t in enumerate(pack['texts'], start=1)}, pairs_of(pack)
+    output, = (yield [LISTED.format(
+        texts='\n'.join(f"[{number[t['doi']]}] Title: {t['title']}\nAbstract: {t['abstract'] or 'not available'}"
+                        for t in pack['texts']),
+        pairs='\n'.join(f'{i}. text [{number[p]}] and the plant {called(pack, plant)}'
+                        for i, (plant, p) in enumerate(pairs, start=1)))]) if pairs else ['']
+    found = {}
+    for text in re.findall(r'\{[^{}]*\}', output):
+        try:
+            reply = json.loads(text)
+        except ValueError:
+            continue
+        found[str(reply.get('pair'))] = reply
+    return by_labels(pack, pairs, [found.get(str(i), {}) for i in range(1, len(pairs) + 1)])
+
+
 SYSTEMS = {'cited-all': everything, 'cited-plain': lambda pack: joint(pack, ''), 'cited-joint': joint,
-           'cited-read': read, 'cited-names': by_names}
+           'cited-listed': listed, 'cited-read': read, 'cited-names': by_names}

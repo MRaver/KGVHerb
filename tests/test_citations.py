@@ -65,6 +65,22 @@ class SystemTests(unittest.TestCase):
             self.assertIn('Croton argyratus', answer('cited-read', yes, other, last)[0]['answer'])
         self.assertEqual(answer('cited-read', other, other, other)[0]['answer'], ['Ricinus communis'])
 
+    def test_a_label_for_every_pair_in_one_prompt(self):
+        """The same pairs, labels and rule as cited-read: only the number of papers in a prompt differs."""
+        def reply(*labels):
+            return '\n'.join('{"pair": %d, "studied": "x", "label": "%s"}' % x for x in enumerate(labels, start=1))
+        labels = 'yes', 'other plants only', 'Other plants only'
+        got, (prompt,) = answer('cited-listed', 'Here: [' + reply(*labels) + ']')
+        self.assertEqual(got, answer('cited-read', *('{"label": "%s"}' % x for x in labels))[0])
+        self.assertEqual(got['answer'], ['Croton tiglium', 'Ricinus communis'])
+        self.assertIn('1. text [1] and the plant Croton tiglium (some texts call it Tiglium officinale)\n'
+                      '2. text [2] and the plant Croton tiglium (some texts call it Tiglium officinale)\n'
+                      '3. text [2] and the plant Croton argyratus\n', prompt)
+        self.assertIn('[2] Title: Croton lobatus\nAbstract: not available', prompt)
+        self.assertNotIn('Rutin', prompt)
+        short, _ = answer('cited-listed', reply('yes', 'other plants only') + '\n{"pair": 3, "label": ')
+        self.assertEqual((short['read'][2][2], 'Croton argyratus' in short['answer']), ('unreadable', True))
+
     def test_every_system_gives_json(self):
         for name in cited.SYSTEMS:
             json.dumps(answer(name, '', '', '')[0])

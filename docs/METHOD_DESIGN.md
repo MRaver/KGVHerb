@@ -183,15 +183,15 @@ Các điểm này quyết tạm theo đề xuất để làm tiếp. Người d�
 | Chạy LLM thật | Lượt thử với 4 model: 97 câu nhóm V (mục 10) và 72 câu nhóm G (mục 11). Chưa chạy trên tập chính thức |
 | So hệ với nhãn của người đọc, trên từng bài | Xong: `vietherb_graphrag.compare_labels` |
 | Nhóm G: prompt lập kế hoạch, code chạy kế hoạch, hai mốc so sánh | Xong: `vietherb_graphrag.lists` và `vietherb_graphrag.lookup`, xem mục 11 |
-| Nhóm G: text-to-Cypher | Có prompt (`list-cypher`) và code chạy câu Cypher: `vietherb_graphrag.cypher`. Chưa nạp đồ thị phẳng, chưa có điểm |
-| Câu liệt kê có bản ghi trích dẫn nhầm (đề xuất thêm) | Có code và 33 câu thử: `vietherb_graphrag.cited`, `vietherb_graphrag.citations`, xem mục 12. Chưa có điểm |
+| Nhóm G: text-to-Cypher | Xong: `list-cypher` và `vietherb_graphrag.cypher`. Đồ thị phẳng đã nạp 2026-12-29, đã chấm 72 câu thử (mục 11) |
+| Câu liệt kê có bản ghi trích dẫn nhầm (đề xuất thêm) | Có code và 33 câu thử: `vietherb_graphrag.cited`, `vietherb_graphrag.citations`, đã chấm bốn model (mục 12) |
 | Nhóm K1: câu mà KG không ghi | Đã rút 30 câu: `vietherb_benchmark.refusals`. Chưa chạy hệ nào |
 
-Tên và nhóm hợp chất đã có trong Neo4j từ 2026-12-29 ([KG_LAYER2_SCHEMA.md](KG_LAYER2_SCHEMA.md), mục 5b). Còn một việc phải xin phép vì có ghi vào Neo4j: tạo bản đồ thị phẳng cho text-to-Cypher.
+Tên và nhóm hợp chất đã có trong Neo4j từ 2026-12-29 ([KG_LAYER2_SCHEMA.md](KG_LAYER2_SCHEMA.md), mục 5b).
 
 **Đồ thị phẳng cho text-to-Cypher**
 - Dạng: `(:Plant {name, family})-[:HAS_COMPOUND {doi}]->(:Compound {name})-[:IN_CLASS]->(:Class {name})`. Cùng bản ghi với `list-graph`, chỉ bỏ các node ghi nguồn. Gồm 26.658 node và 227.392 quan hệ.
-- Nằm trong database riêng `vietherb-flat`, không đụng tới `vietherb-test`. Lệnh `cypher plan` in ra ba câu mà quản trị phải chạy trước; `cypher load --write` ghi vào database còn trống; `cypher check` đọc lại toàn bộ và so 8 loại câu với đáp án tính bằng Python.
+- Nằm trong database riêng `vietherb-flat`, không đụng tới `vietherb-test`. Đã tạo và nạp ngày 2026-12-29, người dùng đồng ý. Đọc lại khớp hoàn toàn (fingerprint `87d261a0…`), và truy vấn đúng của 8 loại câu cho đáp án đúng ở 320/320 câu. Lệnh `cypher plan` in ra ba câu mà quản trị phải chạy trước; `cypher load --write` ghi vào database còn trống; `cypher check` đọc lại toàn bộ và so 8 loại câu với đáp án tính bằng Python.
 - Câu Cypher do LLM viết không đáng tin: câu có từ khóa ghi, gọi procedure, nạp file, gọi hàm có dấu chấm (như `apoc.…`) hoặc có mã `\u` thì bị từ chối. Phải chặn cả mã `\u` vì Neo4j đọc `L\u004fAD` thành `LOAD` (đã thử bằng `EXPLAIN`). Câu còn lại chạy bằng tài khoản chỉ đọc, tối đa 30 giây. Phải chặn trong code vì tài khoản chỉ đọc vẫn có quyền `LOAD CSV` (Neo4j cấp mặc định cho mọi tài khoản).
 - Tên trong câu Cypher được nối với tên trong đồ thị bằng cùng một phép như `list-graph`, để không hệ nào mất điểm vì viết hoa hay tên đồng nghĩa.
 
@@ -239,10 +239,11 @@ Có 6 mục mà gần hết các model đều khác người đọc. Người g�
 
 ## 11. Nhóm G: câu phải tra hoặc đếm trong đồ thị (2026-12-28 và 29)
 
-**Ba hệ**, dùng chung LLM và mẫu câu trả lời:
+**Bốn hệ**, dùng chung LLM:
 - `list-closed`: LLM tự nhớ, không có dữ liệu;
 - `list-text`: LLM đọc các tóm tắt tìm được;
-- `list-graph`: LLM viết một kế hoạch gồm vài bước bằng JSON, code kiểm rồi chạy trên các bản ghi. LLM không viết Cypher và không thấy bản ghi nào.
+- `list-graph`: LLM viết một kế hoạch gồm vài bước bằng JSON, code kiểm rồi chạy trên các bản ghi. LLM không viết Cypher và không thấy bản ghi nào;
+- `list-cypher`: LLM viết một câu Cypher cho đồ thị phẳng (mục 9). Hai prompt cuối dùng chung một ví dụ.
 
 **72 câu thử** về các loài để thử: G1a, G1b, G2, G4, G5, G6, mỗi loại 12 câu. Đáp án tính từ chính các bản ghi của KG. Vì vậy điểm ở đây chỉ cho biết LLM có tra đúng không, không cho biết bản ghi có đúng không.
 
@@ -261,11 +262,17 @@ Có 6 mục mà gần hết các model đều khác người đọc. Người g�
 | `list-closed` | 0,000 | 0,055 | 0,000 | 0,000 |
 | `list-text` | 0,195 | 0,226 | 0,217 | 0,242 |
 | `list-graph`, prompt kế hoạch 1 | 0,543 | 0,932 | 0,931 | 0,958 |
-| `list-graph`, prompt kế hoạch 2 | 0,704 | chưa có | chưa có | chưa có |
+| `list-graph`, prompt kế hoạch 2 | 0,651 (*) | 0,963 | 0,931 | 1,000 |
+| `list-cypher` | 0,751 | 0,821 | 0,785 | 0,855 |
+
+(*) Lượt trước, cùng prompt và cùng file model, được 0,704: 5 trong 72 kế hoạch khác đi. Một lượt chạy vì vậy chưa đủ để so các hệ chênh nhau vài điểm.
 
 - `list-graph` hơn `list-text` ở cả bốn model (prompt 1: chênh 0,35 ở Qwen3.5-9B, 0,71–0,72 ở ba model kia; khoảng tin cậy 95% đều nằm trên 0).
 - **So với luật tra tên (0,867) thì chưa rõ là hơn.** Với prompt 1, Qwen3.8-27B chênh +0,09 (khoảng tin cậy 0,00 đến 0,17), gpt-oss-20b và Qwen4-35B chênh +0,06 (khoảng tin cậy có chứa 0), Qwen3.5-9B thấp hơn. Luật này chỉ thua ở G6, loại câu phải đi hai bước.
-- *Lỗi khi lập kế hoạch với prompt 1:* model lấy "KGVHerb" làm tên bài báo, hoặc tự đặt thêm bộ lọc "name", "source" không có trong danh sách. Qwen3.5-9B viết 31 trong 72 kế hoạch không chạy được. Prompt 2 nói rõ hai điều đó. Với prompt 2, Qwen3.5-9B còn 20 kế hoạch không chạy được: 13 kế hoạch vẫn dùng bộ lọc "name", 6 kế hoạch dùng kết quả của một bước chưa chạy.
+- *Lỗi khi lập kế hoạch với prompt 1:* model lấy "KGVHerb" làm tên bài báo, hoặc tự đặt thêm bộ lọc "name", "source" không có trong danh sách. Qwen3.5-9B viết 31 trong 72 kế hoạch không chạy được. Prompt 2 nói rõ hai điều đó. Với prompt 2, ở lượt đầu Qwen3.5-9B còn 20 kế hoạch không chạy được: 13 kế hoạch vẫn dùng bộ lọc "name", 6 kế hoạch dùng kết quả của một bước chưa chạy.
+- **Lập kế hoạch so với viết Cypher (prompt 2).** Ba model lớn hơn được thêm 0,14–0,15 (khoảng tin cậy 95% đều nằm trên 0). Gần như toàn bộ phần thêm nằm ở G6, loại câu hai bước: thêm 0,79–0,90. Ở năm loại một bước, hai cách ngang nhau. Qwen3.5-9B thì ngược lại: viết Cypher tốt hơn ở câu một bước.
+- *Lỗi khi viết Cypher ở G6:* bỏ qua điều kiện "cùng một bài báo", hoặc dùng một biến DOI chưa khai báo nên câu không chạy được.
+- **So với luật tra tên (0,867):** với prompt 2, Qwen3.8-27B thêm 0,13 và gpt-oss-20b thêm 0,10 (khoảng tin cậy trên 0). Qwen4-35B thêm 0,06 (khoảng tin cậy chứa 0). `list-cypher` không hơn luật này ở model nào.
 - Khoảng tin cậy và p tính bằng `evaluate.compare_systems`, gom câu theo cây hoặc chất được hỏi.
 
 **Vì sao nhóm này cần đồ thị:** đáp án của 72 câu có 287 mục. Chỉ 82 mục (29%) được một tóm tắt nêu cùng với cây.
@@ -298,10 +305,28 @@ Có 6 mục mà gần hết các model đều khác người đọc. Người g�
 | `cited-all` | Giữ hết, như code hoặc câu Cypher trả về |
 | `cited-plain` | Một prompt có bản ghi và tóm tắt của các bài được dẫn |
 | `cited-joint` | Như trên, thêm lời dặn khi nào một bản ghi được tính |
+| `cited-listed` | Một prompt có mọi bài, nhưng LLM phải ghi nhãn cho từng cặp cây–bài; code bỏ mục như dòng dưới. Có để biết `cited-read` hơn nhờ đọc riêng hay chỉ nhờ bị bắt ghi nhãn |
 | `cited-read` | LLM đọc riêng từng bài; code bỏ mục khi mọi bài của nó chỉ nghiên cứu cây khác |
 | `cited-names` | Không gọi LLM: bỏ theo phép so tên |
 
-**Câu thử:** 33 câu về các loài để thử (12 G1b, 7 G2, 14 G4), mỗi câu có ít nhất một mục bị nghi và một mục không bị nghi. Tổng cộng 83 bản ghi, 65 bài. Đã soạn notebook cho bốn model; chưa có điểm.
+**Câu thử:** 33 câu về các loài để thử (12 G1b, 7 G2, 14 G4), mỗi câu có ít nhất một mục bị nghi và một mục không bị nghi. Tổng cộng 83 bản ghi, 65 bài.
+
+**Kết quả lượt thử, bốn model (một lượt chạy).** Mỗi ô: số mục trích dẫn nhầm bị loại trên 35 / số mục đúng được giữ trên 42. Loại càng nhiều và giữ càng nhiều càng tốt.
+
+| Hệ | Qwen3.5-9B | gpt-oss-20b | Qwen4-35B | Qwen3.8-27B |
+|---|---|---|---|---|
+| `cited-all` | 0 / 42 | như bên trái | như bên trái | như bên trái |
+| `cited-plain` | 2 / 41 | 2 / 39 | 3 / 37 | 2 / 38 |
+| `cited-joint` | 4 / 40 | 4 / 39 | 14 / 31 | 8 / 38 |
+| `cited-read` | 20 / 42 | 28 / 42 | 20 / 42 | 35 / 42 |
+| `cited-names` | 35 / 42 | như bên trái | như bên trái | như bên trái |
+
+- **Đưa bài cho LLM đọc thôi thì chưa đủ.** Trong một prompt có đủ bản ghi và tóm tắt, cả bốn model vẫn giữ phần lớn mục trích dẫn nhầm, kể cả khi được dặn rõ lúc nào thì bỏ.
+- **Đọc riêng từng bài hơn hẳn `cited-joint` ở cả bốn model**: thêm 22–40 điểm phần trăm số mục xử lý đúng, p từ 0,0002 đến 0,0035 (gom theo cây). Không mục đúng nào bị loại nhầm.
+- **15 trong 35 mục là của một cây**, *Euphorbia fischeri*, mà bài được dẫn lại viết *E. fischeriana*. Mọi lỗi còn lại của `cited-read` đều ở cặp tên này: model coi hai tên là một. Bỏ cây đó ra thì `cited-read` loại được 20/20 mục ở cả bốn model, còn `cited-joint` loại 4, 4, 12 và 8 (theo thứ tự cột).
+- Kết quả này trái với nhóm V (mục 10), nơi bước kiểm không thêm gì. Khác nhau ở chỗ: nhóm V hỏi về một cặp cây–chất, còn ở đây một prompt có nhiều bản ghi cùng lúc.
+
+**Chưa kết luận được vì:** nhãn do agent đọc, chỉ một lượt chạy, 33 câu về ít cây, và prompt được viết trên chính các loài này. `cited-listed` đang chạy.
 
 **Phải nhớ khi đọc điểm:**
 - Câu được chọn bằng phép so tên, nên `cited-names` đúng theo định nghĩa. Nó là mốc, không phải đối thủ. Tập này không nói gì về các trích dẫn nhầm mà phép so tên bỏ sót.
