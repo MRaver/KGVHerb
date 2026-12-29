@@ -2,7 +2,8 @@
 
 The server is one that speaks the common chat API at <url>/v1/chat/completions, such as
 `llama-server` of llama.cpp with an open model. Needs only the standard library, the packs and
-run.py and systems.py of this folder, so it can run next to the model on another machine.
+run.py, systems.py, lists.py and cited.py of this folder, so it can run next to the model on
+another machine (notebook.py).
 
     python -m vietherb_graphrag.ask --packs P --outputs O --answers A --model NAME
         --systems text joint proposed [--settings '{"temperature": 0, "max_tokens": 400}']
@@ -18,8 +19,7 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from .run import read_lines, read_outputs, step, write_lines
-from .systems import SYSTEMS
+from .run import SYSTEMS, read_lines, read_outputs, step, write_lines
 
 SETTINGS = {'temperature': 0, 'seed': 0, 'max_tokens': 400}
 

@@ -92,6 +92,7 @@ Vì sao là 8 điểm: nếu hai hệ thật sự ngang nhau, và mỗi hệ đ�
 **Bỏ hoặc thay từng phần để xem phần nào có tác dụng:**
 - chỉ so tên, không cho LLM đọc tóm tắt (`names-only`);
 - LLM đọc hết các tóm tắt nêu tên chất, không cho phép so tên loại trước bài nào (`proposed-llm`). Hệ này không dính cái bẫy V2 ở trên, nên nó cho biết riêng bước đọc bắt được bao nhiêu bản ghi sai loài;
+- LLM đọc mọi tóm tắt đó trong một prompt nhưng vẫn phải ghi nhãn và câu trích cho từng bài (`proposed-listed`). So với `proposed-llm`, hệ này cho biết việc đọc riêng từng bài có ích gì không, vì ở cả câu liệt kê (mục 12) lẫn câu có/không (mục 10) đều chưa thấy;
 - hệ ghép không có định nghĩa "có" trong prompt (`joint-plain`), để biết phần lợi nào đến từ lời dặn;
 - thay bước kiểm bằng cách đếm số nguồn nói giống nhau (cách của BioWeave, mục 7);
 - không tìm thêm trong tóm tắt;
@@ -133,7 +134,7 @@ Vì sao là 8 điểm: nếu hai hệ thật sự ngang nhau, và mỗi hệ đ�
 
 Đây là ước lượng và **chưa gồm đầu ra**. Token suy nghĩ cũng tính tiền như đầu ra, và giá mỗi token đầu ra gấp năm lần đầu vào, nên phần này có thể bằng hoặc hơn phần đầu vào. Phải đo trên vài chục câu trước khi chạy hết.
 
-**Thời gian GPU cho lượt chính thức, ước lượng từ thời gian đã đo** (2 × T4 trên Kaggle, 260 câu có/không × 5 hệ, 200 câu nhóm G × 3 hệ, mỗi hệ ba lần): Qwen3.8-27B khoảng 8,3 giờ, Qwen4-35B khoảng 3,8 giờ, Qwen3.5-9B và gpt-oss-20b chạy song song khoảng 3,3 giờ. Tổng khoảng 15 giờ máy, chưa tính tải model. Hạn mức GPU miễn phí mà Kaggle hiển thị là 30 giờ một tuần.
+**Thời gian GPU cho lượt chính thức, ước lượng từ thời gian đã đo** (2 × T4 trên Kaggle, 249 câu có/không × 5 hệ gồm `closed`, `text`, `joint`, `proposed`, `proposed-listed`; 199 câu nhóm G × 3 hệ; mỗi hệ ba lần): Qwen3.8-27B khoảng 7,5 giờ, Qwen4-35B 3,3 giờ, gpt-oss-20b 3 giờ, Qwen3.5-9B 2,5 giờ. Tổng khoảng 16 giờ máy, chưa tính tải model. Thêm `proposed-llm` thì khoảng 19 giờ. Hạn mức GPU miễn phí mà Kaggle hiển thị là 30 giờ một tuần.
 
 **Máy để chạy.** Máy chứa repo có GPU 4 GB, và Windows đang chặn llama.cpp vì bản này không có chữ ký số. Không tắt lớp bảo vệ đó. Model mở vì vậy chạy trên Kaggle hoặc Colab.
 
@@ -165,7 +166,7 @@ Các điểm này quyết tạm theo đề xuất để làm tiếp. Người d�
 | # | Câu hỏi | Quyết tạm |
 |---|---|---|
 | 1 | Trọng tâm của C3 là gì? | Kiểm bản ghi với chính bài mà nó dẫn. Phải thử sớm rủi ro ở mục 4; nếu nó xảy ra thì chuyển trọng tâm như đã ghi ở đó |
-| 2 | Dùng LLM nào? | Model mở trước: Qwen3.5-9B, gpt-oss-20b, Qwen3.8-27B, Qwen4-35B-A3B, chạy trên Kaggle. Phiên bản và SHA-256 ghim trong `tools/graphrag_checks_20261228/make_notebook.py`. Model trả phí là tùy chọn, để biết kết luận có phụ thuộc model không |
+| 2 | Dùng LLM nào? | Model mở trước: Qwen3.5-9B, gpt-oss-20b, Qwen3.8-27B, Qwen4-35B-A3B, chạy trên Kaggle. Phiên bản và SHA-256 ghim trong `vietherb_graphrag.notebook`. Model trả phí là tùy chọn, để biết kết luận có phụ thuộc model không |
 | 3 | Hệ đề xuất dùng kế hoạch gồm các phép cơ bản hay Cypher tự do? | Kế hoạch (mục 3). Text-to-Cypher vẫn có mặt làm baseline |
 | 4 | Có thử phép tìm bằng embedding không? | Chỉ khi kịp. Nó chỉ cho biết thêm về khâu tìm |
 | 5 | Tiêu chí ở mục 5 | Giữ nguyên |
@@ -178,7 +179,7 @@ Các điểm này quyết tạm theo đề xuất để làm tiếp. Người d�
 | Prompt nháp và cách đọc câu trả lời của các hệ nhóm V | Xong: `vietherb_graphrag.systems` |
 | Ghi prompt ra file, đọc câu trả lời về để chấm, chạy bằng LLM bất kỳ | Xong: `vietherb_graphrag.run` |
 | Gửi prompt tới một máy chủ LLM, chạy tiếp được khi bị ngắt | Xong: `vietherb_graphrag.ask` |
-| Notebook chạy bốn model mở trên Kaggle hoặc Colab | Xong: `make_notebook.py`, đã chạy trên Kaggle (2 × T4) |
+| Notebook chạy bốn model mở trên Kaggle | Các lượt thử đã chạy bằng bản nháp trên Kaggle (2 × T4). Bản cho lượt chính thức: `vietherb_graphrag.notebook`, chạy mỗi hệ ba lần, ghi kèm SHA-256 của gói câu, code và model, chạy tiếp được khi phiên bị ngắt. Mới diễn tập bằng model giả, chưa chạy trên Kaggle |
 | 97 câu thử về các loài để thử | Có. Nhãn do agent đọc, nên chỉ dùng để thử, không phải kết quả cho bài báo |
 | Chạy LLM thật | Lượt thử với 4 model: 97 câu nhóm V (mục 10) và 72 câu nhóm G (mục 11). Chưa chạy trên tập chính thức |
 | So hệ với nhãn của người đọc, trên từng bài | Xong: `vietherb_graphrag.compare_labels` |
@@ -235,7 +236,19 @@ Có 6 mục mà gần hết các model đều khác người đọc. Người g�
 
 **Chạy lại không ra đúng như cũ.** Có 51 prompt được chạy ở cả hai phiên Kaggle với cùng file model, nhiệt độ 0 và seed. Kết luận khác nhau ở 6 prompt với gpt-oss-20b và 1 prompt với Qwen3.5-9B. Vì vậy chênh lệch một hai câu giữa hai hệ chưa nói lên điều gì, và lượt chính thức phải chạy mỗi hệ ít nhất ba lần.
 
-**Định nghĩa đã làm rõ sau lượt này:** bài phân lập saponin và chỉ nhắc chất được hỏi như phần aglycone thì tính là "không". Các model hay trả lời "có" ở chỗ này. Câu này đã thêm vào định nghĩa chung của mọi hệ (`systems.COUNTS`), nên các số trên chạy với định nghĩa cũ.
+**Chạy lại với định nghĩa mới, và thử gộp mọi bài vào một prompt** (2026-12-29, 97 câu ở trên và 57 mục có nhãn của người đọc). Mỗi ô: số câu đúng "có" / V1 / V2, tổng trên 97; rồi số mục giống người đọc trên 57 và κ.
+
+| Hệ | Qwen3.5-9B | gpt-oss-20b | Qwen4-35B | Qwen3.8-27B |
+|---|---|---|---|---|
+| `text` | 43 / 19 / 24 = 86; 44 (0,54) | 40 / 21 / 25 = 86; 48 (0,68) | 41 / 25 / 26 = 92; 47 (0,64) | 44 / 25 / 26 = 95; 50 (0,75) |
+| `proposed-llm` | 40 / 25 / 24 = 89; 49 (0,71) | 44 / 23 / 26 = 93; 48 (0,68) | 44 / 26 / 24 = 94; 49 (0,71) | 45 / 26 / 26 = 97; 49 (0,72) |
+| `proposed-listed` | 43 / 23 / 24 = 90; 49 (0,72) | 45 / 24 / 24 = 93; 45 (0,70) | 44 / 26 / 24 = 94; 49 (0,71) | 43 / 26 / 26 = 95; 49 (0,72) |
+
+- **Đọc riêng từng bài không hơn gộp mọi bài mà bắt ghi nhãn**, giống như ở câu liệt kê (mục 12). Hai hệ khác nhau nhiều nhất 7 trong 97 câu, chia gần đều hai phía (p từ 0,5 trở lên ở cả bốn model). Bản gộp chỉ cần một nửa số prompt (155 so với 304 cho 167 câu) và ít hơn khoảng một phần tư token đầu vào.
+- **Vẫn chưa nói được cách ghi nhãn hơn `text`.** Chỉ gpt-oss-20b có `proposed-llm` hơn `text` với p = 0,039, chưa hiệu chỉnh cho bốn model; ba model còn lại p từ 0,5 trở lên. Trên nhãn của người đọc không model nào có chênh lệch rõ.
+- **gpt-oss-20b đôi khi hỏng khi đọc gộp:** ở 5 trong 167 câu, nó ghi nhãn cho bài đầu rồi bỏ nhãn ở các bài sau. Những câu này tính là không đọc được. κ của ô đó tính trên các mục đọc được. Ba model còn lại không có câu nào hỏng.
+
+**Định nghĩa đã làm rõ sau lượt đầu:** bài phân lập saponin và chỉ nhắc chất được hỏi như phần aglycone thì tính là "không". Các model hay trả lời "có" ở chỗ này. Câu này đã thêm vào định nghĩa chung của mọi hệ (`systems.COUNTS`), nên hai bảng đầu của mục này chạy với định nghĩa cũ, bảng thứ ba chạy với định nghĩa mới.
 
 ## 11. Nhóm G: câu phải tra hoặc đếm trong đồ thị (2026-12-28 và 29)
 

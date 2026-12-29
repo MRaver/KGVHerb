@@ -17,7 +17,10 @@ import argparse
 import json
 from pathlib import Path
 
-from .systems import SYSTEMS, drive, key
+from . import cited, lists, systems
+from .systems import drive, key
+
+SYSTEMS = systems.SYSTEMS | lists.SYSTEMS | cited.SYSTEMS       # each kind has packs of its own
 
 
 def read_lines(path):
@@ -46,7 +49,7 @@ def step(system, packs, outputs):
     """(answers, {key: prompt} still to be run)"""
     answers, pending = [], {}
     for pack in packs:
-        answer, missing = drive(system, pack, outputs)
+        answer, missing = drive(SYSTEMS[system], pack, outputs)
         pending.update((key(p), p) for p in missing)
         if not missing:
             answers.append({'id': pack['id'], **answer})

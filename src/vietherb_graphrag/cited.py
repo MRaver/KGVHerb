@@ -15,10 +15,7 @@ records (lists.py does that).
 Generators like those of systems.py, for the packs of citations.py. This file needs only the
 standard library. The prompts are drafts, to be improved on the trial plants only.
 """
-import json
-import re
-
-from .systems import USE_MATERIAL, last_object, squash
+from .systems import USE_MATERIAL, last_object, numbered, one_by_one, squash
 
 STUDIED = '''
 What counts as found: a record counts when the paper that it cites studied this very plant, in any
@@ -113,10 +110,8 @@ def joint(pack, studied=STUDIED):
     records = [f"- {r['compound']} was found in {called(pack, r['plant'])}. Source: "
                + ', '.join(f'text [{number[p]}]' if p in number else f'paper {p}, text not shown' for p in r['papers'])
                for r in pack['records']]
-    texts = [f"[{i}] Title: {t['title']}\nAbstract: {t['abstract'] or 'not available'}"
-             for i, t in enumerate(pack['texts'], start=1)]
     output, = yield [ASK.format(source=USE_MATERIAL, question=pack['question'], studied=studied,
-                                records='\n'.join(records), texts='\n'.join(texts), form=FORMS[pack['asksFor']])]
+                                records='\n'.join(records), texts='\n'.join(numbered(pack['texts'])), form=FORMS[pack['asksFor']])]
     return conclude(output, pack)
 
 
@@ -145,18 +140,10 @@ def read(pack):
 def listed(pack):
     number, pairs = {t['doi']: i for i, t in enumerate(pack['texts'], start=1)}, pairs_of(pack)
     output, = (yield [LISTED.format(
-        texts='\n'.join(f"[{number[t['doi']]}] Title: {t['title']}\nAbstract: {t['abstract'] or 'not available'}"
-                        for t in pack['texts']),
+        texts='\n'.join(numbered(pack['texts'])),
         pairs='\n'.join(f'{i}. text [{number[p]}] and the plant {called(pack, plant)}'
                         for i, (plant, p) in enumerate(pairs, start=1)))]) if pairs else ['']
-    found = {}
-    for text in re.findall(r'\{[^{}]*\}', output):
-        try:
-            reply = json.loads(text)
-        except ValueError:
-            continue
-        found[str(reply.get('pair'))] = reply
-    return by_labels(pack, pairs, [found.get(str(i), {}) for i in range(1, len(pairs) + 1)])
+    return by_labels(pack, pairs, one_by_one(output, 'pair', len(pairs)))
 
 
 SYSTEMS = {'cited-all': everything, 'cited-plain': lambda pack: joint(pack, ''), 'cited-joint': joint,
