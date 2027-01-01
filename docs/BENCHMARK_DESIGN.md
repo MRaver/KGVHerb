@@ -390,5 +390,5 @@ Chấm một hệ (hai file đều là JSON Lines, định dạng ghi ở đầu
 - Lệnh `match` cần các phản hồi đó trên máy. Tải lại bằng lệnh `probe` với mã mới thì có thể ra số hơi khác, vì hai nguồn cập nhật liên tục.
 - Module chỉ đếm tên Việt, không in ra tên nào, để không ảnh hưởng việc ghi mù từ sách.
 - Số cây của rutin (74 và 25) đếm trực tiếp từ file metadata của LOTUS, không nằm trong profile.
-- Phép đo trên cả 75.118 bản ghi: cách chạy ở [PAPER_SPECIES_CHECK.md](PAPER_SPECIES_CHECK.md), mục 9.
+- Phép đo trên cả 75.118 bản ghi: cách chạy ở [PAPER_SPECIES_CHECK.md](PAPER_SPECIES_CHECK.md), mục 10.
 - Phép tra tên 18 bản ghi: `tools/benchmark_checks_20261228/congener_names.py` và `.tsv`. Tra ngày 2026-12-28 với GBIF backbone 2023-08-28 và Catalogue of Life 2026 Base (DOI 10.48580/dgzzv).

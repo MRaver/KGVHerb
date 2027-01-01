@@ -31,7 +31,7 @@ Ghi vào cột `answer` một trong ba nhãn: `có`, `không`, `không rõ`.
 
 **Bảng V3 (40 bài, `doc-nhom-v3.bat`)** dùng cùng ba nhãn, nhưng hỏi về mọi chất của một bài: đánh dấu từng chất mà bài nhắc tên, rồi ghi thêm chất bài nói tìm thấy trong cây mà bảng chưa có. Chỉ ghi tên của một chất cụ thể, viết đúng như trong bài; bỏ qua tên cả nhóm như flavonoids, tannins.
 
-**Bảng trích dẫn nhầm (107 mục, `doc-nhom-s.bat`)** chỉ hỏi bài có nghiên cứu cây đó không, không xét chất. Viết ngày 2026-12-29, trước khi đọc mục nào:
+**Bảng trích dẫn nhầm (107 mục, `doc-nhom-s.bat`) và mẫu ngẫu nhiên (97 mục, `doc-mau-r.bat`, thêm ngày 2027-01-02)** chỉ hỏi bài có nghiên cứu cây đó không, không xét chất. Viết ngày 2026-12-29, trước khi đọc mục nào:
 - `có`: nghiên cứu làm trên cây đó, ở bất kỳ bộ phận, giống, thứ (var.) hay mô nuôi cấy nào. Bài làm trên nhiều cây mà có cây đó cũng tính. Tên đồng nghĩa và tên thường xét như ở mục 2.
 - `không`: bài nói rõ làm trên cây nào, và không có cây được hỏi. Cùng chi mà khác loài vẫn là `không`.
 - `không rõ`: bài không nêu cây, chỉ nêu tên chi, hoặc nói "some species" mà không kể đủ tên.

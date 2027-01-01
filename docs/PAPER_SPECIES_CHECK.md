@@ -26,6 +26,7 @@ Mỗi bản ghi của LOTUS nói: chất C có trong cây T, theo bài báo P.
 | Tổng | 14.404 | 75.118 |
 
 - Bỏ 15 loài chưa chốt được tên khoa học thì tỷ lệ bản ghi "loài khác" là 5,1% (3.592/70.822). Vì vậy mình ghi "5–6%".
+- Theo việc loài có ở Việt Nam hay không ([vietnam-presence](../data/derived/vietnam-presence-20261228.tsv)): 164 loài có ở Việt Nam thì 4,0% bản ghi "loài khác" (2.209/54.739), và 121 trong 164 loài có ít nhất một cặp như vậy. 121 loài không thấy ghi nhận: 8,6% (1.383/16.083). 15 loài chưa xác định: 21,0% (901/4.296).
 - Họ Thầu dầu bị nhiều hơn: 12,6% bản ghi (802/6.363). Các họ khác: 5,4% (3.691/68.755).
 - Nhóm "không nêu loài nào" chưa nói lên điều gì. Bài có thể chỉ ghi tên chi, ghi tên thường, hoặc chỉ nói về chất.
 
@@ -92,14 +93,37 @@ Không phải ca nào trong 389 cặp cũng sai: *Lycopersicon esculentum* vẫn
    - Tìm nhanh trên web ngày 2026-12-28 (3 truy vấn) chưa thấy ai đo điều này cho LOTUS. Như vậy chưa đủ để nói là mới.
    - Cách làm tương tự đã có ở cơ sở dữ liệu khác: [Keseler 2014](https://doi.org/10.1093/database/bau058) và [Bouadjenek 2017](https://doi.org/10.1093/database/bax021). Hai bài này đã thêm vào [danh sách đọc](literature/README.md).
 
-## 7. Viết thế nào cho đúng
+## 7. Mẫu ngẫu nhiên có người đọc (viết ngày 2027-01-02, trước khi rút và trước khi đọc)
+
+**Vì sao cần.** Số ở mục 2 do code đếm. Người dùng đã đọc 107 mục của nhóm S, trong đó 45 mục thuộc loại "loài khác" (39 `không`, 5 `không rõ`, 1 `có`) và 57 mục thuộc loại "đúng loài" (2 `không`, 1 `không rõ`, 54 `có`). Nhưng 107 mục đó chọn theo câu hỏi, không ngẫu nhiên, nên không suy được cho 14.404 cặp.
+
+**Rút mẫu.** `vietherb_benchmark.citation_sample draw`, seed 20270102:
+- 40 cặp từ 1.690 cặp `other` và 60 cặp từ 7.855 cặp `own` (7.856 dòng; một bài có hai mã Wikidata nên gộp làm một). Trong mỗi loại, mọi cặp có cơ hội như nhau. Loại `own` lấy nhiều hơn vì nó lớn, nên sai số của nó ảnh hưởng nhiều hơn đến con số chung.
+- Cặp nào đã đọc ở nhóm S mà được rút lại thì giữ nhãn đã khóa, không đọc lần nữa.
+- Không lấy `none` và `noText`: văn bản không cho biết bài làm trên cây nào. Tỷ lệ tính ra vì vậy chỉ nói về 9.545 cặp mà văn bản có nêu loài.
+- Các cặp trộn lẫn. Người đọc không biết cặp nào thuộc loại nào, và cột loại nằm ở file riêng.
+
+**Đã rút lúc 00:42 ngày 2027-01-02:** 100 cặp, trong đó 3 cặp đã đọc ở nhóm S, còn 97 mục phải đọc (96 bài, 76 cây, 28 mục chỉ có tiêu đề). SHA-256 của file ghi loại từng cặp bắt đầu bằng `23a501bf80074f8f`. Bảng đọc và bản dịch nằm ở `nhan/`, không commit. Bản dịch do Claude viết, dịch sát phần nói về cây và dịch gọn phần công thức hóa học.
+
+**Đọc.** Quy tắc giống hệt bảng trích dẫn nhầm trong [SOURCE_LABEL_GUIDE.md](annotation/SOURCE_LABEL_GUIDE.md). Người đọc xem tiêu đề và tóm tắt, không xem toàn văn.
+
+**Tính, và sẽ báo cáo đủ dù kết quả ra sao:**
+- Tỷ lệ `không` trong loại `other`: code nghi thì đúng bao nhiêu phần. Khoảng tin cậy 95% Wilson.
+- Tỷ lệ `không` trong loại `own`: code bỏ sót bao nhiêu phần. Khoảng tin cậy 95% Wilson.
+- Tỷ lệ chung trên 9.545 cặp, cân theo cỡ hai loại, khoảng tin cậy MOVER.
+- Mỗi số tính ba cách: bỏ `không rõ`; coi `không rõ` là `không`; coi `không rõ` là `có`. Số chính là cách bỏ `không rõ`.
+- Nhãn khóa bằng SHA-256 trước khi chấm. Không rút lại mẫu khác, không đọc thêm vì kết quả chưa đẹp.
+
+**Cỡ mẫu nhỏ.** Ví dụ 2/60 mục `không` ở loại `own` thì khoảng tin cậy là 0,9–11,4%. Mẫu này cho biết độ lớn, không cho con số chính xác.
+
+## 8. Viết thế nào cho đúng
 
 - **Được viết:** "tiêu đề và tóm tắt của bài được dẫn không nêu loài được ghi"; "trích dẫn này không đỡ cho bản ghi".
 - **Không viết:** "LOTUS sai", "6% dữ liệu sai", "chất này không có trong cây đó".
 - **Vì sao các cặp này lọt qua bộ lọc của LOTUS:** phần Methods của họ viết rằng bộ lọc kiểm **tên chi** trong tiêu đề. Tài liệu có sẵn DOI được miễn bước này, trừ nguồn COCONUT. Một bài về loài khác cùng chi vì vậy vẫn qua được. Tác giả cũng viết rằng bước nối tài liệu ban đầu chưa đạt, nên họ mới thêm bộ lọc.
 - **Vì sao các cặp này xuất hiện từ đầu thì chưa biết.** Có hai kiểu nhìn thấy được: hai tên gần giống nhau (*fischeri* và *fischeriana*), và một bài bị gắn cho nhiều loài cùng chi. Mình đã thử giả thuyết "mọi chất bị ghép với mọi loài trong chi"; dữ liệu không ủng hộ.
 
-## 8. Giới hạn
+## 9. Giới hạn
 
 - Số ở mục 2 dựa trên khớp chuỗi trong tiêu đề và tóm tắt, không phải đọc toàn văn.
 - 16 cặp có loài xuất hiện trong toàn văn do Claude đọc, cần người kiểm lại: [fulltext_reading.tsv](../tools/paper_species_checks_20261228/fulltext_reading.tsv).
@@ -108,7 +132,7 @@ Không phải ca nào trong 389 cặp cũng sai: *Lycopersicon esculentum* vẫn
 - *Cullen corylifolia* (B-109) không có bài nào nêu tên, vì LOTUS không có mã GBIF hay NCBI của nó để tra đồng nghĩa. Đây là cùng loài với B-101.
 - 300 loài này được nghiên cứu nhiều nhất trong LOTUS, nên tỷ lệ có thể khác ở loài ít được nghiên cứu.
 
-## 9. Tái lập
+## 10. Tái lập
 
 ```powershell
 $env:PYTHONPATH='src'

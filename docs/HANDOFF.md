@@ -13,7 +13,7 @@ Cập nhật: **2027-01-01**. File này chỉ giữ trạng thái hiện tại. 
 | Tên Việt từ sách | 0/80 loài. Nơi mượn sách ở [BOOK_NAMES_GUIDE.md](annotation/BOOK_NAMES_GUIDE.md) |
 | Benchmark | Bản thiết kế, câu mẫu, code rút câu và chấm điểm. Danh sách đọc của nhóm V đã rút và dịch: 230 mục (V1, V2), đã đọc xong và khóa nhãn ngày 2027-01-01; 40 bài (V3) chưa đọc. Nhóm G đã rút 160 câu mẫu, chưa viết lại. Nhóm K đã có 30 câu K1; K3 (xin lời khuyên dùng thuốc) đã có code và 20 câu mẫu cho phần thử; chưa có K2 ([BENCHMARK_DESIGN.md](BENCHMARK_DESIGN.md)) |
 | Phương pháp GraphRAG | Chín hệ cho câu có/không trong `vietherb_graphrag`, notebook chạy model mở trên Kaggle ([METHOD_DESIGN.md](METHOD_DESIGN.md)). Đã chạy thử 4 model mở trên câu về các loài để thử: 97 câu nhóm V (mục 10) và 72 câu nhóm G (mục 11). Trên nhóm V chưa thấy hệ đề xuất hơn RAG văn bản, và ba trong bốn model tự nhận ra bài nói về loài khác nên bước kiểm không thêm gì (mục 10). Text-to-Cypher: đã nạp đồ thị phẳng vào `vietherb-flat` và chấm; sau khi sửa lỗi của prompt, kém cách lập kế hoạch ở hai trong bốn model, ngang ở Qwen3.8-27B (mục 11). Mọi prompt đã khóa ngày 2026-12-30. Ở câu liệt kê có bản ghi trích dẫn nhầm, bắt LLM ghi nhãn từng trích dẫn rồi để code quyết thì hơn hẳn chỉ dặn trong prompt, ở cả bốn model; đọc riêng từng bài không hơn gộp mọi bài vào một prompt (mục 12, phần thêm, người dùng đã quyết làm). Ở câu có/không cũng vậy (mục 10). Chưa có kết quả nào trên tập chính thức |
-| Test offline | **481 passed**, 41 module, 0 lỗi (2027-01-01; mỗi module một tiến trình) |
+| Test offline | **488 passed**, 42 module, 0 lỗi (2027-01-02; mỗi module một tiến trình) |
 
 **Nhớ khi dùng dữ liệu:** ở khoảng 5–6% bản ghi LOTUS của 300 loài, bài được dẫn chỉ nêu loài khác cùng chi ([PAPER_SPECIES_CHECK.md](PAPER_SPECIES_CHECK.md)). Nhóm hợp chất là do mô hình NPClassifier đoán.
 
@@ -27,6 +27,7 @@ Cập nhật: **2027-01-01**. File này chỉ giữ trạng thái hiện tại. 
 4. Đổi mật khẩu Neo4j tạm của user `neo4j`.
 5. Đọc paper: [danh sách](literature/README.md), [bản đọc song song](literature/compact/README.md). Khi đọc bản tạp chí của VietMedKG (DOI 10.1145/3744740), kiểm số mẫu và metric của phần đánh giá trước khi viết nhận xét về họ.
 6. ~~Đọc 107 mục ngắn về trích dẫn nhầm~~: xong và đã khóa nhãn ngày 2027-01-01 ([METHOD_DESIGN.md](METHOD_DESIGN.md) mục 13). Khi có `replies.json` của các phiên Kaggle, chấm bằng `vietherb_graphrag.official cited`; câu tra đồ thị chấm bằng `official lists`, cần Neo4j đang chạy.
+   - Tùy chọn, thêm ngày 2027-01-02: đọc 97 mục rút ngẫu nhiên bằng `doc-mau-r.bat`, để biết tỷ lệ trích dẫn trỏ nhầm cây khi có người đọc. Cách rút và cách tính đã viết trước ở [PAPER_SPECIES_CHECK.md](PAPER_SPECIES_CHECK.md) mục 7. Không mở mục đó trước khi đọc xong. Đọc xong thì khóa bằng SHA-256 rồi chạy `vietherb_benchmark.citation_sample score`.
 7. Tải metadata ScienceDB (nguồn tên Việt thứ hai, [KG_LAYER2_PILOT.md](KG_LAYER2_PILOT.md)).
 8. **Tìm người đọc thứ hai** nếu được: đọc độc lập ít nhất 46 trong 230 mục, cần đọc được tiếng Anh. Có người này thì không phải chờ 14 ngày để tự đọc lại. Đã có sẵn `nguoi-2-tap.bat` và `nguoi-2-doc.bat`.
 
