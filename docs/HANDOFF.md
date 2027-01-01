@@ -27,7 +27,8 @@ Cập nhật: **2027-01-01**. File này chỉ giữ trạng thái hiện tại. 
 4. Đổi mật khẩu Neo4j tạm của user `neo4j`.
 5. Đọc paper: [danh sách](literature/README.md), [bản đọc song song](literature/compact/README.md). Khi đọc bản tạp chí của VietMedKG (DOI 10.1145/3744740), kiểm số mẫu và metric của phần đánh giá trước khi viết nhận xét về họ.
 6. ~~Đọc 107 mục ngắn về trích dẫn nhầm~~: xong và đã khóa nhãn ngày 2027-01-01 ([METHOD_DESIGN.md](METHOD_DESIGN.md) mục 13). Khi có `replies.json` của các phiên Kaggle, chấm bằng `vietherb_graphrag.official cited`; câu tra đồ thị chấm bằng `official lists`, cần Neo4j đang chạy.
-   - Tùy chọn, thêm ngày 2027-01-02: đọc 97 mục rút ngẫu nhiên bằng `doc-mau-r.bat`, để biết tỷ lệ trích dẫn trỏ nhầm cây khi có người đọc. Cách rút và cách tính đã viết trước ở [PAPER_SPECIES_CHECK.md](PAPER_SPECIES_CHECK.md) mục 7. Không mở mục đó trước khi đọc xong. Đọc xong thì khóa bằng SHA-256 rồi chạy `vietherb_benchmark.citation_sample score`.
+   - ~~Đọc 97 mục rút ngẫu nhiên~~: xong và khóa nhãn ngày 2027-01-02. Kết quả ở [PAPER_SPECIES_CHECK.md](PAPER_SPECIES_CHECK.md) mục 7; chưa đưa vào bản nháp bài báo. Bảng tên đồng nghĩa kèm link dẫn chứng: `nhan/ten-trung-va-dan-chung.csv` (không commit vì có nhãn từng mục), chờ người dùng kiểm.
+   - Ba file bấm đúp của các bảng đã đọc xong (`doc-nhom-s.bat`, `doc-nhom-v.bat`, `doc-mau-r.bat`) đã bỏ khỏi thư mục gốc. Lấy lại: `git checkout 487aa0b -- <tên file>`.
 7. Tải metadata ScienceDB (nguồn tên Việt thứ hai, [KG_LAYER2_PILOT.md](KG_LAYER2_PILOT.md)).
 8. **Tìm người đọc thứ hai** nếu được: đọc độc lập ít nhất 46 trong 230 mục, cần đọc được tiếng Anh. Có người này thì không phải chờ 14 ngày để tự đọc lại. Đã có sẵn `nguoi-2-tap.bat` và `nguoi-2-doc.bat`.
 

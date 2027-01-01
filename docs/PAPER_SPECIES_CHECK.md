@@ -1,6 +1,6 @@
 # Bài báo được dẫn có nêu đúng loài không?
 
-Cập nhật: 2026-12-28. Đo trên 300 loài của bảng ghi sách v2, dữ liệu LOTUS 260413. Phân loại tự động, **chưa có người đọc duyệt**.
+Cập nhật: 2026-12-28. Đo trên 300 loài của bảng ghi sách v2, dữ liệu LOTUS 260413. Phân loại tự động; một người đã đọc một mẫu ngẫu nhiên 100 cặp (mục 7).
 
 ## 1. Kết luận
 
@@ -117,6 +117,20 @@ Không phải ca nào trong 389 cặp cũng sai: *Lycopersicon esculentum* vẫn
 - Nhãn khóa bằng SHA-256 trước khi chấm. Không rút lại mẫu khác, không đọc thêm vì kết quả chưa đẹp.
 
 **Cỡ mẫu nhỏ.** Ví dụ 2/60 mục `không` ở loại `own` thì khoảng tin cậy là 0,9–11,4%. Mẫu này cho biết độ lớn, không cho con số chính xác.
+
+**Kết quả** (chấm lúc 01:22 ngày 2027-01-02, không có nhãn `không rõ` nên ba cách tính ra cùng số):
+
+| Cách tính | Code nghi, người đọc chọn `không` | Code cho là đúng cây, người đọc chọn `không` | Chung trên 9.545 cặp có nêu loài |
+|---|---|---|---|
+| **Nhãn đã khóa (số chính)** | 40/40 = 100% (91,2–100) | 4/60 = 6,7% (2,6–15,9) | **23,2% (19,5–30,8)** |
+| Theo tên của Kew (tính thêm **sau khi** đã thấy kết quả) | 38/40 = 95,0% (83,5–98,6) | 2/60 = 3,3% (0,9–11,4) | 19,6% (16,7–26,2) |
+
+- Nói gọn: trong các cặp mà văn bản có nêu loài, khoảng **một phần năm** dẫn tới bài về cây khác. Code gần như không nghi oan, và bỏ sót thêm một ít.
+- **Vì sao có dòng thứ hai.** Người đọc hỏi bằng chứng cho các tên đồng nghĩa. Mình tra lại từng tên ở danh lục của Kew (WCVP, bản trên GBIF), GBIF và NCBI. Bốn nhãn `không` trong mẫu này không khớp với Kew: một tên chỉ khác đuôi chữ, một tên đồng nghĩa, một cặp *Citrus* mà Kew gộp làm một, và một bài về hai phân loài của cây được hỏi. Trang đọc đã không báo các tên đó cho người đọc, vì nó chỉ báo tên đồng nghĩa mà GBIF ghi cho một loài duy nhất. Đây là lỗi của cách chuẩn bị bảng. Nhãn giữ nguyên như đã khóa.
+- **11 tên đồng nghĩa mà trang đọc đã báo là cùng cây** (ở cả ba bảng 107, 230 và 97 mục) đều được Kew xác nhận. NCBI để riêng ba tên trong số đó.
+- Với mọi mục mà văn bản không có tên cây được hỏi (171 mục của ba bảng), mình dò thêm mọi tên đồng nghĩa của Kew. Ở hai bảng 107 và 230 mục, không tìm thấy tên đồng nghĩa nào bị bỏ sót, nên điểm chính thức không bị ảnh hưởng.
+- Một tên có thể chỉ nhiều cây. *Croton oblongifolius* là tên cũ của ba loài, tùy tác giả đặt tên. LOTUS gắn một bài của nhóm tác giả Thái Lan với *Chrozophora oblongifolia*, loài mà theo Kew không mọc ở Thái Lan.
+- **Giới hạn:** người đọc chỉ xem tiêu đề và tóm tắt (12 trong 40 cặp bị nghi chỉ có tiêu đề). Bài vẫn có thể nghiên cứu cây đó trong toàn văn, như 5 trong 37 cặp ở mục 3. Một người đọc.
 
 ## 8. Viết thế nào cho đúng
 
