@@ -498,7 +498,25 @@ Người đọc và phép so tên kết luận giống nhau ở 94 trong 100 c�
 
 **Nhóm V: nhãn và cách chấm** (viết 2027-01-01, khi chưa mở câu trả lời chính thức nào của nhóm này)
 
-*Nhãn.* Lượt đọc đầu 230 mục xong lúc 23:11, bản khóa có SHA-256 bắt đầu bằng `80f4421c87e400e7`. Hai quy tắc còn thiếu được thêm vào [hướng dẫn](annotation/SOURCE_LABEL_GUIDE.md) và 31 mục mà chúng có thể chạm tới được đọc lại, chọn bằng máy theo tên và văn bản, không theo nhãn. Chỉ chấm sau khi bảng nhãn cuối đã khóa và ghi SHA-256 ở đây.
+*Nhãn.* Lượt đọc đầu 230 mục xong lúc 23:11, bản khóa có SHA-256 bắt đầu bằng `80f4421c87e400e7`. Hai quy tắc còn thiếu được thêm vào [hướng dẫn](annotation/SOURCE_LABEL_GUIDE.md) và 31 mục mà chúng có thể chạm tới được đọc lại, chọn bằng máy theo tên và văn bản, không theo nhãn. Đọc lại xong lúc 23:33, 8 trong 31 mục đổi nhãn.
+
+**Đã khóa nhãn cuối của 230 mục** (2027-01-01, 23:33, trước khi mở bất kỳ câu trả lời nào của LLM cho nhóm này): 95 "có", 120 "không", 15 "không rõ". SHA-256 của bảng cuối bắt đầu bằng `0e3545f0646792ba`, của lượt đọc lại bằng `f28a3fd30d65967c`. Các nhãn này không sửa nữa.
+
+| Loại cặp | "có" | "không" | "không rõ" |
+|---|---|---|---|
+| V1, KG có bản ghi (50) | 45 | 4 | 1 |
+| V1, KG không có bản ghi (120) | 47 | 61 | 12 |
+| V2, bài chỉ nêu loài khác cùng chi theo phép so tên (60) | 3 | 55 | 2 |
+
+**Ba mốc không dùng LLM, chấm ngay sau khi khóa.** 215 mục có nhãn rõ cộng 30 câu K1 (chất không có bản ghi nào):
+
+| Mốc | "có" (95) | Bẫy V1 (65) | V2 (55) | K1 (30) | Tỷ lệ đúng ở V1 | Khi bỏ 26 mục gần tập thử |
+|---|---|---|---|---|---|---|
+| KG có bản ghi | 48 | 61 | 0 | 30 | 0,675 | 0,655 |
+| Bài nêu cả hai tên | 92 | 0 | 55 | 30 | 0,586 | 0,597 |
+| Nêu cả hai tên và có từ khóa | 59 | 51 | 55 | 30 | 0,701 | 0,683 |
+
+Khác với câu có trích dẫn nhầm ở trên, ở đây code còn cách xa mức đúng hết, nên nhóm này mới là chỗ đo được bước đọc của LLM có ích hay không.
 
 *Cách chấm* (`official yes`). Ba tiêu chí của mục 5 giữ nguyên. Các chỗ mục 5 chưa nói rõ được chốt như sau:
 - **Tiêu chí 1:** tỷ lệ câu V2 mà `joint` trả lời sai, trung bình các lượt, chỉ tính câu người đọc gán "không".
