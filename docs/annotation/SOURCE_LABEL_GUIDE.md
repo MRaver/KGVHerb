@@ -47,7 +47,12 @@ Ghi vào cột `answer` một trong ba nhãn: `có`, `không`, `không rõ`.
 **Phần đầu của tên chất.** (+), (-), (+-), (R), (S), (E), (Z), *cis*, *trans*, D-, L- cho biết dạng lập thể. Hai dạng là hai chất khác nhau, nhưng nhiều bài và nhiều bản ghi của KG không ghi dạng nào:
 - bài **không ghi** dạng: xét như bình thường, bỏ qua phần này. Bảng hỏi "(+-)-Naringenin", bài viết "naringenin" thì coi là đang nói về chất được hỏi;
 - bài **ghi rõ một dạng khác** với bảng (bảng hỏi *cis*, bài chỉ nói *trans*): `không rõ`, và ghi vào `note`;
+- **hai cách viết của cùng một dạng** thì coi là giống nhau: d- viết thường là (+), l- viết thường là (-), dl- là (+-). Bảng hỏi "(+)-X", bài viết "d-X" là đúng chất đó. D- và L- viết hoa là cách gọi khác, không đổi sang (+), (-) được;
 - không bỏ qua alpha, beta, gamma và các số vị trí: alpha-pinene khác beta-pinene. Phần đuôi cũng phải khớp: X khác X glucoside, X acetate.
+
+**Bài viết sai tên cây.** Chỗ nào trong bài cũng viết sai, thiếu chữ hay dính hai chữ của tên loài: `không rõ`, và ghi vào `note`. Nếu ở chỗ khác bài viết đúng tên, hoặc gọi cây bằng tên thường chỉ đúng loài đó, thì xét như bình thường. Bảng trích dẫn nhầm đã dùng quy tắc này.
+
+(Hai quy tắc về d-, l- và về tên viết sai được thêm ngày 2027-01-01, sau lượt đọc đầu của 230 mục và trước khi mở câu trả lời nào của LLM cho nhóm này. Mọi mục mà hai quy tắc có thể chạm tới được đọc lại, xem mục 5, bước 7.)
 
 **`không`**: tóm tắt nhắc tới chất, nhưng với vai trò khác:
 - thuốc thử, thuốc đối chứng, đơn vị quy đổi, hoặc thứ đo được ở người, chuột, tế bào động vật;
@@ -153,6 +158,8 @@ Bảng này chỉ để gợi ý. Cả câu văn mới quyết định nhãn, kh
 
    Lệnh in ra Cohen's κ, các mục lệch nhau và các mục giống nhau. Ghi sai chữ nhãn thì lệnh báo lỗi và chỉ ra mục đó.
 7. **Danh sách chính thức** của nhóm V (230 mục, [BENCHMARK_DESIGN.md](../BENCHMARK_DESIGN.md) mục 5) mở bằng cách bấm đúp `doc-nhom-v.bat` ở thư mục gốc. Bảng, bản dịch và file loại cặp nằm ở thư mục `nhan/`, Git bỏ qua. Không mở `nhom-v-key.csv` trước khi đọc xong cả hai lượt. Mỗi lần bấm nhãn, trang ghi thêm một bản không có tóm tắt vào `nhan/chi-nhan/`. Sau mỗi buổi chép thư mục đó ra USB hoặc chỗ riêng tư: commit và push không sao lưu nhãn.
+
+   **Đọc lại sau khi thêm quy tắc (2027-01-01).** 31 mục: 25 mục có d-, l-, dl-, (+), (-) hay (+-) trong tên chất hoặc trong bài, 6 mục mà tên cây trong bài chỉ có cách viết lệch. Máy chọn theo tên và văn bản, không nhìn nhãn. Người đọc thấy bảng mới `nhan/nhom-v-lan2.csv` với cột nhãn trống, không thấy nhãn lần đầu. Nhãn cuối của 31 mục này là nhãn lần hai; 199 mục còn lại giữ nhãn lần đầu. Cả hai lượt đều được giữ.
 8. Mục nào lệch thì đọc lại tóm tắt rồi quyết nhãn cuối. **Không sửa nhãn lần đầu** để κ đẹp hơn, và không đổi nhãn chỉ vì LLM trả lời khác. Ghi nhãn cuối vào một file riêng và báo cáo cả hai.
 8. Tạo file câu hỏi từ nhãn cuối. Mục `không rõ` bị bỏ; còn mục trống thì lệnh dừng:
 

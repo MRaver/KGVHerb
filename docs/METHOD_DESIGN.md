@@ -489,9 +489,31 @@ Ngoài ra, một số bài khác từng hiện ra trong kết quả tìm của t
 
 Người đọc và phép so tên kết luận giống nhau ở 94 trong 100 cặp cây–bài có nhãn rõ. Vậy phép so tên gần như đủ cho **các câu được chọn theo cách này**, đúng trường hợp đã nêu ở cuối mục 12, và bài phải viết rõ điều đó. Vì câu được chọn bằng chính phép so tên, con số này không cho biết nó bỏ sót bao nhiêu trích dẫn nhầm trong cả KG.
 
-**Chương trình chấm viết và thử trước khi mở câu trả lời chính thức** (`vietherb_graphrag.official`, 2027-01-01, 22:35; SHA-256 bắt đầu bằng `7a7f063c60d9f4b1`). Nó chấm mọi hệ, mọi model, cả ba lượt, tự tính ba tiêu chí của mục 12 và chấm lại khi bỏ 12 mục cùng chi. Cách làm đã chốt:
+**Chương trình chấm viết và thử trước khi mở câu trả lời chính thức** (`vietherb_graphrag.official`, 2027-01-01, 22:35; phần cho nhóm V thêm lúc gần nửa đêm, SHA-256 của bản có cả hai phần bắt đầu bằng `54ec35a383a393cd`). Nó chấm mọi hệ, mọi model, cả ba lượt, tự tính ba tiêu chí của mục 12 và chấm lại khi bỏ 12 mục cùng chi. Cách làm đã chốt:
 - Lượt nào thiếu câu trả lời thì ghi tên ra và không chấm, vì lấy trung bình trên phần đã chạy sẽ làm điểm lệch.
 - Model chưa chạy xong được tính p = 1 khi hiệu chỉnh Holm cho bốn model, nên kết luận sớm chỉ có thể khắt khe hơn kết luận cuối.
-- Chương trình dừng nếu bảng nhãn không đúng SHA-256 đã khóa, và bỏ qua câu trả lời của nhóm V.
+- Chương trình dừng nếu bảng nhãn không đúng SHA-256 đã khóa, và `official cited` không đụng tới câu trả lời của nhóm V.
 
 Đã thử trên câu trả lời của tập thử: `cited-plain`, `cited-joint` và `cited-read` ở lượt 1 ra đúng các ô của bảng ở mục 12 cho cả bốn model, hai mốc không dùng LLM ra đúng bảng trên. Phần `cited-listed` chỉ thử được bằng test và câu trả lời tự tạo, vì câu trả lời thật của lượt thử đó chỉ còn số đếm trong nhật ký Kaggle.
+
+**Nhóm V: nhãn và cách chấm** (viết 2027-01-01, khi chưa mở câu trả lời chính thức nào của nhóm này)
+
+*Nhãn.* Lượt đọc đầu 230 mục xong lúc 23:11, bản khóa có SHA-256 bắt đầu bằng `80f4421c87e400e7`. Hai quy tắc còn thiếu được thêm vào [hướng dẫn](annotation/SOURCE_LABEL_GUIDE.md) và 31 mục mà chúng có thể chạm tới được đọc lại, chọn bằng máy theo tên và văn bản, không theo nhãn. Chỉ chấm sau khi bảng nhãn cuối đã khóa và ghi SHA-256 ở đây.
+
+*Cách chấm* (`official yes`). Ba tiêu chí của mục 5 giữ nguyên. Các chỗ mục 5 chưa nói rõ được chốt như sau:
+- **Tiêu chí 1:** tỷ lệ câu V2 mà `joint` trả lời sai, trung bình các lượt, chỉ tính câu người đọc gán "không".
+- **Tiêu chí 2:** so `proposed` với `joint` trên câu V1, lấy cận dưới của khoảng tin cậy 95%. Mục 5 định gộp thêm nhóm G, nhưng ở nhóm G không có hệ ghép nào được chạy, nên chỉ còn V1. Ít câu hơn thì khoảng tin cậy rộng hơn, tức là khó đạt hơn.
+- **Tiêu chí 3:** so `proposed` với mẹo đếm từ khóa trên đúng các câu V1 đó. Phải cao hơn và p < 0,05 sau hiệu chỉnh Holm cho bốn model. Mẹo này lấy nguyên từ `tools/benchmark_checks_20261228/cue_words.py`, và chỉ xét bài nêu cả hai tên.
+- Kết luận chỉ đứng khi cả ba đạt ở ít nhất ba trong bốn model, ở cả hai cách chấm: đủ mục, và bỏ 26 mục gần tập thử.
+- Cặp `không rõ` không thành câu hỏi; chúng chỉ có trong bảng so nhãn của người đọc với nhãn của bước đọc.
+- Ba mốc chỉ dùng code luôn được in cạnh các hệ: có bản ghi, bài nêu cả hai tên, và bài nêu cả hai tên kèm từ khóa.
+
+*Đã thử trên 97 câu của tập thử* (mục 10): `text`, `proposed-listed` ở cả bốn model và phép so tên ra đúng các số đã ghi. `joint` và ba tiêu chí chỉ thử được bằng test, vì câu trả lời của `joint` ở tập thử dùng định nghĩa cũ. Ba mốc code trên 97 câu đó, theo thứ tự "có" (45) / bẫy V1 (26) / V2 (26):
+
+| Mốc | "có" | Bẫy V1 | V2 |
+|---|---|---|---|
+| KG có bản ghi | 31 | 26 | 0 |
+| Bài nêu cả hai tên | 44 | 0 | 26 |
+| Nêu cả hai tên và có từ khóa | 31 | 24 | 26 |
+
+Mốc thứ ba là đối thủ thật sự của bước đọc bằng LLM: nó tránh được gần hết câu bẫy nhưng bỏ sót một phần ba số câu "có". Đáp án của 97 câu này do một LLM đọc, nên đây chưa phải kết quả.

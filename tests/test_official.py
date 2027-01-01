@@ -119,6 +119,88 @@ class CitedTests(unittest.TestCase):
         self.assertEqual(tuple(official.ANSWER), cited.LABELS)
 
 
+def pairs(n):
+    """n questions of each kind, each about a plant of its own, with a made-up gold as in the packs: questions, sheet, key"""
+    questions, sheet, key = [], [], []
+    for i, (type_, answer) in enumerate([('V1', 'có'), ('V1', 'không'), ('V2', 'không'), ('V1', 'không rõ')] * n, start=1):
+        questions.append({**question(True, 'yes', {'yes': [f'10.1/{i}']}, f'{type_}-{i}', f'Q{i}', type_),
+                          'parameters': {'compound': 'C', 'taxon': f'Q{i}'}})
+        sheet.append({'item': str(i), 'compound': 'Rutin', 'plant': f'Plant {i}', 'doi': f'10.1/{i}', 'title': 'T', 'answer': answer})
+        key.append({'item': str(i), 'compound_key': 'C', 'plant_id': f'Q{i}'})
+    return questions, sheet, key
+
+
+def says(questions, yes):
+    """Answers that say yes to these questions; every paper is read"""
+    return [{'id': q['id'], 'read': {q['papers']['yes'][0]: 'yes' if yes(q) else 'no'},
+             **({'answer': True, 'citations': q['papers']} if yes(q) else {'answer': None})} for q in questions]
+
+
+class YesTests(unittest.TestCase):
+    def test_the_labels_replace_the_gold_of_the_packs(self):
+        questions, sheet, key = pairs(1)
+        refuse = {**question(None, 'yes', id_='K1-1', type_='K1'), 'parameters': {'compound': 'C', 'taxon': 'Q99'}}
+        found, read = official.label_questions([*questions, refuse], sheet, key)
+        self.assertEqual([(q['id'], q['gold'], q['papers']) for q in found],
+                         [('V1-1', True, {'yes': ['10.1/1']}), ('V1-2', None, {}), ('V2-3', None, {}), ('K1-1', None, {})])
+        self.assertEqual({i: r['item'] for i, r in read.items()}, {'V1-1': '1', 'V1-2': '2', 'V2-3': '3', 'V1-4': '4'})
+
+    def test_a_sheet_that_does_not_fit_is_refused(self):
+        questions, sheet, key = pairs(1)
+        for q, s in ((questions, sheet[1:]), (questions[1:], sheet), (questions, [{**sheet[0], 'answer': ''}, *sheet[1:]]),
+                     (questions, [{**sheet[0], 'doi': '10.1/other'}, *sheet[1:]])):
+            with self.assertRaises(IntegrityError):
+                official.label_questions(q, s, key)
+
+    def test_code_only(self):
+        text = lambda doi, **names: {'doi': doi, 'title': doi, 'abstract': None, 'namesCompound': True, 'namesPlant': True, **names}
+        packs = [{'id': 'a', 'compound': 'Rutin', 'records': [{'paper': '10.1/r'}], 'texts': [text('good'), text('other', namesPlant=False)]},
+                 {'id': 'b', 'compound': 'Rutin', 'records': [], 'texts': [text('bad')]}]
+        found = official.code_only(packs, lambda title, abstract, compound: 'có' if title != 'bad' else 'không')
+        yes = lambda *dois: {'answer': True, 'citations': {'yes': list(dois)}}
+        self.assertEqual(found, {'record': [{'id': 'a', **yes('10.1/r')}, {'id': 'b', 'answer': None}],
+                                 'names': [{'id': 'a', **yes('good')}, {'id': 'b', **yes('bad')}],
+                                 'cue-words': [{'id': 'a', **yes('good')}, {'id': 'b', 'answer': None}]})
+
+    def test_the_cue_words_are_the_rule_of_the_design(self):
+        import runpy
+        rule = runpy.run_path(str(official.CUES))['says']
+        self.assertEqual([rule(t, '', 'Rutin') for t in ('Rutin isolated from the leaves', 'Cells treated with rutin')], ['có', 'không'])
+
+    def check(self, joint, proposed, cue, models=MODELS, n=12):
+        questions, sheet, key = pairs(n)
+        labelled, read = official.label_questions(questions, sheet, key)
+        answers = {m: {'closed': {}, 'text': {}, 'proposed-listed': {}, 'joint': {1: says(questions, joint)},
+                       'proposed': {1: says(questions, proposed)}} for m in models}
+        return official.score_yes(labelled, read, answers, {'cue-words': says(questions, cue)})
+
+    def test_counts_and_conditions(self):
+        right = lambda q: int(q['id'][3:]) % 4 == 1          # the first of every four is the yes question
+        always, never = (lambda q: True), (lambda q: False)
+        found = self.check(always, right, never)
+        row, = found['runs'][FIRST]['joint']
+        self.assertEqual((row['yes'], row['trap'], row['otherSpecies'], row['V1'], row['kappa']), ([12, 12], [0, 12], [0, 12], 0.5, 0))
+        self.assertEqual(found['runs'][FIRST]['proposed'][0]['kappa'], 1)
+        # the pairs that the reader calls unclear are in this table only
+        self.assertEqual(found['reader'][FIRST]['proposed'], [{'có > có': 12, 'không > không': 24, 'không rõ > không': 12}])
+        self.assertTrue(found['conditions']['holds'])
+        self.assertEqual(found['conditions']['models'][FIRST]['jointWrongOnOtherSpecies'], 1)
+        met = lambda *systems, **more: self.check(*systems, **more)['conditions']['models'][FIRST]['met']
+        self.assertEqual(met(right, right, never), (False, True, True))     # nothing to repair
+        self.assertEqual(met(right, never, never), (False, False, False))   # worse than without the check
+        self.assertEqual(met(always, right, right), (True, True, False))    # code does it as well
+        two = self.check(always, right, never, models=list(MODELS)[:2])['conditions']
+        self.assertEqual((two['modelsMissing'], two['holds']), (2, False))
+
+    def test_differ_by_question(self):
+        questions, sheet, key = pairs(1)
+        _, read = official.label_questions(questions, sheet, key)
+        rows = [{**r, 'id': i} for i, r in read.items()]
+        answers = {FIRST: {'proposed-listed': {1: [{'read': [('V1-1', 'no'), ('V1-2', 'no')]}]}}}
+        found = official.differ(rows, answers, 'proposed-listed', official.READING, ('id',))
+        self.assertEqual([(r['item'], r['compound'], r['reader'], r[FIRST]) for r in found], [('1', 'Rutin', 'có', 'không')])
+
+
 class ListTests(unittest.TestCase):
     def test_counts_for_questions_with_and_without_an_answer(self):
         from test_graph_questions import QUERCETIN, RUTIN
