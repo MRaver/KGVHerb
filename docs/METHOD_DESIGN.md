@@ -509,10 +509,10 @@ Người đọc và phép so tên kết luận giống nhau ở 94 trong 100 c�
 | V2, bài chỉ nêu loài khác cùng chi theo phép so tên (60) | 3 | 55 | 2 |
 
 **Đối chiếu sau khi khóa** (2027-01-02, 00:22, vẫn chưa mở câu trả lời nào của LLM). Người đọc tự kể lại cách chọn nhãn. Lời kể khác hướng dẫn ở hai điểm, cả hai hướng dẫn đều ghi "không rõ":
-- bài ghi một dạng lập thể khác: người đọc chọn "không" (một mục, tìm trong các mục có dạng lập thể trong tên chất);
+- bài ghi một dạng lập thể khác: người đọc chọn "không", vì bài đã chỉ đích danh một dạng không phải dạng được hỏi (một mục, tìm trong các mục có dạng lập thể trong tên chất);
 - tên cây chỉ viết sai chính tả mà vẫn nhận ra loài: người đọc xét như tên đúng (năm trong sáu mục mà máy đã tìm ra; ở mục còn lại bài có ghi tên thường của cây).
 
-Trong lúc kiểm, một mục khác có vẻ bị chọn nhầm ở lượt đọc lại. Chỉ hai nhóm mục trên được xem lại, nên có thể còn mục nhầm khác. Nhãn giữ nguyên như đã khóa. Điểm khi bỏ thêm bảy mục này sẽ được báo cáo bên cạnh, không thay cho điểm chính (danh sách cất ở máy, SHA-256 bắt đầu bằng `f99cb3afe973c4b5`).
+Đây là lựa chọn có chủ ý của người đọc. Trong lúc kiểm còn thấy một mục bị bấm nhầm ở lượt đọc lại; người đọc xác nhận. Chỉ hai nhóm mục trên được xem lại, nên có thể còn mục nhầm khác. Nhãn giữ nguyên như đã khóa. Điểm khi bỏ thêm bảy mục này sẽ được báo cáo bên cạnh, không thay cho điểm chính (danh sách cất ở máy, SHA-256 bắt đầu bằng `f99cb3afe973c4b5`).
 
 **Ba mốc không dùng LLM, chấm ngay sau khi khóa.** 215 mục có nhãn rõ cộng 30 câu K1 (chất không có bản ghi nào):
 
