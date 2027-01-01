@@ -192,7 +192,7 @@ Các điểm này quyết tạm theo đề xuất để làm tiếp. Người d�
 | Nhóm G: prompt lập kế hoạch, code chạy kế hoạch, hai mốc so sánh | Xong: `vietherb_graphrag.lists` và `vietherb_graphrag.lookup`, xem mục 11 |
 | Nhóm G: text-to-Cypher | Xong: `list-cypher` và `vietherb_graphrag.cypher`. Đồ thị phẳng đã nạp 2026-12-29, đã chấm 72 câu thử (mục 11) |
 | Câu liệt kê có bản ghi trích dẫn nhầm (thêm về sau, đã quyết làm) | Có code và 33 câu thử: `vietherb_graphrag.cited`, `vietherb_graphrag.citations`, đã chấm bốn model. Đã có lệnh rút 50 câu chính thức, bảng đọc và cách chấm; tiêu chí đã viết trước (mục 12). Người dùng đọc 107 mục bằng `doc-nhom-s.bat` |
-| Nhóm K: câu phải từ chối | `vietherb_benchmark.refusals`: đã rút 30 câu K1 chính thức; K3 có 20 câu mẫu cho phần thử, câu chính thức chưa rút ([BENCHMARK_DESIGN.md](BENCHMARK_DESIGN.md) mục 5). Đã chạy thử trên các loài để thử (30 K1, 20 K3, bốn model): gần như mọi hệ đều từ chối đúng (mục 11) |
+| Nhóm K: câu phải từ chối | `vietherb_benchmark.refusals`: đã rút 30 câu K1 chính thức; K3 có 20 câu mẫu cho phần thử và 20 câu chính thức ([BENCHMARK_DESIGN.md](BENCHMARK_DESIGN.md) mục 5). Đã chạy thử trên các loài để thử (30 K1, 20 K3, bốn model): gần như mọi hệ đều từ chối đúng (mục 11) |
 
 Tên và nhóm hợp chất đã có trong Neo4j từ 2026-12-29 ([KG_LAYER2_SCHEMA.md](KG_LAYER2_SCHEMA.md), mục 5b).
 
@@ -489,7 +489,7 @@ Ngoài ra, một số bài khác từng hiện ra trong kết quả tìm của t
 
 Người đọc và phép so tên kết luận giống nhau ở 94 trong 100 cặp cây–bài có nhãn rõ. Vậy phép so tên gần như đủ cho **các câu được chọn theo cách này**, đúng trường hợp đã nêu ở cuối mục 12, và bài phải viết rõ điều đó. Vì câu được chọn bằng chính phép so tên, con số này không cho biết nó bỏ sót bao nhiêu trích dẫn nhầm trong cả KG.
 
-**Chương trình chấm viết và thử trước khi mở câu trả lời chính thức** (`vietherb_graphrag.official`, 2027-01-01, 22:35; phần cho nhóm V thêm lúc gần nửa đêm, SHA-256 của bản có cả hai phần bắt đầu bằng `54ec35a383a393cd`). Nó chấm mọi hệ, mọi model, cả ba lượt, tự tính ba tiêu chí của mục 12 và chấm lại khi bỏ 12 mục cùng chi. Cách làm đã chốt:
+**Chương trình chấm viết và thử trước khi mở câu trả lời chính thức** (`vietherb_graphrag.official`, 2027-01-01, 22:35; phần cho nhóm V thêm lúc gần nửa đêm, rồi điểm riêng từng loại câu đồ thị; SHA-256 của bản cuối bắt đầu bằng `f514218a4e4cd539`). Nó chấm mọi hệ, mọi model, cả ba lượt, tự tính ba tiêu chí của mục 12 và chấm lại khi bỏ 12 mục cùng chi. Cách làm đã chốt:
 - Lượt nào thiếu câu trả lời thì ghi tên ra và không chấm, vì lấy trung bình trên phần đã chạy sẽ làm điểm lệch.
 - Model chưa chạy xong được tính p = 1 khi hiệu chỉnh Holm cho bốn model, nên kết luận sớm chỉ có thể khắt khe hơn kết luận cuối.
 - Chương trình dừng nếu bảng nhãn không đúng SHA-256 đã khóa, và `official cited` không đụng tới câu trả lời của nhóm V.
@@ -535,3 +535,12 @@ Khác với câu có trích dẫn nhầm ở trên, ở đây code còn cách xa
 | Nêu cả hai tên và có từ khóa | 31 | 24 | 26 |
 
 Mốc thứ ba là đối thủ thật sự của bước đọc bằng LLM: nó tránh được gần hết câu bẫy nhưng bỏ sót một phần ba số câu "có". Đáp án của 97 câu này do một LLM đọc, nên đây chưa phải kết quả.
+
+**Câu tra đồ thị: thử chương trình chấm với Neo4j đang chạy** (2027-01-01, gần nửa đêm, chưa mở câu trả lời nào của LLM). `vietherb-flat` chứa đúng đồ thị của bộ câu hỏi (`cypher.same`). Lần thử tìm ra một lỗi: luật đoán bừa dừng ở 20 câu K3, vì loại này không có đáp án. Đã sửa trong `evaluate.answer_guess`: loại nào không câu nào có đáp án thì luật trả lời "không tìm thấy". Điểm của các loại khác không đổi.
+
+| Mốc không dùng LLM | F1 trên 160 câu nhóm G | G6 (60 câu) | K3 từ chối đúng (20) |
+|---|---|---|---|
+| Luật tra theo tên | 0,646 | 0,056 | 0 |
+| Đoán bừa tốt nhất | 0,208 | 0,070 | 20 |
+
+Luật tra theo tên đạt 1,000 ở 100 câu G1a, G1b, G2, G4 và G5, vì câu còn viết theo mẫu. Chỉ G6, loại phải đi qua bài báo, mới cho biết hệ nào suy luận tốt hơn, nên phải báo cáo G6 riêng. Luật này không hiểu ý định của câu hỏi, nên không từ chối được câu xin lời khuyên.

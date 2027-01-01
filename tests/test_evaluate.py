@@ -208,6 +208,10 @@ class QuestionFileTests(unittest.TestCase):
         self.assertEqual((difference['questions'], difference['groups']), (10, 4))
         self.assertGreater(difference['difference'], 0)
 
+    def test_the_guess_for_a_type_without_answers_is_none(self):
+        advice = [{'id': f'K3-{i}', 'type': 'K3', 'subject': Q1, 'asksFor': 'text', 'gold': None, 'papers': {}, 'parameters': {}} for i in (1, 2)]
+        self.assertEqual(ev.answer_guess(advice, self.facts), [{'id': 'K3-1', 'answer': None}, {'id': 'K3-2', 'answer': None}])
+
     def test_twin_groups_use_ids(self):
         self.assertEqual(ev.twin_groups(self.plan), {})     # their records are too few to tell
 

@@ -200,10 +200,14 @@ def answer_gold(questions):
 
 def answer_guess(questions, facts):
     """The best guess for each type on these very questions, so no guess of this kind does
-    better: the k commonest entities, or the commonest number."""
+    better: the k commonest entities, or the commonest number. Where no question of a type has
+    an answer, the best guess is none."""
     out = []
     for type_ in dict.fromkeys(q['type'] for q in questions):
         mine = [q for q in questions if q['type'] == type_]
+        if all(q['gold'] is None for q in mine):
+            out += [{'id': q['id'], 'answer': None} for q in mine]
+            continue
         if mine[0]['asksFor'] == 'number':
             best = collections.Counter(q['gold'] for q in mine).most_common(1)[0][0]
             out += [{'id': q['id'], 'answer': best} for q in mine]

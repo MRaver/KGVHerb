@@ -145,7 +145,9 @@ def score_lists(questions, packs, runs, names, finish, free):
     refuse = [i for i, q in enumerate(questions) if q['gold'] is None]
 
     def table(scores):
-        return {'f1': round(mean(ev.points(scores[i]) for i in asks), 3), 'refused': sum(ev.points(scores[i]) for i in refuse),
+        by_type = {t: round(mean(ev.points(scores[i]) for i in asks if questions[i]['type'] == t), 3)
+                   for t in dict.fromkeys(questions[i]['type'] for i in asks)}
+        return {'f1': round(mean(ev.points(scores[i]) for i in asks), 3), 'byType': by_type, 'refused': sum(ev.points(scores[i]) for i in refuse),
                 'toRefuse': len(refuse), 'unreadable': sum(s['unreadable'] for s in scores)}
     out, pairs = {'withoutModel': {n: table(ev.score_all(questions, a, names)) for n, a in free.items()}, 'runs': {}, 'incomplete': {}}, {}
     for model, by_run in runs.items():

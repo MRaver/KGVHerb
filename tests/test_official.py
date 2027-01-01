@@ -213,9 +213,9 @@ class ListTests(unittest.TestCase):
                   'list-cypher': lambda a: {'id': a['id'], 'answer': ['Rutin']}}
         found = official.score_lists(questions, packs, {FIRST: {1: outputs, 2: {}}}, names(), finish,
                                      {'nothing': [{'id': q['id'], 'answer': None} for q in questions]})
-        self.assertEqual(found['withoutModel']['nothing'], {'f1': 0, 'refused': 1, 'toRefuse': 1, 'unreadable': 0})
-        self.assertEqual(found['runs'][FIRST]['list-graph'], [{'f1': 1, 'refused': 1, 'toRefuse': 1, 'unreadable': 0}])
-        self.assertEqual(found['runs'][FIRST]['list-cypher'], [{'f1': 0.667, 'refused': 0, 'toRefuse': 1, 'unreadable': 0}])
+        self.assertEqual(found['withoutModel']['nothing'], {'f1': 0, 'byType': {'G1a': 0}, 'refused': 1, 'toRefuse': 1, 'unreadable': 0})
+        self.assertEqual(found['runs'][FIRST]['list-graph'], [{'f1': 1, 'byType': {'G1a': 1}, 'refused': 1, 'toRefuse': 1, 'unreadable': 0}])
+        self.assertEqual(found['runs'][FIRST]['list-cypher'], [{'f1': 0.667, 'byType': {'G1a': 0.667}, 'refused': 0, 'toRefuse': 1, 'unreadable': 0}])
         self.assertEqual(found['runs'][FIRST]['list-text'], [])
         self.assertEqual({(x['system'], x['run']) for x in found['incomplete'][FIRST]},
                          {(s, n) for s in lists.SYSTEMS for n in (1, 2)} - {('list-graph', 1), ('list-cypher', 1)})
