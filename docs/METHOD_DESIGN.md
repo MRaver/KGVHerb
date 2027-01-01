@@ -488,3 +488,10 @@ Ngoài ra, một số bài khác từng hiện ra trong kết quả tìm của t
 | `cited-names` | 45 / 47 | 58 / 60 | 0,940 | 0,936 |
 
 Người đọc và phép so tên kết luận giống nhau ở 94 trong 100 cặp cây–bài có nhãn rõ. Vậy phép so tên gần như đủ cho **các câu được chọn theo cách này**, đúng trường hợp đã nêu ở cuối mục 12, và bài phải viết rõ điều đó. Vì câu được chọn bằng chính phép so tên, con số này không cho biết nó bỏ sót bao nhiêu trích dẫn nhầm trong cả KG.
+
+**Chương trình chấm viết và thử trước khi mở câu trả lời chính thức** (`vietherb_graphrag.official`, 2027-01-01, 22:35; SHA-256 bắt đầu bằng `7a7f063c60d9f4b1`). Nó chấm mọi hệ, mọi model, cả ba lượt, tự tính ba tiêu chí của mục 12 và chấm lại khi bỏ 12 mục cùng chi. Cách làm đã chốt:
+- Lượt nào thiếu câu trả lời thì ghi tên ra và không chấm, vì lấy trung bình trên phần đã chạy sẽ làm điểm lệch.
+- Model chưa chạy xong được tính p = 1 khi hiệu chỉnh Holm cho bốn model, nên kết luận sớm chỉ có thể khắt khe hơn kết luận cuối.
+- Chương trình dừng nếu bảng nhãn không đúng SHA-256 đã khóa, và bỏ qua câu trả lời của nhóm V.
+
+Đã thử trên câu trả lời của tập thử: `cited-plain`, `cited-joint` và `cited-read` ở lượt 1 ra đúng các ô của bảng ở mục 12 cho cả bốn model, hai mốc không dùng LLM ra đúng bảng trên. Phần `cited-listed` chỉ thử được bằng test và câu trả lời tự tạo, vì câu trả lời thật của lượt thử đó chỉ còn số đếm trong nhật ký Kaggle.
