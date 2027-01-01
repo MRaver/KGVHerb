@@ -1,5 +1,8 @@
+import csv
 import json
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 
 from test_graph_questions import CROTIN, Q1, Q2, Q3, QUERCETIN, RUTIN, RUTIN_FLAT, ontology, small_plan
@@ -120,15 +123,64 @@ class QuestionTests(unittest.TestCase):
         self.assertEqual(got['plantsAlsoCalled'], {'Croton tiglium': ['Tiglium album', 'Tiglium officinale']})
         self.assertNotIn('wikidata:', json.dumps(got))
 
+    def test_few_questions_about_one_plant_or_paper(self):
+        def drawn(plant, paper):
+            return 'G2', {}, [{'plant': 'other', 'papers': {'q': 'rightPlant'}}, {'plant': plant, 'papers': {paper: 'otherSpecies'}}]
+        many = [drawn('p', f'a{i}') for i in range(9)] + [drawn(f'x{i}', 'same') for i in range(9)] + [drawn('y', 'z')]
+        got = citations.few_of_each(many, 6)
+        self.assertEqual(got, citations.few_of_each(many, 6))
+        self.assertEqual([sum(q[2][1]['plant'] == 'p' for q in got), sum('same' in q[2][1]['papers'] for q in got)], [3, 2])
+        with self.assertRaisesRegex(IntegrityError, 'Only 6 of 7'):
+            citations.few_of_each(many, 7)
+
+    def test_the_reader_gets_the_papers_of_the_wrong_items_and_of_one_other(self):
+        rows = citations.to_read([PACK, PACK])
+        # Ricinus communis has the fewest papers, but its level is open: whether it is right is not known
+        self.assertEqual({(r['doi'], r['plant'], r['plant_in_text']) for r in rows},
+                         {('10.1/a', 'Croton tiglium', ''), ('10.1/b', 'Croton tiglium', ''), ('10.1/b', 'Croton argyratus', '')})
+        self.assertEqual([r['item'] for r in rows], ['1', '2', '3'])
+        self.assertTrue(all(r['answer'] == r['compound'] == '' for r in rows))
+        self.assertNotIn('otherSpecies', json.dumps(rows))
+        text = {'doi': '10.1/a', 'title': 'Tiglium officinale', 'abstract': None}
+        [row] = [r for r in citations.to_read([{**PACK, 'texts': [text]}])]
+        self.assertEqual((row['plant_in_text'], row['abstract']), ('Tiglium officinale', ''))
+
     def test_score(self):
         replies = [{'id': 'S-001', 'answer': ['Croton tiglium', 'Croton argyratus']}]
-        self.assertEqual(citations.score([PACK], replies, {}),
-                         {'wrong': 1, 'wrongKept': 1, 'right': 2, 'rightKept': 1, 'unclear': 0, 'unreadable': 0})
-        labels = {('10.1/b', 'Croton argyratus'): 'unclear', ('10.1/a', 'Croton tiglium'): 'other'}
-        self.assertEqual(citations.score([PACK], [{'id': 'S-001', 'answer': None, 'unreadable': True}], labels),
-                         {'wrong': 1, 'wrongKept': 0, 'right': 1, 'rightKept': 0, 'unclear': 1, 'unreadable': 1})
+        a, b, c = ('10.1/a', 'Croton tiglium'), ('10.1/b', 'Croton tiglium'), ('10.1/b', 'Croton argyratus')
+        none = dict(wrong=0, wrongKept=0, right=0, rightKept=0, unclear=0, notRead=0, unreadable=0, points={})
+        # the paper of Ricinus communis has no text, so nobody can say whether that item is right
+        self.assertEqual(citations.score([PACK], replies, {a: 'studied', b: 'other', c: 'other'}),
+                         {**none, 'wrong': 1, 'wrongKept': 1, 'right': 1, 'rightKept': 1, 'unclear': 1, 'points': {'S-001': .5}})
+        self.assertEqual(citations.score([PACK], replies, citations.by_level([PACK])),
+                         {**none, 'wrong': 1, 'wrongKept': 1, 'right': 1, 'rightKept': 1, 'unclear': 1, 'points': {'S-001': .5}})
+        self.assertEqual(citations.score([PACK], replies, {a: 'studied', c: 'unclear'}), {**none, 'unclear': 2, 'notRead': 1})
+        # a reply that cannot be read has dropped nothing on purpose
+        self.assertEqual(citations.score([PACK], [{'id': 'S-001', 'answer': None, 'unreadable': True}], {c: 'other'}),
+                         {**none, 'wrong': 1, 'unclear': 1, 'notRead': 1, 'unreadable': 1, 'points': {'S-001': 0}})
         with self.assertRaises(IntegrityError):
             citations.score([PACK], [], {})
+
+    def test_two_systems_on_the_same_questions(self):
+        def one(id_, plant):
+            return {**PACK, 'id': id_, 'records': [{**PACK['records'][1], 'plant': plant}]}
+        packs = [one('1', 'A b'), one('2', 'A b'), {**one('3', 'C d'), 'records': one('', 'C d')['records'] + one('', 'A b')['records']},
+                 one('4', 'E f')]
+        group = citations.groups(packs)
+        self.assertEqual((group['1'], group['2'], len(set(group.values()))), (group['3'], group['3'], 2))
+        def run(*points):
+            return {'points': dict(zip('1234', points))}
+        got = citations.difference(packs, [run(1, 1, 1, 0), run(1, 1, 0, 0)], [run(0, 0, 0, 0)])
+        self.assertEqual((got['questions'], got['groups'], got['difference']), (4, 2, .625))
+
+    def test_the_labels_of_a_sheet(self):
+        with TemporaryDirectory() as folder:
+            sheet = Path(folder, 's.csv')
+            with sheet.open('w', encoding='utf-8-sig', newline='') as fh:
+                w = csv.DictWriter(fh, ('doi', 'plant', 'answer'))
+                w.writeheader()
+                w.writerows({'doi': str(i), 'plant': 'P', 'answer': x} for i, x in enumerate(('có', 'không', 'không rõ', '')))
+            self.assertEqual(citations.read_labels(sheet), {('0', 'P'): 'studied', ('1', 'P'): 'other', ('2', 'P'): 'unclear'})
 
 
 if __name__ == '__main__':

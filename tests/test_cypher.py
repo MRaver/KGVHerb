@@ -127,7 +127,8 @@ class QueryTests(unittest.TestCase):
         for rows, expected in (([['Rutin'], ['Quercetin'], ['Rutin'], [None]], ['Rutin', 'Quercetin']),
                                ([['Rutin', 3], ['Quercetin', 1]], ['Rutin', 'Quercetin']),
                                ([[['Rutin', 'Quercetin']]], ['Rutin', 'Quercetin']), ([[node]], ['Rutin']),
-                               ([[7]], 7), ([[0]], None), ([], None), ([[None]], None)):
+                               ([[7]], 7), ([[0]], None), ([], None), ([[None]], None),
+                               ([['not found']], None), ([['Rutin'], ['not found']], ['Rutin', 'not found'])):
             self.assertEqual(cypher.read(rows), expected)
         for rows in ([[7], [8]], [[True]], [[{'name': 'Rutin'}]], [[2.5]]):
             with self.assertRaises(cypher.BadQuery):

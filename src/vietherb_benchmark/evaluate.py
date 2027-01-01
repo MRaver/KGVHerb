@@ -15,8 +15,8 @@
 
 Both files are JSON Lines. A question has: id, type, question, parameters, subject (what it is
 about: the unit of the dev/test split and of the comparison), asksFor, gold, papers ({entity:
-references that state it}). asksFor is 'compounds', 'taxa', 'number' or 'yes'; gold is null when
-the right answer is "no record found". For 'yes' the only entity in papers and citations is 'yes'.
+references that state it}). asksFor is 'compounds', 'taxa', 'number', 'yes' or 'text'; gold is null
+when the right answer is "no record found", which it always is for 'text'. For 'yes' the only entity in papers and citations is 'yes'.
 A compound that a reader found in a text (text_lists.py) may stand in gold by its name, and `ignore`
 may hold compounds that count neither for nor against an answer.
 An answer has: id, answer (names or ids, a number, true, or null for "no record found") and, if
@@ -229,7 +229,7 @@ def score_one(question, reply, names):
         return {**out, 'outcome': 'wrong', 'f1': None if gold is None else 0.0}
     if answer is None or answer == []:
         return {**out, 'outcome': 'abstained', 'f1': None if gold is None else 0.0}
-    if kind in ('number', 'yes'):
+    if kind in ('number', 'yes', 'text'):
         right = gold is not None and type(answer) is type(gold) and answer == gold
         out['f1'] = None if gold is None else float(right)
         if kind == 'yes' and right and 'citations' in reply:

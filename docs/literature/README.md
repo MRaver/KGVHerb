@@ -6,7 +6,7 @@ Từ 2026-12-28 có thêm **[bản tóm tắt đọc song song](compact/README.m
 
 ## Ma trận: [matrix.csv](matrix.csv)
 
-63 paper, chia 4 cụm: (a) KG/CSDL cây thuốc và natural product, 18 bài; (b) KGQA, GraphRAG, text-to-Cypher, 19 bài; (c) attribution và abstention, 17 bài; (d) NLP y sinh tiếng Việt, 9 bài.
+66 paper, chia 4 cụm: (a) KG/CSDL cây thuốc và natural product, 18 bài; (b) KGQA, GraphRAG, text-to-Cypher, 20 bài; (c) attribution và abstention, 19 bài; (d) NLP y sinh tiếng Việt, 9 bài.
 
 **Đã kiểm chứng (2026-12-14):** mọi `identifier` đều được tra trên Crossref (DOI), arXiv API (arXiv ID) hoặc file `.bib` của ACL Anthology (`acl:`). Kết quả tra khớp tiêu đề và năm ghi trong ma trận.
 - `first_author` là **họ** của tác giả đầu. Lần tra đầu lấy từ cuối của tên trên arXiv, nên sai với tên Việt (thứ tự họ trước). Lần kiểm ngày 2026-12-14 đã tra lại cả 50 dòng và sửa 2 dòng: `vietmedmcq` (Huynh Trung Kiet → Huynh) và `vimq` (Ta Duc Huy → Ta).
@@ -23,6 +23,8 @@ Từ 2026-12-28 có thêm **[bản tóm tắt đọc song song](compact/README.m
 - Đọc tóm tắt là đủ lúc này: `graphragprov`, `pagorag`, `a2rag`, `metabot`, `tibetan_rag`, `kg_validation_llm`, `citation_integrity`. Bài cuối có bản đính chính (doi:10.1093/bioinformatics/btag924, 30/11/2026).
 - Mới tìm bằng 7 truy vấn web, nên danh sách này chưa đủ cho phần Related Work.
 
+**Ba bài thêm ngày 2026-12-29** (tra arXiv API và ACL Anthology cùng ngày): `single_pass`, `chain_of_note`, `provenance_gap`. Hai bài đầu đã bắt LLM xét từng tài liệu trước khi trả lời, nên phải dẫn chúng khi viết về việc ghi nhãn từng trích dẫn ([METHOD_DESIGN.md](../METHOD_DESIGN.md) mục 7).
+
 **Các cột do agent điền:** `id, cluster, tier, relevance, first_author, year, venue, identifier, title, reading_question`.
 - `reading_question` là **câu hỏi cần trả lời khi đọc**, không phải tóm tắt nội dung bài.
 
@@ -35,7 +37,7 @@ Từ 2026-12-28 có thêm **[bản tóm tắt đọc song song](compact/README.m
 |---|---|---|
 | **A** | Đọc toàn văn trước, ghi chú vào `notes/<id>.md`. Đây là các bài dùng để định vị C1–C3 và quyết định P2/P3 | 12 |
 | B | Đọc abstract, intro và phần phương pháp/đánh giá; điền ma trận | 27 |
-| C | Đọc abstract; điền ma trận nếu liên quan | 24 |
+| C | Đọc abstract; điền ma trận nếu liên quan | 27 |
 
 Gợi ý thứ tự đọc tier A:
 1. **lotus, vietherb, vietmedkg, viherbqa**: nguồn dữ liệu đang dùng và các công trình Việt Nam gần nhất. Cần đọc trước khi chốt định vị paper với thầy.

@@ -177,6 +177,8 @@ def read(rows):
         return values[0] or None
     if not all(v is None or isinstance(v, str) for v in values):
         raise BadQuery('neither names nor one number')
+    if {v.strip().lower() for v in values if v} == {'not found'}:       # the query itself says it: RETURN 'not found'
+        return None
     return list(dict.fromkeys(v for v in values if v)) or None
 
 
@@ -207,7 +209,7 @@ class Speller:
 def finish(reply, spell, run):
     """The answer of list-cypher with its query carried out."""
     from neo4j.exceptions import Neo4jError
-    if reply.get('unreadable'):
+    if reply.get('unreadable') or 'query' not in reply:         # the model said that no query answers the question
         return reply
     query = spell(without_comments(reply['query']))      # checked and run without them
     try:

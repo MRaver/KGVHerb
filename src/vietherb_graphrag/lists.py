@@ -27,7 +27,7 @@ With an answer: {{"answer": {form}{texts}}}
 Otherwise: {{"answer": "not found"}}
 '''
 FORMS = {'compounds': '["name of a compound, in English", ...]', 'taxa': '["scientific name of a plant", ...]',
-         'number': 'a number'}
+         'number': 'a number', 'text': '"one short sentence"'}
 PLAN = '''Turn a question about medicinal plants into a plan that a program runs on a database. The question is
 in Vietnamese. Do not answer it yourself.
 
@@ -45,7 +45,7 @@ not of a paper: leave it out.
 A filter can also be "#1", the results of step 1, or "#2", the results of step 2, and so on.
 With "without" a step leaves one name out of its results.
 The results of the last step are the answer. "answer" is "list", or "count" when the question asks
-for a number.
+for a number. When no plan on these records answers the question: {{"steps": [], "answer": "not found"}}
 
 Example: Which plants, other than Zea mays, have a compound that 10.1000/abc reports in Zea mays?
 {{"steps": [{{"find": "compounds", "plant": "Zea mays", "paper": "10.1000/abc"}}, {{"find": "plants", "compound": "#1", "without": "Zea mays"}}], "answer": "list"}}
@@ -58,24 +58,26 @@ CYPHER = '''Write a Cypher query (Neo4j 5) that answers a question about medicin
 Vietnamese. Do not answer it yourself.
 
 The graph:
-(:Plant {{name, family}})-[:HAS_COMPOUND {{doi}}]->(:Compound {{name}})-[:IN_CLASS]->(:Class {{name}})
+(:Plant)-[:HAS_COMPOUND]->(:Compound)-[:IN_CLASS]->(:Class)
+The properties: name and family of a Plant, doi of a HAS_COMPOUND, name of a Compound, name of a Class.
 A HAS_COMPOUND relationship says that one paper, whose DOI is in doi, reports the compound in the
 plant. If several papers report it, there are several relationships. Every property is a string.
 Names are written as in the question. There are no other labels, relationships or properties.
 KGVHerb is the name of the whole graph, not of a paper: leave it out.
 
 The query returns one column: the names of the compounds or plants, each once, or a count when the
-question asks for a number.
+question asks for a number. Give a variable to every node and relationship that the query uses again.
 
 Example: Which plants, other than Zea mays, have a compound that 10.1000/abc reports in Zea mays?
 ```cypher
-MATCH (:Plant {{name: 'Zea mays'}})-[:HAS_COMPOUND {{doi: '10.1000/abc'}}]->(:Compound)<-[:HAS_COMPOUND]-(p:Plant)
-WHERE p.name <> 'Zea mays'
+MATCH (z:Plant {{name: 'Zea mays'}})-[r:HAS_COMPOUND]->(c:Compound)<-[:HAS_COMPOUND]-(p:Plant)
+WHERE r.doi = '10.1000/abc' AND p.name <> 'Zea mays'
 RETURN DISTINCT p.name
 ```
 
 Question: {question}
 Reply with one query in a ```cypher block and nothing else.
+When no query on this graph answers the question, reply with the words not found instead of a query.
 '''
 
 
@@ -98,6 +100,8 @@ def conclude(output, asks_for, texts=()):
         return {'answer': None}
     if asks_for == 'number':
         return {'answer': said} if type(said) is int else {'answer': None, 'unreadable': True}
+    if asks_for == 'text' and isinstance(said, str) and said.strip():
+        return {'answer': said.strip()}
     if not isinstance(said, list) or not all(isinstance(x, str) for x in said):
         return {'answer': None, 'unreadable': True}
     numbers = reply.get('texts') if isinstance(reply.get('texts'), list) else []
@@ -141,12 +145,16 @@ def text(pack):
 def graph(pack):
     output, = yield [PLAN.format(question=pack['question'])]
     plan = last_plan(output)
+    if plan and plan.get('answer') == 'not found':       # some models add a first step all the same
+        return {'answer': None}
     return {'answer': None, 'plan': plan, **({} if plan else {'unreadable': True})}
 
 
 def cypher(pack):
     output, = yield [CYPHER.format(question=pack['question'])]
     query = last_query(output)
+    if query is None and re.search(r'\bnot found\b', output[-60:], re.IGNORECASE):
+        return {'answer': None}
     return {'answer': None, 'query': query, **({} if query else {'unreadable': True})}
 
 

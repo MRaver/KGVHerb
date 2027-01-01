@@ -35,6 +35,8 @@ classes are left out. Stereoisomers count as one compound.
             of the sheets in --shown are not drawn again.
     reread  a seeded fifth of a finished sheet, blank again and in another order, in .tmp: for
             the same reader to answer at least 14 days later
+    second  a blank copy of a sheet in another random order, for a second person. The first need not be
+            done. The second may stop anywhere: what they have read by then is a random part of the list
     agree   compares two sheets, of two readers or of one reader twice: kappa, where they
             differ, what is kept. The second may hold only a part of the first
     questions  the pairs that one finished sheet, or both sheets, answer "có" or "không", as a
@@ -320,6 +322,12 @@ def reread(rows, seed=SEED):
     return [{**r, 'answer': '', 'note': ''} for r in random.Random(seed).sample(rows, -(-len(rows) // 5))]
 
 
+def second_reader(rows, size=None, seed=SEED):
+    """All rows, or `size` of them, blank and in another order. Says nothing about the first reader."""
+    rows = sorted(rows, key=lambda r: int(r['item']))
+    return [{**r, 'answer': '', 'note': ''} for r in random.Random(seed).sample(rows, size or len(rows))]
+
+
 def agreement(first, second, kinds):
     """Two readings of one list. first, second: sheet rows, the second may lack items; kinds:
     {item: kind}. A pair is kept when both gave the same answer; blank items do not count."""
@@ -475,15 +483,17 @@ def _pool(limits):
 def main(argv=None):
     from concurrent.futures import ProcessPoolExecutor
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument('command', choices=('counts', 'sample', 'reread', 'agree', 'questions'))
+    parser.add_argument('command', choices=('counts', 'sample', 'reread', 'second', 'agree', 'questions'))
     parser.add_argument('--id', help='for counts, sample and reread, e.g. text-pairs-20261228')
     parser.add_argument('--sizes', nargs=3, type=int, default=(10, 34, 6),
                         metavar=('RECORDED', 'UNRECORDED', 'OTHER_SPECIES'), help='for sample')
     parser.add_argument('--part', choices=('trial', 'benchmark'), default='trial',
                         help='for sample, and for questions without sheets: which plants')
-    parser.add_argument('--seed', type=int, default=SEED, help='for sample and reread')
+    parser.add_argument('--seed', type=int, default=SEED, help='for sample, reread and second')
     parser.add_argument('--sheets', nargs='+', type=Path, metavar='CSV', default=[],
-                        help='two for agree, one or two for questions, one for reread')
+                        help='two for agree, one or two for questions, one for reread and second')
+    parser.add_argument('--out', type=Path, help='second: new file')
+    parser.add_argument('--size', type=int, help='second: only so many items')
     parser.add_argument('--shown', nargs='+', type=Path, metavar='CSV', default=[],
                         help='for sample: sheets that were read before')
     parser.add_argument('--key', type=Path, help='for agree and questions')
@@ -510,6 +520,16 @@ def main(argv=None):
         out = as_questions(pairs, pool.name, pool.twins)
         write_lines(args.questions, out)
         print(json.dumps(collections.Counter(f"{q['type']} {'yes' if q['gold'] else 'no'}" for q in out)))
+        return
+    if args.command == 'second':
+        if len(sheets) != 1 or not args.out:
+            parser.error('second needs one sheet in --sheets, and --out')
+        rows = second_reader(sheets[0], args.size, args.seed)
+        with args.out.open('x', encoding='utf-8-sig', newline='') as fh:
+            w = csv.DictWriter(fh, SHEET)
+            w.writeheader()
+            w.writerows(rows)
+        print(f'{len(rows)} of {len(sheets[0])} items in {args.out.name}')
         return
     if not re.fullmatch('[a-z0-9-]+', args.id or ''):
         raise IntegrityError('Id must be lowercase letters, digits and dashes')

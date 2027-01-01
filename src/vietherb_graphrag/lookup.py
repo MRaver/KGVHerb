@@ -92,7 +92,7 @@ class Lookup:
 
     def finish(self, reply):
         """The answer of list-graph with its plan carried out."""
-        if reply.get('unreadable'):
+        if reply.get('unreadable') or 'plan' not in reply:      # the model said that no plan answers the question
             return reply
         try:
             _, found = self.run(reply['plan'])

@@ -65,6 +65,24 @@ Bài thuộc mảng NLP/IR, không phải y sinh lâm sàng. Câu hỏi nghiên 
 - KG phải có tên và nhóm hợp chất: đã có từ 2026-12-29, khi import plan mở rộng của tầng 2;
 - chọn LLM để chạy thử.
 
+### Lịch từ 29/12/2026 tới Tết (đề xuất, người dùng đổi được)
+
+P2 đã xong phần dữ liệu, P3 đang gán nhãn, P4 đã có đủ hệ và đã chạy thử. Còn khoảng năm tuần rưỡi.
+
+| Hạn | Người dùng | Agent |
+|---|---|---|
+| 05/01 | Đọc xong 230 mục nhóm V. Tìm người đọc thứ hai | Chốt cách chấm câu từ chối. Khóa prompt: xong ngày 30/12 |
+| 10/01 | Đọc 40 bài của V3, viết lại 160 câu nhóm G và 20 câu K3; đọc 107 mục trích dẫn nhầm ([METHOD_DESIGN.md](METHOD_DESIGN.md) mục 12, đã quyết làm ngày 29/12). Người thứ hai xong ít nhất 46 mục | Khóa bảng nhãn lần một, ghép câu hỏi, tính SHA-256 |
+| 18/01 | Bắt đầu viết phần giới thiệu và công trình liên quan từ các bài đã đọc | Lượt chạy chính thức trên Kaggle: khoảng 16 giờ GPU, chia nhiều phiên |
+| 24/01 | Không có người thứ hai thì tự đọc lại 46 mục, sớm nhất 14 ngày sau lần đọc đầu | Chấm điểm, kiểm định, bảng và hình |
+| 31/01 | Đọc và sửa bản nháp báo cáo | Viết nháp phần phương pháp, thực nghiệm, giới hạn |
+| 03/02 | Nộp | Kiểm lần cuối mọi con số với file kết quả |
+
+**Chỗ dễ trễ:**
+- *GPU miễn phí:* hai lượt thử gần nhất đều phải xếp hàng hơn một tiếng. Hạn 18/01 chừa sẵn vài ngày để chạy lại.
+- *Lượt chạy phụ thuộc vào nhãn ít hơn vẻ ngoài.* Với nhóm V, nhãn chỉ cần khi chấm. Nếu trễ nhãn thì có thể chạy mọi cặp trước, rồi chỉ chấm các cặp có nhãn rõ. Muốn vậy, prompt phải khóa trước và không ai được xem câu trả lời khi chưa đọc xong.
+- *Thiếu thời gian thì bỏ theo thứ tự này:* K2, tên Việt từ sách, V3, câu trích dẫn nhầm. Không bỏ việc đo độ nhất quán của nhãn.
+
 ### Track song song L — Literature review
 
 Người dùng làm trong lúc chờ các bước kỹ thuật, ví dụ khi đang chạy import hay thực nghiệm. Mỗi đợt review phải xong trước phase dùng đến nó.
@@ -75,7 +93,7 @@ Người dùng làm trong lúc chờ các bước kỹ thuật, ví dụ khi đa
 | 3–4 | L2 — Focused | Cách xây benchmark (guideline gán nhãn, IAA, chống leakage, câu không trả lời được) và chọn baseline/metric | Thiết kế P3, P4 | ~10 paper cốt lõi đọc toàn văn, có ghi chú phương pháp |
 | 6–8 | L3 — Related work | Cập nhật paper mới nhất, viết mục Related Work và bảng so sánh với các công trình gần nhất | P6 | Mọi trích dẫn đều đã đọc nguồn gốc |
 
-**Trạng thái:** L1 đã có danh sách đọc (2026-12-14): [docs/literature/](literature/README.md), 63 paper (13 bài thêm ngày 2026-12-28) với identifier đã tra Crossref/arXiv/ACL Anthology, 12 bài tier A đọc toàn văn trước. Người dùng đang đọc. Từ 2026-12-28 có [bản tóm tắt đọc song song](literature/compact/README.md) cho 12 bài này; không trích dẫn từ các bản đó.
+**Trạng thái:** L1 đã có danh sách đọc (2026-12-14): [docs/literature/](literature/README.md), 66 paper (13 bài thêm ngày 2026-12-28, 3 bài ngày 2026-12-29) với identifier đã tra Crossref/arXiv/ACL Anthology, 12 bài tier A đọc toàn văn trước. Người dùng đang đọc. Từ 2026-12-28 có [bản tóm tắt đọc song song](literature/compact/README.md) cho 12 bài này; không trích dẫn từ các bản đó.
 
 **Quy ước:**
 - Lưu ở `docs/literature/`: `matrix.csv` gồm các cột paper, năm, venue, DOI/arXiv, task, dữ liệu, metric, liên quan C1/C2/C3, gap, đã đọc toàn văn (y/n); ghi chú dài để trong `notes/<id>.md`.

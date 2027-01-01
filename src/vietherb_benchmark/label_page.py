@@ -2,7 +2,8 @@
 
 python -m vietherb_benchmark.label_page --sheet .tmp/doc-thu-sheet.csv [--translation .tmp/doc-thu-vi.json]
 
-A translation helps with reading; the label is about the English text, which stays beside it. Its file is
+In a sheet without a compound the question is only whether the paper studied the plant
+(vietherb_graphrag.citations). A translation helps with reading; the label is about the English text, which stays beside it. Its file is
 {item: [[sentence, its translation], ...]}, the title first. Serves one page on this computer only (127.0.0.1). Every click is written to the sheet at once: only the
 columns `answer` and `note` change. A copy without the abstracts goes to the folder chi-nhan beside the
 sheet. No key and no guess of a model is shown.
@@ -93,9 +94,11 @@ def handler(port, page, rows, store):
                     self.send(404, 'text/plain', 'no')
 
         def do_POST(self):
+            # read before any refusal: Windows cuts a connection that is closed with unread data
+            body = self.rfile.read(min(int(self.headers['Content-Length'] or 0), 1_000_000))
             if self.ours():
                 try:
-                    self.send(200, 'application/json', json.dumps(store(json.loads(self.rfile.read(int(self.headers['Content-Length']))))))
+                    self.send(200, 'application/json', json.dumps(store(json.loads(body))))
                 except PermissionError:
                     self.send(423, 'text/plain', 'File đang mở trong Excel. Đóng Excel rồi bấm lại.')
                 except (KeyError, TypeError, ValueError) as err:
@@ -108,7 +111,7 @@ def handler(port, page, rows, store):
 
 
 def labels(path, pairs, port):
-    return handler(port, PAGE, lambda: [{**r, 'pairs': pairs.get(r['item']), 'pattern': written(r['compound'])} for r in read(path)],
+    return handler(port, PAGE, lambda: [{**r, 'pairs': pairs.get(r['item']), 'pattern': r['compound'] and written(r['compound'])} for r in read(path)],
                    lambda given: save(path, given['item'], given['answer'], given['note']))
 
 

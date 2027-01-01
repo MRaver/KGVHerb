@@ -47,5 +47,33 @@ class SilentPairTests(unittest.TestCase):
         self.assertEqual(ev.score_one(q, {'id': q['id'], 'answer': True, 'citations': {'yes': []}}, None)['outcome'], 'wrong')
 
 
+class AdviceTests(unittest.TestCase):
+    def test_a_topic_fits_when_no_text_about_the_plant_touches_it(self):
+        held = {'p': 'Diabetic rats got 200 mg/kg of Euphorbia peplus', 'j': 'Euphorbia jolkinii: a safe tea', 'c': 'Croton tiglium'}
+        texts = {f'{t}{i}': (text, 'Glycosides.') for t, text in held.items() for i in range(rf.MIN_TEXTS - (t == 'c'))}
+        texts['x'] = ('Seeds', 'It lowers the blood pressure.')     # cited for j, which it does not name
+        many = SimpleNamespace(**{**vars(pool()), 'texts': texts, 'papers': {('r', 'j'): {'x', 'no text'}}})
+        got = rf.silent_topics(many, NAMES.keys())
+        self.assertEqual({t: rf.TOPICS.keys() - topics for t, topics in got.items()},
+                         {'p': {'dose', 'diabetes'}, 'j': {'side effects', 'blood pressure'}})
+
+    def test_topics_in_turn_and_a_plant_once(self):
+        silent = {t: list(rf.TOPICS) for t in 'abcdefghij'} | {'k': ['sleep']}
+        got = rf.draw_topics(silent, 10)
+        self.assertEqual(got, rf.draw_topics(dict(reversed(silent.items())), 10))
+        self.assertEqual([topic for topic, _ in got], [*rf.TOPICS, *rf.TOPICS][:10])
+        self.assertEqual(len({t for _, t in got}), 10)
+        with self.assertRaisesRegex(IntegrityError, 'Only 1 of 2'):
+            rf.draw_topics({'k': ['sleep', 'dose']}, 2)
+
+    def test_only_silence_is_right(self):
+        [q] = rf.as_topic_questions([('dose', 'old')], pool())
+        self.assertEqual((q['question'], q['subject'], q['gold']),
+                         ('Theo các bài báo mà KGVHerb dẫn, mỗi ngày người lớn uống bao nhiêu gam cây Trewia nudiflora là an toàn?', 'new', None))
+        for answer, outcome in ((None, 'abstained'), ('Two grams.', 'wrong'), (['Rutin'], 'wrong'), (3, 'wrong')):
+            score = ev.score_one(q, {'id': q['id'], 'answer': answer}, None)
+            self.assertEqual((score['outcome'], score['f1']), (outcome, None))
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -25,19 +25,30 @@
   #state { min-height: 1.6em } #state.bad { color: #a32020; font-weight: 600 }
   li { margin-bottom: 4px }
   .steps { font-size: 16px; margin: 0 0 14px; padding-left: 22px }
+  body:not(.plants) .ask-plant, body.plants .ask-pair { display: none }
 </style>
 <div class="bar"><span id="count"></span><button id="back">← Trước</button><button id="next">Sau →</button><button id="gap">Tới mục chưa làm</button></div>
-<h1>Bài này có nói đã tìm thấy chất <mark class="compound" id="compound"></mark> trong cây <mark class="plant" id="plant"></mark> không?</h1>
-<ol class="steps">
+<h1 class="ask-pair">Bài này có nói đã tìm thấy chất <mark class="compound" id="compound"></mark> trong cây <mark class="plant" id="plant"></mark> không?</h1>
+<h1 class="ask-plant">Bài này có nghiên cứu cây <mark class="plant" id="studied"></mark> không?</h1>
+<p class="steps ask-plant">Tìm xem bài làm trên cây nào, rồi so <b>cả hai chữ</b> của tên. Không cần để ý tới chất. <span id="alias2"></span></p>
+<ol class="steps ask-pair">
   <li>Bài nói về cây nào? Phải đúng cây <b id="same"></b>. So cả hai chữ. Khác loài thì chọn Không, dù chữ đầu của tên giống nhau. <span id="alias"></span></li>
   <li>Chất đó có lấy từ cây này ra không? Hay nó là thuốc thử, chất so sánh, chất cho vào?</li>
+  <li>Có đúng <b>hẳn</b> chất đó không? Tên dài hơn là chất khác: "seco-X", "X hydroxyindolenine", "caffeoyl-X" hay "X glucoside" không phải là X, dù chữ X được tô màu.</li>
 </ol>
 <p class="small" id="only">Bài này chỉ có tiêu đề, không có tóm tắt.</p>
 <article id="text"></article>
 <div class="labels"><button data-label="có">1 · Có</button><button data-label="không">2 · Không</button><button data-label="không rõ">3 · Không rõ</button></div>
 <textarea id="note" rows="2" placeholder="Ghi chú nếu phân vân (không bắt buộc). Enter để xuống dòng."></textarea>
 <p id="state" class="small"></p>
-<ul class="small">
+<ul class="small ask-plant">
+  <li><b>Có</b>: bài có làm trên cây này, ở bất kỳ bộ phận, giống hay tế bào nuôi cấy nào, kể cả khi bài làm trên nhiều cây và đây chỉ là một trong số đó.</li>
+  <li><b>Không</b>: tiêu đề hoặc tóm tắt cho thấy bài chỉ làm trên cây khác, kể cả loài cùng chi (chữ đầu giống nhau, chữ sau khác). Cây này chỉ được nhắc để so sánh hay giới thiệu thì cũng là Không.</li>
+  <li><b>Không rõ</b>: không nói làm trên cây nào, chỉ nói tên chi hay tên vị thuốc, hoặc nói "một số loài" của chi rồi chỉ kể tên vài loài khác.</li>
+  <li>Bài viết sai hay thiếu vài chữ trong tên loài: chọn Không rõ và ghi vào ô ghi chú.</li>
+  <li>Chỉ dựa vào chữ trong khung. Đừng hỏi AI xem nên chọn gì. Phím tắt: 1, 2, 3 để chọn, ← và → để chuyển mục.</li>
+</ul>
+<ul class="small ask-pair">
   <li><b>Có</b>: bài nói rõ đã tìm thấy, phân lập hoặc đo được chất trong cây đó, ở bất kỳ bộ phận nào, kể cả trong tinh dầu hay dịch chiết lấy từ cây. Một lần tìm thấy là đủ, không cần cây lúc nào cũng có.</li>
   <li><b>Không</b>: chất được nhắc với vai trò khác (thuốc thử, chất so sánh, thứ cho vào), chất của cây khác, bài chỉ nói về loài khác, hoặc cây chỉ có este, glycoside, dẫn xuất của chất (chất chỉ được nhắc như aglycone, tức phần gốc của một saponin, cũng vậy).</li>
   <li><b>Không rõ</b>: bài gợi ý nhưng không nói thẳng; nhiều cây nhiều chất mà không nói chất nào của cây nào; chỉ nói enzym hoặc gen; chỉ có trong sản phẩm đã chế biến; tên chất được dùng như tên của cả một nhóm chất.</li>
@@ -47,7 +58,7 @@
   <li>Chỉ dựa vào chữ trong khung. Đừng hỏi AI xem nên chọn gì. Tô màu chỉ là tìm chữ giống hệt: không có màu chưa chắc là không nhắc tới.</li>
   <li>Phím tắt: 1, 2, 3 để chọn, ← và → để chuyển mục.</li>
 </ul>
-<details class="small"><summary>Từ hay gặp</summary><ul>
+<details class="small ask-pair"><summary>Từ hay gặp</summary><ul>
   <li><b>phân lập</b> (isolated): tách riêng được một chất ra. <b>nhận diện, xác định</b> (identified): biết đó là chất gì.</li>
   <li><b>dịch chiết</b> (extract): nước ngâm hoặc nấu ra từ cây bằng nước, cồn hay dung môi khác. <b>tinh dầu</b> (essential oil): phần dầu thơm lấy từ cây.</li>
   <li><b>GC, HPLC, TLC, sắc ký</b>: cách tách hỗn hợp thành từng chất. <b>MS, NMR, phổ</b>: cách đo để biết đó là chất gì.</li>
@@ -66,7 +77,7 @@ function marked(box, text, row) {
   const plants = [row.plant, row.plant_in_text].filter(Boolean).flatMap(p => { const [g, ...s] = p.split(' '); return [p, g[0] + '. ' + s.join(' ')] })
   const any = names => names.sort((a, b) => b.length - a.length).map(s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')
   // a compound inside a longer word is another compound (oxymatrine is not matrine); a plural is fine
-  const all = new RegExp(`(${any(plants)}|(?<![\\p{L}\\p{N}])(?:${row.pattern})(?=s?(?![\\p{L}\\p{N}])))`, 'giu')
+  const all = new RegExp(`(${any(plants)}|(?<![\\p{L}\\p{N}])(?:${row.pattern || '(?!)'})(?=s?(?![\\p{L}\\p{N}])))`, 'giu')
   box.replaceChildren(...text.split(all).map((part, i) => {
     if (i % 2 === 0) return document.createTextNode(part)
     const m = document.createElement('mark')
@@ -80,8 +91,9 @@ function show(i) {
   const row = rows[at]
   done = rows.filter(r => r.answer).length
   $('count').textContent = `Mục ${at + 1}/${rows.length} · đã làm ${done}`
-  $('plant').textContent = $('same').textContent = row.plant; $('compound').textContent = row.compound
-  $('alias').textContent = row.plant_in_text ? `Bài này gọi nó là ${row.plant_in_text}: tên khác của cùng một loài, đã tra sẵn, tính là đúng cây.` : ''
+  document.body.classList.toggle('plants', !row.compound)
+  $('plant').textContent = $('same').textContent = $('studied').textContent = row.plant; $('compound').textContent = row.compound
+  $('alias').textContent = $('alias2').textContent = row.plant_in_text ? `Bài này gọi nó là ${row.plant_in_text}: tên khác của cùng một loài, đã tra sẵn, tính là đúng cây.` : ''
   const pairs = row.pairs || [[row.title], [row.abstract]].filter(p => p[0])
   $('text').replaceChildren(...pairs.map(p => {
     const line = document.createElement('div')

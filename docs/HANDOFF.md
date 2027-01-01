@@ -1,6 +1,6 @@
 # KGVHerb — Handoff
 
-Cập nhật: **2026-12-29**. File này chỉ giữ trạng thái hiện tại. Nhật ký chi tiết đến ngày 2026-12-28 (các mục §5a–§5j mà tài liệu khác nhắc tới) xem bằng `git show 17e0b52:docs/HANDOFF.md`. Báo cáo kiểm lại các kết luận cũ: `git show 17e0b52:docs/AUDIT_2026-12-14.md`. Lộ trình: [RESEARCH_ROADMAP.md](RESEARCH_ROADMAP.md).
+Cập nhật: **2027-01-01**. File này chỉ giữ trạng thái hiện tại. Nhật ký chi tiết đến ngày 2026-12-28 (các mục §5a–§5j mà tài liệu khác nhắc tới) xem bằng `git show 17e0b52:docs/HANDOFF.md`. Báo cáo kiểm lại các kết luận cũ: `git show 17e0b52:docs/AUDIT_2026-12-14.md`. Lộ trình: [RESEARCH_ROADMAP.md](RESEARCH_ROADMAP.md).
 
 ## 1. Trạng thái
 
@@ -11,34 +11,39 @@ Cập nhật: **2026-12-29**. File này chỉ giữ trạng thái hiện tại. 
 | Tầng 2 mở rộng (`--extended`) | Plan `f142415b…` có thêm tên hợp chất, nhóm hợp chất, đủ mã GBIF: 64.032 entity, 149.657 assertion, 178.682 evidence. Đã import 2026-12-29 thành snapshot thứ hai `2ef2a061…`, `VALIDATED`. Truy vấn phải lọc theo khóa snapshot ([KG_LAYER2_SCHEMA.md](KG_LAYER2_SCHEMA.md) §5b) |
 | 80 loài pilot | Đã chọn (2026-12-28): 48 Thầu dầu, 32 họ khác, đều thấy ghi nhận ở Việt Nam ([BOOK_NAMES_GUIDE.md](annotation/BOOK_NAMES_GUIDE.md) mục 4) |
 | Tên Việt từ sách | 0/80 loài. Nơi mượn sách ở [BOOK_NAMES_GUIDE.md](annotation/BOOK_NAMES_GUIDE.md) |
-| Benchmark | Bản thiết kế, câu mẫu, code rút câu và chấm điểm. Danh sách đọc của nhóm V đã rút và dịch: 230 mục (V1, V2) và 40 bài (V3), chưa mục nào có nhãn. Nhóm G đã rút 160 câu mẫu, chưa viết lại. Nhóm K đã có 30 câu K1, chưa có K2 và K3 ([BENCHMARK_DESIGN.md](BENCHMARK_DESIGN.md)) |
-| Phương pháp GraphRAG | Chín hệ cho câu có/không trong `vietherb_graphrag`, notebook chạy model mở trên Kaggle ([METHOD_DESIGN.md](METHOD_DESIGN.md)). Đã chạy thử 4 model mở trên câu về các loài để thử: 97 câu nhóm V (mục 10) và 72 câu nhóm G (mục 11). Trên nhóm V chưa thấy hệ đề xuất hơn RAG văn bản, và ba trong bốn model tự nhận ra bài nói về loài khác nên bước kiểm không thêm gì (mục 10). Text-to-Cypher: đã nạp đồ thị phẳng vào `vietherb-flat` và chấm; kém cách lập kế hoạch ở ba trong bốn model (mục 11). Ở câu liệt kê có bản ghi trích dẫn nhầm, bắt LLM ghi nhãn từng trích dẫn rồi để code quyết thì hơn hẳn chỉ dặn trong prompt, ở cả bốn model; đọc riêng từng bài không hơn gộp mọi bài vào một prompt (mục 12, đề xuất thêm, chờ người dùng quyết). Ở câu có/không cũng vậy (mục 10). Chưa có kết quả nào trên tập chính thức |
-| Test offline | **454 passed**, 39 module, 0 lỗi (2026-12-29; mỗi module một tiến trình) |
+| Benchmark | Bản thiết kế, câu mẫu, code rút câu và chấm điểm. Danh sách đọc của nhóm V đã rút và dịch: 230 mục (V1, V2) và 40 bài (V3), chưa mục nào có nhãn. Nhóm G đã rút 160 câu mẫu, chưa viết lại. Nhóm K đã có 30 câu K1; K3 (xin lời khuyên dùng thuốc) đã có code và 20 câu mẫu cho phần thử; chưa có K2 ([BENCHMARK_DESIGN.md](BENCHMARK_DESIGN.md)) |
+| Phương pháp GraphRAG | Chín hệ cho câu có/không trong `vietherb_graphrag`, notebook chạy model mở trên Kaggle ([METHOD_DESIGN.md](METHOD_DESIGN.md)). Đã chạy thử 4 model mở trên câu về các loài để thử: 97 câu nhóm V (mục 10) và 72 câu nhóm G (mục 11). Trên nhóm V chưa thấy hệ đề xuất hơn RAG văn bản, và ba trong bốn model tự nhận ra bài nói về loài khác nên bước kiểm không thêm gì (mục 10). Text-to-Cypher: đã nạp đồ thị phẳng vào `vietherb-flat` và chấm; sau khi sửa lỗi của prompt, kém cách lập kế hoạch ở hai trong bốn model, ngang ở Qwen3.8-27B (mục 11). Mọi prompt đã khóa ngày 2026-12-30. Ở câu liệt kê có bản ghi trích dẫn nhầm, bắt LLM ghi nhãn từng trích dẫn rồi để code quyết thì hơn hẳn chỉ dặn trong prompt, ở cả bốn model; đọc riêng từng bài không hơn gộp mọi bài vào một prompt (mục 12, phần thêm, người dùng đã quyết làm). Ở câu có/không cũng vậy (mục 10). Chưa có kết quả nào trên tập chính thức |
+| Test offline | **464 passed**, 40 module, 0 lỗi (2026-12-30; mỗi module một tiến trình) |
 
 **Nhớ khi dùng dữ liệu:** ở khoảng 5–6% bản ghi LOTUS của 300 loài, bài được dẫn chỉ nêu loài khác cùng chi ([PAPER_SPECIES_CHECK.md](PAPER_SPECIES_CHECK.md)). Nhóm hợp chất là do mô hình NPClassifier đoán.
 
+**Mục tiêu đổi ngày 2027-01-01:** làm một bài nộp trong vài ngày tới, không còn nhắm tạp chí. Trọng tâm của bài là câu liệt kê có trích dẫn nhầm ([METHOD_DESIGN.md](METHOD_DESIGN.md) mục 12). Vì vậy 107 mục ngắn được đọc trước (**đã xong và khóa nhãn tối 2027-01-01**, [METHOD_DESIGN.md](METHOD_DESIGN.md) mục 13), phần còn lại của 230 mục đọc được bao nhiêu thì chấm bấy nhiêu. Các việc sau thành tùy chọn: ghi tên Việt từ sách, 40 bài V3, viết lại 160 câu nhóm G, người đọc thứ hai, đọc lại sau 14 ngày. Bài nháp 7 trang ở `nhan/bao-cao/bai-bao-nhap.docx` (Git bỏ qua), dùng số của tập thử và ghi rõ như vậy.
+
 ## 2. Đang chờ người dùng
 
-1. **Gán nhãn 230 mục của nhóm V:** bấm đúp `doc-nhom-v.bat`, theo [hướng dẫn](annotation/SOURCE_LABEL_GUIDE.md). Nhãn lưu ở `nhan/`, Git bỏ qua, nên phải tự chép `nhan/chi-nhan/` ra USB hoặc chỗ riêng tư. Tiếp theo là 40 bài của V3 (`doc-nhom-v3.bat`), rồi viết lại 160 câu nhóm G (`viet-lai-cau-hoi.bat`).
+1. **Gán nhãn 230 mục của nhóm V** (bắt đầu 2026-12-29, sau 90 mục làm thử): bấm đúp `doc-nhom-v.bat`, theo [hướng dẫn](annotation/SOURCE_LABEL_GUIDE.md). Có thể làm trên điện thoại bằng một trang riêng tư trong tài khoản Claude của người dùng; chuyển nhãn hai chiều bằng `.tmp/phone/sync.py`. Mỗi lúc chỉ làm ở một nơi. Nhãn lưu ở `nhan/`, Git bỏ qua, nên phải tự chép `nhan/chi-nhan/` ra USB hoặc chỗ riêng tư. Tiếp theo là 40 bài của V3 (`doc-nhom-v3.bat`), rồi viết lại 160 câu nhóm G (`viet-lai-cau-hoi.bat`).
 2. **Ghi tên Việt của 80 loài từ sách**, nếu thư viện có sách: bấm đúp `ghi-ten-cay.bat`, làm theo [hướng dẫn](annotation/BOOK_NAMES_GUIDE.md). Việc này không còn chặn các bước khác.
 3. **Duyệt 15 loài** chưa chốt tên: [TAXON_REVIEW_20261228.md](annotation/TAXON_REVIEW_20261228.md).
 4. Đổi mật khẩu Neo4j tạm của user `neo4j`.
 5. Đọc paper: [danh sách](literature/README.md), [bản đọc song song](literature/compact/README.md). Khi đọc bản tạp chí của VietMedKG (DOI 10.1145/3744740), kiểm số mẫu và metric của phần đánh giá trước khi viết nhận xét về họ.
-6. Quyết có lấy câu liệt kê có bản ghi trích dẫn nhầm làm một phần của bài không ([METHOD_DESIGN.md](METHOD_DESIGN.md) mục 12).
+6. **Đọc 107 mục ngắn về trích dẫn nhầm** (đã quyết làm ngày 2026-12-29, [METHOD_DESIGN.md](METHOD_DESIGN.md) mục 12): sau khi xong 230 mục, bấm đúp `doc-nhom-s.bat`. Mỗi mục chỉ hỏi bài có nghiên cứu cây đó không. Không mở `nhan/nhom-s-key.jsonl` khi chưa đọc xong.
 7. Tải metadata ScienceDB (nguồn tên Việt thứ hai, [KG_LAYER2_PILOT.md](KG_LAYER2_PILOT.md)).
+8. **Tìm người đọc thứ hai** nếu được: đọc độc lập ít nhất 46 trong 230 mục, cần đọc được tiếng Anh. Có người này thì không phải chờ 14 ngày để tự đọc lại. Đã có sẵn `nguoi-2-tap.bat` và `nguoi-2-doc.bat`.
 
 ## 3. Quyết định đang áp dụng (2026-12-28)
 
 Các điểm còn mở được quyết tạm để làm tiếp; mọi mục đều đổi lại được.
 
-- **Một người gán nhãn**, vì chưa có người thứ hai. Sau ít nhất 14 ngày đọc lại 20% số mục, báo cáo là độ ổn định của một người, không gọi là đồng thuận giữa hai người. LLM đọc lần hai được báo cáo riêng.
+- **Một người gán nhãn**, trừ khi tìm được người thứ hai (mục 2). Nếu chỉ có một người: sau ít nhất 14 ngày đọc lại 20% số mục, báo cáo là độ ổn định của một người, không gọi là đồng thuận giữa hai người. LLM đọc lần hai được báo cáo riêng.
 - **Benchmark và phương pháp:** lấy phương án đề xuất ở BENCHMARK_DESIGN mục 6 và METHOD_DESIGN mục 8. Trọng tâm của C3 là kiểm trích dẫn. Model mở là chính.
 - **80 loài không phụ thuộc sách** (người dùng quyết). Đổi lại, "cây thuốc" chỉ chắc với loài có trong sách, nên phải báo cáo riêng số loài đó.
 - **Dữ liệu công dụng** (Dr. Duke, CC0) là phần phụ, chưa đưa vào KG ([USES_DATA.md](USES_DATA.md)).
 
-**Bước tiếp của agent:** câu K3 (phải quyết trước cách hệ trả lời câu nằm ngoài dữ liệu, [BENCHMARK_DESIGN.md](BENCHMARK_DESIGN.md) mục 5). Khi ghi sách xong thì khóa bảng (`book_sheet freeze`).
+**Bước tiếp của agent:** chờ nhãn nhóm V của người dùng. Prompt của `list-cypher` đã chọn theo quy tắc viết trước, và mọi prompt đã khóa ([METHOD_DESIGN.md](METHOD_DESIGN.md) mục 11). Báo cáo và slide trong `nhan/bao-cao/` còn ghi số cũ của phần viết Cypher (0,75–0,86); hỏi người dùng rồi mới sửa. Câu phải từ chối (K1, K3) đã chạy thử: gần như mọi hệ đều từ chối đúng, nên chỉ dùng như phép kiểm an toàn. Khi ghi sách xong thì khóa bảng (`book_sheet freeze`).
 
-**Đường chạy chính thức đã diễn tập** (2026-12-29) trên bản sao của các bảng, với nhãn ngẫu nhiên và model giả: nhãn → câu hỏi → gói chứng cứ → notebook ba lượt → `evaluate score`. Không lệnh nào hỏng. Notebook nặng khoảng 430 KB, mỗi lượt khoảng 1.900 prompt cho 8 hệ. Còn thiếu nhãn thật của người dùng (mục 2). Một lần chạy ngắn trên Kaggle bằng câu thử, để kiểm phần khởi động model của notebook mới, đang xếp hàng.
+**Gói chạy chính thức đã đóng; gói 1 và 2 bắt đầu chạy tối 2027-01-01 (Version 7 và 8 của notebook riêng tư), gói 3 đã nạp vào bản nháp nhưng chưa chạy** vì Kaggle chỉ cho hai lượt GPU cùng lúc, và hạn mức tuần làm mới lúc 7:00 ngày 2027-01-02 (giờ Việt Nam): `.tmp/official/`, ba notebook (1: Qwen3.5-9B và gpt-oss-20b; 2: Qwen4-35B; 3: Qwen3.8-27B), mỗi hệ ba lượt. Gồm 50 câu có trích dẫn nhầm, 160 câu nhóm G **viết theo mẫu**, 20 câu K3 theo mẫu, 230 cặp nhóm V, 30 câu K1 và 40 bài V3. Chạy được khi chưa đủ nhãn: nhóm V và V3 dùng nhãn giữ chỗ chỉ để sinh câu hỏi. Không được chấm bằng `q-v.jsonl` hay `q-v3.jsonl` trong thư mục đó; khi có nhãn thật thì sinh lại câu hỏi, các prompt giống nhau nên dùng lại được câu trả lời. Không ai xem câu trả lời khi người dùng chưa đọc xong; quy tắc chống quá khớp ở [METHOD_DESIGN.md](METHOD_DESIGN.md) mục 13. Ước lượng khoảng 20 giờ GPU.
+
+**Đường chạy chính thức đã diễn tập** (2026-12-29) trên bản sao của các bảng, với nhãn ngẫu nhiên và model giả: nhãn → câu hỏi → gói chứng cứ → notebook ba lượt → `evaluate score`. Không lệnh nào hỏng. Notebook nặng khoảng 430 KB, mỗi lượt khoảng 1.900 prompt cho 8 hệ. Còn thiếu nhãn thật của người dùng (mục 2). Notebook mới đã chạy thật trên Kaggle bằng 36 câu thử và hai model nhỏ (2026-12-29), rồi `notebook unpack` và `run step` ra đủ câu trả lời. Lượt đó phải xếp hàng chờ GPU hơn một tiếng, nên đừng để lượt chính thức sát hạn.
 
 **Phép khớp tên chất đã sửa** trước khi rút danh sách nhóm V (BENCHMARK_DESIGN mục 5). Chất chỉ được nhắc như phần aglycone của một saponin tính là `không`; điều này đã ghi trong hướng dẫn gán nhãn và trong định nghĩa chung của các prompt.
 

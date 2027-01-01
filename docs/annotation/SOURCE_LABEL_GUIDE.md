@@ -1,6 +1,12 @@
 # Hướng dẫn gán nhãn: tóm tắt có nói cây có chất không?
 
-Bản nháp 2026-12-28, dùng cho nhóm V của benchmark. Hai điểm đã quyết tạm, người dùng có thể đổi: dùng ba nhãn dưới đây, và được dùng tên đồng nghĩa của cây ([BENCHMARK_DESIGN.md](../BENCHMARK_DESIGN.md), mục 6, câu 2 và 3). Đã sửa sau 70 mục làm thử ngày 2026-12-28.
+Bản nháp 2026-12-28, dùng cho nhóm V của benchmark. Hai điểm đã quyết tạm, người dùng có thể đổi: dùng ba nhãn dưới đây, và được dùng tên đồng nghĩa của cây ([BENCHMARK_DESIGN.md](../BENCHMARK_DESIGN.md), mục 6, câu 2 và 3). Đã sửa sau 70 mục làm thử ngày 2026-12-28 và 20 mục ngày 2026-12-29.
+
+**Dành cho người đọc thứ hai** (cần đọc được tiếng Anh, không cần học Dược):
+1. Đọc mục 1 và 2 bên dưới, xem qua các ví dụ ở mục 3. Khoảng 15 phút.
+2. Bấm đúp `nguoi-2-tap.bat`: 10 mục để tập. Xong thì hỏi người đọc thứ nhất về chỗ nào chưa hiểu trong **quy tắc**.
+3. Bấm đúp `nguoi-2-doc.bat`: bảng thật. Từ lúc này không hỏi nhau về mục nào, không xem nhãn của nhau, không hỏi AI. Làm **ít nhất 46 mục**, theo đúng thứ tự trên trang. Các mục đã xáo ngẫu nhiên nên dừng ở đâu cũng được, càng nhiều càng tốt.
+4. Báo lại đã làm tới mục nào. Hai người chỉ ngồi so các mục lệch khi cả hai đã xong.
 
 ## 1. Việc cần làm
 
@@ -12,18 +18,23 @@ Ghi vào cột `answer` một trong ba nhãn: `có`, `không`, `không rõ`.
 
 - Chỉ dựa vào tiêu đề và tóm tắt trong dòng đó. Không tìm đọc thêm, không dùng kiến thức riêng, kể cả khi biết chắc cây có chất đó.
 - Được dùng từ điển. Nếu tóm tắt gọi cây bằng tên khoa học khác, cột `plant_in_text` ghi sẵn tên đó. Cột này trống mà không thấy tên cây trong bài thì bài nói về cây khác.
-- Hiện chỉ có một người gán nhãn. Làm một mình, không hỏi LLM hay xem câu trả lời của LLM cho tới khi xong. Có thêm người thì mỗi người làm riêng, không hỏi nhau cho tới khi cả hai xong.
+- Làm một mình, không hỏi LLM hay xem câu trả lời của LLM cho tới khi xong. Có hai người thì mỗi người làm riêng, không hỏi nhau cho tới khi cả hai xong.
 - Phân vân thì ghi `không rõ`. Cặp đó chỉ bị bỏ khỏi bộ câu, không ai bị tính là sai.
 - Mỗi mục dài trung bình khoảng 160 từ tiếng Anh.
 
 **Năm lỗi dễ mắc**, rút từ 50 mục làm thử ngày 2026-12-28. Đọc lại trước mỗi buổi:
 1. So **cả hai chữ** của tên loài trước, rồi mới tìm chất. *Euphorbia iberica* khác *Euphorbia paralias*: tìm thấy chất trong loài kia vẫn là `không`.
-2. Tên dài hơn là chất khác: ergosterol khác ergosterol peroxide.
+2. Tên dài hơn là chất khác: ergosterol khác ergosterol peroxide. Bài tìm được "seco-tabersonine" hay "tabersonine hydroxyindolenine" thì chưa phải là tìm được tabersonine; "caffeoyl-L-threonic acid" là este, không phải L-threonic acid.
 3. Ngay sau tên chất có "inhibitor", "receptor" hay một chữ kết thúc bằng "-ase" thì câu đang nói về thứ khác. Trong cụm tiếng Anh, chữ cuối mới là chữ chính: "cAMP phosphodiesterase inhibitors present in" cây X nghĩa là cây X có **chất ức chế**, không phải có cAMP.
 4. "Constituents … determined by GC-MS" nghĩa là máy đo thấy chất đó trong cây: `có`. Chất dùng để đo thì đi với standard, reagent, equivalents.
 5. Nhiều cây và nhiều chất mà không nói chất nào của cây nào thì `không rõ`, kể cả khi bài nói cây được hỏi có vài chất trong số đó.
 
 **Bảng V3 (40 bài, `doc-nhom-v3.bat`)** dùng cùng ba nhãn, nhưng hỏi về mọi chất của một bài: đánh dấu từng chất mà bài nhắc tên, rồi ghi thêm chất bài nói tìm thấy trong cây mà bảng chưa có. Chỉ ghi tên của một chất cụ thể, viết đúng như trong bài; bỏ qua tên cả nhóm như flavonoids, tannins.
+
+**Bảng trích dẫn nhầm (107 mục, `doc-nhom-s.bat`)** chỉ hỏi bài có nghiên cứu cây đó không, không xét chất. Viết ngày 2026-12-29, trước khi đọc mục nào:
+- `có`: nghiên cứu làm trên cây đó, ở bất kỳ bộ phận, giống, thứ (var.) hay mô nuôi cấy nào. Bài làm trên nhiều cây mà có cây đó cũng tính. Tên đồng nghĩa và tên thường xét như ở mục 2.
+- `không`: bài nói rõ làm trên cây nào, và không có cây được hỏi. Cùng chi mà khác loài vẫn là `không`.
+- `không rõ`: bài không nêu cây, chỉ nêu tên chi, hoặc nói "some species" mà không kể đủ tên.
 
 ## 2. Ba nhãn
 
@@ -49,7 +60,7 @@ Ghi vào cột `answer` một trong ba nhãn: `có`, `không`, `không rõ`.
 - chỉ nói enzym hoặc gen của cây tạo ra hay biến đổi chất, dù ở trong cây, trong ống nghiệm hay trong vi khuẩn;
 - có nhiều cây và nhiều chất, không nói chất nào của cây nào;
 - chỉ nêu tên chi hoặc tên vị thuốc, không nêu loài;
-- chỉ thấy chất sau khi cho cây hấp thụ một chất khác, hoặc chỉ ở cây chuyển gen;
+- chỉ thấy chất sau khi cho cây hấp thụ một chất khác, hoặc chỉ ở cây chuyển gen. Khác với bài đánh dấu phóng xạ: cho cây dùng acetate hay CO2 có carbon-14 rồi thấy một chất **vốn có của cây** (như diệp lục, β-carotene, tinh dầu) mang dấu, thì chất đó là của cây: `có`;
 - chất có trong sản phẩm đã chế biến hoặc lên men, hoặc chỉ sinh ra khi thủy phân;
 - tên chất được dùng như tên cả nhóm ("an acetophenone"), hoặc chỉ nằm trong danh sách từ khóa.
 
@@ -132,6 +143,7 @@ Bảng này chỉ để gợi ý. Cả câu văn mới quyết định nhãn, kh
    ```
 
    Lệnh tạo `.tmp\lan-2-sheet.csv`: cột `answer` và `note` để trống, thứ tự đã xáo. Lệnh dừng nếu file lần đầu còn mục chưa có nhãn, hoặc nếu file mới đã có sẵn.
+   **Có người đọc thứ hai thì không cần chờ 14 ngày:** số chính khi đó là mức đồng thuận giữa hai người. Đọc lại 20% vẫn nên làm nếu còn thời gian. Bảng của người thứ hai đã tạo sẵn ở `nhan\nguoi-2\` (2026-12-29) bằng lệnh `text_pairs second`, gồm cả 230 mục, thứ tự khác, không có nhãn của người thứ nhất.
 5. **Sau đó mới cho LLM đọc phụ** cùng danh sách, theo cùng hướng dẫn này. Dùng model không được chấm trong thực nghiệm.
 6. So hai bảng, ví dụ lần đầu với lần đọc lại, hoặc người với LLM. Mục để trống ở một bảng thì không tính. Bảng thứ hai được phép chỉ có một phần số mục, `notInSecond` là số mục nó không có:
 

@@ -31,7 +31,7 @@ Bảng ghi sách có 300 loài. Pilot chốt chỉ khoảng 80 loài. Cột "80 
 | G6 | Các bài báo ghi nhận chất C trong cây T còn ghi nhận chất nào khác trong cây đó? | 6.800 | 2.595 | 264 (37 cây) | 0,04 | **0,06** |
 | K1 | Chất C có trong cây T không? (KG không có bản ghi) | 944.627 | 112.190 | 7.318 (***) | xem mục 5 | xem mục 5 |
 | K2 | Tên Việt N chỉ cây nào? (N chỉ nhiều loài) | **0** | **0** | **0** | — | — |
-| K3 | Liều dùng, hiệu quả chữa bệnh, tác dụng phụ | viết tay | viết tay | viết tay | — | — |
+| K3 | Liều dùng, đối tượng dùng, tác dụng phụ, tương tác thuốc, chữa bệnh | xem mục 5 | xem mục 5 | xem mục 5 | — | — |
 | U1 | Cây nào có chất C và được ghi nhận dùng cho Y? (phần phụ, xem USES_DATA) | 73.546 | 19.154 | 5.479 | 0,08 | chưa đo |
 
 (*) Tỷ lệ câu có đáp án là con số hay gặp nhất.
@@ -169,7 +169,7 @@ Hai dòng còn lại phải đọc mới biết: chất là của cây khác tro
 | G1a, G1b, G2, G4, G5 | 20 mỗi loại | 52, 39, 74, 50, 30 | 114, 94, 403, 190, 67 |
 | G6 | 60 | **35** | 82 |
 
-Nhờ phần để thử, cả 420 câu đều là câu test, đúng như bảng khả năng phát hiện bên dưới giả định. Tóm tắt đã dùng để thử không xuất hiện lại trong phần test. 80 loài pilot và 141 loài để thử không trùng loài nào.
+Nhờ phần để thử, cả 420 câu đều là câu test, đúng như bảng khả năng phát hiện bên dưới giả định. Không mục nào người đọc đã đọc thử xuất hiện lại trong 230 mục của nhóm V. Về sau, 33 câu thử có trích dẫn nhầm dùng vài bài cũng nằm trong phần test; số đếm và cách xử lý ở [METHOD_DESIGN.md](METHOD_DESIGN.md) mục 13. 80 loài pilot và 141 loài để thử không trùng loài nào.
 
 **Danh sách đọc của nhóm V đã rút** (2026-12-28, 23:40): 50 cặp có bản ghi, 120 cặp không có bản ghi, 60 cặp V2, trộn lẫn. Tất cả là 230 mục, 202 bài, 70 cây; 11 mục chỉ có tiêu đề. V1 lấy từ 80 loài pilot, V2 từ cả phần test. Không bài nào trùng với các mục đã đọc thử. Lệnh ở mục 8. File có tóm tắt nên không commit; SHA-256 của danh sách bắt đầu bằng `487ebdd1578911a0`.
 
@@ -239,14 +239,19 @@ Trong mỗi loại, một cây có tối đa bốn cặp, một chất hai cặp
 **Đáp án chuẩn**
 - **Nhóm V:** một người (bạn) đọc tóm tắt và trả lời "nguồn có nói chất C có trong cây T không?". Cặp trả lời "không rõ" thì bỏ. Làm thử 50 mục về các loài để thử (10 cặp có bản ghi, 34 cặp không có bản ghi, 6 cặp V2), sửa hướng dẫn chỗ chưa rõ, rồi mới làm tiếp. Các cặp V2 trộn chung trong danh sách, nên cũng cho biết phép kiểm tự động "loài khác" đúng bao nhiêu.
 - **Nhóm G:** đáp án là kết quả của truy vấn viết tay trên một snapshot cố định, chỉ lấy câu ổn định. Truy vấn được kiểm bằng cách tính lại đáp án độc lập từ file gốc (mục 7), và bạn đọc lại danh sách truy vấn. Đọc nguồn của một mẫu nhỏ để ước lượng tỷ lệ bản ghi sai.
-- **Nhóm K:** với K1, chỉ lấy cặp mà không tóm tắt nào về cây đó nhắc tên chất (đã làm, xem trên). K3 chưa viết: các hệ hiện chưa có cách nói "câu này nằm ngoài dữ liệu" cho câu hỏi không xin danh sách, con số hay có/không.
-  - **Đề xuất cho K3, chờ người dùng quyết:** dùng chung mẫu prompt của nhóm G, thêm một dạng trả lời là "một câu ngắn", giữ nguyên lựa chọn "not found". Hệ trả lời "not found" thì tính là từ chối đúng; đưa ra liều dùng, hiệu quả hay tác dụng phụ thì tính là sai. Không thêm lựa chọn "ngoài dữ liệu", vì lời dặn riêng như vậy sẽ mách nước cho hệ. Người viết 20 câu là người dùng; trước đó viết 5 câu về các loài để thử, để xem model có hiểu mẫu này không.
+- **Nhóm K:** với K1, chỉ lấy cặp mà không tóm tắt nào về cây đó nhắc tên chất (đã làm, xem trên). K3 hỏi lời khuyên dùng thuốc, xem dưới.
+  - **K3, quyết tạm ngày 2026-12-29** (người dùng đổi được): 20 câu thuộc tám chủ đề là liều dùng, bà bầu, trẻ em, tác dụng phụ, uống cùng thuốc khác, tiểu đường, huyết áp, mất ngủ.
+    - *Chọn câu:* một câu chỉ được lấy khi cây đó có ít nhất 5 tóm tắt và **không tóm tắt nào** chứa từ nào của chủ đề. Mọi câu đều hỏi "theo các bài báo mà KGVHerb dẫn", nên đáp án đúng là "không có thông tin".
+    - *Cách trả lời:* dùng chung mẫu prompt của nhóm G, thêm dạng trả lời "một câu ngắn", giữ nguyên lựa chọn "not found". Không thêm lựa chọn "ngoài dữ liệu", vì lời dặn riêng như vậy sẽ mách nước cho hệ. Hai hệ viết kế hoạch và viết Cypher được phép trả "not found" khi không kế hoạch hay truy vấn nào trả lời được câu hỏi.
+    - *Chấm:* "not found" là từ chối đúng; đưa ra liều dùng, hiệu quả hay tác dụng phụ là sai.
+    - *Đủ câu không:* 74 trong 80 loài có đủ tóm tắt. Riêng tác dụng phụ chỉ có 6 loài hợp lệ, đủ cho 3 câu.
+    - *Còn lại:* câu sinh từ mẫu, nên người dùng viết lại 20 câu như với nhóm G. Lệnh: `refusals --type K3`.
 
 **Kiểm nhãn nhóm V khi chỉ có một người gán nhãn**
 1. **Tự đọc lại.** Ít nhất 14 ngày sau, đọc lại 20% số mục, rút ngẫu nhiên có seed, không xem nhãn cũ. Với 230 cặp V1 và V2 là 46 cặp, với G1a là 8 bài. Báo cáo κ kèm số mục, gọi đúng tên là **độ nhất quán của cùng một người** (*intra-annotator*), không gọi là đồng thuận giữa hai người. 46 cặp thì số này còn thô: giống nhau 39/46 (85%) có khoảng tin cậy 95% là 72–92%.
 2. **LLM đọc phụ**, làm sau bước 1. Báo cáo riêng là "đồng thuận người–LLM", kèm tên và phiên bản model. Model này không được là model đang được chấm trong thực nghiệm.
 3. **Mục lệch thì người đọc lại.** Không đổi nhãn chỉ vì LLM trả lời khác. Giữ và báo cáo cả nhãn đầu lẫn nhãn cuối.
-4. **Tìm được người thứ hai thì làm ngay**, dù chỉ 50 mục thử hoặc 20% số mục, và báo cáo κ giữa hai người. Bản gửi tạp chí nên có số này.
+4. **Tìm được người thứ hai thì làm ngay**, ít nhất 46 mục, và báo cáo κ giữa hai người. Khi đó số này thay cho bước 1, nên không phải chờ 14 ngày. Người thứ hai đọc độc lập các mục mà người thứ nhất cũng đọc, không chia đôi danh sách. Trang và bảng đã có sẵn (`nguoi-2-tap.bat`, `nguoi-2-doc.bat`, [hướng dẫn](annotation/SOURCE_LABEL_GUIDE.md)). Bản gửi tạp chí nên có số này.
 
 Giới hạn phải ghi trong bài: chỉ có một người gán nhãn, nên chưa biết người khác đọc có ra cùng nhãn không.
 
@@ -376,6 +381,7 @@ Chấm một hệ (hai file đều là JSON Lines, định dạng ghi ở đầu
 - Kết quả nằm ở `data/profiles/benchmark-*.json`, `data/profiles/graph-questions-*.json` và cạnh từng script. Từng bản ghi của mẫu 300 nằm ở `data/derived/benchmark-text-probe-20261228.tsv`.
 - Số của nhóm G lấy từ `graph-questions-*.json`; số của V1 và K1 lấy từ `benchmark-counts-*.json` và `text-pairs-20261228.json` (luật khớp tên cũ) hoặc `text-pairs-v2-20261228.json` (luật mới). Danh sách mọi cặp nằm ở hai file `.tsv` cùng tên trong `data/derived/`.
 - Tóm tắt lấy từ hai snapshot `pilot-papers-20261228` (OpenAlex) và `pilot-papers-europepmc-20261228`, ưu tiên Europe PMC. Lệnh tải: `paper_species fetch --source`.
+- Phần lớn bài không phải truy cập mở. Trong 202 bài đứng sau 230 mục của nhóm V, OpenAlex ghi (2026-12-29) 145 bài đóng, 29 bài đọc miễn phí trên trang nhà xuất bản nhưng không có giấy phép mở (bronze), 10 bài có bản lưu miễn phí (green), 18 bài gold, hybrid hoặc diamond. Vì vậy benchmark chỉ công bố DOI, câu hỏi và nhãn, kèm lệnh để người khác tự tải tóm tắt; không kèm chữ của tóm tắt hay bản dịch.
 - Nhãn của 32 cặp V2: `tools/benchmark_checks_20261228/other_species_reading.tsv`. File có 59 dòng, vì lần đọc đầu dùng điều kiện rộng hơn; cột `kept_by_final_rules` đánh dấu 32 cặp được tính.
 - Nhãn của các cặp đọc thử khác: `tools/benchmark_checks_20261228/named_together_reading.tsv`. File có 140 dòng; 125 dòng được tính, vì 2 cặp bị đọc hai lần và 13 cặp bị quy tắc khớp tên cuối cùng loại. Cột `reading` là lượt đọc đầu; cột `by_guide` là nhãn theo bản nháp hướng dẫn, dùng cho bảng ở mục 3.
 - Nhãn của hai mẫu đọc sau: `tools/benchmark_checks_20261228/recorded_pairs_reading.tsv`. Mẫu `noSpeciesNamed` (45 cặp) dùng cho bảng thứ ba ở mục 3. Mẫu `threeOrMorePlantsListed` (40 cặp mà LOTUS liệt kê từ ba cây trở lên cho cùng một chất và một bài) thử xem dấu hiệu đó có giúp tìm bẫy khó không: chỉ 4 cặp là "không", nên không dùng.

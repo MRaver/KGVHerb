@@ -8,7 +8,7 @@ from test_graph_questions import Q1, RUTIN, ontology, small_plan
 from vietherb_benchmark import evaluate as ev
 from vietherb_benchmark import graph_questions as gq
 from vietherb_benchmark.bm25 import Bm25
-from vietherb_graphrag import lists, lookup
+from vietherb_graphrag import cypher, lists, lookup
 
 TEXTS = {'10.1016/a': ('Rutin', 'From Croton tiglium.'), '10.1016/b': ('Rutin and Croton', 'No plant.'),
          '10.1016/c': ('Croton tiglium', 'Seeds.')}
@@ -99,6 +99,8 @@ class ReplyTests(unittest.TestCase):
                 ('{"answer": "7"}', 'number', {'answer': None, 'unreadable': True}),
                 ('{"answer": "rutin"}', 'compounds', {'answer': None, 'unreadable': True}),
                 ('{"answer": [1]}', 'compounds', {'answer': None, 'unreadable': True}),
+                ('{"answer": " Two grams. "}', 'text', {'answer': 'Two grams.'}), ('{"answer": "not found"}', 'text', {'answer': None}),
+                ('{"answer": " "}', 'text', {'answer': None, 'unreadable': True}),
                 ('rutin', 'compounds', {'answer': None, 'unreadable': True})):
             self.assertEqual(lists.conclude(output, kind, texts), expected, output)
 
@@ -110,6 +112,26 @@ class ReplyTests(unittest.TestCase):
         self.assertEqual([name for name, prompt in shown.items() if 'From Croton.' in prompt], ['list-text'])
         self.assertIn('"texts": [numbers', shown['list-text'])
         self.assertNotIn('"texts"', shown['list-closed'])
+
+    def test_a_question_that_the_graph_cannot_answer(self):
+        def said(system, output):
+            run = lists.SYSTEMS[system]({'question': 'Uống bao nhiêu gam?', 'asksFor': 'text', 'texts': []})
+            next(run)
+            with self.assertRaises(StopIteration) as stop:
+                run.send([output])
+            return stop.exception.value
+        silent = {'answer': None}
+        for output in ('{"steps": [], "answer": "not found"}', 'No plan fits.\n```json\n{"steps": [], "answer": "not found"}\n```',
+                       '{"steps": [{"find": "plants", "plant": "Zea mays"}], "answer": "not found"}'):
+            self.assertEqual(said('list-graph', output), silent, output)
+        self.assertTrue(said('list-graph', 'not found')['unreadable'])
+        for output in ('not found', '```\nnot found\n```', 'The graph holds no doses: Not found.'):
+            self.assertEqual(said('list-cypher', output), silent, output)
+        query = 'MATCH (p:Plant) RETURN p.name'
+        self.assertEqual(said('list-cypher', f'```cypher\n{query}\n```\nIf empty: not found'), {'answer': None, 'query': query})
+        # nothing is left to carry out
+        self.assertEqual(lookup.Lookup.finish(None, silent), silent)
+        self.assertEqual(cypher.finish(silent, None, None), silent)
 
 
 class PackTests(unittest.TestCase):
