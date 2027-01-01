@@ -105,6 +105,8 @@ Không phải ca nào trong 389 cặp cũng sai: *Lycopersicon esculentum* vẫn
 
 **Đã rút lúc 00:42 ngày 2027-01-02:** 100 cặp, trong đó 3 cặp đã đọc ở nhóm S, còn 97 mục phải đọc (96 bài, 76 cây, 28 mục chỉ có tiêu đề). SHA-256 của file ghi loại từng cặp bắt đầu bằng `23a501bf80074f8f`. Bảng đọc và bản dịch nằm ở `nhan/`, không commit. Bản dịch do Claude viết, dịch sát phần nói về cây và dịch gọn phần công thức hóa học.
 
+**Đã đọc xong và khóa nhãn lúc 01:21 ngày 2027-01-02, trước khi chấm:** 97 mục, 56 `có`, 41 `không`, 0 `không rõ`. SHA-256 của bảng nhãn bắt đầu bằng `aecdcb2b240f0a34`. Cách rút và cách tính ở trên nằm trong commit `70e0726` (00:46, trên máy); commit này chưa được đẩy lên GitHub trước khi đọc, nên mốc 00:46 chỉ dựa vào đồng hồ của máy.
+
 **Đọc.** Quy tắc giống hệt bảng trích dẫn nhầm trong [SOURCE_LABEL_GUIDE.md](annotation/SOURCE_LABEL_GUIDE.md). Người đọc xem tiêu đề và tóm tắt, không xem toàn văn.
 
 **Tính, và sẽ báo cáo đủ dù kết quả ra sao:**
