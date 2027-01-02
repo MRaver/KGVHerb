@@ -28,7 +28,7 @@ from pathlib import Path
 from .run import SYSTEMS, read_lines, write_lines
 
 HERE = Path(__file__).resolve().parent
-CODE = ('systems', 'lists', 'cited', 'run', 'ask')      # these need only the standard library
+CODE = ('systems', 'lists', 'cited', 'rivals', 'run', 'ask')      # these need only the standard library
 HUB = 'https://huggingface.co/{}/resolve/{}/{}'
 MODELS = {      # name: repository, revision, {file: SHA-256}, settings of a request
     'Qwen3.5-9B Q8_0, no thinking': (

@@ -594,6 +594,23 @@ Khi bỏ 12 mục cùng chi với cây của tập thử (còn 41 mục nhầm v
 - **`cited-listed` so với `cited-read`** (chỉ để tham khảo): 0, −2,7 và +1,7 điểm, p từ 0,24 trở lên; khi bỏ 12 mục: 0, −3,5 và +2,5, p từ 0,12 trở lên. Ghi nhãn gộp cần 49 lượt gọi, đọc riêng cần 160.
 - **Phép so tên vẫn là mốc rất mạnh:** 45/47 và 58/60, không cần LLM. Câu được chọn bằng chính phép này, nên không được viết rằng LLM hơn code ở đây. Điểm khác duy nhất là LLM không bỏ nhầm mục đúng nào.
 
+### Lượt bổ sung: Qwen3.8-27B, file nhỏ hơn, trên Colab
+
+Gói 3 chưa có GPU, nên 50 câu này được chạy riêng với file UD-Q3_K_XL (12,2 GiB) của cùng model trên một T4 của Google Colab. Quy tắc viết lúc 21:30 ngày 2027-01-02, trước khi chạy: báo cáo dù tốt hay xấu, chỉ chấm lượt đủ, **không tính là model thứ tư của kế hoạch** (ô đó vẫn là p = 1), và nếu gói 3 chạy xong thì báo cáo cả hai. Prompt, thiết lập và dữ liệu giống gói 3; khác ở file model, số prompt chạy cùng lúc (2 thay vì 4) và chỉ gồm bốn hệ của nhóm này. Ba lượt đủ, 309 prompt mỗi lượt, trùng với prompt của các gói trên; 255 câu trả lời trùng từng chữ ở cả ba lượt; hai câu trả lời của `cited-joint` bị cắt vì quá dài, tính là không đọc được. SHA-256 của `replies.json` bắt đầu bằng `921d58e34e580235`, ghi lại trước khi chấm.
+
+Mỗi ô: số mục trích dẫn nhầm bị loại · số mục đúng được giữ, ở lượt 1 / 2 / 3.
+
+| Hệ | Đủ mục (47 nhầm, 60 đúng) | Bỏ 12 mục (41 nhầm, 54 đúng) |
+|---|---|---|
+| `cited-plain` | 0 / 0 / 0 · 56 / 56 / 56 | 0 / 0 / 0 · 51 / 51 / 51 |
+| `cited-joint` | 21 / 19 / 20 · 55 / 54 / 54 | 15 / 15 / 15 · 50 / 49 / 49 |
+| `cited-read` | 42 / 42 / 42 · 60 / 60 / 60 | 36 / 36 / 36 · 54 / 54 / 54 |
+| `cited-listed` | 43 / 43 / 43 · 60 / 60 / 60 | 37 / 37 / 37 · 54 / 54 / 54 |
+
+- **Cùng hướng với ba model kia.** `cited-listed` hơn `cited-joint` 25,6 điểm phần trăm (17,5–33,4), khi bỏ 12 mục là 28,3 (19,6–36,5); p = 0,0001 chưa hiệu chỉnh.
+- **Khoảng cách nhỏ hơn mức 32–40 điểm của ba model kia**, vì model này khi chỉ được dặn đã loại 19–21 mục, nhiều hơn ba model kia (6–18).
+- Cả bốn mục mà `cited-listed` để sót đều nằm trong 10 mục đã nêu ở cuối mục này, gồm cả mục người đọc gán nhầm.
+
 ### Câu có/không (215 câu có nhãn rõ, 30 câu K1)
 
 Mỗi ô: tỷ lệ đúng trên 157 câu V1 · số câu V2 trả lời đúng (trên 55 câu người đọc gán "không"), ở lượt 1 / 2 / 3.
@@ -674,5 +691,10 @@ Hướng của các kết luận chính giống tập thử (mục 10, 11, 12). 
 
 - 40 câu V3 đã chạy nhưng chưa có nhãn, nên không có điểm.
 - Một người gán nhãn, chỉ dựa trên tiêu đề và tóm tắt, không có chuyên gia Dược.
-- **Nhãn của người đọc có thể có lỗi.** Ở câu có/không, 16 mục bị cả ba model chọn khác người đọc. Agent đọc lại 16 mục này sau khi chấm và thấy khoảng 10 mục có vẻ là người đọc nhầm, trong đó một mục đã biết từ mục 13; người đọc chưa xác nhận. Nhãn và điểm giữ nguyên. Cũng không được tính lại điểm theo lần đọc lại này: nó chỉ xét các mục mà model chọn khác, nên sẽ thiên vị model.
+- **Nhãn của người đọc có lỗi.** Có 20 mục bị cả ba model chọn khác người đọc (16 câu có/không, 4 cặp cây – bài). Ngày 2027-01-02, sau khi chấm, người đọc xem lại cả 20 mục trên trang có hiện câu trả lời của model và có gợi ý của agent: 12 mục nhận là đọc nhầm (11 câu có/không, 1 cặp cây – bài), 7 mục bài viết mơ hồ, 1 mục model sai. Hai mục trong số này được xếp lại sau khi agent chỉ ra câu liên quan trong bài. Nhãn và điểm giữ nguyên. Không được tính lại điểm theo lần xem lại này: nó chỉ xét các mục mà model chọn khác, nên sẽ thiên vị model, và cũng không cho biết tỷ lệ nhầm của cả bộ nhãn.
+- **Các mục mà chỉ một hoặc hai model chọn khác người đọc:** 38 mục, người đọc xem lại 35 (2027-01-03): 26 mục xếp là model sai (gồm cả 6 cặp cây – bài), 5 mơ hồ, 3 đọc nhầm, 1 chưa kết luận; 4 mục trong số này được xếp lại sau khi agent chỉ ra câu liên quan trong bài. Agent đối chiếu 32 câu có/không với hướng dẫn và thấy hai loại không phải lỗi đọc của model:
+  - 6 câu mà cây chỉ có este, glycoside hoặc dẫn xuất khác của chất: hướng dẫn ghi "không", nhãn là "có". Sáu nhãn này nằm ngoài bảy mục đã biết ở mục 13, tìm thấy sau khi chấm, nên chỉ ghi lại, không chấm lại.
+  - 3 câu mà Qwen3.5-9B chọn đúng như nhãn nhưng `proposed-listed` không nhận: 2 câu hỏng JSON vì câu trích chứa dấu ngoặc kép, 1 câu trích bị ghép nên không khớp nguyên văn. Cách tính giữ như đã chốt (không đọc được là sai).
+- **Trong 7 cặp cây – bài có nhãn "không rõ"** (không tính điểm), người đọc xem lại 6: 5 đọc nhầm (1 mục xếp lại theo gợi ý của agent), 1 mơ hồ. Không đưa vào điểm.
+- **`cited-listed` bỏ sót gì:** 37 trong 47 mục nhầm bị loại ở mọi lượt của cả ba model. 10 mục bị sót ít nhất một lần: 5 mục model trả lời "không rõ" nên luật giữ lại (gpt-oss-20b ở cả 5), 4 mục model cho là bài có nghiên cứu cây được hỏi, và 1 mục là do người đọc gán nhầm, cũng là mục duy nhất Qwen3.5-9B để sót.
 - Câu có trích dẫn nhầm được chọn bằng phép so tên. Trong mẫu ngẫu nhiên ([PAPER_SPECIES_CHECK.md](PAPER_SPECIES_CHECK.md) mục 7), 4 trong 60 cặp mà phép so tên cho là đúng loài bị người đọc đánh giá là về cây khác; tập này không đo LLM làm được gì với loại đó.

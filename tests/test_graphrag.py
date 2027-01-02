@@ -362,7 +362,7 @@ class NotebookTests(unittest.TestCase):
         self.assertEqual(made['packs']['list.jsonl'], hashlib.sha256((self.tmp / 'list.jsonl').read_bytes()).hexdigest())
         self.assertEqual((made['systems'], made['runs']), ({'yes.jsonl': ['joint', 'names-only'], 'list.jsonl': ['list-text']}, 2))
         self.assertRegex(made['commit'], r'^[0-9a-f]{40}$')
-        self.assertEqual(sorted(made['code']), ['ask.py', 'cited.py', 'lists.py', 'run.py', 'systems.py'])
+        self.assertEqual(sorted(made['code']), ['ask.py', 'cited.py', 'lists.py', 'rivals.py', 'run.py', 'systems.py'])
 
     def test_wrong_input_is_refused(self):
         with self.assertRaisesRegex(ValueError, 'No such systems'):

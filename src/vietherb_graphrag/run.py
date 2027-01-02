@@ -17,10 +17,10 @@ import argparse
 import json
 from pathlib import Path
 
-from . import cited, lists, systems
+from . import cited, lists, rivals, systems
 from .systems import drive, key
 
-SYSTEMS = systems.SYSTEMS | lists.SYSTEMS | cited.SYSTEMS       # each kind has packs of its own
+SYSTEMS = systems.SYSTEMS | lists.SYSTEMS | cited.SYSTEMS | rivals.SYSTEMS      # each kind has packs of its own
 
 
 def read_lines(path):
