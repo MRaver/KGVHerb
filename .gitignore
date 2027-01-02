@@ -11,6 +11,9 @@ venv/
 # redistribution from this repo). Manifests in data/manifests/ ARE committed.
 data/raw/
 
+# Label sheets of the annotator: they hold abstracts, and this repository is public
+nhan/
+
 # Secrets — never commit
 .env
 *.env

@@ -49,9 +49,8 @@ def select_pilot(sheet, book_snapshot=None, root=ROOT):
     if not book_snapshot:
         return pilot_qids_from_sheet(sheet), None, Path(sheet).name
     path = root / 'data/manifests' / f'{book_snapshot}.json'
-    manifest, pilot = load_frozen(path, root / 'data/annotation')
-    return ([r['qid'] for r in pilot], (pilot, manifest, _hashes(path)['sha256']),
-            book_snapshot)
+    manifest, found = load_frozen(path, root / 'data/annotation')
+    return manifest['pilotQids'], (found, manifest, _hashes(path)['sha256']), book_snapshot
 
 
 def build_plan(qids, *, wd_snapshot=WD_SNAPSHOT, gbif_snapshot=GBIF_SNAPSHOT,

@@ -1,8 +1,9 @@
-"""Which taxa of the book sheet occur in Vietnam, and can the pilot quotas be reached?
+"""Which taxa of the 300-species list occur in Vietnam, and the pilot made of them.
 
 fetch   : for every taxon that gbif_taxa resolved, the distributions GBIF collects from
           checklists, and the number of occurrence records in Vietnam (snapshot).
 analyze : offline; data/derived/<id>.tsv and data/profiles/<id>.json.
+select  : offline; the pilot, as a new sheet for the names in books: see pilot().
 
 Three kinds of source, because each misses species: the World Checklist of Vascular Plants
 (Kew, from the literature; area TDWG:VIE), the other checklists GBIF holds, and GBIF
@@ -21,12 +22,14 @@ from pathlib import Path
 from vietherb_ontology.pipeline import IntegrityError
 
 from .acquire import _hashes
-from .book_sheet import QUOTAS
 from .gbif_taxa import ACCEPTED_RESOLUTIONS, BACKBONE, fetch, load_responses
+from .pilot_pool import SHEET_COLUMNS, generated_digest, write_sheet
 
 ROOT = Path(__file__).resolve().parents[2]
 TAXA = ROOT / 'data/derived/gbif-pilot-20261220.tsv'
 SNAPSHOT = 'gbif-pilot-vietnam-20261228'
+SPECIES = ROOT / 'data/annotation/book-names-sheet-v2.csv'      # 300 species, ranked in two pools
+QUOTAS = {'A': 48, 'B': 32}
 WCVP = 'The World Checklist of Vascular Plants (WCVP)'     # one part is '...: Fabaceae'
 COL = 'Catalogue of Life'      # one text per species: 'Laos [c]; Vietnam [c]; ?Java'
 AREA = 'TDWG:VIE'
@@ -137,14 +140,50 @@ def feasibility(rows, quotas):
     return out
 
 
+def pilot(species, presence, quotas=QUOTAS):
+    """The first 48 species of pool A and the first 32 of pool B, by rank, that at least one
+    source finds in Vietnam. In the sheet they stand in the order of their scientific names,
+    as in the index of a book: which species belong to the pilot does not depend on the book."""
+    present = {r['row'] for r in presence if r['in_vietnam'] == 'present'}
+    out = []
+    for pool, quota in quotas.items():
+        found = sorted((r for r in species if r['pool'] == pool and f"{pool}-{r['rank']}" in present),
+                       key=lambda r: int(r['rank']))
+        if len(found) < quota:
+            raise IntegrityError(f'Pool {pool} has only {len(found)} species found in Vietnam')
+        out += found[:quota]
+    return sorted(out, key=lambda r: r['organism_name'])
+
+
+def write_pilot(path, presence):
+    with open(SPECIES, encoding='utf-8-sig', newline='') as fh:
+        species = list(csv.DictReader(fh))
+    if any(r['in_book'] or r['vietnamese_names'] for r in species):
+        raise IntegrityError('The list already holds names from a book: the rule may no longer change')
+    with open(presence, encoding='utf-8', newline='') as fh:
+        rows = pilot(species, list(csv.DictReader(fh, delimiter='\t')))
+    write_sheet([{c: r[c] for c in SHEET_COLUMNS} for r in rows], path)
+    meta = {'sheet': path.name, 'selectionRule': ' '.join(pilot.__doc__.split()), 'quotas': QUOTAS,
+            'inputs': {p.name: _hashes(p)['sha256'] for p in (SPECIES, presence)},
+            'wikidataNamesShown': False, 'generatedColumnsSha256': generated_digest(rows)}
+    path.with_suffix('.meta.json').write_text(json.dumps(meta, ensure_ascii=False, indent=2) + '\n',
+                                              encoding='utf-8', newline='\n')
+    return collections.Counter(r['pool'] for r in rows)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument('command', choices=('fetch', 'analyze'))
+    parser.add_argument('command', choices=('fetch', 'analyze', 'select'))
+    parser.add_argument('--sheet', type=Path, default=ROOT / 'data/annotation/book-names-sheet-v3.csv',
+                        help='select: the new sheet')
     parser.add_argument('--snapshot', default=SNAPSHOT)
     parser.add_argument('--out', default='vietnam-presence-20261228')
     args = parser.parse_args(argv)
     if not all(re.fullmatch(r'[a-z0-9-]+', x) for x in (args.snapshot, args.out)):
         raise IntegrityError('Snapshot id must be lowercase letters, digits and dashes')
+    if args.command == 'select':
+        print(json.dumps(write_pilot(args.sheet, ROOT / 'data/derived' / f'{args.out}.tsv')))
+        return
     with open(TAXA, encoding='utf-8', newline='') as fh:
         taxa = list(csv.DictReader(fh, delimiter='\t'))
     source = {'taxa': TAXA.name, 'taxaSha256': _hashes(TAXA)['sha256']}

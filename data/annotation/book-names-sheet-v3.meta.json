@@ -1,0 +1,14 @@
+{
+  "sheet": "book-names-sheet-v3.csv",
+  "selectionRule": "The first 48 species of pool A and the first 32 of pool B, by rank, that at least one source finds in Vietnam. In the sheet they stand in the order of their scientific names, as in the index of a book: which species belong to the pilot does not depend on the book.",
+  "quotas": {
+    "A": 48,
+    "B": 32
+  },
+  "inputs": {
+    "book-names-sheet-v2.csv": "b55e341d2da9d5c9a702f88d6365f30693c1d4547e03b6607d214b1fce8943a7",
+    "vietnam-presence-20261228.tsv": "ae0b8467ddfa01570b322358ead8b3535a6753d7680d0c6533a7b45896078510"
+  },
+  "wikidataNamesShown": false,
+  "generatedColumnsSha256": "d587a2a277d251fc8e49d1a5c98b801a70d9ce58eab6a7ca66a3c5040ecb85fa"
+}

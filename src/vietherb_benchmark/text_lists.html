@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="vi">
+<meta charset="utf-8">
+<title>Đọc bài, đánh dấu chất</title>
+<style>
+  body { font: 17px/1.6 system-ui, sans-serif; max-width: 1180px; margin: 0 auto; padding: 20px 20px 60px; color: #1d2320; background: #fbfaf7 }
+  h1 { font-size: 23px; line-height: 1.35; margin: 12px 0 }
+  h2 { font-size: 18px; margin: 20px 0 4px }
+  .bar { display: flex; gap: 10px; align-items: center; font-size: 15px } .bar span { flex: 1 }
+  button { font: inherit; padding: 8px 16px; border: 1px solid #a9b0aa; border-radius: 8px; background: #fff; cursor: pointer }
+  button.on, #done { background: #1f5c45; border-color: #1f5c45; color: #fff }
+  article { background: #fff; border: 1px solid #dcdfda; border-radius: 10px; padding: 14px 20px }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 28px; padding: 7px 0; border-top: 1px solid #ecefe9; overflow-wrap: anywhere }
+  .pair:first-child { font-weight: 600; border-top: 0 } .pair:hover { background: #f4f7f2 } .pair div { min-width: 0 }
+  .single { grid-template-columns: 1fr }
+  mark { padding: 0 2px; border-radius: 3px } mark.plant { background: #cdeccf } mark.compound { background: #ffe2a8 } mark.now { outline: 2px solid #c06a00 }
+  .row { display: flex; gap: 8px; align-items: center; padding: 7px 0; border-top: 1px solid #e4e7e1; flex-wrap: wrap }
+  .row b { flex: 1; min-width: 220px; overflow-wrap: anywhere }
+  textarea { display: block; font: inherit; width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1px solid #a9b0aa; border-radius: 8px; margin-bottom: 10px }
+  .small { font-size: 15px; color: #555d57 }
+  #state { min-height: 1.6em } #state.bad { color: #a32020; font-weight: 600 }
+  li { margin-bottom: 4px }
+  @media (max-width: 760px) { .pair { grid-template-columns: 1fr } }
+</style>
+<div class="bar"><span id="count"></span><button id="back">← Trước</button><button id="next">Sau →</button><button id="gap">Tới bài chưa xong</button></div>
+<h1>Bài này nói đã tìm thấy những chất nào trong cây <mark class="plant" id="plant"></mark>?</h1>
+<p class="small" id="alias"></p>
+<article id="text"></article>
+<h2>1. Từng chất mà bài có nhắc tên</h2>
+<div id="named"></div>
+<h2>2. Chất khác bài nói tìm thấy trong cây này</h2>
+<p class="small">Máy không nhận ra hết tên chất. Đọc lại bài, chất nào chưa có ở trên thì chép vào đây, mỗi dòng một chất, viết đúng như trong bài tiếng Anh. Không có thì để trống.</p>
+<textarea id="more" rows="3" aria-label="Chất khác"></textarea>
+<textarea id="note" rows="1" aria-label="Ghi chú" placeholder="Ghi chú nếu phân vân (không bắt buộc)"></textarea>
+<button id="done">Đã xem cả hai phần, sang bài sau</button>
+<p id="state" class="small"></p>
+<ul class="small">
+  <li>Quy tắc <b>Có</b>, <b>Không</b>, <b>Không rõ</b> giống hệt lúc đọc 230 mục trước.</li>
+  <li><b>Có</b>: bài nói rõ đã phân lập, nhận ra hoặc đo được chất đó trong cây này, ở bộ phận nào cũng được.</li>
+  <li><b>Không</b>: thuốc thử, chất so sánh, chất của cây khác, hoặc cây chỉ có este, glycoside, dẫn xuất của chất.</li>
+  <li><b>Không rõ</b>: bài không nói thẳng chất nào của cây nào. Chất này sẽ không tính điểm.</li>
+  <li>Phần 2 chỉ ghi tên của <b>một chất cụ thể</b>. Tên cả nhóm như flavonoids, alkaloids, tannins, essential oil thì bỏ qua.</li>
+  <li>Bản dịch chỉ để dễ đọc. Chỗ nào hai bên khác nhau thì theo bản tiếng Anh. Đừng hỏi AI nên chọn gì.</li>
+</ul>
+<script>
+const $ = id => document.getElementById(id), LABELS = [['có', 'Có'], ['không', 'Không'], ['không rõ', 'Không rõ']]
+let rows = [], at = 0, last = Promise.resolve(true)
+const escape = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+function marked(box, text, row) {
+  const plants = [row.plant, row.plant_in_text].filter(Boolean).flatMap(p => { const [g, ...s] = p.split(' '); return [p, g[0] + '. ' + s.join(' ')] })
+  const names = [...row.named].sort((a, b) => b.length - a.length)
+  const all = new RegExp(`(${plants.map(escape).join('|')}|${alone(names.map(n => row.patterns[n]).join('|') || '(?!)')})`, 'giu')
+  box.replaceChildren(...text.split(all).map((part, i) => {
+    if (i % 2 === 0) return document.createTextNode(part)
+    const m = document.createElement('mark')
+    m.className = plants.some(p => p.toLowerCase() === part.toLowerCase()) ? 'plant' : 'compound'
+    m.textContent = part; m.dataset.name = names.find(n => new RegExp(`^(?:${row.patterns[n]})$`, 'iu').test(part)) || ''
+    return m
+  }))
+}
+// a name inside a longer word is another compound; a plural is fine
+const alone = pattern => `(?<![\\p{L}\\p{N}])(?:${pattern})(?=s?(?![\\p{L}\\p{N}]))`
+// the button shows the name as this paper writes it, not as the graph does
+const as_written = (row, name) => (`${row.title} ${row.abstract}`.match(new RegExp(alone(row.patterns[name]), 'iu')) || [name])[0]
+function count() { $('count').textContent = `Bài ${at + 1}/${rows.length} · đã đọc xong ${rows.filter(r => r.finished).length}` }
+function show(i) {
+  at = Math.max(0, Math.min(rows.length - 1, i))
+  const row = rows[at]
+  $('plant').textContent = row.plant
+  $('alias').textContent = row.plant_in_text ? `Bài này gọi nó là ${row.plant_in_text}: tên khác của cùng một loài, đã tra sẵn.` : ''
+  $('text').replaceChildren(...(row.pairs || [[row.title], [row.abstract]].filter(p => p[0])).map(p => {
+    const line = document.createElement('div')
+    line.className = p.length > 1 ? 'pair' : 'pair single'
+    line.append(...p.map(side => { const box = document.createElement('div'); marked(box, side, row); return box }))
+    return line
+  }))
+  $('named').replaceChildren(...row.named.map(name => {
+    const line = document.createElement('div'), b = document.createElement('b')
+    line.className = 'row'; b.textContent = as_written(row, name)
+    const paint = () => { for (const x of line.querySelectorAll('button')) x.className = x.value === row.labels[name] ? 'on' : '' }
+    line.append(b, ...LABELS.map(([value, text]) => {
+      const x = document.createElement('button')
+      x.value = value; x.textContent = text; x.onclick = () => { row.labels[name] = value; paint(); save() }
+      return x
+    }))
+    const light = on => () => document.querySelectorAll('mark.compound').forEach(m => m.classList.toggle('now', on && m.dataset.name === name))
+    line.onmouseenter = light(true); line.onmouseleave = light(false)
+    paint(); return line
+  }))
+  $('more').value = row.more; $('note').value = row.note
+  count(); scrollTo(0, 0)
+}
+function save() {
+  const row = rows[at]
+  Object.assign(row, { more: $('more').value, note: $('note').value })
+  const body = JSON.stringify({ item: row.item, labels: row.labels, more: row.more, note: row.note, checked: Boolean(row.checked) })
+  return last = last.then(async () => {
+    let bad = ''
+    try {
+      const r = await fetch('/', { method: 'POST', body })
+      if (r.ok) Object.assign(row, await r.json()); else bad = await r.text()
+    } catch { bad = 'Cửa sổ chương trình đã đóng. Mở lại rồi làm tiếp từ bài này.' }
+    $('state').className = bad ? 'bad' : 'small'
+    $('state').textContent = bad ? 'CHƯA LƯU. ' + bad : 'Đã lưu ' + new Date().toLocaleTimeString('vi')
+    count(); return !bad
+  })
+}
+async function go(i) { if (await save()) show(i) }
+$('done').onclick = async () => {
+  const row = rows[at], left = row.named.filter(n => !row.labels[n])
+  if (left.length) { $('state').className = 'bad'; $('state').textContent = 'Còn chưa chọn: ' + left.map(n => as_written(row, n)).join('; '); return }
+  row.checked = 'x'; go(at + 1)
+}
+$('more').onchange = $('note').onchange = save
+$('back').onclick = () => go(at - 1); $('next').onclick = () => go(at + 1)
+$('gap').onclick = () => { const i = rows.findIndex(r => !r.finished); go(i < 0 ? at : i) }
+fetch('/rows').then(r => r.json()).then(got => {
+  rows = got.map(r => ({ ...r, named: JSON.parse(r.named), labels: JSON.parse(r.labels) }))
+  const i = rows.findIndex(r => !r.finished); show(i < 0 ? 0 : i)
+})
+</script>
+</html>

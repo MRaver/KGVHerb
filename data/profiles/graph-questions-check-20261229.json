@@ -1,0 +1,60 @@
+{
+  "inputs": {
+    "layer2Plan": "f142415b65fe516c95c256f2d99bfc4c579976044f815335cfc2a8303ad853a8",
+    "firstRanksOfEachPool": null,
+    "ontologySha256": "2f7083f9fc1758edfadd45bf3b721661c585f1c2d3c750d509d94af78976aa73",
+    "pilotPapersSha256": "cce71c46c9574bd23858e80d03794b280a41f9af001462b4bfcf69c487fdc3b5"
+  },
+  "snapshot": "2ef2a06125384a02ae0b789a5a20e20b0bb441d5eb1a16317cedac697a62cfbc",
+  "seed": 20261228,
+  "types": {
+    "G1a": {
+      "asked": 40,
+      "different": 0,
+      "examples": [],
+      "slowestSeconds": 0.019
+    },
+    "G1b": {
+      "asked": 40,
+      "different": 0,
+      "examples": [],
+      "slowestSeconds": 0.11
+    },
+    "G1c": {
+      "asked": 40,
+      "different": 0,
+      "examples": [],
+      "slowestSeconds": 1.207
+    },
+    "G2": {
+      "asked": 40,
+      "different": 0,
+      "examples": [],
+      "slowestSeconds": 0.028
+    },
+    "G3": {
+      "asked": 40,
+      "different": 0,
+      "examples": [],
+      "slowestSeconds": 0.491
+    },
+    "G4": {
+      "asked": 40,
+      "different": 0,
+      "examples": [],
+      "slowestSeconds": 0.035
+    },
+    "G5": {
+      "asked": 40,
+      "different": 0,
+      "examples": [],
+      "slowestSeconds": 0.048
+    },
+    "G6": {
+      "asked": 40,
+      "different": 0,
+      "examples": [],
+      "slowestSeconds": 0.027
+    }
+  }
+}

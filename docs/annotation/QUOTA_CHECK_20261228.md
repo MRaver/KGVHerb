@@ -1,6 +1,6 @@
 # Trong sách có đủ 48 loài Thầu dầu không?
 
-Cập nhật: 2026-12-28. **Đã quyết tạm: phương án 1** (mục 2), người dùng có thể đổi. Quyết khi bảng còn trống cả 300 dòng. Hướng dẫn ghi sách đã sửa theo (v2.2).
+Cập nhật: 2026-12-28. **Không còn áp dụng cho việc chọn loài.** Tối 2026-12-28 người dùng quyết chọn 80 loài từ các loài thấy ghi nhận ở Việt Nam, không chờ sách ([BOOK_NAMES_GUIDE.md](BOOK_NAMES_GUIDE.md) mục 4). Số đo ở mục 1 và mục 4 dưới đây vẫn đúng và là căn cứ của cách chọn mới; mục 2 giữ lại để biết các phương án đã xét.
 
 ## 1. Kết luận
 

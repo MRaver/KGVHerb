@@ -187,7 +187,8 @@ Người dùng chốt làm **cả hai** hướng.
 - Mô tả của bộ dữ liệu nói tên Việt là "curated", nhưng nguồn của từng tên chưa rõ. Đối chiếu với bộ ghi từ sách sẽ cho biết ScienceDB đúng đến đâu.
 
 **(2) Bảng ghi mù từ sách** (`vietherb_enrichment.pilot_pool`):
-- File cần ghi: `data/annotation/book-names-sheet-v2.csv` (UTF-8 có BOM để Excel hiển thị đúng dấu), kèm `.meta.json`. Bản v1 (2026-12-14) được giữ lại để đối chiếu, không dùng để ghi.
+- **Từ 2026-12-28, file cần ghi là `book-names-sheet-v3.csv`: 80 loài chọn sẵn** ([BOOK_NAMES_GUIDE.md](annotation/BOOK_NAMES_GUIDE.md) mục 4). Các dòng dưới đây nói về v2, nay là danh sách 300 loài để chọn.
+- `data/annotation/book-names-sheet-v2.csv` (UTF-8 có BOM để Excel hiển thị đúng dấu), kèm `.meta.json`. Bản v1 (2026-12-14) được giữ lại để đối chiếu, không dùng để ghi.
 - Pool A: loài (chỉ tên hai từ) thuộc Euphorbiaceae. Pool B: loài thuộc các họ khác có trong VHO. Mỗi pool 150 dòng, xếp theo số reference trong LOTUS, sau đó theo số cấu trúc, sau đó theo QID.
   - **Lưu ý (audit 2026-12-14):** số reference trong LOTUS đo mức độ được nghiên cứu hóa học, không đo mức độ dùng làm thuốc. Vì vậy trong 32 dòng đầu của pool B có *Arabidopsis thaliana* (rank 2), *Solanum lycopersicum*, *Zea mays*, *Nicotiana tabacum* (đúng với cả v1 và v2).
   - Quyết định ở §1 ("cây thuốc phổ biến") chỉ được bảo đảm nhờ bước lọc `in_book = y` với sách cây thuốc.
@@ -199,7 +200,7 @@ Người dùng chốt làm **cả hai** hướng.
     - 32 dòng đầu có thêm 6 loài: *Glycine max* (10), *Artemisia annua* (14), *Phaseolus vulgaris* (15), *Pisum sativum* (19), *Glycyrrhiza glabra* (23), *Sophora flavescens* (27).
     - v1 chưa có dòng nào được ghi, nên không mất dữ liệu. Muốn sinh lại v1 thì dùng code ở commit `4bdd03e`; đã kiểm code đó cho ra đúng các loài và thứ tự của v1.
 - **Không hiện tên Wikidata**, để bộ ghi từ sách dùng được làm chuẩn đánh giá không thiên lệch.
-- Quy tắc chọn pilot: 48 dòng `in_book = y` đầu tiên của pool A và 32 dòng đầu tiên của pool B, tính theo rank, tổng khoảng 80 loài.
+- Quy tắc chọn pilot (2026-12-28, thay quy tắc dựa vào `in_book`): 48 loài đầu tiên của pool A và 32 loài đầu tiên của pool B, tính theo rank, trong số loài thấy ghi nhận ở Việt Nam. Vì vậy câu "được bảo đảm nhờ bước lọc `in_book = y`" ở trên không còn đúng: phải báo cáo riêng loài nào có trong sách.
 - Hướng dẫn ở [annotation/BOOK_NAMES_GUIDE.md](annotation/BOOK_NAMES_GUIDE.md). Giới hạn: chỉ một người ghi.
 
 ### P2d (phần không phụ thuộc vào việc ghi sách) — GBIF backbone
@@ -337,7 +338,7 @@ Ba mã thiếu là do LOTUS ghi hai mã GBIF cho cùng một loài, còn code ch
 - *Euphorbia burmanni*: 3068433 và 4924295 (GBIF đã xóa năm 2016);
 - *Datura inoxia*: 2928745 và 2928755 (tên được chấp nhận).
 
-Không liên kết loài nào sai vì chuyện này. Trong toàn bộ LOTUS, 54 trên 27.543 thực vật có mã GBIF mang hai mã. Đã sửa trong plan mở rộng (`--extended`, chưa import; [KG_LAYER2_SCHEMA.md](KG_LAYER2_SCHEMA.md) mục 5b). Plan mặc định giữ nguyên để vẫn tái lập đúng snapshot đã import.
+Không liên kết loài nào sai vì chuyện này. Trong toàn bộ LOTUS, 54 trên 27.543 thực vật có mã GBIF mang hai mã. Đã sửa trong plan mở rộng (`--extended`, đã import 2026-12-29; [KG_LAYER2_SCHEMA.md](KG_LAYER2_SCHEMA.md) mục 5b). Plan mặc định giữ nguyên để vẫn tái lập đúng snapshot đã import.
 
 ### Bài báo được dẫn có nêu đúng loài không? (2026-12-28)
 
@@ -351,5 +352,5 @@ Không liên kết loài nào sai vì chuyện này. Trong toàn bộ LOTUS, 54 
 | P2b | Profile LOTUS: tải metadata phân loại, đếm Euphorbiaceae, ngữ nghĩa cột `manual_validation` | ✅ 2026-12-10 |
 | P2c | Tên Việt từ Wikidata: SPARQL có phiên bản (query, response hash, UTC) | ✅ 2026-12-14 (Wikidata) |
 | P2c-2 | Nguồn tên Việt thứ hai: (1) ScienceDB, (2) bảng ghi mù từ sách. Người dùng chốt làm cả hai (2026-12-14) | Đang làm: chờ người dùng tải ScienceDB và ghi sách |
-| P2d | Chọn loài pilot và map sang chi/họ VHO (exact match tên khoa học cùng backbone GBIF; ghi method/confidence) | GBIF + mapping cho 300 loài ✅; chọn pilot chờ ghi sách |
+| P2d | Chọn loài pilot và map sang chi/họ VHO (exact match tên khoa học cùng backbone GBIF; ghi method/confidence) | GBIF + mapping cho 300 loài ✅; đã chọn 80 loài pilot ✅ 2026-12-28 |
 | P2e | Schema assertion-level provenance cho tầng 2, importer có test, tách khỏi tầng 1 | ✅ 2026-12-28: schema, builder và writer ([KG_LAYER2_SCHEMA.md](KG_LAYER2_SCHEMA.md)). Plan 300 loài đã import vào `vietherb-test` và qua kiểm tra với file gốc. Import lại khi có pilot thật |

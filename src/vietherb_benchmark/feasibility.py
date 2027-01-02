@@ -318,6 +318,16 @@ def names_compound(text, name):
                                       + '(?![a-z0-9])', plain(text)) is not None
 
 
+def written(name):
+    """How texts write a compound name, as a pattern for Python and for the browser: (+)-beta-Amyrin
+    also finds β-amyrin. A stereo mark in front does not count, as in `names_compound`."""
+    letter = {word: ''.join(g for g in GREEK if GREEK[g] == word) for word in GREEK.values()}
+    words = re.compile('|'.join(sorted(letter, key=len, reverse=True)))
+    bracket = r'[(\[]?' if re.match(r'[(\[]\w', name) else ''                  # (6)-gingerol, [6]-gingerol
+    return bracket + r'[\W_]*'.join(words.sub(lambda m: f'(?:{m[0]}|[{letter[m[0]]}])', token)
+                         for token in re.findall('[a-z0-9]+', plain(name))) or '(?!)'
+
+
 def names_taxon(text, scientific_name):
     """'species' (genus may be abbreviated), 'genus' if only the genus occurs, else ''."""
     genus, epithet = [t for t in scientific_name.replace('×', ' ').split() if t != 'x'][:2]

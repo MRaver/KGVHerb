@@ -69,9 +69,9 @@ Các bảng sinh ra **một cách tất định** từ snapshot đã có manifes
   - `noText`: không lấy được tiêu đề.
 - **Phân loại tự động, chưa ai đọc duyệt.** `other` nghĩa là "cần đọc lại", không phải "sai". Cách đọc ở [PAPER_SPECIES_CHECK](../../docs/PAPER_SPECIES_CHECK.md).
 
-## text-pairs-20261228.tsv
+## text-pairs-20261228.tsv và text-pairs-v2-20261228.tsv
 
-- Lệnh tạo: `python -m vietherb_benchmark.text_pairs counts --id text-pairs-20261228`
+- Lệnh tạo: `python -m vietherb_benchmark.text_pairs counts --id text-pairs-v2-20261228`. Bản đầu tạo bằng cùng lệnh, trước khi sửa phép khớp tên chất ([BENCHMARK_DESIGN](../../docs/BENCHMARK_DESIGN.md), mục 5); code hiện tại chỉ tạo lại được bản v2.
 - Nguồn: LOTUS frozen 260413 (CC BY 4.0); tiêu đề và tóm tắt từ OpenAlex và Europe PMC (`data/manifests/pilot-papers-20261228.json`, `pilot-papers-europepmc-20261228.json`); tên đồng nghĩa từ GBIF. **Không chứa tóm tắt.**
 - Mỗi dòng là một cặp chất–cây mà ít nhất một tiêu đề hoặc tóm tắt nêu cả hai tên. `compound` là phần khung của InChIKey (gộp các dạng lập thể), `compound_name` là tên thấy trong văn bản, `dois` là các bài nêu cả hai.
 - Cột `kind`:

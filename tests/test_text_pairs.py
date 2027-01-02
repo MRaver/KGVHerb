@@ -44,6 +44,12 @@ class CompoundNameTests(unittest.TestCase):
                            ('Adenosine', "adenosine 3', 5'-cyclic monophosphate (cAMP)"),
                            ('Isolimonexic acid', 'the new isolimonexic acid methyl ether'),
                            ('Raffinose', 'raffinose family oligosaccharides'),
+                           ('Ergosterol', 'clerosterol, ergosterol peroxide (6)'),
+                           ('Caryophyllene', 'spathulenol and caryophyllene oxide (4%)'),
+                           ('Lupeol', 'lupeol acetate, betulin'),
+                           ('Quercetin', 'quercetin rhamnoside and quercetin glucuronide'),
+                           ('Adenosine monophosphate', 'Cyclic adenosine monophosphate (cAMP) levels'),
+                           ('Adenosine monophosphate', 'adenosine monophosphate (AMP) phosphodiesterase inhibitors'),
                            ('Farnesyl pyrophosphate', 'farnesyl pyrophosphate synthetase (geranyl transferase)')):
             self.assertFalse(found(name, text), (name, text))
 
@@ -61,6 +67,8 @@ class CompoundNameTests(unittest.TestCase):
                            ('Caffeine', 'TRANS-CAFFEINE. Caffeine'),
                            ('Galacturonic Acid', 'the galacturonic acid content'),
                            ('Rutin', 'ethanol, rutin. Rings of trees'),
+                           ('Linalool', 'linalool oxidation; linalool (12%) and lipase inhibition'),
+                           ('Lupeol acetate', 'lupeol acetate and lupeol'),
                            ('Vanillyl alcohol', 'capsiate; vanillyl alcohol')):
             self.assertTrue(found(name, text), (name, text))
 
@@ -76,10 +84,14 @@ class CompoundNameTests(unittest.TestCase):
 
     def test_solvents_and_class_names_are_generic(self):
         classes = tp.class_words(['Flavonols', 'Carbazole alkaloids', 'Phenylpropanoids (C6-C3)'])
-        for name in ('Flavonol', 'Carbazole', 'Methanol', 'Ethyl Acetate', 'Lead'):
+        for name in ('Flavonol', 'Carbazole', 'Methanol', 'Ethyl Acetate', 'Lead', 'Saponin', 'Ginsenosides'):
             self.assertTrue(tp.is_generic(name, classes), name)
         for name in ('Quercetin', 'Mahanimbine', 'Aflatoxin B1'):
             self.assertFalse(tp.is_generic(name, classes), name)
+
+    def test_the_name_of_a_genus_is_generic(self):
+        self.assertTrue(tp.is_generic('Senna', set(), {'Senna', 'Cassia'}))
+        self.assertFalse(tp.is_generic('Sennoside A', set(), {'Senna', 'Cassia'}))
 
 
 class PlantNameTests(unittest.TestCase):
@@ -154,6 +166,12 @@ class PairTests(unittest.TestCase):
         texts = {('r', 'pilot'): ('1', 'Rutin'), ('r', 'other'): ('1', 'Rutin'), ('q', 'other'): ('2', 'Quercetin')}
         self.assertEqual(tp.in_parts(texts, {'other'}), {'trial': {('q', 'other'): ('2', 'Quercetin')},
                                                          'benchmark': {('r', 'pilot'): ('1', 'Rutin')}})
+
+    def test_questions_on_a_plant_come_from_the_pilot_and_traps_from_every_plant_of_the_test(self):
+        kind = {('q', 'pilot'): 'recorded', ('r', 'pilot'): 'unrecorded', ('q', 'far'): 'recorded',
+                ('r', 'far'): 'otherSpecies', ('s', 'pilot'): 'otherSpecies'}
+        self.assertEqual(set(tp.for_the_benchmark(dict.fromkeys(kind, ('1', 'x')), kind, {'pilot'})),
+                         {('q', 'pilot'), ('r', 'pilot'), ('r', 'far'), ('s', 'pilot')})
 
     def test_counts(self):
         got = tp.counts(self.together, self.PAPERS, self.CLOSE)
@@ -246,6 +264,30 @@ class ReaderTests(unittest.TestCase):
         self.assertNotEqual(items, sorted(items))
         got = tp.agreement(first, [{**r, 'answer': 'có'} for r in again], dict.fromkeys(map(str, range(1, 51)), 'recorded'))
         self.assertEqual((got['items'], got['notInSecond'], got['blank'], got['agreement']), (10, 40, [], 1))
+
+    def test_a_second_person_gets_blank_items_in_another_order(self):
+        first = [{**r, 'item': str(i), 'note': 'x'} for i, r in enumerate(self.sheet(['có', '', 'không', '', '']) * 10, start=1)]
+        second = tp.second_reader(first)
+        self.assertEqual({(r['answer'], r['note']) for r in second}, {('', '')})
+        self.assertEqual(sorted(second, key=lambda r: int(r['item'])), [{**r, 'answer': '', 'note': ''} for r in first])
+        self.assertNotEqual([r['item'] for r in second], [r['item'] for r in first])
+        self.assertEqual(second, tp.second_reader(first[::-1]))
+        self.assertEqual(len(tp.second_reader(first, 7)), 7)
+        # it may stop anywhere, and only items that both have read count
+        done = [{**r, 'answer': 'có'} if i < 20 else r for i, r in enumerate(second)]
+        got = tp.agreement(first, done, {r['item']: 'recorded' for r in first})
+        self.assertEqual(got['items'], sum(int(r['item']) % 5 in (1, 3) for r in second[:20]))
+        with tempfile.TemporaryDirectory() as tmp:
+            a, b = Path(tmp, 'a.csv'), Path(tmp, 'b.csv')
+            with a.open('w', encoding='utf-8-sig', newline='') as fh:
+                w = csv.DictWriter(fh, tp.SHEET)
+                w.writeheader()
+                w.writerows(first)
+            with contextlib.redirect_stdout(io.StringIO()):
+                tp.main(['second', '--sheets', str(a), '--out', str(b)])
+                self.assertEqual(tp.read_table(b, tp.SHEET), second)
+                with self.assertRaises(FileExistsError):        # never over somebody's labels
+                    tp.main(['second', '--sheets', str(a), '--out', str(b)])
 
     def test_an_unfinished_sheet_is_refused(self):
         for answers in (['có', ''], ['có', 'ko']):

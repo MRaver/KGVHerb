@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="vi">
+<meta charset="utf-8">
+<title>Đọc tóm tắt</title>
+<style>
+  body { font: 17px/1.6 system-ui, sans-serif; max-width: 1180px; margin: 0 auto; padding: 20px 20px 60px; color: #1d2320; background: #fbfaf7 }
+  h1 { font-size: 24px; line-height: 1.35; margin: 12px 0 }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 28px; padding: 7px 0; border-top: 1px solid #ecefe9 }
+  .pair:first-child { font-weight: 600; border-top: 0 }
+  .pair:hover { background: #f4f7f2 }
+  .single { grid-template-columns: 1fr }
+  @media (max-width: 760px) { .pair { grid-template-columns: 1fr } }
+  .pair, .pair div { overflow-wrap: anywhere; min-width: 0 }
+  .bar { display: flex; gap: 10px; align-items: center; font-size: 15px }
+  .bar span { flex: 1 }
+  button { font: inherit; padding: 8px 16px; border: 1px solid #a9b0aa; border-radius: 8px; background: #fff; cursor: pointer }
+  .labels { display: flex; gap: 10px; padding: 12px 0; position: sticky; bottom: 0; background: #fbfaf7 }
+  .labels button { flex: 1; padding: 14px; font-weight: 600 }
+  .labels button.on { background: #1f5c45; border-color: #1f5c45; color: #fff }
+  article { background: #fff; border: 1px solid #dcdfda; border-radius: 10px; padding: 18px 20px }
+  mark { padding: 0 2px; border-radius: 3px }
+  mark.plant { background: #cdeccf } mark.compound { background: #ffe2a8 }
+  textarea { display: block; resize: vertical; overflow: hidden; font: inherit; width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1px solid #a9b0aa; border-radius: 8px }
+  .small { font-size: 15px; color: #555d57 }
+  #state { min-height: 1.6em } #state.bad { color: #a32020; font-weight: 600 }
+  li { margin-bottom: 4px }
+  .steps { font-size: 16px; margin: 0 0 14px; padding-left: 22px }
+  body:not(.plants) .ask-plant, body.plants .ask-pair { display: none }
+</style>
+<div class="bar"><span id="count"></span><button id="back">← Trước</button><button id="next">Sau →</button><button id="gap">Tới mục chưa làm</button></div>
+<h1 class="ask-pair">Bài này có nói đã tìm thấy chất <mark class="compound" id="compound"></mark> trong cây <mark class="plant" id="plant"></mark> không?</h1>
+<h1 class="ask-plant">Bài này có nghiên cứu cây <mark class="plant" id="studied"></mark> không?</h1>
+<p class="steps ask-plant">Tìm xem bài làm trên cây nào, rồi so <b>cả hai chữ</b> của tên. Không cần để ý tới chất. <span id="alias2"></span></p>
+<ol class="steps ask-pair">
+  <li>Bài nói về cây nào? Phải đúng cây <b id="same"></b>. So cả hai chữ. Khác loài thì chọn Không, dù chữ đầu của tên giống nhau. <span id="alias"></span></li>
+  <li>Chất đó có lấy từ cây này ra không? Hay nó là thuốc thử, chất so sánh, chất cho vào?</li>
+  <li>Có đúng <b>hẳn</b> chất đó không? Tên dài hơn là chất khác: "seco-X", "X hydroxyindolenine", "caffeoyl-X" hay "X glucoside" không phải là X, dù chữ X được tô màu.</li>
+</ol>
+<p class="small" id="only">Bài này chỉ có tiêu đề, không có tóm tắt.</p>
+<article id="text"></article>
+<div class="labels"><button data-label="có">1 · Có</button><button data-label="không">2 · Không</button><button data-label="không rõ">3 · Không rõ</button></div>
+<textarea id="note" rows="2" placeholder="Ghi chú nếu phân vân (không bắt buộc). Enter để xuống dòng."></textarea>
+<p id="state" class="small"></p>
+<ul class="small ask-plant">
+  <li><b>Có</b>: bài có làm trên cây này, ở bất kỳ bộ phận, giống hay tế bào nuôi cấy nào, kể cả khi bài làm trên nhiều cây và đây chỉ là một trong số đó.</li>
+  <li><b>Không</b>: tiêu đề hoặc tóm tắt cho thấy bài chỉ làm trên cây khác, kể cả loài cùng chi (chữ đầu giống nhau, chữ sau khác). Cây này chỉ được nhắc để so sánh hay giới thiệu thì cũng là Không.</li>
+  <li><b>Không rõ</b>: không nói làm trên cây nào, chỉ nói tên chi hay tên vị thuốc, hoặc nói "một số loài" của chi rồi chỉ kể tên vài loài khác.</li>
+  <li>Bài viết sai hay thiếu vài chữ trong tên loài: chọn Không rõ và ghi vào ô ghi chú.</li>
+  <li>Chỉ dựa vào chữ trong khung. Đừng hỏi AI xem nên chọn gì. Phím tắt: 1, 2, 3 để chọn, ← và → để chuyển mục.</li>
+</ul>
+<ul class="small ask-pair">
+  <li><b>Có</b>: bài nói rõ đã tìm thấy, phân lập hoặc đo được chất trong cây đó, ở bất kỳ bộ phận nào, kể cả trong tinh dầu hay dịch chiết lấy từ cây. Một lần tìm thấy là đủ, không cần cây lúc nào cũng có.</li>
+  <li><b>Không</b>: chất được nhắc với vai trò khác (thuốc thử, chất so sánh, thứ cho vào), chất của cây khác, bài chỉ nói về loài khác, hoặc cây chỉ có este, glycoside, dẫn xuất của chất (chất chỉ được nhắc như aglycone, tức phần gốc của một saponin, cũng vậy).</li>
+  <li><b>Không rõ</b>: bài gợi ý nhưng không nói thẳng; nhiều cây nhiều chất mà không nói chất nào của cây nào; chỉ nói enzym hoặc gen; chỉ có trong sản phẩm đã chế biến; tên chất được dùng như tên của cả một nhóm chất.</li>
+  <li><b>Phần đầu của tên chất</b>: (+), (-), (+-), (R), (S), (E), (Z), cis, trans, D-, L- là dạng không gian của chất. Bài không ghi dạng nào thì cứ xét như bình thường. Bài ghi rõ một dạng khác với đề (đề hỏi cis, bài nói trans) thì chọn Không rõ. Chữ d- viết thường chính là (+), l- viết thường chính là (-), dl- là (+-): đó là cùng một dạng, chỉ khác cách viết. D- và L- viết hoa thì không đổi như vậy được. Còn alpha, beta, gamma, các con số, và phần đuôi như glucoside, acetate, peroxide thì luôn phải khớp.</li>
+  <li><b>Bài viết sai tên cây</b> (sai, thiếu chữ hay dính chữ) ở mọi chỗ: chọn Không rõ và ghi vào ô ghi chú. Nếu chỗ khác bài viết đúng tên, hoặc gọi cây bằng tên thường của đúng loài đó, thì xét như bình thường.</li>
+  <li><b>Chất nằm trong một cụm dài hơn</b>: X inhibitor, X receptor hay X đi với một chữ có đuôi -ase là nói về thứ khác, không phải X trong cây. Còn "constituents determined by GC-MS" là máy đo thấy chất đó trong cây.</li>
+  <li>Bản dịch chỉ để dễ đọc, do máy dịch từng câu. Chỗ nào hai bên khác nhau thì theo bản tiếng Anh. Tên cây, tên chất giữ nguyên.</li>
+  <li>Chỉ dựa vào chữ trong khung. Đừng hỏi AI xem nên chọn gì. Tô màu chỉ là tìm chữ giống hệt: không có màu chưa chắc là không nhắc tới.</li>
+  <li>Phím tắt: 1, 2, 3 để chọn, ← và → để chuyển mục.</li>
+</ul>
+<details class="small ask-pair"><summary>Từ hay gặp</summary><ul>
+  <li><b>phân lập</b> (isolated): tách riêng được một chất ra. <b>nhận diện, xác định</b> (identified): biết đó là chất gì.</li>
+  <li><b>dịch chiết</b> (extract): nước ngâm hoặc nấu ra từ cây bằng nước, cồn hay dung môi khác. <b>tinh dầu</b> (essential oil): phần dầu thơm lấy từ cây.</li>
+  <li><b>GC, HPLC, TLC, sắc ký</b>: cách tách hỗn hợp thành từng chất. <b>MS, NMR, phổ</b>: cách đo để biết đó là chất gì.</li>
+  <li><b>ức chế, hoạt tính, IC50, LC50, EC50</b>: đo xem một chất tác dụng mạnh hay yếu. Số càng nhỏ thì tác dụng càng mạnh.</li>
+  <li><b>đối chứng, chất chuẩn</b> (control, standard): chất có sẵn, đem ra để so sánh. <b>chất nội chuẩn</b> (internal standard): chất được thêm vào mẫu với lượng biết trước.</li>
+  <li><b>in vitro</b>: làm trong ống nghiệm. <b>in vivo</b>: làm trên con vật sống.</li>
+  <li>Tên kết thúc bằng <b>-ase</b> là enzyme: chất xúc tác, giúp biến chất này thành chất khác.</li>
+  <li><b>glycoside, este, dẫn xuất</b> (derivative): chất gốc đã gắn thêm một phần khác. <b>tổng hợp</b>: tạo ra chất. <b>sinh tổng hợp</b>: sinh vật tự tạo ra chất.</li>
+  <li><b>lần lượt</b> (respectively): ghép theo thứ tự, cái thứ nhất với cái thứ nhất, cái thứ hai với cái thứ hai.</li>
+</ul></details>
+<script>
+const $ = id => document.getElementById(id)
+let rows, at = 0, done = 0
+function grow() { const n = $('note'); n.style.height = 'auto'; n.style.height = n.scrollHeight + 2 + 'px' }
+function marked(box, text, row) {
+  const plants = [row.plant, row.plant_in_text].filter(Boolean).flatMap(p => { const [g, ...s] = p.split(' '); return [p, g[0] + '. ' + s.join(' ')] })
+  const any = names => names.sort((a, b) => b.length - a.length).map(s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')
+  // a compound inside a longer word is another compound (oxymatrine is not matrine); a plural is fine
+  const all = new RegExp(`(${any(plants)}|(?<![\\p{L}\\p{N}])(?:${row.pattern || '(?!)'})(?=s?(?![\\p{L}\\p{N}])))`, 'giu')
+  box.replaceChildren(...text.split(all).map((part, i) => {
+    if (i % 2 === 0) return document.createTextNode(part)
+    const m = document.createElement('mark')
+    m.className = plants.some(p => p.toLowerCase() === part.toLowerCase()) ? 'plant' : 'compound'
+    m.textContent = part
+    return m
+  }))
+}
+function show(i) {
+  at = Math.max(0, Math.min(rows.length - 1, i))
+  const row = rows[at]
+  done = rows.filter(r => r.answer).length
+  $('count').textContent = `Mục ${at + 1}/${rows.length} · đã làm ${done}`
+  document.body.classList.toggle('plants', !row.compound)
+  $('plant').textContent = $('same').textContent = $('studied').textContent = row.plant; $('compound').textContent = row.compound
+  $('alias').textContent = $('alias2').textContent = row.plant_in_text ? `Bài này gọi nó là ${row.plant_in_text}: tên khác của cùng một loài, đã tra sẵn, tính là đúng cây.` : ''
+  const pairs = row.pairs || [[row.title], [row.abstract]].filter(p => p[0])
+  $('text').replaceChildren(...pairs.map(p => {
+    const line = document.createElement('div')
+    line.className = p.length > 1 ? 'pair' : 'pair single'
+    line.append(...p.map(side => { const box = document.createElement('div'); marked(box, side, row); return box }))
+    return line
+  }))
+  $('only').hidden = Boolean(row.abstract)
+  $('note').value = row.note; grow()
+  document.querySelectorAll('[data-label]').forEach(b => b.classList.toggle('on', b.dataset.label === row.answer))
+  scrollTo(0, 0)
+}
+async function store(answer) {
+  const row = rows[at], note = $('note').value
+  let bad
+  try {
+    const r = await fetch('/', {method: 'POST', body: JSON.stringify({item: row.item, answer, note})})
+    bad = r.ok ? '' : await r.text()
+  } catch { bad = 'Trang đọc đã tắt nên chưa lưu được. Mở lại trang rồi làm tiếp từ mục này.' }
+  $('state').className = bad ? 'bad' : 'small'
+  $('state').textContent = bad ? 'CHƯA LƯU. ' + bad : `Đã lưu mục ${at + 1}.`
+  if (!bad) { row.answer = answer; row.note = note }
+  return !bad
+}
+async function choose(label) { if (await store(label)) show(at + 1) }
+async function go(i) { if ($('note').value === rows[at].note || await store(rows[at].answer)) show(i) }
+document.querySelectorAll('[data-label]').forEach(b => b.onclick = () => choose(b.dataset.label))
+$('note').oninput = grow
+$('back').onclick = () => go(at - 1); $('next').onclick = () => go(at + 1)
+$('gap').onclick = () => { const i = rows.findIndex(r => !r.answer); go(i < 0 ? at : i) }
+onkeydown = e => {
+  if (e.target === $('note') || e.ctrlKey || e.altKey || e.metaKey || e.repeat) return
+  const label = {1: 'có', 2: 'không', 3: 'không rõ'}[e.key]
+  if (label) choose(label); else if (e.key === 'ArrowLeft') go(at - 1); else if (e.key === 'ArrowRight') go(at + 1)
+}
+fetch('/rows').then(r => r.json()).then(r => { rows = r; const i = rows.findIndex(x => !x.answer); show(i < 0 ? 0 : i) })
+</script>
+</html>

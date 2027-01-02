@@ -1,7 +1,9 @@
 import ast
 import contextlib
+import hashlib
 import io
 import json
+import subprocess
 import sys
 import tempfile
 import threading
@@ -12,7 +14,7 @@ from types import SimpleNamespace
 
 from vietherb_benchmark import text_pairs as tp
 from vietherb_benchmark.paper_species import known_epithets
-from vietherb_graphrag import ask, run, systems
+from vietherb_graphrag import ask, cited, lists, notebook, run, systems
 from vietherb_graphrag.evidence import Evidence
 
 TIGLIUM, ARGYRATUS = 'wikidata:Q1', 'wikidata:Q2'
@@ -81,7 +83,7 @@ class SystemTests(unittest.TestCase):
         """(answer, prompts of each round); model: prompt -> output"""
         outputs, rounds = {}, []
         while True:
-            answer, missing = systems.drive(system, pack or self.pack, outputs)
+            answer, missing = systems.drive(systems.SYSTEMS[system], pack or self.pack, outputs)
             if not missing:
                 return answer, rounds
             rounds.append(missing)
@@ -135,12 +137,52 @@ class SystemTests(unittest.TestCase):
         one_bad = self.ask('proposed', lambda p: model(p) if 'isolated from Croton tiglium' in p else '')[0]
         self.assertTrue(one_bad['answer'] and 'unreadable' not in one_bad)
 
+    def test_all_texts_in_one_prompt_but_a_label_for_each(self):
+        numbers = {}
+
+        def model(prompt):
+            for line in prompt.splitlines():
+                if line[:1] == '[':
+                    number, title = line[1:].split('] Title: ')
+                    numbers[title] = int(number)
+            return '\n'.join(['I think aloud {first}.'] + [json.dumps(r) for r in (
+                {'text': numbers['Toxins of Tiglium officinale'], 'quote': 'The seeds contain crotin', 'label': 'yes'},
+                {'text': str(numbers['Crotin is toxic to cells']), 'quote': '', 'label': 'no'},
+                {'text': 99, 'quote': 'The seeds contain crotin', 'label': 'yes'})])
+        answer, rounds = self.ask('proposed-listed', model)
+        self.assertEqual([len(r) for r in rounds], [1])
+        self.assertEqual(answer['citations'], {'yes': ['10.1/synonym']})
+        self.assertEqual((answer['read']['10.1/compound'], answer['read']['10.1/both'], len(answer['read'])),
+                         ('no', 'unreadable', 4))       # the reply says nothing about two of the four
+        self.assertIn('If that is another\nspecies than Croton tiglium', rounds[0][0])
+        # A quote of another paper does not count.
+        swapped = self.ask('proposed-listed', lambda p: json.dumps(
+            {'text': numbers['Crotin is toxic to cells'], 'quote': 'The seeds contain crotin', 'label': 'yes'}))[0]
+        self.assertEqual((swapped['answer'], swapped['read']['10.1/compound']), (None, 'yesWithoutQuote'))
+        self.assertTrue(self.ask('proposed-listed', lambda p: 'no idea')[0]['unreadable'])
+        self.assertEqual(self.ask('proposed-listed', None, {**self.pack, 'texts': []})[0]['answer'], None)
+
     def test_a_yes_needs_words_that_are_in_the_text(self):
         text = {'title': 'β-Crotin', 'abstract': 'The oil had (−)-crotin (3%).'}
         for quote, label, expected in (('the oil had (-)-crotin', 'yes', 'yes'), ('β‐crotin', 'Yes', 'yes'),
                                        ('contains crotin', 'yes', 'yesWithoutQuote'), ('', 'yes', 'yesWithoutQuote'),
-                                       ('il had', 'yes', 'yesWithoutQuote'), ('', 'no', 'no'), ('', 'maybe', 'unreadable')):
-            self.assertEqual(systems.reading(json.dumps({'quote': quote, 'label': label}), text), expected, quote)
+                                       ('...', 'yes', 'yesWithoutQuote'), ('', 'no', 'no'), ('', 'maybe', 'unreadable')):
+            self.assertEqual(systems.reading({'quote': quote, 'label': label}, text), expected, quote)
+
+    def test_a_quote_may_skip_words_or_correct_a_misprint_but_not_add_a_claim(self):
+        text = ('Two alkaloids fromCroton tiglium', 'Seven compounds were identified as crotin, macckiain and '
+                'tiglin by comparing their spectra with those of authentic samples of each compound.')
+        for quote, expected in (('alkaloids from Croton tiglium', True),
+                                ('Seven compounds were identified ... tiglin', True),
+                                ('Seven compounds \u2026 maackiain', False),       # a short part must be exact
+                                ('Seven compounds were identified as crotin, maackiain and tiglin', True),
+                                ('Seven compounds were identified ... isolated from Croton lechleri', False),
+                                ('Seven compounds of Croton lechleri were identified as crotin', False)):
+            self.assertEqual(systems.is_quoted(quote, ' '.join(text)), expected, quote)
+
+    def test_the_reader_is_asked_for_the_plant_of_the_paper(self):
+        prompt = self.ask('proposed', lambda p: '{"quote": "", "label": "no"}')[1][0][0]
+        self.assertIn('If that is another species than\nCroton tiglium', prompt)
 
     def test_matching_names_alone_needs_no_model(self):
         self.assertEqual(self.ask('names-only', None), (
@@ -151,7 +193,7 @@ class SystemTests(unittest.TestCase):
 
     def test_the_systems_need_only_the_standard_library(self):
         """So that they run next to a model on a machine without this repository."""
-        for module in (systems, run, ask):
+        for module in (systems, lists, cited, run, ask):
             tree = ast.parse(Path(module.__file__).read_text(encoding='utf-8'))
             top = {a.name.split('.')[0] for n in tree.body if isinstance(n, ast.Import) for a in n.names} | {
                 n.module.split('.')[0] for n in tree.body if isinstance(n, ast.ImportFrom) and not n.level}
@@ -249,6 +291,86 @@ class AskTests(unittest.TestCase):
                 ask.run(['proposed'], [Evidence(pool()).pack(question())], path, 'm', model, say=lambda *_: None)
             kept = run.read_lines(path)
         self.assertTrue(1 <= len(kept) < 4 and all(r['model'] == 'm' for r in kept))
+
+
+class NotebookTests(unittest.TestCase):
+    """The cells are run as they are, with a fake model in the place of the server."""
+    LIST = {'id': 'G-001', 'question': 'Croton tiglium có những chất nào?', 'asksFor': 'compounds',
+            'texts': [{'doi': '10.1/both', 'title': 'Crotin', 'abstract': ''}]}
+
+    def setUp(self):
+        self.tmp = Path(self.enterContext(tempfile.TemporaryDirectory(ignore_cleanup_errors=True)))
+        run.write_lines(self.tmp / 'yes.jsonl', [Evidence(pool()).pack(question())])
+        run.write_lines(self.tmp / 'list.jsonl', [self.LIST])
+
+    def main(self, *command):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            notebook.main(list(map(str, command)))
+        return out.getvalue()
+
+    def make(self, name, *more):
+        self.main('make', '--notebook', self.tmp / f'{name}.ipynb', '--models', 1, '--times', 2,
+                  '--run', self.tmp / 'yes.jsonl', 'joint', 'names-only', '--run', self.tmp / 'list.jsonl', 'list-text', *more)
+        cells = [c['source'] for c in json.loads((self.tmp / f'{name}.ipynb').read_text(encoding='utf-8'))['cells']]
+        self.assertEqual(cells[3:], ["test('gpt-oss-20b MXFP4, low effort')"])
+        return cells
+
+    def play(self, name, cells, model):
+        """What the notebook prints when it runs with this model, and its replies.json"""
+        home = self.tmp / name
+        (home / 'work').mkdir(parents=True)
+        script = '\n'.join([cells[0].replace("Path('/tmp/work')", f'Path({str(home / "work")!r})'), cells[2], model,
+                            "everything('gpt-oss-20b MXFP4, low effort', {}, reply); export()"])
+        (home / 'cells.py').write_text(script, encoding='utf-8')
+        done = subprocess.run([sys.executable, '-I', '-B', 'cells.py'], cwd=home, capture_output=True, encoding='utf-8')
+        self.assertEqual(done.returncode, 0, done.stderr)
+        return done.stdout, home / 'replies.json'
+
+    def test_every_run_asks_anew_and_the_replies_come_back_as_outputs(self):
+        cells = self.make('first')
+        for cell in cells:
+            ast.parse(cell)
+        said, replies = self.play('first', cells, """def reply(url, prompt, settings):
+    return {'output': '{"answer": ["Crotin"], "texts": [1]}' if 'có những' in prompt else '{"answer": "yes", "texts": [1]}',
+            'stopped': 'stop', 'thoughts': 'secret'}""")
+        self.assertIn('DONE run 2 gpt-oss-20b MXFP4, low effort 2 replies, 0 cut off', said)
+        self.assertNotIn('secret', replies.read_text(encoding='utf-8'))
+        folder = self.tmp / 'out'
+        folder.mkdir()
+        self.main('unpack', '--replies', replies, '--folder', folder)
+        self.assertEqual(sorted(p.name for p in folder.iterdir()), [f'gpt-oss-20b-MXFP4-low-effort-run{n}.jsonl' for n in (1, 2)])
+        for path in folder.iterdir():
+            outputs, model = run.read_outputs(path)
+            self.assertEqual((len(outputs), model), (2, 'gpt-oss-20b MXFP4, low effort'))
+            (yes,), none = run.step('joint', run.read_lines(self.tmp / 'yes.jsonl'), outputs)
+            (found,), nothing = run.step('list-text', [self.LIST], outputs)
+            self.assertEqual((yes['answer'], found['answer'], none, nothing), (True, ['Crotin'], {}, {}))
+
+        # A session that goes on with these replies has nothing left to ask.
+        cells = self.make('second', '--replies', replies)
+        self.play('second', cells, "def reply(*_): raise AssertionError('asked again')")
+
+    def test_nothing_starts_when_the_time_is_over(self):
+        said, replies = self.play('late', self.make('late', '--hours', 0), 'reply = None')
+        self.assertIn('STOPPED before run 1 joint', said)
+        self.assertEqual(json.loads(replies.read_text()), {})
+
+    def test_the_notebook_says_what_it_is_made_from(self):
+        self.make('made')
+        made = json.loads((self.tmp / 'made.json').read_text(encoding='utf-8'))
+        self.assertEqual(made['packs']['list.jsonl'], hashlib.sha256((self.tmp / 'list.jsonl').read_bytes()).hexdigest())
+        self.assertEqual((made['systems'], made['runs']), ({'yes.jsonl': ['joint', 'names-only'], 'list.jsonl': ['list-text']}, 2))
+        self.assertRegex(made['commit'], r'^[0-9a-f]{40}$')
+        self.assertEqual(sorted(made['code']), ['ask.py', 'cited.py', 'lists.py', 'rivals.py', 'run.py', 'systems.py'])
+
+    def test_wrong_input_is_refused(self):
+        with self.assertRaisesRegex(ValueError, 'No such systems'):
+            self.main('make', '--notebook', self.tmp / 'x.ipynb', '--run', self.tmp / 'yes.jsonl', 'jiont')
+        bad = self.tmp / 'bad.json'
+        bad.write_text('{"../run1.jsonl": []}')
+        with self.assertRaisesRegex(ValueError, 'Not the name'):
+            self.main('unpack', '--replies', bad, '--folder', self.tmp)
 
 
 if __name__ == '__main__':

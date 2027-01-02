@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="vi">
+<meta charset="utf-8">
+<title>Ghi tên cây từ sách</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 1180px; margin: 0 auto; padding: 0 20px 60px; color: #1d2320; background: #fbfaf7 }
+  h1 { font-size: 22px; margin: 18px 0 6px }
+  header { position: sticky; top: 0; background: #fbfaf7; padding: 10px 0; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; border-bottom: 1px solid #dcdfda; z-index: 1 }
+  header span { flex: 1; min-width: 220px }
+  button, select, input { font: inherit; border: 1px solid #a9b0aa; border-radius: 7px; background: #fff; padding: 6px 10px; box-sizing: border-box }
+  button { cursor: pointer }
+  button.on { background: #1f5c45; border-color: #1f5c45; color: #fff }
+  .row { display: grid; grid-template-columns: 260px 190px 90px 1fr 210px; gap: 8px 12px; align-items: start; padding: 10px 0; border-top: 1px solid #e4e7e1 }
+  .row input { width: 100% }
+  .row.done { background: #f0f6ef }
+  .small { font-size: 14px; color: #555d57 }
+  .marks { display: flex; gap: 5px } .marks button { flex: 1 1 auto; padding: 6px 8px }
+  .said { grid-column: 2 / -1; margin: 0; color: #8a4b00; font-size: 14px }
+  #state { min-width: 130px }
+  #state.bad { color: #a32020; font-weight: 600 }
+  form { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px 12px; margin: 10px 0 }
+  form label { font-size: 14px } form input { width: 100%; display: block }
+  li { margin-bottom: 3px }
+  @media (max-width: 900px) { .row { grid-template-columns: 1fr 1fr } .said { grid-column: 1 / -1 } }
+</style>
+<h1>Ghi tên tiếng Việt của 80 loài từ sách</h1>
+<details id="rules" open><summary>Cách ghi</summary><ol class="small">
+  <li>Khai sách bên dưới, chép đúng như trên cuốn đang cầm.</li>
+  <li><b>Lượt 1:</b> mở bảng tra tên Latin ở cuối sách, đi từ trên xuống. Loài có trong sách thì gõ số trang. Không thấy tên chính thì thử các tên khác ghi dưới tên loài. Không thấy tên nào thì bấm <b>Không</b>.</li>
+  <li><b>Lượt 2:</b> bấm “Xếp theo trang”, mở từng trang, chép <b>mọi</b> tên Việt sách ghi, cách nhau bằng dấu chấm phẩy: <i>Tên một; Tên hai</i>. Gõ tên xong thì nút <b>Có</b> tự sáng. Sách có loài nhưng không ghi tên Việt thì tự bấm <b>Có</b> và ghi chú lại.</li>
+  <li>Sách dùng tên khoa học khác, hoặc bạn không chắc có phải cùng loài: ghi vào ô ghi chú. Không quyết được thì bấm <b>?</b>.</li>
+  <li>Chỉ chép tên và số trang. Đừng tra tên Việt trên mạng trong lúc ghi: bảng này dùng để kiểm các nguồn trên mạng.</li>
+</ol></details>
+<details id="bookbox"><summary>Sách đang dùng: <b id="current">chưa khai</b></summary>
+  <form id="book">
+    <label>Mã sách (vd: vvc1999)<input name="book_id" required pattern="[a-z0-9][a-z0-9\-]*"></label>
+    <label>Tên sách<input name="title" required></label><label>Tác giả<input name="authors" required></label>
+    <label>Lần xuất bản<input name="edition"></label><label>Năm<input name="year" required pattern="[0-9]{4}"></label>
+    <label>Nhà xuất bản<input name="publisher" required></label><label>ISBN (nếu có)<input name="isbn"></label>
+    <label>Ghi chú<input name="note" placeholder="ký hiệu ở thư viện"></label><label>&nbsp;<button style="width:100%">Lưu sách</button></label>
+  </form></details>
+<header><span id="count"></span><select id="which" hidden></select><button data-sort="name">Xếp theo tên</button><button data-sort="page">Xếp theo trang</button><button id="todo">Chỉ hiện dòng chưa xong</button><b id="state" class="small"></b></header>
+<main id="rows"></main>
+<script>
+const $ = id => document.getElementById(id), el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e }
+let books = [], rows = [], sort = 'name', only = false
+const say = (text, bad) => { $('state').textContent = text; $('state').className = bad ? 'bad' : 'small' }
+const finished = r => r.in_book && !r.errors.length
+
+async function send(data) {
+  let answer
+  try { answer = await fetch('/', { method: 'POST', body: JSON.stringify(data) }) }
+  catch { say('CHƯA LƯU: cửa sổ chương trình đã đóng', true); return null }
+  if (!answer.ok) { say('CHƯA LƯU: ' + await answer.text(), true); return null }
+  say('Đã lưu ' + new Date().toLocaleTimeString('vi')); return answer.json()
+}
+const book = () => $('which').value || ''
+function showBooks(keep) {
+  $('which').replaceChildren(...books.map(b => el('option', { value: b.book_id, textContent: b.book_id })))
+  $('which').value = keep || (books.at(-1) || {}).book_id || ''
+  $('which').hidden = books.length < 2
+  const b = books.find(x => x.book_id == book())
+  $('current').textContent = b ? `${b.authors}, ${b.title}, ${b.year} [${b.book_id}]` : 'chưa khai'
+  if (!b) $('bookbox').open = true
+  if (b) for (const i of $('book').querySelectorAll('input')) i.value = b[i.name] || ''
+}
+function count() {
+  const n = k => rows.filter(r => r.in_book == k).length
+  $('count').textContent = `Xong ${rows.filter(finished).length}/${rows.length} · có ${n('y')} · không ${n('n')} · ? ${n('?')}`
+}
+function line(r) {
+  const box = el('div', { className: 'row' }), said = el('p', { className: 'said' })
+  const input = (key, hint) => { const i = el('input', { value: r[key], placeholder: hint, ariaLabel: hint }); i.onchange = () => { r[key] = i.value; if (key == 'vietnamese_names' && i.value.trim() && !r.in_book) r.in_book = 'y'; save() }; return i }
+  const marks = el('div', { className: 'marks' }, ...[['y', 'Có'], ['n', 'Không'], ['?', '?']].map(([k, name]) =>
+    el('button', { textContent: name, value: k, onclick() { r.in_book = r.in_book == k ? '' : k; save() } })))
+  const paint = () => {
+    for (const b of marks.children) b.className = b.value == r.in_book ? 'on' : ''
+    box.classList.toggle('done', !!finished(r)); said.textContent = r.in_book ? [...r.errors, ...r.warnings].join(' · ') : ''; count()
+  }
+  async function save() {
+    paint()
+    const got = await send({ qid: r.qid, in_book: r.in_book, vietnamese_names: r.vietnamese_names, page: r.page, annotator_note: r.annotator_note, book_id: book() })
+    if (got) { Object.assign(r, got); paint() }
+  }
+  const others = r.other.length ? el('details', { className: 'small' }, el('summary', { textContent: `${r.other.length} tên khác` }), r.other.join(', ')) : ''
+  box.append(el('div', {}, el('i', { textContent: r.organism_name }), el('span', { className: 'small', textContent: '  ' + r.family }), others),
+    marks, input('page', 'trang'), input('vietnamese_names', 'Tên một; Tên hai'), input('annotator_note', 'ghi chú'), said)
+  paint(); return box
+}
+function show() {
+  const page = r => parseInt(r.page) || 1e9
+  const list = rows.filter(r => !only || !finished(r)).sort((a, b) => (sort == 'page' ? page(a) - page(b) : 0) || a.organism_name.localeCompare(b.organism_name))
+  $('rows').replaceChildren(...list.map(line)); count()
+  for (const b of document.querySelectorAll('[data-sort]')) b.className = b.dataset.sort == sort ? 'on' : ''
+  $('todo').className = only ? 'on' : ''
+}
+for (const b of document.querySelectorAll('[data-sort]')) b.onclick = () => { sort = b.dataset.sort; show() }
+$('todo').onclick = () => { only = !only; show() }
+$('which').onchange = () => showBooks(book())
+$('book').onsubmit = async e => {
+  e.preventDefault()
+  const given = Object.fromEntries(new FormData(e.target)), got = await send({ book: given })
+  if (got) { ({ books, rows } = got); showBooks(given.book_id); $('bookbox').open = false; show() }
+}
+fetch('/rows').then(r => r.json()).then(got => { ({ books, rows } = got); showBooks(); show() })
+</script>
+</html>

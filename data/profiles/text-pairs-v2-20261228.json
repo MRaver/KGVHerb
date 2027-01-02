@@ -1,0 +1,178 @@
+{
+  "inputs": {
+    "europepmcManifestSha256": "2099067e0817826ac2d1e5b4b7943ea211beaccb548ff21b87216febf6e18299",
+    "openalexManifestSha256": "e9a93e0125529d79e2f542dabcaa6f90c7825ba1fdba57374c5c37796b795c77",
+    "synonymsSha256": "a7e3ef7294f7b4deb2e7e906dbc7d8e0d8c799db38f8fd2cc2006cef58513f86",
+    "pilotPapersSha256": "cce71c46c9574bd23858e80d03794b280a41f9af001462b4bfcf69c487fdc3b5",
+    "vietnamPresenceSha256": "ae0b8467ddfa01570b322358ead8b3535a6753d7680d0c6533a7b45896078510"
+  },
+  "all300": {
+    "plants": 300,
+    "papers": 11338,
+    "papersWithAnAbstract": 7623,
+    "names": {
+      "askedFor": 9748,
+      "sharedByTwoCompounds": 14,
+      "generic": 89
+    },
+    "recorded": {
+      "pairs": 3805,
+      "compounds": 2388,
+      "plants": 244
+    },
+    "elsewhere": {
+      "pairs": 938,
+      "compounds": 589,
+      "plants": 163
+    },
+    "unrecorded": {
+      "pairs": 1376,
+      "compounds": 703,
+      "plants": 186
+    },
+    "papersNamingEveryRecordedCompound": {
+      "plantPaperPairs": 381,
+      "plants": 142,
+      "bySize": {
+        "2": 221,
+        "3": 88,
+        "4": 38,
+        "5": 19,
+        "6": 6,
+        "7": 5,
+        "8": 2,
+        "9": 1,
+        "10": 1
+      }
+    },
+    "silentPartnersOfTheRecorded": {
+      "recordedPairsWithOne": 2833,
+      "pairs": 50529,
+      "ofThemNamedTogether": 194
+    },
+    "otherSpecies": {
+      "pairs": 147,
+      "compounds": 102,
+      "plants": 80
+    },
+    "withOneText": {
+      "recorded": {
+        "pairs": 2483,
+        "compounds": 1691,
+        "plants": 240
+      },
+      "unrecorded": {
+        "pairs": 1235,
+        "compounds": 667,
+        "plants": 186
+      },
+      "otherSpecies": {
+        "pairs": 110,
+        "compounds": 89,
+        "plants": 64
+      }
+    }
+  },
+  "first80": {
+    "plants": 80,
+    "papers": 5135,
+    "papersWithAnAbstract": 3514,
+    "names": {
+      "askedFor": 5168,
+      "sharedByTwoCompounds": 7,
+      "generic": 52
+    },
+    "recorded": {
+      "pairs": 1319,
+      "compounds": 994,
+      "plants": 70
+    },
+    "elsewhere": {
+      "pairs": 412,
+      "compounds": 298,
+      "plants": 46
+    },
+    "unrecorded": {
+      "pairs": 434,
+      "compounds": 286,
+      "plants": 52
+    },
+    "papersNamingEveryRecordedCompound": {
+      "plantPaperPairs": 158,
+      "plants": 37,
+      "bySize": {
+        "2": 98,
+        "3": 34,
+        "4": 11,
+        "5": 9,
+        "6": 3,
+        "8": 1,
+        "9": 1,
+        "10": 1
+      }
+    },
+    "silentPartnersOfTheRecorded": {
+      "recordedPairsWithOne": 581,
+      "pairs": 7317,
+      "ofThemNamedTogether": 25
+    },
+    "otherSpecies": {
+      "pairs": 54,
+      "compounds": 29,
+      "plants": 30
+    },
+    "withOneText": {
+      "recorded": {
+        "pairs": 794,
+        "compounds": 628,
+        "plants": 70
+      },
+      "unrecorded": {
+        "pairs": 385,
+        "compounds": 269,
+        "plants": 52
+      },
+      "otherSpecies": {
+        "pairs": 32,
+        "compounds": 24,
+        "plants": 22
+      }
+    }
+  },
+  "withOneTextByPart": {
+    "trial": {
+      "recorded": {
+        "pairs": 655,
+        "compounds": 530,
+        "plants": 96
+      },
+      "unrecorded": {
+        "pairs": 258,
+        "compounds": 200,
+        "plants": 69
+      },
+      "otherSpecies": {
+        "pairs": 27,
+        "compounds": 23,
+        "plants": 18
+      }
+    },
+    "benchmark": {
+      "recorded": {
+        "pairs": 1791,
+        "compounds": 1290,
+        "plants": 143
+      },
+      "unrecorded": {
+        "pairs": 899,
+        "compounds": 534,
+        "plants": 115
+      },
+      "otherSpecies": {
+        "pairs": 74,
+        "compounds": 64,
+        "plants": 40
+      }
+    }
+  }
+}

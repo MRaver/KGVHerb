@@ -12,11 +12,14 @@ machine can run it. This file needs only the standard library and the packs of e
     proposed         reads every text that names the compound on its own, except those that
                      name only another species; code draws the conclusion
     proposed-llm     proposed, but also reads those: nothing is decided by matching names
+    proposed-listed  proposed-llm with all texts in one prompt, and a label for each of them: is it the
+                     label that helps, or that each text is read on its own?
     names-only       no model: yes when a text names both
 
 The prompts are drafts, to be improved on the trial plants only. All systems get the same
 definition of what counts, so a better score does not come from a better instruction.
 """
+import difflib
 import hashlib
 import json
 import re
@@ -26,7 +29,8 @@ COUNTS = '''What counts as found: the title or abstract says that the compound w
 or measured in this plant, in any part, variety or cell culture of it. What does not count: a
 reagent, standard or unit of an assay; a compound that was given to the plant, to animals or to
 cells; a compound of another plant, also of another species of the same genus; a derivative, when
-the compound itself is not reported; an enzyme or gene that could make the compound.
+the compound itself is not reported; a compound that is named only as the aglycone of a glycoside
+or saponin; an enzyme or gene that could make the compound.
 '''
 ASK = '''Answer a question about a medicinal plant. The question is in Vietnamese. {source}
 
@@ -55,8 +59,23 @@ Abstract: {abstract}
 Do they say that the compound {compound} was found in the plant {plant}?
 
 {counts}
+First find the plant that the paper took the compound from. If that is another species than
+{plant}, the label is "no".
 Reply with one JSON object and nothing else:
-{{"quote": "the words that decide it, copied exactly from the title or abstract", "label": "yes", "no" or "unclear"}}
+{{"source": "the plant that the compound was found in, as the paper names it, or none", "quote": "the words that decide it, copied exactly from the title or abstract", "label": "yes", "no" or "unclear"}}
+'''
+
+LISTED = '''Read the titles and abstracts of some papers.
+
+{texts}
+
+Do they say that the compound {compound} was found in the plant {plant}? Answer for each paper.
+
+{counts}
+For each paper, first find the plant that the paper took the compound from. If that is another
+species than {plant}, the label is "no".
+Reply with one JSON object for every paper, each on its own line, and nothing else:
+{{"text": number of the paper, "source": "the plant that the compound was found in, as the paper names it, or none", "quote": "the words that decide it, copied exactly from the title or abstract of this paper", "label": "yes", "no" or "unclear"}}
 '''
 
 
@@ -65,6 +84,11 @@ Reply with one JSON object and nothing else:
 def plant_names(pack):
     also = pack['plantAlsoCalled']
     return pack['plant'] + (f" (some texts call it {', '.join(also)})" if also else '')
+
+
+def numbered(texts):
+    return [line for i, t in enumerate(texts, start=1)
+            for line in (f"[{i}] Title: {t['title']}", f"Abstract: {t['abstract'] or 'not available'}")]
 
 
 def ask(pack, texts, counts=True, records=False):
@@ -77,9 +101,7 @@ def ask(pack, texts, counts=True, records=False):
         material += ['', 'Records of the knowledge graph:',
                      *(lines or ['- No record of this compound in this plant.'])]
     if texts:
-        material += ['', 'Titles and abstracts of papers:']
-        for i, t in enumerate(texts, start=1):
-            material += [f"[{i}] Title: {t['title']}", f"Abstract: {t['abstract'] or 'not available'}"]
+        material += ['', 'Titles and abstracts of papers:', *numbered(texts)]
     return ASK.format(source=USE_MATERIAL, question=pack['question'], compound=pack['compound'],
                       plant=plant_names(pack), counts=f'\n{COUNTS}' if counts else '',
                       material='\n'.join(material) + '\n', reply=REPLY)
@@ -87,16 +109,27 @@ def ask(pack, texts, counts=True, records=False):
 
 # --- replies -----------------------------------------------------------------
 
-def last_object(output, field):
-    """The last JSON object of the output that has the field; models may think aloud first."""
-    for found in reversed(re.findall(r'\{[^{}]*\}', output)):
+def objects(output, field):
+    """The JSON objects of the output that have the field; models may think aloud first."""
+    out = []
+    for found in re.findall(r'\{[^{}]*\}', output):
         try:
             value = json.loads(found)
         except ValueError:
             continue
         if field in value:
-            return value
-    return {}
+            out.append(value)
+    return out
+
+
+def last_object(output, field):
+    return (objects(output, field) or [{}])[-1]
+
+
+def one_by_one(output, field, count):
+    """A reply that numbers its objects from 1 to count: the object of each number, {} when there is none."""
+    found = {str(value[field]).strip(): value for value in objects(output, field)}
+    return [found.get(str(i), {}) for i in range(1, count + 1)]
 
 
 def conclude(output, texts):
@@ -110,16 +143,26 @@ def conclude(output, texts):
 
 
 def squash(text):
-    return ' '.join(re.findall(r'[^\W_]+', unicodedata.normalize('NFKD', text).casefold()))
+    """letters and digits only: spaces and hyphens get lost or added in abstracts and in copies"""
+    return ''.join(re.findall(r'[^\W_]+', unicodedata.normalize('NFKD', text).casefold()))
 
 
-def reading(output, text):
+def is_quoted(quote, text):
+    """Is every part of the quote, cut at "...", in the text? Of a part, nine tenths must be there in
+    runs of ten characters or more: models leave words out and correct misprints."""
+    parts, text = [p for p in map(squash, re.split(r'\.{3}|\u2026', quote)) if p], squash(text)
+    return bool(parts) and all(
+        p in text or 0.9 * len(p) <= sum(
+            m.size for m in difflib.SequenceMatcher(None, p, text, autojunk=False).get_matching_blocks() if m.size >= 10)
+        for p in parts)
+
+
+def reading(reply, text):
     """'yes', 'no' or 'unclear'. A yes needs a quote that is in the text."""
-    reply = last_object(output, 'label')
-    label, quote = str(reply.get('label', '')).strip().lower(), squash(str(reply.get('quote', '')))
+    label = str(reply.get('label', '')).strip().lower()
     if label not in ('yes', 'no', 'unclear'):
         return 'unreadable'
-    if label == 'yes' and not (quote and f' {quote} ' in f" {squash(text['title'] + ' ' + text['abstract'])} "):
+    if label == 'yes' and not is_quoted(str(reply.get('quote', '')), f"{text['title']} {text['abstract']}"):
         return 'yesWithoutQuote'
     return label
 
@@ -147,13 +190,19 @@ def joint(pack, counts=True, checked=False):
     return conclude(output, pack['texts'])
 
 
-def proposed(pack, by_name=True):
+def proposed(pack, by_name=True, together=False):
     refused = {r['paper'] for r in pack['records'] if by_name and r['level'] == 'otherSpecies'}
     texts = [t for t in pack['texts'] if t['namesCompound'] and t['doi'] not in refused]
-    outputs = (yield [READ.format(title=t['title'], abstract=t['abstract'] or 'not available',
-                                  compound=pack['compound'], plant=plant_names(pack), counts=COUNTS)
-                      for t in texts]) if texts else []
-    read = {t['doi']: reading(output, t) for t, output in zip(texts, outputs)}
+    asked = {'compound': pack['compound'], 'plant': plant_names(pack), 'counts': COUNTS}
+    if not texts:
+        replies = []
+    elif together:
+        output, = yield [LISTED.format(texts='\n'.join(numbered(texts)), **asked)]
+        replies = one_by_one(output, 'text', len(texts))
+    else:
+        outputs = yield [READ.format(title=t['title'], abstract=t['abstract'] or 'not available', **asked) for t in texts]
+        replies = [last_object(output, 'label') for output in outputs]
+    read = {t['doi']: reading(reply, t) for t, reply in zip(texts, replies, strict=True)}
     yes = [doi for doi, label in read.items() if label == 'yes']
     out = {'answer': True, 'citations': {'yes': yes}} if yes else {'answer': None}
     if not yes and 'unreadable' in read.values():
@@ -172,6 +221,7 @@ SYSTEMS = {
     'joint-plain': lambda pack: joint(pack, counts=False),
     'joint-checked': lambda pack: joint(pack, checked=True),
     'proposed': proposed, 'proposed-llm': lambda pack: proposed(pack, by_name=False),
+    'proposed-listed': lambda pack: proposed(pack, by_name=False, together=True),
     'names-only': names_only,
 }
 
@@ -183,7 +233,7 @@ def key(prompt):
 def drive(system, pack, outputs):
     """(answer, []) when `outputs`, {key of a prompt: output}, holds all that the system asks
     for on the way, else (None, the prompts that are missing)."""
-    run = SYSTEMS[system](pack)
+    run = system(pack)
     try:
         prompts = next(run)
         while True:

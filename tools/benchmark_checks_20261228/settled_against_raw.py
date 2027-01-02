@@ -5,7 +5,11 @@ G4 uses the family LOTUS gives a plant, so it also tests the VHO mapping. G1c ne
 classes and is left out.
 
     $env:PYTHONPATH='src'; .\\venv\\Scripts\\python.exe -B tools/benchmark_checks_20261228/settled_against_raw.py
+
+With `--questions FILE` it checks the drawn questions of that file instead, against the records of all
+300 species, and only prints.
 """
+import argparse
 import collections
 import csv
 import gzip
@@ -16,6 +20,7 @@ from vietherb_benchmark import graph_questions as gq
 
 ROOT = Path(__file__).resolve().parents[2]
 RAW = ROOT / 'data/raw/lotus'
+SHEET = ROOT / 'data/annotation/book-names-sheet-v2.csv'
 SAME_FAMILY = {'leguminosae': 'fabaceae', 'compositae': 'asteraceae', 'labiatae': 'lamiaceae',
                'cruciferae': 'brassicaceae', 'umbelliferae': 'apiaceae', 'gramineae': 'poaceae'}
 
@@ -27,9 +32,24 @@ def rows(name):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument('--questions', type=Path)
+    drawn = parser.parse_args().questions
     csv.field_size_limit(1 << 30)
-    _, facts, others = gq.load(True, (48, 32))
-    species = {t.split(':')[1] for t in facts.of_taxon}
+    asked = collections.defaultdict(list)       # type -> (parameters, answer)
+    if drawn:
+        with open(SHEET, encoding='utf-8-sig', newline='') as fh:
+            species = {r['qid'] for r in csv.DictReader(fh)}
+        for line in drawn.read_text(encoding='utf-8').splitlines():
+            q = json.loads(line)
+            asked[q['type']].append((q['parameters'], q['gold']))
+    else:
+        _, facts, others = gq.load(True, (48, 32))
+        species = {t.split(':')[1] for t in facts.of_taxon}
+        for type_, questions in facts.candidates().items():
+            if type_ != 'G1c':
+                good = [p for p in questions if gq.settled(type_, p, facts, others)]
+                asked[type_] = [(p, gq.answer(type_, facts.records(type_, p))) for p in gq.with_short_names(type_, good, facts)]
     papers, plants = collections.defaultdict(set), collections.defaultdict(set)
     for r in rows('260413_frozen.csv.gz'):
         q = r['organism_wikidata'].rsplit('/', 1)[-1]
@@ -65,21 +85,18 @@ def main():
         return {t for t in plants[p['compound']] if SAME_FAMILY.get(name, name) in family[t]}
 
     result = {}
-    for type_, questions in facts.candidates().items():
-        if type_ == 'G1c':
-            continue
-        good = gq.with_short_names(type_, [p for p in questions if gq.settled(type_, p, facts, others)], facts)
+    for type_, good in asked.items():
         different = []
-        for p in good:
-            found = gq.answer(type_, facts.records(type_, p))
+        for p, found in good:
             raw = raw_answer(type_, p)
             same = (found == len(raw) if type_ == 'G5'
                     else {x.split(':')[-1] for x in found} == raw)
             if not same:
                 different.append({'parameters': p, 'answer': found, 'raw': sorted(raw)})
         result[type_] = {'questions': len(good), 'different': len(different), 'examples': different[:5]}
-    out = Path(__file__).with_suffix('.json')
-    out.write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
+    if not drawn:
+        out = Path(__file__).with_suffix('.json')
+        out.write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
     print(json.dumps(result, ensure_ascii=False, indent=2))
 
 

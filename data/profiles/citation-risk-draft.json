@@ -1,0 +1,698 @@
+{
+  "lotusSha256": "c0744fb4d4395a638739078601836d9472612c1ed6db6c8e4f0b5e8a972ced70",
+  "genera": 131,
+  "law": {
+    "k": 2.113,
+    "pilot": [
+      {
+        "organisms": [
+          2,
+          2
+        ],
+        "records": 5822,
+        "found": 22.6,
+        "law": 0.0
+      },
+      {
+        "organisms": [
+          3,
+          3
+        ],
+        "records": 2132,
+        "found": 29.3,
+        "law": 29.6
+      },
+      {
+        "organisms": [
+          4,
+          5
+        ],
+        "records": 1353,
+        "found": 52.3,
+        "law": 51.2
+      },
+      {
+        "organisms": [
+          6,
+          10
+        ],
+        "records": 853,
+        "found": 71.9,
+        "law": 70.8
+      },
+      {
+        "organisms": [
+          11,
+          20
+        ],
+        "records": 203,
+        "found": 76.4,
+        "law": 84.5
+      },
+      {
+        "organisms": [
+          21,
+          null
+        ],
+        "records": 222,
+        "found": 93.7,
+        "law": 92.5
+      }
+    ]
+  },
+  "coefficients": {
+    "constant": -2.647,
+    "organismsPerCompound": 0.363,
+    "organismsOfPaper": 0.094,
+    "compoundsOfPair": -2.476,
+    "compoundsOfPaper": 2.445,
+    "congenersInPaper": 0.426,
+    "sharedWithCongener": 0.808,
+    "hasOtherPaper": -0.056,
+    "papersOfOrganism": 0.014
+  },
+  "aucOfOneFeature": {
+    "organismsPerCompound": 0.893,
+    "organismsOfPaper": 0.931,
+    "compoundsOfPair": 0.298,
+    "compoundsOfPaper": 0.734,
+    "congenersInPaper": 0.924,
+    "sharedWithCongener": 0.863,
+    "hasOtherPaper": 0.613,
+    "papersOfOrganism": 0.385
+  },
+  "pilot": {
+    "pairs": 9546,
+    "wrong": 1690,
+    "auc": {
+      "share": 0.964,
+      "risk": 0.963,
+      "organismsPerCompound": 0.893
+    },
+    "aucPapersOfSeveralOrganisms": {
+      "share": 0.921,
+      "risk": 0.921,
+      "organismsPerCompound": 0.783
+    },
+    "cuts": [
+      {
+        "below": 0.1,
+        "pairs": 1155,
+        "wrong": 1076,
+        "precision": 93.2,
+        "recall": 63.7,
+        "pairsPercent": 12.1,
+        "rightFlagged": 1.0
+      },
+      {
+        "below": 0.3,
+        "pairs": 1790,
+        "wrong": 1412,
+        "precision": 78.9,
+        "recall": 83.6,
+        "pairsPercent": 18.8,
+        "rightFlagged": 4.8
+      },
+      {
+        "below": 0.6,
+        "pairs": 3080,
+        "wrong": 1639,
+        "precision": 53.2,
+        "recall": 97.0,
+        "pairsPercent": 32.3,
+        "rightFlagged": 18.3
+      }
+    ],
+    "percentRead": [
+      5,
+      10,
+      20,
+      30,
+      40,
+      50,
+      75
+    ],
+    "percentOfWrongFound": {
+      "share": [
+        27.7,
+        53.6,
+        85.5,
+        95.5,
+        97.8,
+        98.1,
+        99.1
+      ],
+      "risk": [
+        27.6,
+        54.4,
+        85.3,
+        95.7,
+        97.4,
+        97.9,
+        99.0
+      ],
+      "organismsPerCompound": [
+        25.9,
+        47.0,
+        71.9,
+        87.3,
+        89.4,
+        91.2,
+        95.6
+      ]
+    },
+    "line": {
+      "found": 1690,
+      "expected": 1571.9,
+      "classes": [
+        {
+          "share": [
+            0,
+            0.1
+          ],
+          "pairs": 1155,
+          "found": 93.2,
+          "expected": 93.0
+        },
+        {
+          "share": [
+            0.1,
+            0.2
+          ],
+          "pairs": 331,
+          "found": 67.7,
+          "expected": 70.6
+        },
+        {
+          "share": [
+            0.2,
+            0.3
+          ],
+          "pairs": 304,
+          "found": 36.8,
+          "expected": 48.9
+        },
+        {
+          "share": [
+            0.3,
+            0.4
+          ],
+          "pairs": 369,
+          "found": 27.6,
+          "expected": 28.7
+        },
+        {
+          "share": [
+            0.4,
+            0.5
+          ],
+          "pairs": 131,
+          "found": 13.7,
+          "expected": 7.5
+        },
+        {
+          "share": [
+            0.5,
+            0.6
+          ],
+          "pairs": 790,
+          "found": 13.5,
+          "expected": 0.0
+        },
+        {
+          "share": [
+            0.6,
+            1
+          ],
+          "pairs": 6466,
+          "found": 0.8,
+          "expected": 0.0
+        }
+      ]
+    }
+  },
+  "silentPairs": {
+    "pilot": {
+      "pairs": 4625,
+      "meanRisk": 26.7,
+      "meanOfLine": 34.1,
+      "shareBelow": {
+        "0.1": 22.9,
+        "0.3": 41.1,
+        "0.6": 56.4
+      }
+    }
+  },
+  "pilotTrialPlants": {
+    "plants": 140,
+    "pairs": 2593,
+    "wrong": 626,
+    "auc": {
+      "share": 0.969,
+      "risk": 0.965,
+      "organismsPerCompound": 0.894
+    },
+    "aucPapersOfSeveralOrganisms": {
+      "share": 0.943,
+      "risk": 0.936,
+      "organismsPerCompound": 0.807
+    },
+    "cuts": [
+      {
+        "below": 0.1,
+        "pairs": 480,
+        "wrong": 460,
+        "precision": 95.8,
+        "recall": 73.5,
+        "pairsPercent": 18.5,
+        "rightFlagged": 1.0
+      },
+      {
+        "below": 0.3,
+        "pairs": 684,
+        "wrong": 559,
+        "precision": 81.7,
+        "recall": 89.3,
+        "pairsPercent": 26.4,
+        "rightFlagged": 6.4
+      },
+      {
+        "below": 0.6,
+        "pairs": 1106,
+        "wrong": 614,
+        "precision": 55.5,
+        "recall": 98.1,
+        "pairsPercent": 42.7,
+        "rightFlagged": 25.0
+      }
+    ],
+    "percentRead": [
+      5,
+      10,
+      20,
+      30,
+      40,
+      50,
+      75
+    ],
+    "percentOfWrongFound": {
+      "share": [
+        20.6,
+        40.9,
+        77.2,
+        91.2,
+        97.0,
+        98.4,
+        99.2
+      ],
+      "risk": [
+        20.6,
+        40.9,
+        78.1,
+        90.7,
+        96.2,
+        98.4,
+        99.0
+      ],
+      "organismsPerCompound": [
+        20.1,
+        39.0,
+        64.8,
+        78.7,
+        89.1,
+        91.1,
+        95.6
+      ]
+    },
+    "line": {
+      "found": 626,
+      "expected": 615.1,
+      "classes": [
+        {
+          "share": [
+            0,
+            0.1
+          ],
+          "pairs": 480,
+          "found": 95.8,
+          "expected": 94.1
+        },
+        {
+          "share": [
+            0.1,
+            0.2
+          ],
+          "pairs": 101,
+          "found": 63.4,
+          "expected": 71.1
+        },
+        {
+          "share": [
+            0.2,
+            0.3
+          ],
+          "pairs": 103,
+          "found": 34.0,
+          "expected": 48.5
+        },
+        {
+          "share": [
+            0.3,
+            0.4
+          ],
+          "pairs": 132,
+          "found": 15.2,
+          "expected": 28.8
+        },
+        {
+          "share": [
+            0.4,
+            0.5
+          ],
+          "pairs": 39,
+          "found": 15.4,
+          "expected": 9.0
+        },
+        {
+          "share": [
+            0.5,
+            0.6
+          ],
+          "pairs": 251,
+          "found": 11.6,
+          "expected": 0.0
+        },
+        {
+          "share": [
+            0.6,
+            1
+          ],
+          "pairs": 1487,
+          "found": 0.8,
+          "expected": 0.0
+        }
+      ]
+    }
+  },
+  "pilotOtherPlants": {
+    "plants": 159,
+    "pairs": 6953,
+    "wrong": 1064,
+    "auc": {
+      "share": 0.961,
+      "risk": 0.962,
+      "organismsPerCompound": 0.89
+    },
+    "aucPapersOfSeveralOrganisms": {
+      "share": 0.908,
+      "risk": 0.913,
+      "organismsPerCompound": 0.77
+    },
+    "cuts": [
+      {
+        "below": 0.1,
+        "pairs": 675,
+        "wrong": 616,
+        "precision": 91.3,
+        "recall": 57.9,
+        "pairsPercent": 9.7,
+        "rightFlagged": 1.0
+      },
+      {
+        "below": 0.3,
+        "pairs": 1106,
+        "wrong": 853,
+        "precision": 77.1,
+        "recall": 80.2,
+        "pairsPercent": 15.9,
+        "rightFlagged": 4.3
+      },
+      {
+        "below": 0.6,
+        "pairs": 1974,
+        "wrong": 1025,
+        "precision": 51.9,
+        "recall": 96.3,
+        "pairsPercent": 28.4,
+        "rightFlagged": 16.1
+      }
+    ],
+    "percentRead": [
+      5,
+      10,
+      20,
+      30,
+      40,
+      50,
+      75
+    ],
+    "percentOfWrongFound": {
+      "share": [
+        31.0,
+        59.2,
+        88.6,
+        96.9,
+        97.5,
+        97.9,
+        99.0
+      ],
+      "risk": [
+        31.5,
+        60.8,
+        86.9,
+        96.4,
+        97.1,
+        97.6,
+        99.0
+      ],
+      "organismsPerCompound": [
+        28.7,
+        49.0,
+        76.0,
+        87.3,
+        89.2,
+        91.0,
+        95.5
+      ]
+    },
+    "line": {
+      "found": 1064,
+      "expected": 956.8,
+      "classes": [
+        {
+          "share": [
+            0,
+            0.1
+          ],
+          "pairs": 675,
+          "found": 91.3,
+          "expected": 92.1
+        },
+        {
+          "share": [
+            0.1,
+            0.2
+          ],
+          "pairs": 230,
+          "found": 69.6,
+          "expected": 70.4
+        },
+        {
+          "share": [
+            0.2,
+            0.3
+          ],
+          "pairs": 201,
+          "found": 38.3,
+          "expected": 49.2
+        },
+        {
+          "share": [
+            0.3,
+            0.4
+          ],
+          "pairs": 237,
+          "found": 34.6,
+          "expected": 28.6
+        },
+        {
+          "share": [
+            0.4,
+            0.5
+          ],
+          "pairs": 92,
+          "found": 13.0,
+          "expected": 6.9
+        },
+        {
+          "share": [
+            0.5,
+            0.6
+          ],
+          "pairs": 539,
+          "found": 14.5,
+          "expected": 0.0
+        },
+        {
+          "share": [
+            0.6,
+            1
+          ],
+          "pairs": 4979,
+          "found": 0.8,
+          "expected": 0.0
+        }
+      ]
+    }
+  },
+  "reader": {
+    "pairs": 100,
+    "wrong": 44,
+    "auc": {
+      "share": 0.952,
+      "risk": 0.949,
+      "organismsPerCompound": 0.907
+    },
+    "aucPapersOfSeveralOrganisms": {
+      "share": 0.977,
+      "risk": 0.984,
+      "organismsPerCompound": 0.876
+    },
+    "cuts": [
+      {
+        "below": 0.1,
+        "pairs": 26,
+        "wrong": 26,
+        "precision": 100.0,
+        "recall": 59.1,
+        "pairsPercent": 26.0,
+        "rightFlagged": 0.0
+      },
+      {
+        "below": 0.3,
+        "pairs": 35,
+        "wrong": 34,
+        "precision": 97.1,
+        "recall": 77.3,
+        "pairsPercent": 35.0,
+        "rightFlagged": 1.8
+      },
+      {
+        "below": 0.6,
+        "pairs": 47,
+        "wrong": 41,
+        "precision": 87.2,
+        "recall": 93.2,
+        "pairsPercent": 47.0,
+        "rightFlagged": 10.7
+      }
+    ],
+    "percentRead": [
+      5,
+      10,
+      20,
+      30,
+      40,
+      50,
+      75
+    ],
+    "percentOfWrongFound": {
+      "share": [
+        11.4,
+        22.7,
+        45.5,
+        68.2,
+        87.3,
+        93.2,
+        96.2
+      ],
+      "risk": [
+        11.4,
+        22.7,
+        45.5,
+        68.2,
+        88.6,
+        93.2,
+        93.2
+      ],
+      "organismsPerCompound": [
+        11.4,
+        22.7,
+        43.2,
+        65.5,
+        81.8,
+        87.6,
+        93.8
+      ]
+    },
+    "line": {
+      "found": 44,
+      "expected": 31.1,
+      "classes": [
+        {
+          "share": [
+            0,
+            0.1
+          ],
+          "pairs": 26,
+          "found": 100.0,
+          "expected": 92.7
+        },
+        {
+          "share": [
+            0.1,
+            0.2
+          ],
+          "pairs": 7,
+          "found": 100.0,
+          "expected": 73.2
+        },
+        {
+          "share": [
+            0.2,
+            0.3
+          ],
+          "pairs": 2,
+          "found": 50.0,
+          "expected": 52.5
+        },
+        {
+          "share": [
+            0.3,
+            0.4
+          ],
+          "pairs": 3,
+          "found": 100.0,
+          "expected": 28.1
+        },
+        {
+          "share": [
+            0.4,
+            0.5
+          ],
+          "pairs": 1,
+          "found": 100.0,
+          "expected": 3.1
+        },
+        {
+          "share": [
+            0.5,
+            0.6
+          ],
+          "pairs": 8,
+          "found": 37.5,
+          "expected": 0.0
+        },
+        {
+          "share": [
+            0.6,
+            1
+          ],
+          "pairs": 53,
+          "found": 5.7,
+          "expected": 0.0
+        }
+      ]
+    }
+  }
+}
