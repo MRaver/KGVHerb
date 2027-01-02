@@ -698,3 +698,28 @@ Hướng của các kết luận chính giống tập thử (mục 10, 11, 12). 
 - **Trong 7 cặp cây – bài có nhãn "không rõ"** (không tính điểm), người đọc xem lại 6: 5 đọc nhầm (1 mục xếp lại theo gợi ý của agent), 1 mơ hồ. Không đưa vào điểm.
 - **`cited-listed` bỏ sót gì:** 37 trong 47 mục nhầm bị loại ở mọi lượt của cả ba model. 10 mục bị sót ít nhất một lần: 5 mục model trả lời "không rõ" nên luật giữ lại (gpt-oss-20b ở cả 5), 4 mục model cho là bài có nghiên cứu cây được hỏi, và 1 mục là do người đọc gán nhầm, cũng là mục duy nhất Qwen3.5-9B để sót.
 - Câu có trích dẫn nhầm được chọn bằng phép so tên. Trong mẫu ngẫu nhiên ([PAPER_SPECIES_CHECK.md](PAPER_SPECIES_CHECK.md) mục 7), 4 trong 60 cặp mà phép so tên cho là đúng loài bị người đọc đánh giá là về cây khác; tập này không đo LLM làm được gì với loại đó.
+
+## 15. Phần thêm, làm sau khi đã thấy kết quả chính thức (2027-01-03)
+
+Mục này **không đổi kết luận nào của mục 14**. Mọi thứ ở đây được nghĩ ra khi đã biết điểm chính thức, nên trong bài viết phải gọi đúng tên là phần thêm. Quy tắc viết trước từng bước, kèm giờ viết, nằm nguyên văn ở [RULES_20270103.txt](RULES_20270103.txt); mỗi lần thêm quy tắc đều ghi rõ lúc đó đã thấy gì. Tóm tắt:
+
+| Phần | Câu hỏi | Dữ liệu | Chốt trước |
+|---|---|---|---|
+| A | Khi câu không được chọn bằng phép so tên, model gắn nhãn trích dẫn đúng tới đâu? | 100 cặp ngẫu nhiên có nhãn của người đọc ([PAPER_SPECIES_CHECK.md](PAPER_SPECIES_CHECK.md) mục 7) | Prompt `cited-read` và `cited-listed` giữ nguyên. Chỉ có 4 cặp mà phép so tên bỏ sót, nên không đặt ngưỡng đạt |
+| B | Các ý tưởng đã công bố khác làm được gì trên cùng 50 câu? | 33 câu thử một lượt, 50 câu chính thức ba lượt | `vietherb_graphrag.rivals`: `cited-notes`, `cited-own`, `cited-graded`, `cited-claims`. Mỗi prompt một bản, viết trước khi thấy câu trả lời nào; chỉ được sửa định dạng một lần nếu hơn 10% câu thử không đọc được. So với `cited-listed`, hiệu chỉnh Holm |
+| C | Cho code quyết định chỗ tên đã rõ, chỉ hỏi model phần còn lại thì sao? | Câu trả lời đã lưu | `cited-cascade`, và `cited-confirm` (thêm sau khi thấy điểm của `cited-cascade`) |
+| D | Đọc mọi cặp cây – bài của KG một lần bằng một model | Khoảng 14.170 cặp có tiêu đề | Qwen3.5-9B, prompt `cited-read`. Chỉ là ý kiến của model, không dùng để sửa KG hay nhãn |
+| L | Trích dẫn nhầm có phải chỉ là chuyện của 300 loài được nghiên cứu nhiều nhất? | 3.000 cặp rút ngẫu nhiên từ 99.157 cặp cây – bài còn lại của LOTUS (26.672 loài, seed 20270103) | Cùng code xếp loại, không chỉnh sau khi thấy bài. Dự đoán: tỷ lệ không thấp hơn 11,7% của 300 loài |
+| S | Khi chưa đọc gì, nên đọc trích dẫn nào trước? | Bảng LOTUS, không dùng văn bản | Bốn cách ở dưới, dự đoán viết trước, thử trên mẫu L mà không chỉnh lại |
+| P | Ước lượng tỷ lệ 23,2% chặt hơn | 100 nhãn của người đọc và nhãn của model ở phần D | Prediction-powered inference theo hai tầng, khoảng tin cậy Agresti–Min |
+
+**Các công thức của phần S.** Gọi n là số loài được ghi cho cùng một chất và cùng một bài, C(d) là các chất của bài d, C(t,d) là các chất bài đó ghi cho cây t:
+
+- **S1:** tỷ lệ bản ghi có bài chỉ nêu loài khác bằng 1 − k/n khi n ≥ 3. Khớp trên 300 loài được k = 2,113.
+- **S2:** hồi quy logistic trên tám đặc trưng của cặp, để so sánh.
+- **S3:** phần của cây t trong bài d, s(t,d) = (1/|C(d)|) · Σ 1/n(c,d), cộng trên các chất c thuộc C(t,d). Mỗi chất của bài có một phiếu, chia đều cho các loài được ghi; không có tham số nào phải khớp. Cặp có s càng nhỏ càng nên đọc trước.
+- **S4:** tỷ lệ nhầm của cặp xấp xỉ max(0, 1 − k·s), dùng lại k của S1.
+
+**Đã thấy trên 300 loài trước khi khóa quy tắc** (9.546 cặp có nêu loài, 1.690 cặp chỉ nêu loài khác), nên các số này không phải là kiểm chứng: AUC của s là 0,964, của S2 là 0,963 khi để riêng từng chi, của số loài trên mỗi chất là 0,893. Đọc các cặp có s < 0,6 (32,3% số cặp) thì gặp 97,0% số cặp nhầm. Mô đun `vietherb_benchmark.citation_risk`, số đầy đủ ở `data/profiles/`.
+
+Kết quả của các phần được thêm vào đây khi chạy xong, dù tốt hay xấu.
