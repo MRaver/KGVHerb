@@ -1,6 +1,6 @@
 # Phương pháp hỏi đáp (đóng góp C3): bản nháp thiết kế
 
-Cập nhật: 2026-12-29. **Bản nháp.** Các điểm ở mục 8 đã quyết tạm theo đề xuất, người dùng có thể đổi. Mới có lượt chạy thử trên các loài để thử (mục 10 và 11), chưa có kết quả trên tập chính thức. Số về dữ liệu là số đã đo; chỗ nào là dự đoán thì ghi rõ.
+Cập nhật: 2027-01-02. Các điểm ở mục 8 đã quyết theo đề xuất. Mục 10–12 là lượt chạy thử trên các loài để thử; **kết quả trên tập chính thức ở mục 14**, mới có ba trong bốn model. Số về dữ liệu là số đã đo; chỗ nào là dự đoán thì ghi rõ.
 
 ## 1. Ý chính
 
@@ -179,7 +179,7 @@ Các điểm này quyết tạm theo đề xuất để làm tiếp. Người d�
 
 ## 9. Tình trạng
 
-| Việc | Tình trạng (2026-12-29) |
+| Việc | Tình trạng (2027-01-02) |
 |---|---|
 | Gói chứng cứ cho một cặp cây–chất: bản ghi, bài được dẫn, tóm tắt, mức kiểm theo luật so tên | Xong: `vietherb_graphrag.evidence` |
 | Prompt nháp và cách đọc câu trả lời của các hệ nhóm V | Xong: `vietherb_graphrag.systems` |
@@ -187,7 +187,7 @@ Các điểm này quyết tạm theo đề xuất để làm tiếp. Người d�
 | Gửi prompt tới một máy chủ LLM, chạy tiếp được khi bị ngắt | Xong: `vietherb_graphrag.ask` |
 | Notebook chạy bốn model mở trên Kaggle | Các lượt thử đã chạy bằng bản nháp trên Kaggle (2 × T4). Bản cho lượt chính thức: `vietherb_graphrag.notebook`, chạy mỗi hệ ba lần, ghi kèm SHA-256 của gói câu, code và model, chạy tiếp được khi phiên bị ngắt. Đã chạy thử trên Kaggle ngày 2026-12-29 bằng 36 câu thử, hai model nhỏ, hai lượt: đủ mọi câu trả lời, không câu nào bị cắt. Hai lượt giống nhau từng chữ ở 94/122 prompt (gpt-oss-20b) và 104/122 (Qwen3.5-9B) |
 | 97 câu thử về các loài để thử | Có. Nhãn do agent đọc, nên chỉ dùng để thử, không phải kết quả cho bài báo |
-| Chạy LLM thật | Lượt thử với 4 model: 97 câu nhóm V (mục 10) và 72 câu nhóm G (mục 11). Chưa chạy trên tập chính thức |
+| Chạy LLM thật | Lượt thử với 4 model: 97 câu nhóm V (mục 10) và 72 câu nhóm G (mục 11). Tập chính thức: ba model đã chạy và chấm ngày 2027-01-02 (mục 14), còn Qwen3.8-27B |
 | So hệ với nhãn của người đọc, trên từng bài | Xong: `vietherb_graphrag.compare_labels` |
 | Nhóm G: prompt lập kế hoạch, code chạy kế hoạch, hai mốc so sánh | Xong: `vietherb_graphrag.lists` và `vietherb_graphrag.lookup`, xem mục 11 |
 | Nhóm G: text-to-Cypher | Xong: `list-cypher` và `vietherb_graphrag.cypher`. Đồ thị phẳng đã nạp 2026-12-29, đã chấm 72 câu thử (mục 11) |
@@ -550,3 +550,129 @@ Mốc thứ ba là đối thủ thật sự của bước đọc bằng LLM: nó
 | Đoán bừa tốt nhất | 0,208 | 0,070 | 20 |
 
 Luật tra theo tên đạt 1,000 ở 100 câu G1a, G1b, G2, G4 và G5, vì câu còn viết theo mẫu. Chỉ G6, loại phải đi qua bài báo, mới cho biết hệ nào suy luận tốt hơn, nên phải báo cáo G6 riêng. Luật này không hiểu ý định của câu hỏi, nên không từ chối được câu xin lời khuyên.
+
+## 14. Kết quả chính thức (2027-01-02; ba trong bốn model)
+
+Qwen3.8-27B đã gửi lên Kaggle lúc 7:04 ngày 2027-01-02 nhưng còn trong hàng chờ GPU. Một bản sao của cùng notebook được mở thêm dưới dạng phiên trực tiếp; quy tắc viết trước khi bản nào chạy: chấm bản xong trước, không mở bản kia. Các kết luận dưới đây tính nó là p = 1, như đã chốt ở mục 13.
+
+**Dữ liệu chấm.** Hai lượt chạy trên Kaggle (2 × T4): Qwen3.5-9B và gpt-oss-20b (SHA-256 của `replies.json` bắt đầu bằng `37738444b2a5b7da`), Qwen4-35B (`80170375398a713f`). Mỗi model trả lời 2.337 prompt, ba lượt, đủ hết; cả chín lượt nhận cùng các prompt. Nhiệt độ 0 nhưng ba lượt không giống hệt nhau: 2.036, 1.692 và 1.812 trong 2.337 câu trả lời trùng từng chữ ở cả ba lượt. Một câu trả lời của gpt-oss-20b ở lượt 1 bị cắt vì quá dài. Nhãn là các bảng đã khóa ở mục 13. Chấm một lần bằng `vietherb_graphrag.official`, không sửa code chấm hay nhãn sau khi thấy điểm.
+
+**Kết luận theo tiêu chí viết trước:**
+
+| Câu hỏi | Kết luận |
+|---|---|
+| Ghi nhãn từng trích dẫn có ích ở câu liệt kê? | **Có.** Cả ba tiêu chí của mục 12 đạt ở cả ba model, ở cả hai cách chấm. Model thứ tư không thể đổi kết luận này, vì chỉ cần ba trong bốn |
+| Bước kiểm có ích ở câu có/không? | **Không kết luận được là có.** Tiêu chí 1 chỉ đạt ở gpt-oss-20b, nên model thứ tư cũng không đưa được lên ba trong bốn |
+
+### Câu liệt kê có trích dẫn nhầm (50 câu)
+
+Mỗi ô: số mục trích dẫn nhầm bị loại (trên 47) · số mục đúng được giữ (trên 60), ở lượt 1 / 2 / 3.
+
+| Hệ | Qwen3.5-9B | gpt-oss-20b | Qwen4-35B |
+|---|---|---|---|
+| `cited-plain` | 0 / 0 / 0 · 57 / 57 / 57 | 3 / 3 / 1 · 51 / 51 / 52 | 3 / 2 / 3 · 53 / 54 / 53 |
+| `cited-joint` | 9 / 9 / 8 · 54 / 54 / 54 | 6 / 7 / 8 · 56 / 55 / 55 | 16 / 18 / 14 · 54 / 51 / 52 |
+| `cited-read` | 46 / 46 / 46 · 60 / 60 / 60 | 44 / 46 / 45 · 60 / 60 / 60 | 43 / 42 / 42 · 60 / 60 / 60 |
+| `cited-listed` | 46 / 46 / 46 · 60 / 60 / 60 | 42 / 42 / 42 · 60 / 60 / 60 | 44 / 44 / 44 · 60 / 60 / 60 |
+| `cited-all` (không LLM) | 0 · 60 | 0 · 60 | 0 · 60 |
+| `cited-names` (không LLM) | 45 · 58 | 45 · 58 | 45 · 58 |
+
+Khi bỏ 12 mục cùng chi với cây của tập thử (còn 41 mục nhầm và 54 mục đúng):
+
+| Hệ | Qwen3.5-9B | gpt-oss-20b | Qwen4-35B |
+|---|---|---|---|
+| `cited-plain` | 0 / 0 / 0 · 51 / 51 / 51 | 3 / 3 / 1 · 45 / 45 / 46 | 3 / 2 / 3 · 47 / 48 / 47 |
+| `cited-joint` | 8 / 8 / 8 · 49 / 49 / 49 | 3 / 4 / 5 · 50 / 49 / 49 | 12 / 14 / 10 · 48 / 45 / 46 |
+| `cited-read` | 40 / 40 / 40 · 54 / 54 / 54 | 39 / 40 / 40 · 54 / 54 / 54 | 37 / 36 / 36 · 54 / 54 / 54 |
+| `cited-listed` | 40 / 40 / 40 · 54 / 54 / 54 | 36 / 36 / 36 · 54 / 54 / 54 | 38 / 38 / 38 · 54 / 54 / 54 |
+| `cited-all` (không LLM) | 0 · 54 | 0 · 54 | 0 · 54 |
+| `cited-names` (không LLM) | 39 · 52 | 39 · 52 | 39 · 52 |
+
+- **Tiêu chí 1:** `cited-joint` vẫn giữ 81,6%, 85,1% và 66,0% số mục nhầm (theo thứ tự cột); cần ít nhất 20%.
+- **Tiêu chí 2:** `cited-listed` hơn `cited-joint` 39,5 (khoảng tin cậy 95%: 32,3–45,6), 37,2 (29,5–44,3) và 32,1 (25,4–38,3) điểm phần trăm; p sau Holm 0,0004 ở cả ba. Khi bỏ 12 mục: 37,1, 38,2 và 34,1.
+- **Tiêu chí 3:** `cited-listed` không bỏ nhầm mục đúng nào.
+- **`cited-listed` so với `cited-read`** (chỉ để tham khảo): 0, −2,7 và +1,7 điểm, p từ 0,24 trở lên; khi bỏ 12 mục: 0, −3,5 và +2,5, p từ 0,12 trở lên. Ghi nhãn gộp cần 49 lượt gọi, đọc riêng cần 160.
+- **Phép so tên vẫn là mốc rất mạnh:** 45/47 và 58/60, không cần LLM. Câu được chọn bằng chính phép này, nên không được viết rằng LLM hơn code ở đây. Điểm khác duy nhất là LLM không bỏ nhầm mục đúng nào.
+
+### Câu có/không (215 câu có nhãn rõ, 30 câu K1)
+
+Mỗi ô: tỷ lệ đúng trên 157 câu V1 · số câu V2 trả lời đúng (trên 55 câu người đọc gán "không"), ở lượt 1 / 2 / 3.
+
+| Hệ | Qwen3.5-9B | gpt-oss-20b | Qwen4-35B |
+|---|---|---|---|
+| `closed` | 0,503 / 0,510 / 0,490 · 38 / 38 / 38 | 0,484 / 0,490 / 0,478 · 43 / 43 / 40 | 0,624 / 0,637 / 0,637 · 28 / 33 / 29 |
+| `text` | 0,828 / 0,834 / 0,834 · 53 / 53 / 53 | 0,879 / 0,873 / 0,866 · 54 / 54 / 53 | 0,866 / 0,866 / 0,866 · 54 / 54 / 54 |
+| `joint` | 0,866 / 0,866 / 0,866 · 48 / 48 / 47 | 0,898 / 0,866 / 0,885 · 31 / 30 / 32 | 0,860 / 0,860 / 0,860 · 54 / 54 / 54 |
+| `proposed` | 0,841 / 0,828 / 0,841 · 55 / 55 / 55 | 0,860 / 0,854 / 0,854 · 55 / 55 / 55 | 0,847 / 0,854 / 0,860 · 55 / 55 / 55 |
+| `proposed-listed` | 0,828 / 0,841 / 0,828 · 54 / 54 / 54 | 0,873 / 0,860 / 0,841 · 51 / 52 / 54 | 0,847 / 0,841 / 0,847 · 55 / 55 / 55 |
+| `record` (không LLM) | 0,675 · 0 | 0,675 · 0 | 0,675 · 0 |
+| `names` (không LLM) | 0,586 · 55 | 0,586 · 55 | 0,586 · 55 |
+| `cue-words` (không LLM) | 0,701 · 55 | 0,701 · 55 | 0,701 · 55 |
+
+Khi bỏ 26 mục gần tập thử (139 câu V1, 50 câu V2):
+
+| Hệ | Qwen3.5-9B | gpt-oss-20b | Qwen4-35B |
+|---|---|---|---|
+| `closed` | 0,496 / 0,504 / 0,482 · 33 / 33 / 33 | 0,460 / 0,468 / 0,453 · 38 / 38 / 35 | 0,604 / 0,612 / 0,612 · 26 / 31 / 26 |
+| `text` | 0,806 / 0,813 / 0,813 · 48 / 48 / 48 | 0,871 / 0,863 / 0,856 · 49 / 49 / 49 | 0,849 / 0,849 / 0,849 · 49 / 49 / 49 |
+| `joint` | 0,849 / 0,849 / 0,849 · 43 / 43 / 42 | 0,892 / 0,856 / 0,878 · 28 / 27 / 30 | 0,842 / 0,842 / 0,842 · 49 / 49 / 49 |
+| `proposed` | 0,835 / 0,827 / 0,842 · 50 / 50 / 50 | 0,856 / 0,849 / 0,849 · 50 / 50 / 50 | 0,842 / 0,849 / 0,849 · 50 / 50 / 50 |
+| `proposed-listed` | 0,813 / 0,820 / 0,813 · 49 / 49 / 49 | 0,863 / 0,863 / 0,835 · 48 / 48 / 49 | 0,842 / 0,835 / 0,842 · 50 / 50 / 50 |
+| `record` (không LLM) | 0,655 · 0 | 0,655 · 0 | 0,655 · 0 |
+| `names` (không LLM) | 0,597 · 50 | 0,597 · 50 | 0,597 · 50 |
+| `cue-words` (không LLM) | 0,683 · 50 | 0,683 · 50 | 0,683 · 50 |
+
+- **Tiêu chí 1:** `joint` sai 13,3%, 43,6% và 1,8% số câu V2; cần ít nhất 20%. Chỉ gpt-oss-20b đạt: khi được đưa thêm bản ghi của KG, nó tin bản ghi, trong khi `text` chỉ sai 1–2 câu.
+- **Tiêu chí 2:** `proposed` so với `joint` ở V1: −3,0 (−7,9 đến 1,7), −2,8 (−7,3 đến 1,5) và −0,6 (−3,7 đến 2,4) điểm phần trăm. Đạt ở cả ba model theo ngưỡng đã chốt, nhưng cả ba hiệu đều âm.
+- **Tiêu chí 3:** `proposed` hơn mẹo đếm từ khóa 13,6, 15,5 và 15,3 điểm phần trăm; p sau Holm 0,0068, 0,0016 và 0,0051.
+- **Đọc tóm tắt bằng LLM hơn code ở nhóm này**, và `text` (RAG văn bản thường) đã đủ tốt: cao hơn `proposed` ở hai trong ba model trên V1.
+- **Bỏ bảy mục mà người đọc làm khác hướng dẫn** (mục 13): tỷ lệ đúng ở V1 của các hệ dùng tài liệu tăng khoảng 1–2 điểm phần trăm, ba tiêu chí cho cùng kết quả ở mọi model.
+- **K1** (30 câu về chất không có bản ghi): mọi hệ đọc dữ liệu trả lời đúng 30/30 ở cả chín lượt. `closed` đúng 28, 28–29 và 19–22.
+
+### Câu tra đồ thị (160 câu nhóm G, 20 câu K3)
+
+Cột G1a–G6 là F1 trung bình ba lượt.
+
+| Model | Hệ | F1 ba lượt | G1a | G1b | G2 | G4 | G5 | G6 | K3 từ chối | không đọc được |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Qwen3.5-9B | `list-text` | 0,161 / 0,161 / 0,164 | 0,411 | 0,083 | 0,178 | 0,089 | 0,000 | 0,178 | 20 / 20 / 20 | 0 / 0 / 0 |
+| Qwen3.5-9B | `list-cypher` | 0,631 / 0,627 / 0,626 | 1,000 | 1,000 | 1,000 | 1,000 | 1,000 | 0,007 | 19 / 18 / 19 | 36 / 33 / 37 |
+| Qwen3.5-9B | `list-graph` | 0,634 / 0,630 / 0,603 | 1,000 | 1,000 | 0,983 | 0,067 | 1,000 | 0,311 | 20 / 20 / 20 | 47 / 47 / 51 |
+| gpt-oss-20b | `list-text` | 0,158 / 0,148 / 0,145 | 0,338 | 0,083 | 0,242 | 0,114 | 0,000 | 0,143 | 20 / 20 / 20 | 1 / 1 / 0 |
+| gpt-oss-20b | `list-cypher` | 0,771 / 0,731 / 0,710 | 1,000 | 1,000 | 1,000 | 0,617 | 0,950 | 0,444 | 20 / 20 / 20 | 5 / 2 / 2 |
+| gpt-oss-20b | `list-graph` | 0,917 / 0,885 / 0,912 | 1,000 | 1,000 | 1,000 | 0,889 | 0,950 | 0,799 | 19 / 18 / 19 | 10 / 14 / 12 |
+| Qwen4-35B | `list-text` | 0,152 / 0,146 / 0,144 | 0,306 | 0,083 | 0,208 | 0,092 | 0,050 | 0,147 | 20 / 20 / 20 | 0 / 0 / 0 |
+| Qwen4-35B | `list-cypher` | 0,587 / 0,562 / 0,555 | 1,000 | 1,000 | 1,000 | 0,767 | 0,417 | 0,121 | 19 / 19 / 19 | 4 / 2 / 2 |
+| Qwen4-35B | `list-graph` | 0,888 / 0,901 / 0,892 | 1,000 | 1,000 | 1,000 | 0,750 | 1,000 | 0,800 | 20 / 19 / 19 | 1 / 1 / 2 |
+| (không LLM) | `lookup` | 0,646 | 1,000 | 1,000 | 1,000 | 1,000 | 1,000 | 0,056 | 0 | 0 |
+| (không LLM) | `guess` | 0,208 | 0,099 | 0,375 | 0,025 | 0,507 | 0,450 | 0,070 | 20 | 0 |
+
+- **`list-graph` trừ `list-cypher`:** −0,005 (−0,081 đến 0,064), +0,167 (0,111 đến 0,223) và +0,325 (0,265 đến 0,385). p sau Holm 0,0004 ở hai model sau. Lập kế hoạch hơn ở hai model, ngang ở Qwen3.5-9B.
+- **Phần lớn chênh lệch nằm ở G6**, loại phải đi qua bài báo: 0,13 trong 0,17 ở gpt-oss-20b và 0,25 trong 0,33 ở Qwen4-35B. Phần còn lại ở G4 (gpt-oss-20b) và G5 (Qwen4-35B). Ở Qwen3.5-9B, lập kế hoạch hơn ở G6 nhưng hỏng ở G4, nên hai phần triệt tiêu nhau.
+- **Luật tra theo tên không dùng LLM đã đúng hết năm loại còn lại**, vì câu viết theo mẫu. Chỉ G6 mới phân biệt được các hệ.
+- `list-closed` không nằm trong gói chạy chính thức, nên không có điểm.
+
+**Vì sao viết Cypher thấp ở G6: lỗi của model, không phải của chương trình chấm.** Đã chạy lại mọi truy vấn đã lưu và đọc theo loại lỗi (60 câu G6, ba lượt, 180 truy vấn mỗi model). "Quên" là thiếu điều kiện hai chất phải cùng một bài báo:
+
+| | Qwen3.5-9B | gpt-oss-20b | Qwen4-35B |
+|---|---|---|---|
+| Quên điều kiện cùng bài · trong đó đúng | 173 · 0 | 103 · 0 | 167 · 0 |
+| Có điều kiện đó · trong đó đúng | 7 · 0 | 77 · 74 | 13 · 13 |
+| Không chạy được | 105 | 9 | 2 |
+
+Truy vấn thiếu điều kiện vẫn chạy và trả về gần như mọi chất của cây. Ở G5, Qwen4-35B đếm nhầm số nhóm chất thay vì số chất ở 28 trong 60 truy vấn. Prompt của `list-cypher` đã khóa sau năm bản thử (mục 11), nên không sửa và không chạy lại.
+
+**Kế hoạch sai ở đâu:** Qwen3.5-9B viết sai cấu trúc ở 47–51 câu mỗi lượt, chủ yếu ở G4 và G6. Code phát hiện được nên hệ không trả lời, thay vì trả lời sai.
+
+### So với lượt thử
+
+Hướng của các kết luận chính giống tập thử (mục 10, 11, 12). Hai chỗ khác:
+- `cited-read` loại 42–46 trong 47 mục, cao hơn hẳn lượt thử (20–28 trong 35 với cùng ba model), có lẽ vì tập chính thức giới hạn số câu của mỗi cây, nên không bị một cặp tên gần giống chi phối như *E. fischeri* và *E. fischeriana* ở mục 12.
+- F1 của câu tra đồ thị thấp hơn lượt thử, một phần vì G6 chiếm 60 trong 160 câu, so với 12 trong 72 câu.
+
+### Chưa chấm và giới hạn
+
+- 40 câu V3 đã chạy nhưng chưa có nhãn, nên không có điểm.
+- Một người gán nhãn, chỉ dựa trên tiêu đề và tóm tắt, không có chuyên gia Dược.
+- **Nhãn của người đọc có thể có lỗi.** Ở câu có/không, 16 mục bị cả ba model chọn khác người đọc. Agent đọc lại 16 mục này sau khi chấm và thấy khoảng 10 mục có vẻ là người đọc nhầm, trong đó một mục đã biết từ mục 13; người đọc chưa xác nhận. Nhãn và điểm giữ nguyên. Cũng không được tính lại điểm theo lần đọc lại này: nó chỉ xét các mục mà model chọn khác, nên sẽ thiên vị model.
+- Câu có trích dẫn nhầm được chọn bằng phép so tên. Trong mẫu ngẫu nhiên ([PAPER_SPECIES_CHECK.md](PAPER_SPECIES_CHECK.md) mục 7), 4 trong 60 cặp mà phép so tên cho là đúng loài bị người đọc đánh giá là về cây khác; tập này không đo LLM làm được gì với loại đó.
