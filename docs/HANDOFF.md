@@ -1,6 +1,6 @@
 # KGVHerb — Handoff
 
-Cập nhật: **2027-01-02**. File này chỉ giữ trạng thái hiện tại. Nhật ký chi tiết đến ngày 2026-12-28 (các mục §5a–§5j mà tài liệu khác nhắc tới) xem bằng `git show 17e0b52:docs/HANDOFF.md`. Báo cáo kiểm lại các kết luận cũ: `git show 17e0b52:docs/AUDIT_2026-12-14.md`. Lộ trình: [RESEARCH_ROADMAP.md](RESEARCH_ROADMAP.md).
+Cập nhật: **2027-01-03**. File này chỉ giữ trạng thái hiện tại. Nhật ký chi tiết đến ngày 2026-12-28 (các mục §5a–§5j mà tài liệu khác nhắc tới) xem bằng `git show 17e0b52:docs/HANDOFF.md`. Báo cáo kiểm lại các kết luận cũ: `git show 17e0b52:docs/AUDIT_2026-12-14.md`. Lộ trình: [RESEARCH_ROADMAP.md](RESEARCH_ROADMAP.md).
 
 ## 1. Trạng thái
 
@@ -13,7 +13,11 @@ Cập nhật: **2027-01-02**. File này chỉ giữ trạng thái hiện tại. 
 | Tên Việt từ sách | 0/80 loài. Nơi mượn sách ở [BOOK_NAMES_GUIDE.md](annotation/BOOK_NAMES_GUIDE.md) |
 | Benchmark | Bản thiết kế, câu mẫu, code rút câu và chấm điểm. Danh sách đọc của nhóm V đã rút và dịch: 230 mục (V1, V2), đã đọc xong và khóa nhãn ngày 2027-01-01; 40 bài (V3) chưa đọc. Nhóm G đã rút 160 câu mẫu, chưa viết lại. Nhóm K đã có 30 câu K1; K3 (xin lời khuyên dùng thuốc) đã có code và 20 câu mẫu cho phần thử; chưa có K2 ([BENCHMARK_DESIGN.md](BENCHMARK_DESIGN.md)) |
 | Phương pháp GraphRAG | Các hệ nằm trong `vietherb_graphrag`, notebook chạy model mở trên Kaggle ([METHOD_DESIGN.md](METHOD_DESIGN.md)). Mọi prompt đã khóa ngày 2026-12-30. **Kết quả chính thức của ba trong bốn model đã chấm ngày 2027-01-02 (mục 14):** ở câu liệt kê, ghi nhãn từng trích dẫn loại 42–46 trong 47 mục trích dẫn nhầm và giữ đủ 60 mục đúng, còn chỉ dặn trong prompt thì loại 6–18; đạt mọi tiêu chí viết trước. Ở câu có/không, bước kiểm không thêm gì so với đọc tóm tắt. Ở câu tra đồ thị, lập kế hoạch hơn viết Cypher ở hai model, ngang ở một model. Một lượt bổ sung trên Colab với file nhỏ hơn của Qwen3.8-27B, chỉ 50 câu có trích dẫn nhầm, cho kết quả cùng hướng (chỉ dặn loại 19–21, ghi nhãn từng trích dẫn loại 43, giữ đủ 60); không tính là model thứ tư. Lượt thử ở mục 10–12 |
-| Test offline | **488 passed**, 42 module, 0 lỗi (2027-01-02; mỗi module một tiến trình) |
+| Test offline | **518 passed**, 45 module, 0 lỗi (2027-01-03; mỗi module một tiến trình) |
+
+**Nhánh Git:** từ 2027-01-03 làm việc trên `main`; `Phase2-Preflight` đã gộp vào đó và chỉ giữ lại để tra cứu.
+
+**Đang chạy (đêm 2027-01-03):** phần thêm sau kết quả chính thức, quy tắc viết trước ở [METHOD_DESIGN.md](METHOD_DESIGN.md) mục 15 và [RULES_20270103.txt](RULES_20270103.txt): mẫu 3.000 cặp cây – bài của phần còn lại của LOTUS (`lotus_sample`), điểm "nên đọc trích dẫn nào trước" (`citation_risk`), và các cách làm khác trên cùng bộ câu hỏi (`vietherb_graphrag.rivals`, chạy trên Colab).
 
 **Nhớ khi dùng dữ liệu:** ở khoảng 5–6% bản ghi LOTUS của 300 loài, bài được dẫn chỉ nêu loài khác cùng chi ([PAPER_SPECIES_CHECK.md](PAPER_SPECIES_CHECK.md)). Nhóm hợp chất là do mô hình NPClassifier đoán.
 

@@ -14,7 +14,7 @@ from types import SimpleNamespace
 
 from vietherb_benchmark import text_pairs as tp
 from vietherb_benchmark.paper_species import known_epithets
-from vietherb_graphrag import ask, cited, lists, notebook, run, systems
+from vietherb_graphrag import ask, cited, lists, notebook, rivals, run, systems
 from vietherb_graphrag.evidence import Evidence
 
 TIGLIUM, ARGYRATUS = 'wikidata:Q1', 'wikidata:Q2'
@@ -193,7 +193,7 @@ class SystemTests(unittest.TestCase):
 
     def test_the_systems_need_only_the_standard_library(self):
         """So that they run next to a model on a machine without this repository."""
-        for module in (systems, lists, cited, run, ask):
+        for module in (systems, lists, cited, rivals, run, ask):
             tree = ast.parse(Path(module.__file__).read_text(encoding='utf-8'))
             top = {a.name.split('.')[0] for n in tree.body if isinstance(n, ast.Import) for a in n.names} | {
                 n.module.split('.')[0] for n in tree.body if isinstance(n, ast.ImportFrom) and not n.level}
